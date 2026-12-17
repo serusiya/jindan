@@ -1415,22 +1415,21 @@ const WS_BASE={};SYS.forEach(s=>WS_BASE[s.key]=Object.keys(WS_RECIPES).filter(r=
 /** 工房產品的當季：照商品的旺季；當季客流多、反季（春秋、夏冬互為反季）客流少；四季都一樣的不列。 */
 const WS_SEASON={};Object.keys(WS_RECIPES).forEach(r=>{const p=COMM_MAP[r].peak;if(p)(WS_SEASON[p]=WS_SEASON[p]||[]).push(r)});
 ODDS.ws={name:'工房（35_late_game.js〔workshop〕，第四百二十三節）',
-  propose:9,remarry:9,buildCost:[3000,8000,20000,40000],lines:[1,3,6,9],nbPer:2,fieldPer:2,cellCap:200,   // 成親滿幾旬提議；建造／升級費；產線數；每條產線街坊、場地上限、倉位
-  perHand:85,retail:1.5,auxMul:1.2,runOwn:1.1,fee:0.05,wage:2,wageCommoner:1.5,idleWage:0.5,shortFire:2,overtime:4,   // 一份人手一旬處理的原料基準價值；店頭零售價與現買別行原料的倍數（基準價）、現買本業原料的倍數（牌價）；加工費；街坊工錢；缺料連續幾旬請走街坊；加班錢
-  dispHand:0.6,kidYoung:0.3,kidTeen:0.6,kidYoungAge:5,                                         // 派來的手代、年幼與少年子女各算幾份
+  buildCost:[3000,8000,20000,40000],lines:[1,3,6,9],   // 建造／升級費；產線數
+  retail:1.5,auxMul:1.2,runOwn:1.1,fee:0.05,   // 店頭零售價與現買別行原料的倍數（基準價）、現買本業原料的倍數（牌價）；加工費
+  kidYoung:0.3,kidTeen:0.6,kidYoungAge:5,                                         // 年幼與少年子女在工坊各算幾個工人
   lineDemand:300,popRef:150000,popMin:0.8,popMax:1.25,                                         // 每條產線平常旬（中檔、還沒名氣）的客流貨值；城市大小（人口平方根，夾在範圍內）
   tier:{hi:{p:1.3,f:0.6},mid:{p:1,f:1},lo:{p:0.8,f:1.4}},                                       // 售價三檔：價格倍數、客流倍數
   fameAt:{talk:8000,famous:25000},fameMul:{normal:1,talk:1.5,famous:2.25},                       // 名物名聲門檻（賣出貨值乘品質）與客流倍數
   stand:1.5,fest:2,festHot:2.5,charm:[0.85,1.15],shopPer:0.12,                                  // 站店頭；祭典；夫人人緣客流範圍；販售員工每人依如才加的客流
   talent:{commoner:{craft:[30,60],charm:[60,90]},rival:{craft:[55,85],charm:[40,70]},official:{craft:[45,75],charm:[30,60]}},
-  rough:0.5,fameKeep:0.5,
   fire:0.006,fireFlam:1.3,fireLoss:[0.35,0.6],
-  hire:{max:2,charmFast:60},prodigalP:0.03,prodigalCut:[0.05,0.1],
-  good:{flavor:0.25,bulk:[0.3,0.5]},pick:{commoner:-1,official:1},
+  prodigalP:0.03,prodigalCut:[0.05,0.1],
+  good:{flavor:0.25,bulk:[0.3,0.5]},
   staffCap:{shopHand:[1,1,2,2],wsBanto:[0,1,1,1]},hand:{base:0.03,per:0.06,cap:0.15},banto:{base:0.04,per:0.08,cap:0.10},   // 工房手代、工房番頭名額（一到四級）與加成（每人 base＋能力×per，合計上限 cap）
-  ex:{aff:60,turns:9,price:0.85,plans:[{k:'s',q:0.3},{k:'m',q:0.5},{k:'l',q:0.8}],shortAff:2,tmp:{max:2,hand:0.5,wage:8}},   // tmp：外銷單的短工（每張單最多幾人、每人產量、每旬工錢；第四百五十七節）   // 仲買人名物外銷（第四百五十六節）：好感門檻、旬數、單價（店頭中檔的幾成）、三個方案（每旬件數＝一條產線滿產產量的幾成）、交不足一旬扣好感
+  ex:{aff:60,turns:9,price:0.85,plans:[{k:'s',q:0.3},{k:'m',q:0.5},{k:'l',q:0.8}],shortAff:2},   // 仲買人名物外銷（第四百五十六節）：好感門檻、旬數、單價（店頭中檔的幾成）、三個方案（每旬件數＝一條產線滿產產量的幾成）、交不足一旬扣好感
   lot:{p:0.06,cd:9,aff:30,turns:[3,6],price:[0.7,0.8]},   // 仲買人原料急售：每旬機率、冷卻、好感門檻、量（產線幾旬的用量）、單價（基準價的幾成）
-  qAff:60,qTurns:9,qAffCut:0.05,qRobP:0.3,qPlans:[{k:'lo',q:1.5,p:0.9},{k:'mid',q:1,p:0.95},{k:'hi',q:0.5,p:1}]   // 旅商求批：好感門檻、旬數、好感再便宜的上限、行商被搶少送機率；三個方案（量是一條產線滿產用量的倍數、單價是基準價的倍數）                              // 夫人好事：新口味（名聲往下一階推進的比例）、娘家街坊包下一批（存貨比例）；挑產品偏好：負＝偏便宜、正＝偏貴
+  qAff:60,qTurns:9,qAffCut:0.05,qRobP:0.3,qPlans:[{k:'lo',q:1.5,p:0.9},{k:'mid',q:1,p:0.95},{k:'hi',q:0.5,p:1}]   // 旅商求批：好感門檻、旬數、好感再便宜的上限、行商被搶少送機率；三個方案（量是一條產線滿產用量的倍數、單價是基準價的倍數）                              // 夫人好事：新口味（名聲往下一階推進的比例）、娘家街坊包下一批（存貨比例）
 };
 /* ═════ 創意工房（43_atelier.js；JINDAN 筆記第 070 條） ═════
  *  WS_CULT：二十四種修仙貨的配方（照商品資料）。WS_GAG：搞笑雜貨，每行三種加一件外門女弟子專屬的講究貨（hi）；
@@ -1442,6 +1441,8 @@ const WS_GAG={};
  ['xj1','jade',100,10,[['j12',1],['g05',1]]],['xj2','jade',230,8,[['j11',1],['j01',2],['j03',1]]],['xj3','jade',600,3,[['j31',2],['j21',3]]],['xj4','jade',1650,4,[['j32',2],['j31',1]],1],
  ['xi1','iron',130,12,[['i12',1],['i04',1]]],['xi2','iron',250,12,[['i13',1],['i01',1]]],['xi3','iron',580,4,[['i11',1],['i22',1]]],['xi4','iron',1950,3,[['i32',1],['i31',1]],1]
 ].forEach(([id,line,p,y,m,hi])=>{WS_GAG[id]={m,y,line,hi:!!hi};COMM_MAP[id]={id,name:id,short:NAMES.gag[id][0],desc:NAMES.gag[id][1],sys:'gag',line,cls:'修仙雜貨',base:p,tags:[],decay:0,gag:true,hi:!!hi}});
+ODDS.fac={name:'工坊（63_factory.js，JINDAN 筆記第 105 條）：max 一條線最多幾個工人、hand 一個工人一旬處理多少兩的原料（基準價）、wage 每旬工錢、idle 停工時工錢付幾成、start 開局第一條線幾個工人；keep 白銀剩這麼多就不再買料；man 顧線的人：產量多幾成、原料省幾成；skill 照商才的倍率（底、每一百點）',
+  max:10,hand:85,wage:2,idle:0.5,start:2,keep:1000,man:{apprentice:[0.1,0.03],clerk:[0.2,0.06],banto:[0.3,0.1]},skill:[0.7,0.6]};
 ODDS.ws.cr={name:'創意工房（43_atelier.js）：batch 一位修士一旬做幾批（半成品、成品、搞笑雜貨）；fineT 精品幾旬一件；price 修仙貨店頭價是行情的幾成；demand 每條線平常一旬的客流貨值（修仙貨、搞笑雜貨、講究貨）；gagMax 各位夫人的搞笑雜貨最多幾條線（依工房等級）；gagFlow 散修庶女的客流倍數；extra 多做出一件的機率；hold 店頭存貨超過幾旬的客流就搬進倉庫或先停做；clear 改做時搞笑雜貨清倉折數；keepMax 先留拉桿上限',
   batch:{semi:2,good:1,gag:2},fineT:3,price:1.1,demand:{cult:1000,gag:800,hi:1200},gagMax:{commoner:[1,2,4,6],rival:[1,1,2,3],official:[1,1,1,1]},gagFlow:1.3,extra:{commoner:0,rival:0.1,official:0.25},hold:3,clear:0.5,keepMax:20};
 ODDS.owe={name:'月結、賴帳與債工（44_owe.js，JINDAN 筆記第 074 條）：p 每月底有人賴帳的機率；min 當月記帳至少多少兩才會有人賴；amt 欠款占當月記帳；rogue 欠債的是散修的機率；found 老爹築基後是築基修士的機率、foundX 欠款倍數；late 晚點自己還的機率、lateT 晚幾旬；hp 催帳的心防倍數（知道軟肋、不知道）；half 沒談成先還幾成、failAff 好感；add 鎮壓時加進債裡的成本、per 做一個月抵多少、max 最長幾個月；kin 家族或宗門子弟，同門扣的好感；flee 每月逃跑機率（顧線或在家、採集途中）、fleeAff；doneAff 做滿放行、freeAff 提早放走的好感',
@@ -1475,8 +1476,8 @@ ODDS.wall={name:'總商會守城（53_wall.js，JINDAN 筆記第 092 條）：ot
 ODDS.hallMore={name:'總商會平常事務（54_hallmore.js，JINDAN 筆記第 093 條）：debtP 賴帳黑名單生效時賴帳機會乘幾、debtBack 交給商會收回幾成；feast 會長擺和頭酒的價錢；shun 每一家排擠少幾成客人、shunMax 上限',
   debtP:0.5,debtBack:0.7,feast:0.5,shun:0.1,shunMax:0.2};
 ODDS.licWorth={name:'資格看總資產（24_visit.js〔permits〕，JINDAN 筆記第 094 條）：step 每一級多要多少兩（一級不限）、turns 審理旬數',step:20000,turns:3};
-ODDS.defOrd={name:'城防訂單與官兵守倉（55_defense.js，JINDAN 筆記第 094 條）：calm 平時訂單、rush 急單（總值、比牌價高幾成、期限旬數、交齊好感）；min 最少件數；fail 失約扣好感；fame 急單交齊知名度；wall 本地急單加多少城防；guard 官兵守倉扣多少城防；line 一條產線一旬大約做出多少兩的貨、dem 原料最少訂城裡幾旬的需求；goods 各行訂什麼 [工房成品, 原料]',
-  calm:{val:[3000,6000],up:0.2,turns:6,aff:5},rush:{val:[5000,8000],up:0.4,turns:3,aff:10},min:5,line:450,dem:2.5,fail:15,fame:1,wall:10,guard:5,
+ODDS.defOrd={name:'城防訂單與官兵守倉（55_defense.js，JINDAN 筆記第 094 條）：calm 平時訂單、rush 急單（總值、比牌價高幾成、期限旬數、交齊好感）；min 最少件數；fail 失約扣好感；fame 急單交齊知名度；wall 本地急單加多少城防；guard 官兵守倉扣多少城防；dem 原料最少訂城裡幾旬的需求；goods 各行訂什麼 [工房成品, 原料]',
+  calm:{val:[3000,6000],up:0.2,turns:6,aff:5},rush:{val:[5000,8000],up:0.4,turns:3,aff:10},min:5,dem:2.5,fail:15,fame:1,wall:10,guard:5,
   goods:{grain:[['g23','g21'],['g01','g04']],beast:[['b21','b22'],['b02','b01']],jade:[['j21'],['j04','j02']],iron:[['i21','i23'],['i03','i01']]}};
 ODDS.dabi={name:'宗門大比（56_dabi.js，JINDAN 筆記第 095 條）：ask 招商的月份（上旬例會）、m／c 大比的月與旬；stall 擺攤、title 冠名（兩）；goods 供貨約值、up 比牌價高幾成、dem 最少訂城裡幾旬的需求；aff 主辦宗門的好感（供貨、冠名、供不出貨）；fame 冠名知名度；guest 外地修士的好感；flow 擺攤與冠名的店頭客人倍數、cult 修仙用品、food 節慶吃食的需求；parade 巡街那旬全城買氣',
   ask:9,m:10,c:3,stall:500,title:5000,goods:2000,up:0.2,dem:2.5,aff:{goods:8,title:15,fail:10},fame:3,guest:40,flow:2,cult:1.5,food:1.5,parade:1.5};
@@ -2237,7 +2238,7 @@ LINES.dochu={
 };
 /** 仲買人與工房（35_late_game.js〔wsbroker〕，第四百五十六節）：名物外銷的開場、原料急售的來意。 */
 LINES.wsex={pitch:['{p}的名聲傳到外地了，有幾家鋪子託我問，能不能固定進一批。','外地的鋪子看上了貴號的{p}。我居中牽個線，貨我來送，錢照旬結。','{p}在外頭也有人問。量您定，價錢我好說。']};
-LINES.wsLot={line:['有家鋪子倒了，留下一批{g}急著出手。工房用得上吧？價錢好說。','碰巧收到一批{g}，人家急著周轉，賣得便宜。要不要？','手上有批{g}，原主等著用錢。您要的話，今天就送過去。']};
+LINES.wsLot={line:['有家鋪子倒了，留下一批{g}急著出手。工坊用得上吧？價錢好說。','碰巧收到一批{g}，人家急著周轉，賣得便宜。要不要？','手上有批{g}，原主等著用錢。您要的話，今天就送過去。']};
 /** 王朝商約（40_pact.js）：稅課司（crown）與南溟宗門管事（south）簽約時說的話。 */
 LINES.pact={
   crown:['貨賣不賣得掉，那是你的事。錢按旬收。','多收一些？當然好。減價？沒有這回事。','上頭要的是貨款，不是貨。簽字吧。'],
@@ -2464,7 +2465,6 @@ const UI_TXT={
   'fac.leader':'掌門',
   'fac.head':'家主',
   'fac.toMap':'查看根據地',
-
   'mk.floorNote':'（已到底價）',
   'rep.goodsPrice.floor':'牌價 {q} → {n}（已到底價）',
   /* —— 導覽列、頁籤、頂部按鈕（body.html 以 data-t 套用） —— */
@@ -2674,7 +2674,6 @@ const UI_TXT={
   'adp.tempOut':'臨時幫忙的人還在外頭。',
   'adp.none':'還沒有長住的修士。到私宅請老爹找人。',
   'adp.sheetD2':'；築基的加倍，工房的精品要他們來做',
- 
   'adp.hireSt':'船老大、車把式月俸 {st:b}。',
   'adp.anon':'碼頭街坊推薦的{r}，名冊上查無此人，手腳倒是勤快。',
   'adp.rate':'評價 {b}',
@@ -3023,7 +3022,6 @@ const UI_TXT={
   'spend.ruleFine':'超賣繳給官吏',
   'hall.name':'{c}總商會',
   'hall.home':'⚖️ 總商會例會',
- 
   'hall.home.att':'進行中',
   'hall.home.done':'⚖️ 例會已散會',
   'hall.ruleNow':'這一季：{a}',
@@ -3335,7 +3333,6 @@ const UI_TXT={
   'ppl.recruit':'人才',
   'ppl.recruit.2':'<div class="notice">尚無人選。</div>',
   'ppl.h.16':'老爹的名帖遞了一圈，這幾位都肯來。<br>只顯示人物適任且尚有名額的聘用職位；學徒請使用私宅的「招收學徒」。評價以星數表示，未必準確。</div>',
- 
   'ppl.recruit.3':'<span class="text-meta muted">適任職位的名額已滿</span>',
   'ppl.recruit.4':'{a}……</div></div><div class="text-meta">評價 {b}',
   'ppl.recruit.5':'<div class="notice">人選已聘完。</div>',
@@ -3385,9 +3382,8 @@ const UI_TXT={
   'dad.full.found':'靈氣滿了。金丹的事急不來，他說先吃飯。',
   'btn.dadFeed':'餵給老爹','btn.dadPill':'給予療傷丹，衝擊練氣',
   /* —— 20_sheets.js〔places〕：主畫面各層入口 —— */
-  'ws.noWife':'還沒有夫人，先由夥計照看；成親後夫人會接手。','reg.noCrown':'南溟諸島沒有王朝，島上的事由宗門說了算。倉地、人手、船隻、車隊與泊位，都到「修士宗門」找管事辦。','pos.regional':'管整個地區',
+  'ws.noWife':'夫人不在，工房停著。','reg.noCrown':'南溟諸島沒有王朝，島上的事由宗門說了算。倉地、人手、船隻、車隊與泊位，都到「修士宗門」找管事辦。','pos.regional':'管整個地區',
   'loc.mer':'商人','loc.cult':'修士','loc.evil':'魔道','loc.rival':'同行','loc.other':'其他商人','loc.guard':'相識的護院',
-  
   'btn.tripFlower':'前往仙坊','btn.tripStall':'去擺攤',
   /* —— 20_sheets.js〔report〕 —— */
   'rep.goodsRows':'<div class="rp-empty">本旬沒有買賣</div>',
@@ -3728,7 +3724,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.3':'📅 時間與行動',
   'wiki.WIKI_GUIDE.4':'一個月分上、中、下三旬。每旬有幾點行動，出門拜訪、請託、辦事都要用掉一點；用完或不想動了，就「推進一旬」。推進時，排好的出貨與商約的收貨會自動辦理，旬報會告訴你這一旬的收支與大事。遊戲每旬自動存在這個瀏覽器，換裝置時可以在設定裡匯出存檔。',
   'wiki.WIKI_GUIDE.5':'📊 行情買賣',
-  'wiki.WIKI_GUIDE.6':'貨的來源有兩條：官府與產地。王朝把民生貨運進城，官員懶得自己賣，就找幾家商人簽「王朝商約」，一種貨一份，貨每旬自動送到、自動收錢。官員只在意收到貨款，所以每份約都有最低量，巴不得你多收，價錢卻一文不讓：市面冷清不降，市面漲了跟著漲。倉庫放不下，貨就丟在碼頭，錢照收；付不出錢，這份約作廢，要過一陣子才肯再簽。要多收隨時可以，要退約得等季末報帳。跟稅課司有交情，可以求他這一季少派一點。商約只簽本業的貨。加工品官府只供一點點，全城都不夠用，想多賣就得靠工房自己做。\n每旬市面掛出固定牌價；出貨要等全城都出完貨、收市價揭曉後才結算，這個收市價就是下一旬的牌價。全城出貨越多，價格越低，壓價的影響還會留上一陣子：必需品退得快，一般貨退得慢。所以分批出貨，比一次倒完划算。官價比產地貴上許多，只夠日常零售，真正的利潤在商路與工房。本業最貴的兩樣貨，要先向官府取得「商帖特許」才能買賣。城裡的貨夠用，人口會慢慢增加；全城長期缺貨，人就會流失——統一漲價時城裡容易吃緊。市佔要靠實際出貨撐著，囤貨不賣，老主顧也會跑掉。城裡的行商會替作坊來談「定約掛賣」：先立約收定金，連著九旬每旬交一批貨，價錢說定就不改，交完才收尾款。這些貨不算本城出貨，不受行規限制，也不壓行情；只是要派掌櫃經手，交不出貨就是失約，尾款也可能收不回來。',
+  'wiki.WIKI_GUIDE.6':'貨的來源有兩條：官府與產地。王朝把民生貨運進城，官員懶得自己賣，就找幾家商人簽「王朝商約」，一種貨一份，貨每旬自動送到、自動收錢。官員只在意收到貨款，所以每份約都有最低量，巴不得你多收，價錢卻一文不讓：市面冷清不降，市面漲了跟著漲。倉庫放不下，貨就丟在碼頭，錢照收；付不出錢，這份約作廢，要過一陣子才肯再簽。要多收隨時可以，要退約得等季末報帳。跟稅課司有交情，可以求他這一季少派一點。商約只簽本業的貨。加工品官府只供一點點，全城都不夠用，想多賣就得靠工坊自己做。\n每旬市面掛出固定牌價；出貨要等全城都出完貨、收市價揭曉後才結算，這個收市價就是下一旬的牌價。全城出貨越多，價格越低，壓價的影響還會留上一陣子：必需品退得快，一般貨退得慢。所以分批出貨，比一次倒完划算。官價比產地貴上許多，只夠日常零售，真正的利潤在商路與工房。本業最貴的兩樣貨，要先向官府取得「商帖特許」才能買賣。城裡的貨夠用，人口會慢慢增加；全城長期缺貨，人就會流失——統一漲價時城裡容易吃緊。市佔要靠實際出貨撐著，囤貨不賣，老主顧也會跑掉。城裡的行商會替作坊來談「定約掛賣」：先立約收定金，連著九旬每旬交一批貨，價錢說定就不改，交完才收尾款。這些貨不算本城出貨，不受行規限制，也不壓行情；只是要派掌櫃經手，交不出貨就是失約，尾款也可能收不回來。',
   'wiki.WIKI_GUIDE.7':'⚖️ 商會',
   'wiki.WIKI_GUIDE.8':'城裡的商號都是總商會的會員。例會在三、六、九、十二月的上旬召開，要親自出席，先開總會，再散開各行聚會。總會是米、獸、玉、鐵四行的商家一起來，一家一票；會長提兩件事，大家選一件：加強海路、加強陸路、打擊盜匪或防火防盜，全城受惠。接著本行關起門來談出貨：照常、統一漲價，或平價安民。各行談各行的，只影響自己的貨；靈米行漲價，城裡才容易搶糧，別行漲價，工房補料也跟著貴。統一漲價時，各家每旬只賣講定的數量，行情上漲，城裡也容易缺貨；你要多賣也行，但多賺的錢三分之二要交給官吏，同業也會翻臉。平價安民時同業都多出貨，行情下跌，街上比較太平。\n每年三月先改選會長。名望到三階就能出來跟全城市佔最高的一家競選，不限哪一行。本行要一家一家去拉票，別行只要說動行頭。當上會長，名望至少視同四階，每季由你提案、同票由你裁決，還能結識外地的大人；同業糾紛、朝廷攤派也要你來扛。\n市佔看的是你在全城生意裡占多少，行情、工房店頭、訂單、掛賣、代售都算。市佔越大，店頭客人越多，議價越有底氣。城裡人口連月減少時，鎮域總督會派人到例會督促，可以接下官府的「平糶賑售」照數補貨。',
   'wiki.WIKI_GUIDE.9':'🚢 商路與委託採買',
@@ -4918,7 +4914,6 @@ const UI_TXT={
   'urge.log.kyusaiDone':'平糶賑售交滿，他很滿意。',
   'urge.meetNote':'坊市司已另行傳喚城中各商號分攤出貨。',
   'urge.home':'⚖️ 坊市司傳喚',
- 
   'urge.home.att':'進行中',
   'urge.home.done':'⚖️ 坊市司傳喚（已認領）',
   'urge.go':'前往坊市司',
@@ -5294,7 +5289,7 @@ const UI_TXT={
 /* —— 工房（35_late_game.js〔workshop〕，第四百二十三節） —— */
 Object.assign(UI_TXT,{
   'body.ws':'🏺 工房',
-  'home.ws':'{t} {lv} 級，{n} 樣貨在店頭賣。',
+  'home.ws':'夫人工房 {lv} 級，{n} 條線。',
   /* —— 創意工房（43_atelier.js） —— */
   /* —— 月結、賴帳與債工（44_owe.js） —— */
   'owe.t':'📒 記帳','owe.tab':'本月記了 {a} 兩','owe.note':'修士來店裡買東西一律記帳，月底一起付；凡間貨付現。','ws.lastTab':'<div class="tiny muted">其中 {a} 兩記在帳上，月底才收。</div>',
@@ -5308,13 +5303,12 @@ Object.assign(UI_TXT,{
   'owe.end.t':'📒 工期做滿了','owe.end.eff':'放他走，好感 +{d}。留下來的話，往後每月薪俸 {w} 靈石。',
   'cr.t':'🔨 這條線改做什麼','btn.crOpen':'改做','btn.crPick':'就做這個','btn.crNow':'正在做','btn.crDup':'別條線在做','btn.crLock':'還不行',
   'cr.menu':'現在做的是{p}。改做時，店頭的存貨搬進倉庫，修仙雜貨便宜清掉；名聲會記著，日後做回來接著算。',
-  'cr.tab.cult':'修仙用品','cr.tab.gag':'修仙雜貨','cr.tab.plain':'民生用品',
+  'cr.tab.cult':'修仙用品','cr.tab.gag':'修仙雜貨',
   'cr.tNew':'🔨 空著的線做什麼','cr.menuNew':'這條線還空著，挑一樣來做。','cr.free':'還有 {n} 條線空著','btn.crNew':'挑一樣來做',
-  'ws.upAdd':'夫人添做「{p}」。','ws.upFree':'還有 {n} 條線空著，等你決定做什麼。',
+  'ws.upFree':'還有 {n} 條線空著，等你決定做什麼。',
   'cr.kind.semi':'半成品','cr.kind.good':'成品','cr.kind.fine':'精品','cr.kind.gag':'修仙雜貨',
   'cr.ownNote':'本業的半成品與成品在店頭賣白銀，賣不完的搬進倉庫。',
   'cr.fineNote':'精品要築基修士才做得來。老爹恢復築基以前，請不動這樣的人。',
-  'cr.plainNote':'由街坊來做，不用修士。',
   'cr.gag.commoner':'{n}眼睛一亮：「這種東西最好賣，買的人還不好意思殺價。」她一吆喝，客人多三成。',
   'cr.gag.rival':'{n}想了想：「擺在角落，別掛招牌，娘家的人來了就收起來。」',
   'cr.gag.official':'{n}把臉別到一邊：「那種東西，我丟不起這個人。」過了一會兒，她拿出一張圖樣：「不過這一件不一樣，這是正經東西。」',
@@ -5330,7 +5324,7 @@ Object.assign(UI_TXT,{
   'ws.boss':'老闆娘',
   'ws.craft.0':'夫人手藝普通，做得規規矩矩。','ws.craft.1':'夫人手巧，做出來的東西街坊都說好。','ws.craft.2':'夫人一雙巧手，做什麼都比別人細。',
   'ws.charm.0':'她不大會招呼客人。','ws.charm.1':'客人跟她說得上話。','ws.charm.2':'街坊都愛來找她聊天，順手帶點東西走。',
-  'ws.scale':'{t} {lv} 級；街坊 {n} 人；工房倉 {u} / {c}',
+  'ws.scale':'{t} {lv} 級；產線 {n}／{m} 條',
   'ws.lastNet':'上旬盈虧 ',
   'ws.whySep':'；',
   'ws.why.moodUp':'這陣子街上買氣旺',
@@ -5394,29 +5388,26 @@ Object.assign(UI_TXT,{
   'ws.lineStock':'存貨 {s}／賣出 {sold}',
   'ws.tierPill':'{t}價 {p} 兩',
   'btn.wsStand':'幫忙看店',
-  'ws.dispN':'{n} 人',
-  'ws.sec.line':'🔨 原料','ws.whoNb':'街坊 {n} 人','ws.whoAd':'{n}顧著','ws.whoNone':'還沒派修士',
+  'ws.whoAd':'{n}顧著','ws.whoNone':'還沒派修士',
   'ws.lack':'缺{g}','ws.made':'上旬做了 {n} 件',
-  'ws.rawStock':'工房倉的原料：','ws.rawItem':'{g} × {q}','ws.rawNone':'沒有',
-  'btn.wsMove':'把{g} × {q} 搬進工房',
-  'ws.feedNote':'本業原料從碼頭貨棧搬，在行情頁「工房備料」可以停供；不夠的和別行的料由跑腿的現買，比市價貴一點，太不划算就先停工。',
-  'ws.sec.staff':'👥 人手',
-  'ws.make':'製作：請來幫忙的街坊 {n} 人（滿了是 {m} 人）。',
+  'ws.rawItem':'{g} × {q}',
+  
+  
+  
   'ws.kidsMake':'孩子 {n} 個在旁邊幫忙。',
-  'ws.disp':'這旬派夥計去幫忙（最多 {m} 人）：',
-  'ws.dispNote':'手藝粗些，人多撐數量；派去的人這旬不算店裡的夥計，每人另付加班錢 {o} 兩。推進一旬後自動回來。',
+  
   'ws.sec.hand':'🧺 販售：工房夥計 {n} / {m} 人',
   'ws.handHow':'工房夥計越會招呼，店頭的賣價就越好。',
   'ws.handNow':'工房夥計招呼得好，賣價 +{a}%。',
   'ws.sec.banto':'📒 管理：工房管事 {n} / {m} 人',
-  'ws.bantoHow':'工房管事精打細算：省料、壓低加工費與求批的價錢。',
+  'ws.bantoHow':'工房管事精打細算：省料、壓低加工費。',
   'ws.bantoNow':'眼下成本 −{a}%。',
   'ws.bantoLater':'工房擴建到二級，就能請一位工房管事管帳。',
   'btn.wsRecruit':'🔍 物色工房人手 {a}',
   'ws.recruitHow':'物色時只看工房夥計與工房管事；拜訪時也能延攬，店裡的夥計、掌櫃可以在私宅改派過來。',
   'ws.tagHand':'賣價 +{a}%','ws.tagBanto':'成本 −{a}%','ws.tagOver':'名額外',
-  'ws.feed.t':'🏺 工房備料',
-  'ws.feed.lead':'夫人會從碼頭貨棧搬這旬要用的量；要留給本業的貨就停供。',
+  'ws.feed.t':'🏺 備料',
+  'ws.feed.lead':'工坊與夫人工房要用的料，先從碼頭貨棧搬，不夠的由跑腿的現買。停供就不搬也不買。',
   'ws.feed.inv':'碼頭貨棧 {q}',
   'ws.feed.on':'填貨','ws.feed.off':'停供',
   'ws.estateOn':'{t}，{lv} 級。',
@@ -5426,7 +5417,6 @@ Object.assign(UI_TXT,{
   'wife.good.wsBulk.eff':'「{p}」包走 {q} 件，進帳 {a} 兩。',
   'rep.ws':'工房店頭',
   'rec.tWs':'🏺 工房營業額',
-  'btn.wsBack':'{g}搬回碼頭貨棧',
   'kidStaff.h':'👪 成年子女',
   'kidStaff.lead':'成年的孩子可以進店做事，從夥計或工房夥計做起；要有空缺才能派。工錢只領一半，不會捲款潛逃。',
   'kidStaff.tag':'自家子女',
@@ -5438,15 +5428,15 @@ Object.assign(UI_TXT,{
   'kidStaff.full':'（沒有空缺）',
   'btn.kidHome':'讓他回家',
   'wiki.g.ws':'🏺 工房',
-  'wiki.g.ws.b':'開業時就有一間小工房，把店裡的貨湊兩樣做成別的東西，在店頭零賣給街坊。還沒成親時由夥計照看；成親後夫人接手，才能擴建。做什麼、做多少都是她和街坊的事，你管的是售價高中低、要不要親自站店頭、這旬派不派夥計去幫忙，還有原料夠不夠：本業的料在行情頁「工房備料」決定給不給，別行的料要拜訪交情夠的行商求批。孩子在家也會幫忙做，成年後可改派成工房夥計；工房夥計、工房管事也能延攬，店裡的夥計、掌櫃也能改派過去。賣得好，產品會從還沒名氣變成街坊有口碑，再成為本城名物；名聲夠了才能擴建，多幾條線；工房只做本業的貨，空著的線自己挑一樣來做；要成為本城名物，東家得常去幫忙看店，看店那旬客人多、名聲也傳得快，偶爾還會遇上意外的客人；多去工房幫幫夫人，總會有好事。名物做出名了，也會有人眼紅。生意也有起落：街上買氣時好時壞，每樣貨各有當季；修士擂台、外宗巡行、行情看漲會帶來人潮，大火、颱風、疫病、賊亂會讓客人變少，哄搶時連店頭成品都會被搶。夫人離家，工房就停擺；搬到別城，工房也得重來。產品成了名物以後，交情深的中盤牙人會替你牽線銷到外地；工房升級後，他們也偶爾帶來別家急著出手的便宜原料。\n成親以後是創意工房，最多能擴建到四級、九條產線，第四級要等老爹重回築基。每條產線按「改做」，可以換成修仙貨或修仙雜貨，各要一位修士顧著。修仙料只用倉庫裡有的，缺了就停；本業的半成品與成品在店頭賣白銀，別行的與精品入庫，拿去交訂單。三位夫人各有所長：散修庶女最會賣修仙雜貨，宗姓女兩邊都行，外門女弟子手藝最好，只肯做一件她認為「正經」的。\n修士買東西一律記帳，月底一起付。偶爾有人賴帳，欠帳會列在工房裡：親自去催，知道他的軟肋比較好談；或請老爹出面，把他留下來做工抵債，鎮壓的工夫也算在他頭上；放著不管，有人會晚一兩個月自己送來，有人就一直拖。債工不領薪俸，可是會跑，派出去採集時最容易跑。動到家族或宗門的子弟，他的同門會不高興。',
-  'wsq.req':'🏺 工房求批',
-  'wsq.req.d':'請他替工房批原料：{g}。',
-  'wsq.none':'他眼下批不出工房要的料。',
-  'wsq.pick.t':'🏺 工房求批：{a}',
+  'wiki.g.ws.b':'工房分兩頁。\n民生用品：開業時就有的工坊。本業四樣貨各有一條線，能賣的就能做，缺商帖的先去請託。每條線最多十個工人，人數隨時能調，下次推進就照新的人數做。工坊只管做，做好直接進倉庫，要賣多少到行情頁決定；人多是拿來趕訂單的，平常做太多，市價會被自己壓下來。可以從店裡派一位學徒、夥計或掌櫃顧著，做得多又省料，不過他就不算店裡的人手了。原料先用倉庫的，不夠的由跑腿的現買，比市價貴一點；交情夠的行商可以長期供料，牙人偶爾帶來別家急著出手的便宜原料。倉庫滿了、錢不夠就少做。孩子在家也會幫忙。\n修仙用品：成親以後，夫人在隔壁開工房，做修仙用品與修仙雜貨，每條線要派一位修士顧著。修仙料只用倉庫裡有的，缺了就停；半成品與成品在店頭賣白銀，精品入庫，拿去交訂單。你管的是售價高中低、要不要親自站店頭。賣得好，產品會從沒名氣變成街坊有口碑，再成為本城名物；名聲夠了才能擴建，最多四級、九條產線，第四級要等老爹重回築基。要成為名物，東家得常去幫忙看店；多去工房幫幫夫人，總會有好事。名物做出名了，也會有人眼紅。生意有起落：街上買氣時好時壞，每樣貨各有當季；修士擂台、外宗巡行會帶來人潮，大火、颱風、疫病、賊亂會讓客人變少，哄搶時連店頭成品都會被搶。工房夥計讓賣價變好，工房管事替夫人省料。夫人離家，工房就停擺；搬到別城，工房也得重來。產品成了名物以後，交情深的中盤牙人會替你牽線銷到外地。三位夫人各有所長：散修庶女最會賣修仙雜貨，宗姓女兩邊都行，外門女弟子手藝最好，只肯做一件她認為「正經」的。\n修士買東西一律記帳，月底一起付。偶爾有人賴帳，欠帳會列在工房裡：親自去催，知道他的軟肋比較好談；或請老爹出面，把他留下來做工抵債，鎮壓的工夫也算在他頭上；放著不管，有人會晚一兩個月自己送來，有人就一直拖。債工不領薪俸，可是會跑，派出去採集時最容易跑。動到家族或宗門的子弟，他的同門會不高興。',
+  'wsq.req':'🏺 求批原料',
+  'wsq.req.d':'請他替工坊批原料：{g}。',
+  'wsq.none':'他眼下批不出工坊要的料。',
+  'wsq.pick.t':'🏺 求批原料：{a}',
   'wsex.req':'🏮 名物外銷',
   'wsex.req.d':'外地有鋪子想進貴號的{p}，他願意居中牽線。',
   'wsex.none':'眼下沒有能外銷的名物。',
-  'wsex.lead':'九旬內每旬先從工房存貨交貨，再輪到店頭零售；單價照店頭中檔打八五折，差額算他的抽成。交不足的那一旬，他會不高興。趕不出貨時，可以在工房雇短工。',
+  'wsex.lead':'九旬內每旬先從工房存貨交貨，再輪到店頭零售；單價照店頭中檔打八五折，差額算他的抽成。交不足的那一旬，他會不高興。',
   'wsex.plan.s':'少量','wsex.plan.m':'適中','wsex.plan.l':'大量',
   'btn.wsexTake':'就這麼辦',
   'wsex.pick.t':'🏮 名物外銷：{a}',
@@ -5456,22 +5446,21 @@ Object.assign(UI_TXT,{
   'wsex.row':'{n}（{p}）每旬 {q} 件，還剩 {t} 旬',
   'wsex.last':'上旬做了 {m} 件，交了 {g} 件',
   'wsex.lastShort':'短交 {s} 件',
-  'wsex.tmp':'趕工短工 {n} 人（每旬 {a} 兩）',
   'wsex.empty':'有名物了。認識的中盤牙人交情夠深，可以請他牽線外銷。',
   'wsLot.title':'📦 中盤牙人來訪',
-  'wsLot.eff':'{g} × {q}，每件 {u} 兩，共 {a} 兩。工房倉放不下的他帶回去，不收錢。',
+  'wsLot.eff':'{g} × {q}，每件 {u} 兩，共 {a} 兩。倉庫放不下的他帶回去，不收錢。',
   'wsLot.yes':'全收下（{a} 兩）',
   'wsLot.no':'不用了',
   'wsLot.log':'向他買下急售的{g} × {q}',
-  'wsq.pitch':'工房要的料我那條路上都有，量多量少都好談。',
-  'wsq.lead':'連送 {t} 旬，每旬送一次，貨到才付款；工房倉放不下的退回不收錢。',
+  'wsq.pitch':'工坊要的料我那條路上都有，量多量少都好談。',
+  'wsq.lead':'連送 {t} 旬，每旬送一次，貨到才付款，直接進倉庫；放不下的退回不收錢。',
   'wsq.plan.lo':'低價·量多','wsq.plan.mid':'中間','wsq.plan.hi':'高價·量少',
   'wsq.per':'每旬約 {a} 兩',
   'wsq.item':'{g} × {q}／旬，每件 {u} 兩',
   'wsq.item.short':'{g} × {q}',
   'btn.wsqTake':'就這樣批','btn.wsqPass':'先不用',
   'wsq.signed':'{n}答應了：每旬送來{g}，連送 {t} 旬。',
-  'wsq.log':'工房求批：每旬{g}，{t} 旬。',
+  'wsq.log':'替工坊批料：每旬{g}，{t} 旬。',
   'wsq.sec':'📦 行商求批',
   'wsq.row':'{n}（{r}）：每旬{g}，還有 {t} 旬',
   'wsq.noneYet':'還沒有向行商求批。',
@@ -5678,7 +5667,7 @@ Object.assign(UI_TXT,{   /* 資格看總資產、城防訂單、官兵守倉（2
   'lic.worth':'總資產 {a} 兩，資格最多辦到{b}；滿 {c} 兩可再上一級。','lic.worthMax':'總資產 {a} 兩，各級資格都辦得下來。',
   'pt2.xend':'王朝不再簽別行的貨，這幾份送到季末為止。',
   'fav.defOrd':'城防訂單','fav.defOrd.d':'訂一批本業的城防用品，比牌價高兩成。本地的六旬內交齊；外地的六旬內派船送到當地港口，官府自己轉運。',
-  'fav.defOrd.n':'城防訂單：{g} × {q}','fav.defOrd.here':'每件 {u} 兩（共約 {a} 兩），{t} 旬內交齊。倉裡與工房做好的，會先留給這張單。','fav.defOrd.far':'每件 {u} 兩（共約 {a} 兩），{t} 旬內派人送到【{c}】。',
+  'fav.defOrd.n':'城防訂單：{g} × {q}','fav.defOrd.here':'每件 {u} 兩（共約 {a} 兩），{t} 旬內交齊。倉裡與工坊做好的，會先留給這張單。','fav.defOrd.far':'每件 {u} 兩（共約 {a} 兩），{t} 旬內派人送到【{c}】。',
   'fav.stGuard':'官兵守倉','fav.stGuard.d':'獸潮圍城前：請一隊官兵守你的倉庫，城破了也不丟貨。城牆少了人，城防 -5。',
   'def.t':'🛡️ 城防急單',
   'def.eff':'訂 {g} × {q}，每件 {u} 兩（共約 {a} 兩），{t} 旬內、圍城前交齊。交齊城防 +{w}，算你的功勞；交不齊就失約。',
@@ -5779,6 +5768,15 @@ Object.assign(UI_TXT,{   /* 正魔大戰（62_war.js） */
   'war.dad.r0':'知名度 +{f}，{o}中上層好感 +{a}。','war.dad.r1':'另外帶回一件{x}。','war.dad.r2':'要休養 {n} 旬，靈氣可以先餵。',
   'war.bar':'⚔️ {s}與你交惡，還有 {n} 旬不做買賣。','war.log.ban':'你支援敵對宗門，好感 -{a}','war.log.leak':'發現你兩邊都賣，好感 -{a}','war.log.tip':'你把消息賣給正道，好感 -{a}',
   'spend.war':'軍需'
+});
+Object.assign(UI_TXT,{   /* 民生工坊（63_factory.js） */
+  'home.fac':'工坊 {n} 條線、{w} 個工人。','home.facStock':'成品堆了 {n} 件，記得到行情頁出貨。','fac.tab.plain':'民生用品','fac.tab.wife':'修仙用品',
+  'fac.lead':'工坊只管做，做好直接進倉庫，要賣多少到行情頁決定。工人每旬 {a} 兩。','fac.stock':'倉庫 {n} 件','fac.lock':'要先有這樣貨的商帖，才能做。',
+  'fac.w':'工人 {n} 人','fac.est':'一旬約做 {n} 件','fac.idle':'沒有人在做','fac.man':'派誰顧著：','fac.noMan':'店裡沒有閒著的學徒、夥計或掌櫃。',
+  'fac.bonus':'{n}顧著：多做 {a}%，省料 {b}%。','fac.away':'{n}現在不在，這條線沒人顧。','fac.last':'上旬做了 {n} 件，用料 {a} 兩，工錢與雜支 {b} 兩',
+  'fac.hold.lack':'{g}停供了，停工','fac.hold.lack1':'{g}停供了，只做了一部分','fac.hold.full':'倉庫滿了，停工','fac.hold.full1':'倉庫滿了，只做了一部分','fac.hold.cash':'白銀剩不到一千兩，先不買料','fac.hold.cash1':'白銀剩不到一千兩，只做了一部分',
+  'fac.feedNote':'原料先用倉庫的，不夠的由跑腿的現買，比市價貴一點。本業的料可以在行情頁「備料」停供。',
+  'fac.noWife':'成了親，夫人會在工坊隔壁開一間工房，做修仙用品與修仙雜貨。到私宅看看三門親事吧。','fac.noWife0':'老爹恢復練氣後才好談親事。成了親，夫人會在工坊隔壁開一間工房，做修仙用品與修仙雜貨。'
 });
 
 /* =====================================================================
@@ -6114,7 +6112,7 @@ const MSG_TXT={
   'pt2.ease':'往後 {n} 旬，商約的最低量減半。',
   'pt2.xok':'可以簽{s}的王朝商約了。',
   'plan.max':'商約的貨都收到上限。',
-  'plan.quota':'商約的貨都照供貨線收，加上工房要用的。',
+  'plan.quota':'商約的貨都照供貨線收，加上工坊與工房要用的。',
   'plan.clear':'商約的貨都只收最低量。',
   'shipLock.on':'「{n}」停賣，之後每旬都不出貨。',
   'shipLock.off':'「{n}」恢復出貨，照供貨線安排。',
@@ -6336,14 +6334,14 @@ const MSG_TXT={
 };
 /** 取訊息並代入 {變數}。 */
 Object.assign(MSG_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
-  'ws.noWife':'擴建要等夫人來接手。','ws.short':'白銀不夠，開工房要 {a} 兩。',
-  'ws.noWs':'還沒有工房。','ws.maxLv':'工房已經是最大了。',
+  'ws.noWife':'擴建要有夫人作主。','ws.short':'白銀不夠，開工房要 {a} 兩。',
+  'ws.noWs':'還沒有工房。','ws.upNeedFirst':'先挑一樣東西來做，有了口碑再說。','ws.maxLv':'工房已經是最大了。',
   'ws.upNeedDad':'老爹重回築基，壓得住更多修士，才擴建得成。','ws.upNeedTalk':'等「{p}」在街坊有口碑再說。','ws.upNeedFamous':'要有一樣成了本城名物才擴建。',
   'ws.upMsg':'工房擴建成 {lv} 級。{p}',
   'wsbad.retPay':'退了 {a} 兩，客人氣消了。','wsbad.retSwap':'換了 {q} 件新的給他，客人滿意地走了。','wsbad.retSwapShort':'店頭只剩 {q} 件可換，其餘退了 {a} 兩。','wsbad.retNo':'客人罵罵咧咧地走了，街坊都在傳{p}放久會走味。','wsbad.scaleFine':'秤被挑出毛病，罰了 {a} 兩。','wsbad.scalePass':'秤沒問題，查完就走了。','wsbad.scaleBribe':'塞了 {a} 兩，查秤草草了事。','wss.regGone':'碼頭貨棧的貨已經不夠了，只好婉拒。','wss.regDone':'熟客的東家收下{g} × {q}，付了 {a} 兩。','ws.stoodAlready':'這旬已經站過店頭了。','ws.stand':'你在店頭招呼了一整天。','ws.standOfficial':'夫人嫌站店頭不體面，你自己站了一整天。',
   'kidStaff.notAdult':'孩子還沒成年。','kidStaff.prodigal':'{n}游手好閒，不肯做事。','kidStaff.already':'{n}已經在店裡做事了。',
   'kidStaff.assigned':'{n}進店當{r}，從頭學起。','kidStaff.home':'{n}回家去了。',
-  'ws.full':'工房倉滿了。','ws.whFull':'碼頭貨棧放不下了。','ws.backed':'{g} × {q} 搬回碼頭貨棧。','ws.moved':'{g} × {q} 搬進工房。',
+  'ws.whFull':'碼頭貨棧放不下了。','ws.backed':'{g} × {q} 搬回碼頭貨棧。',
   'ho.cleanBlock':'{n}清廉自持，不吃這套賄賂。',
   'ho.cleanErrand':'{n}不收派人送來的禮金。',
   'ho.letterClean':'{n}清廉自持，書信附銀已難再增交情。',
@@ -6354,9 +6352,9 @@ Object.assign(MSG_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
   'bm.ord.gone':'這張匿名訂單已經撤下或結案了。',
   'bm.ord.donePub':'{g} × {q} 照紙條擱在城南破廟後頭。隔天帳房說，櫃上莫名其妙多了 {a} 兩。',
   'bm.ord.doneGold':'{g} × {q} 照吩咐放下了。夜裡回房，枕邊多了一個沉甸甸的布包，裡頭是 {a} 靈石。',
-  'wsLot.full':'工房倉已經滿了，收不下。',
-  'wsLot.done':'收下{g} × {q}，付了 {a} 兩，搬進工房倉。',
-  'wsLot.part':'工房倉只放得下{g} × {q}，付了 {a} 兩；其餘 {b} 件他帶回去了。',
+  'wsLot.full':'倉庫已經滿了，收不下。',
+  'wsLot.done':'收下{g} × {q}，付了 {a} 兩，搬進倉庫。',
+  'wsLot.part':'倉庫只放得下{g} × {q}，付了 {a} 兩；其餘 {b} 件他帶回去了。',
   'bm.join.poor':'入會錢要 {a} 靈石，手頭還不夠。',
   'bm.join.ok':'你繳了入會錢，裡巷深處的門從此為你開著。',
   'bm.join.no':'你沒有答應。魔修說，{s}不急，過一陣子再來問。',
@@ -7006,22 +7004,21 @@ const NEWS_CAT={
 };
 const NEWS_HIDE=["pt2.got","rush.bust","inspectTick.1","inspectResolve.2","xgoodsTick.1","xgoodsTick.2","fr.lend.news","fr.swap.news"];
 Object.assign(NEWS_TXT,{   /* 工房（35_late_game.js〔workshop〕） */
+  'ws.open':'🏺【工房】{w}在工坊隔壁開了一間工房，第一件事是把你的椅子搬出去。','fac.made':'🏺【工坊】做好{l}，搬進倉庫。',
   'ws.up':'🏺【工房】擴建成 {lv} 級。{p}',
   'ws.fameTalk':'🏺【工房】「{p}」在街坊間傳開了口碑，慕名上門的熟客漸多。',
   'ws.fameFamous':'⭐【工房】「{p}」遠近馳名，已成人人稱道的本城名物！',
-  'ws.halt':'🏺【工房】夫人不在，工房先由夥計照看。',
+  'ws.halt':'🏺【工房】夫人不在，工房停了下來。',
   'ws.takeover':'🏺【工房】{w}接手工房，裡外都有人打理了。',
-  'ws.nbGone':'🏺【工房】「{p}」的原料斷了，街坊閒了好幾旬，夫人只好請她們先回家。',
   'ws.prodigal':'🏺【工房】{n}從店頭拿走 {a} 兩。',
-  'ws.rough':'🏺【工房】店裡夥計幫忙趕工，手藝粗了些。',
   'ws.fire':'🔥【工房】工房起火，存貨燒掉約 {a}%。',
   'ws.riot':'🔨【工房】哄搶的人潮也砸進工房，店頭成品被搶走 {n} 件。',
   'ws.riotSafe':'🔨【工房】哄搶的人潮湧到工房門口，所幸店頭沒貨可搶。',
-  'wsq.sign':'🏺【工房】{n}答應替工房批料：每旬{g}。',
-  'wsq.end':'🏺【工房】{n}的求批送完了。',
-  'wsq.broken':'🏺【工房】{n}不在本城了，工房的求批就此停了。',
-  'wsq.back':'🏺【工房】工房倉放不下，{n}送來的料退回 {q} 件。',
-  'wsq.rob':'🏺【工房】{n}路上遇劫，這旬替工房送來的料只到了半數。'
+  'wsq.sign':'🏺【工坊】{n}答應替工坊批料：每旬{g}。',
+  'wsq.end':'🏺【工坊】{n}的求批送完了。',
+  'wsq.broken':'🏺【工坊】{n}不在本城了，求批就此停了。',
+  'wsq.back':'🏺【工坊】倉庫放不下，{n}送來的料退回 {q} 件。',
+  'wsq.rob':'🏺【工坊】{n}路上遇劫，這旬替工坊送來的料只到了半數。'
 });
 const NEWS_MOVE=["peopleMove.official","peopleMove.clerk","peopleMove.residence","drift.leave"];
 const NEWS_SEA=["setEv.4","smugTick.2","regionHeld.2"];
@@ -7151,6 +7148,9 @@ const CHANGELOG=[
   '兩邊都會來要軍需，可以出靈石，也可以拿貨抵。押對有戰利品，押錯也有謝禮，只是對面一年不跟你做買賣。兩邊都賣的話，小心他們在戰場上對帳。',
   '有魔修朋友的話，開打前會有人偷偷告訴你。要入股、報信還是裝傻，自己決定。',
   '老爹看到打仗會手癢。讓他去，勝算更大，六旬不在家，記得寄醬菜。',
+  '工房分成兩頁。民生用品是工坊，開局就有，四樣貨各一條線，有商帖就能做，每條線最多請十個工人，還能派店裡的人顧著。做好直接進倉庫，賣不賣、賣多少，到行情頁再說。',
+  '修仙用品是夫人的工房，成親才有。店頭、口碑、看店、擴建都在她那邊，工房夥計和工房管事也歸她管。',
+  '城防訂單變大張了，照十個工人的產量開。沒人手的話，現在請還來得及。',
     '每樣貨都有小圖了：物品說明、工房配方、行情、倉庫、拍賣會、黑市都看得到，點配方裡的圖可以看說明。',
     '「出遊」多了鬼市地攤：三樣怪東西只能挑一樣，付了錢才知道是什麼。可能是寶，也可能是別人穿過的鞋。',
     '「出遊」多了鬥法擂台：每旬一場，先看兩位的修為和氣色，押誰會贏，也可以只看熱鬧。各宗門招式不同，散修手上拿什麼就丟什麼；贊助的那場是大場，金丹也會上台。',
@@ -9872,7 +9872,7 @@ function pickIdlePose(e){
 function pickTarget(e){
   if(e.kind==='guard'||e.rank==='guard'){e.tx=e.tx>160?24:296;e.ty=e.patrol%2?158:126;return}
   if(e.kind==='proto'&&!(typeof wsOn==='function'&&wsOn()&&G.ws.stand===G.turn)){const r=Math.random();if(r<0.5){e.tx=SPOTS.proto.x;e.ty=SPOTS.proto.y}else{e.tx=140+Math.random()*130;e.ty=118+Math.random()*10}return}
-  const wsHere=typeof wsOn==='function'&&wsOn()&&!G.ws.halt;   // 有工房：夫人、孩子、店頭待在工房附近；站店頭那旬主角也在門口
+  const wsHere=wsOn()&&!G.ws.halt;   // 有工房：夫人、孩子、店頭待在工房附近；站店頭那旬主角也在門口
   if(wsHere&&e.kind==='proto'&&G.ws.stand===G.turn){e.tx=240+Math.random()*12;e.ty=112+Math.random()*3;return}
   if(wsHere&&(e.id==='wife'||e.kind==='kid'||WSRANKS.includes(e.rank))){e.tx=e.id==='wife'?236+Math.random()*20:214+Math.random()*80;e.ty=e.id==='wife'?111+Math.random()*4:113+Math.random()*24;return}
   if(e.kind==='wife'||e.kind==='kid'){e.tx=14+Math.random()*130;e.ty=120+Math.random()*42;return}
@@ -9957,7 +9957,7 @@ function drawScene(now){
   villaDraw(c,now);                                                                    // 論道臺、店面翻修、竹架、撒年糕（13_scene.js〔villa_scene〕）
   const slots=yardKura();
   for(let i=0;i<Math.min(G.wh.n,slots.length);i++){const [x,y]=slots[i];drawKura(c,x,y,i===0);}
-  if(typeof wsOn==='function'&&wsOn())wsSceneDraw(c,now,dt);                         // 工房（13_scene.js〔ws_scene〕）
+  if(facOn())wsSceneDraw(c,now,dt);                         // 工房（13_scene.js〔ws_scene〕）
   yardBack(c,now,dt);                                                                  // 焦痕與煙、烏鴉、貓（13_scene.js〔yard〕）
   if(season()==='winter')R_(c,0,108,320,3,'#fff8');
   if(fest){drawNobori(c,now);drawLanterns(c,now)}
@@ -9968,7 +9968,7 @@ function drawScene(now){
     if(e.pose==='sweep')yardBroom(c,e);                                               // 冬天掃雪（13_scene.js〔yard〕）
   }}));
   if(!quiet)yardPeople(now,dt).forEach(x=>list.push(x));                             // 荷車、馬隊、運獸師（13_scene.js〔yard〕）
-  if(!quiet&&typeof wsOn==='function'&&wsOn())wsScenePeople(now,dt).forEach(x=>list.push(x));   // 工房的客人與趕工的手代（13_scene.js〔ws_scene〕）
+  if(!quiet&&facOn())wsScenePeople(now,dt).forEach(x=>list.push(x));   // 工房的客人與趕工的手代（13_scene.js〔ws_scene〕）
   if(!quiet)villaPeople(now).forEach(x=>list.push(x));                               // 落成撒年糕的街坊（13_scene.js〔villa_scene〕）
   if(fest&&!quiet){festPeople().forEach(x=>list.push(x));const m=festMikoshi(now,dt);if(m)list.push(m)}
   if(dmy&&!quiet)dmyPeople(now,dt).forEach(x=>list.push(x));
@@ -9992,8 +9992,8 @@ function sceneStart(){
     let best=null,bd=18;SCENE.ents.forEach(e=>{const d=Math.hypot(e.x-x,(e.y-11)-y);if(d<bd){bd=d;best=e}});
     if(best){const m=sceneMember(best);if(!(m&&typeof voScene==='function'&&voScene(m)))sfx.tap();if(m)openChat(m)}
     else if(x>=93&&x<=219&&y>=20&&y<=106){sfx.tap();UI.go('estate')}
-    else if(y>=48&&y<=106&&x>=220&&x<=268&&typeof wsOn==='function'&&wsOn()){sfx.tap();ACT.go({dataset:{go:'workshop'}})}   // 點工房：直接打開
-    else if(y>=54&&y<=106&&((x>=28&&x<=80)||(G.wh.n>=2&&x>=220&&x<=272)||(G.wh.n>=(typeof wsOn==='function'&&wsOn()?2:3)&&x>=268&&x<=320))){sfx.tap();UI.openSheet('warehouse')}   // 有工房時第二棟倉畫在最右邊
+    else if(y>=48&&y<=106&&x>=220&&x<=268&&facOn()){sfx.tap();ACT.go({dataset:{go:'workshop'}})}   // 點工房：直接打開
+    else if(y>=54&&y<=106&&((x>=28&&x<=80)||(G.wh.n>=2&&x>=220&&x<=272)||(G.wh.n>=(facOn()?2:3)&&x>=268&&x<=320))){sfx.tap();UI.openSheet('warehouse')}   // 有工房時第二棟倉畫在最右邊
   });
 }
 /** 點到場景中的代表人物：從同一類（同職位的員工、側室、子女）隨機挑一名，回傳聊天用的角色資料。 */
@@ -12355,7 +12355,7 @@ function dkPetals(c,dt){
 const YARD={planT:-1e9,plan:null,carts:[],horses:[],runner:null,nextCart:0,nextHorse:0,nextRunner:0,turn:-1,flow:0,crows:null,smoke:[],catT:0};
 const YARD_KURA=[[34,75],[226,75],[274,75]];
 /** 院子裡畫倉的位置：有工房時第二座倉的位置改放工房，倉往右挪、最多畫兩棟（第四百二十三節）。 */
-const yardKura=()=>typeof wsOn==='function'&&wsOn()?[YARD_KURA[0],YARD_KURA[2]]:YARD_KURA;
+const yardKura=()=>facOn()?[YARD_KURA[0],YARD_KURA[2]]:YARD_KURA;
 const YARD_LANE=150,YARD_DOOR=112;
 /** 價值分三級：決定一趟幾台車。 */
 const yardTier=v=>v<=0?0:v<1500?1:v<6000?2:3;
@@ -12831,7 +12831,7 @@ function hanabiDraw(c,now,lv){
 const WS_X=226,WS_Y=75;
 const WS_NOREN={food:'#2f4f7f',ware:'#7a4a2a',med:'#3a4a2a',dye:'#1f3f6f'};
 function wsSceneDraw(c,now,dt){
-  const W=G.ws,x=WS_X-3,y=WS_Y,lv=W.lv,halt=W.halt,ink='#25211f',wood='#8a6440',woodD='#6e4e32',tile='#3a3633',tileHi='#4d4845';
+  const W=facYard(),x=WS_X-3,y=WS_Y,lv=W.lv,halt=W.halt,ink='#25211f',wood='#8a6440',woodD='#6e4e32',tile='#3a3633',tileHi='#4d4845';
   const B=(dx,dy,w,h,col)=>R_(c,x+dx,y+dy,w,h,col);
   if(W.type==='dye'&&!halt){   // 染織：屋頂上方的晾布竿
     const top=lv>=3?-22:-12;B(0,top,1,10,'#5a3a22');B(44,top,1,10,'#5a3a22');B(0,top,45,1,'#6b4a2a');
@@ -12877,7 +12877,7 @@ function wsSceneDraw(c,now,dt){
 /** 客人：上一旬賣出幾件決定多常有人上門（最多三位在院子裡）；祭典當旬門口排三四位。 */
 const WS_CUST=[{cloth:'#7a6a5a',cloth2:'#e8dcc4'},{cloth:'#5a6b7a',cloth2:'#efe3c8'},{cloth:'#8a5a5a',cloth2:'#e8dcc4',woman:true},{cloth:'#6a7a5a',cloth2:'#efe3c8',woman:true},{cloth:'#4a4a5a',cloth2:'#d8cfb8'}];
 function wsScenePeople(now,dt){
-  const W=G.ws,out=[],L=W.last||{},door=WS_X+18;
+  const W=facYard(),out=[],L=W.last||{},door=WS_X+18;
   YARD.wsc=YARD.wsc||[];
   if(W.halt||(typeof wsRiotNow==='function'&&wsRiotNow())){YARD.wsc=[];return out}
   const fest=typeof festScene==='function'&&festScene();
@@ -12900,7 +12900,7 @@ function wsScenePeople(now,dt){
     YARD.wsc.forEach(s=>out.push({y:s.y,draw:c=>{const mv=!(s.wait>0);drawPerson(c,s.x,s.y,Object.assign({frame:mv?s.frame:0,moving:mv,faceLeft:s.dir<0,pose:mv?'':'look',pt:now,variant:s.v},WS_CUST[s.v%WS_CUST.length]));
       if(s.carry){const bx=Math.round(s.x)+(s.dir<0?-4:2),by=Math.round(s.y)-9;R_(c,bx,by,4,3,'#c9a46a');R_(c,bx+1,by,2,1,'#9b2c3a')}}}));   // 買到的小包
   }
-  if((W.disp||0)>0){const t=(now/2200)%2,xx=WS_X-10+(t<1?t:2-t)*14;out.push({y:116,draw:c=>{drawPerson(c,xx,116,Object.assign({frame:Math.floor(now/160),moving:true,faceLeft:t>=1,pt:now},RANK_LOOK.clerk));R_(c,Math.round(xx)-3,105,6,4,'#b08a52');R_(c,Math.round(xx)-3,106,6,1,'#7a5a32')}})}   // 派來趕工的手代搬貨
+  if(facWorkers()>0){const t=(now/2200)%2,xx=WS_X-10+(t<1?t:2-t)*14;out.push({y:116,draw:c=>{drawPerson(c,xx,116,Object.assign({frame:Math.floor(now/160),moving:true,faceLeft:t>=1,pt:now},RANK_LOOK.clerk));R_(c,Math.round(xx)-3,105,6,4,'#b08a52');R_(c,Math.round(xx)-3,106,6,1,'#7a5a32')}})}   // 派來趕工的手代搬貨
   return out;
 }
 /** 工房開張、擴建或停擺時，夫人、孩子、店頭重新找位置（不必等走完原本的路）。 */
@@ -14643,8 +14643,8 @@ const confessP=loyal=>clamp(ODDS.confess.base-loyal/ODDS.confess.loyalDiv,ODDS.c
 /* ======================= duties 店員職能 ======================= */
 /** 各職位的職能一句話。 */
 const DUTY_DESC={};RANKS.concat(SPECIAL,TBANTO,WSRANKS).forEach(k=>DUTY_DESC[k]=UT('duty.'+k));   // 說明文字在 04_ui_text.js（duty.*）
-const nEmp=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&e.wsAway!==G.turn).length;   // 關押中的店員不算（27_staff.js〔staffevents〕）；派去工房趕工的手代這一旬不算（第四百二十三節）
-const empsOf=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&e.wsAway!==G.turn);
+const nEmp=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&!facHas(e)).length;   // 關押中的店員不算（27_staff.js〔staffevents〕）；在工坊顧線的也不算（63_factory.js）
+const empsOf=rk=>G.emps.filter(e=>e.rank===rk&&!jailedEmp(e)&&!facHas(e));
 const avgSt=(rk,k)=>{const l=empsOf(rk);return l.length?l.reduce((a,e)=>a+statsOfEmp(e)[k],0)/l.length:50};
 /** 經營好手臨時打工（請託）：開口那一旬的結算裡，以他的商才算三名番頭的加成（進貨上限、進貨價；不算手代，第三百六十五節）；回傳商才，不在打工中回傳 null。 */
 const tempHelp=()=>G.tempHelp&&G.tempHelp.turn===G.turn?G.tempHelp.cs:null;
@@ -19770,7 +19770,7 @@ function migrateSave(){
   if(G.guide===undefined)G.guide=null;              // 開業指引：舊存檔不帶（第二百八十三節）
   delete G.diff;                                     // 難度已取消（JINDAN 筆記第 052 條）
   sectSync();                                        // 宗門三層（JINDAN 筆記第 055 條）：舊存檔補上
-  if(typeof wsStart==='function')wsStart();          // 工房一開始就有（JINDAN 筆記第 054 條）：沒有工房的舊存檔補上
+  facMigrate();          // 沒有工坊的舊存檔補上（63_factory.js）
   (G.emps||[]).forEach(e=>{if(e.rank==='chief'&&e.fleeAt!==undefined&&chiefRoot(e))delete e.fleeAt});   // 從丁稚做起的大番頭：取消人心不穩的必走（第三百八十二節）
   if(G.ronin&&(G.ronin.ids||[]).some(c=>npc(c)&&npc(c).cityId!==G.cityId)&&typeof roninFollow==='function')roninFollow(t=>pushNews(t));   // 舊存檔搬過家：浪人補跟過來（第三百九十一節）
   G.fameFloor=0;                                     // 永久知名度下限：新町取立、國產取立不再鎖定（第三百七十八節），舊存檔一律收回
@@ -25800,14 +25800,10 @@ CHG.kbBudget=el=>{
 'use strict';
 /* =====================================================================
  * 35_late_game.js〔workshop〕 — 工房與店頭小賣（DESIGN_NOTES 第四百二十三節，第一部分）
- *  - 開端（JINDAN 筆記第 054 條）：開局就有一級工房、一條產線，只用本業的貨，由夥計照看；遷居後在新城重開一間（wsStart）。
- *    成親後夫人接手，擴建、挑新產品都要等夫人。
- *  - 工房 G.ws={lv,type,lines:[{r,st,fame,tier,sold,made,short,cf,need}],raw,nb,disp,wk,halt,last,revQ,stand}。
- *    配方是十六種民生加工品（JINDAN 筆記第 063 條），代號就是商品代號；一級 1 條產線（本業四樣之一），二級共 3 條、三級 6 條、四級 9 條（JINDAN 筆記第 075 條）（先做完本業的，再做別行的）；產品都由夫人挑，玩家不能指定。
- *  - 每旬（自動出貨之後，autoShip 外層）：照人手平均分給各產線生產（照原料貨值），缺料的少做；本業原料照相場「工房備料」的填貨／停供
- *    從河岸藏搬，他行原料先用工房倉裡的，不夠的由跑腿的現買（wsRunCost）；本業的料庫存不夠時也會去補，太貴就不買；做好的可以搬進倉庫批出去（ACT.wsOut）；接著店頭零售（客流照人口、人緣、店頭、名聲、祭典、售價檔、站店頭），錢直接進現款。
- *  - 人手：街坊（夫人找，每條產線 2 人，缺料連兩旬請走）、子女（年幼 0.3、少年 0.6，上飛舟或侍童不在家）、派來的手代（0.6，手代不算店裡）。
- *  - 沒有夫人時由夥計照看：手藝與人緣算中等，照常做、照常賣，只是不能擴建。遷居：工房清空、新城重開。
+ *  - 夫人工房（JINDAN 筆記第 070、105 條）：成親後才有，做修仙用品與修仙雜貨，在店頭零售、有口碑、能擴建。民生用品歸工坊（63_factory.js）。
+ *  - 工房 G.ws={lv,type,lines:[{r,st,fame,tier,sold,made,ad}],wk,halt,last,revQ,stand}。
+ *  - 每旬（自動出貨之後，autoShip 外層）：各產線由修士顧著做（43_atelier.js crRun）；接著店頭零售（客流照人口、人緣、店頭、名聲、祭典、售價檔、站店頭）。
+ *  - 夫人離家：產線停著。遷居：工房清空，有夫人就在新城重開。
  *  數值 ODDS.ws、配方 WS_RECIPES／WS_BASE／WS_POOL（02_numbers.js）；名稱 NAMES.ws*（00_names.js）；文字 04_ui_text（ws.*）、06_news（ws.*）。
  * ===================================================================== */
 const WSO=()=>ODDS.ws;
@@ -25816,13 +25812,14 @@ const wsName=r=>COMM_MAP[r]?COMM_MAP[r].short:r;
 const wsRec=r=>WS_RECIPES[r]||WS_CULT[r]||WS_GAG[r];
 /** 產線做的是哪一類：plain 民生貨、cult 修仙貨、gag 搞笑雜貨（43_atelier.js）。 */
 const wsKind=r=>WS_CULT[r]?'cult':WS_GAG[r]?'gag':'plain';
-const wsPlain=()=>wsOn()?G.ws.lines.filter(l=>wsKind(l.r)==='plain'):[];
 /** 一批原料的基準價值。 */
 const wsBatchVal=r=>wsRec(r).m.reduce((a,[k,q])=>a+COMM_MAP[k].base*q,0);
 /** 店頭零售價（中檔）：那樣貨的基準價 × retail。 */
 const wsPrice=r=>{const k=wsKind(r);return Math.max(1,Math.round(k==='cult'?cultPrice(r)*WSO().cr.price:COMM_MAP[r].base*(k==='gag'?1:WSO().retail)))};
 const wsTierPrice=(r,t)=>Math.max(1,Math.round(wsPrice(r)*WSO().tier[t||'mid'].p));
-const wsLineN=lv=>WSO().lines[Math.max(0,(lv||1)-1)];
+/** 夫人最多肯做幾樣：修仙用品全部，加上她肯做的修仙雜貨；產線不會比這個多。 */
+const wsKinds=()=>Object.keys(WS_CULT).filter(crOwn).length+(crWife()?WSO().cr.gagMax[crWife()][3]:9);
+const wsLineN=lv=>Math.min(WSO().lines[Math.max(0,(lv||1)-1)],wsKinds());
 /** 店頭名額：照工房等級（沒工房 0）。 */
 /** 工房手代、工房番頭的名額（ODDS.ws.staffCap，照工房等級；工房人手最多三人）。 */
 const wsStaffCap=rk=>wsOn()?((WSO().staffCap[rk]||[])[G.ws.lv-1]||0):0;
@@ -25841,8 +25838,7 @@ function wsStaffTag(e){
   if(e.rank===WSBANTO){const on=wsStaffOn(WSBANTO,'commerce_skill').includes(e);return ' <span class="tag '+(on?'gold':'gray')+'">'+(on?UT('ws.tagBanto',{a:Math.round(wsOneBonus(e,'banto','commerce_skill')*100)}):UT('ws.tagOver'))+'</span>'}
   return '';
 }
-const wsCapacity=()=>wsOn()?WSO().cellCap*G.ws.lines.length:0;
-const wsUsed=()=>wsOn()?Object.values(G.ws.raw||{}).reduce((a,b)=>a+b,0)+G.ws.lines.reduce((a,l)=>a+(l.st||0),0):0;
+const wsUsed=()=>wsOn()?G.ws.lines.reduce((a,l)=>a+(l.st||0),0):0;
 /** 工房倉的貨值（番付身代用）：成品照牌價、原料照基準價。 */
 const wsStockVal=()=>wsOn()?G.ws.lines.reduce((a,l)=>a+(l.st||0)*wsPrice(l.r),0)+Object.entries(G.ws.raw||{}).reduce((a,[k,q])=>a+q*((COMM_MAP[k]||{}).base||0),0):0;
 /** 夫人的手藝、人緣（出身決定範圍，範圍內隨機；第一次用到時決定）。 */
@@ -25857,36 +25853,21 @@ const wsWed=sp=>sp?G.turn-(sp.since||0):-1;
 /** 名聲階：normal／talk／famous。 */
 const wsFameTier=l=>l.fame>=WSO().fameAt.famous?'famous':l.fame>=WSO().fameAt.talk?'talk':'normal';
 const wsIsOwn=k=>COMM_MAP[k]&&COMM_MAP[k].sys===G.sysKey;
-/** 夫人挑產品：照出身偏好加權（散修庶女偏便宜、外門女弟子偏貴、宗姓女偏本業貨多）。 */
-function wsPick(list,sp){
-  const L=list.filter(r=>wsRec(r));if(!L.length)return null;
-  const bias=(WSO().pick||{})[wifeSort(sp)]||0;
-  const w=L.map(r=>{const p=wsPrice(r);let v=bias<0?1/p:bias>0?p:1;if(wifeSort(sp)==='rival')v*=wsIsOwn(r)?2:1;return v});
-  let t=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){t-=w[i];if(t<=0)return L[i]}return L[L.length-1];
-}
 /** 空著、還沒決定做什麼的線數。 */
 const wsFree=()=>wsOn()?Math.max(0,wsLineN(G.ws.lv)-G.ws.lines.length):0;
 const wsNewLine=r=>({r,st:0,fame:0,tier:'mid',sold:0,made:0,short:0,cf:0,need:'',nb:0});
-/** 街坊總數（各產線自己的街坊加起來）。 */
-const wsNb=()=>wsOn()?G.ws.lines.reduce((a,l)=>a+(l.nb||0),0):0;
-/** 還沒做的本業民生用品：擴建時夫人從這裡挑，挑完的線空著等玩家決定（JINDAN 筆記第 078 條）。 */
-function wsPoolFor(){
-  return (WS_BASE[G.sysKey]||[]).filter(r=>!G.ws.lines.some(l=>l.r===r));
-}
-/** 開工房（一級）：開局、遷居後、沒有工房的舊存檔都從這裡來，不用錢。 */
+/** 開工房（一級，不用錢）：成親後、帶著夫人遷居後。 */
 function wsStart(){
-  if(!G||wsOn()||G.ended)return;
-  const sp=G.family.spouse||null,L=WS_BASE[G.sysKey]||[],ok=L.filter(r=>wsRec(r).m.every(([k])=>tradeOK(k)&&!COMM_MAP[k].recipe)),r=wsPick(ok.length?ok:L,sp);if(!r)return;   // 先挑原料直接買得到的
-  G.ws={lv:1,type:COMM_MAP[r].sys,lines:[Object.assign(wsNewLine(r),{nb:1})],raw:{},nb:1,disp:0,wk:wifeKey(sp),halt:false,last:null,revQ:0,stand:-1,feed:{}};
+  const sp=G&&G.family&&G.family.spouse;if(!sp||wsOn()||G.ended||!facOn())return;
+  G.ws={lv:1,type:G.sysKey,lines:[],raw:{},wk:wifeKey(sp),halt:false,last:null,revQ:0,stand:-1};
+  pushNews(NEWS('ws.open',{w:sp.name}));
 }
-{const _n=newGame;newGame=function(){const r=_n.apply(this,arguments);wsStart();return r}}
-{const _d=moveDepart;moveDepart=function(){const r=_d.apply(this,arguments);wsStart();return r}}
 /** 升級的阻擋理由；可以升回傳 ''。 */
 function wsUpBlock(){
   if(!wsOn())return MSG('ws.noWs');
   const W=G.ws,O=WSO();if(W.lv>=O.lines.length)return MSG('ws.maxLv');
   if(!G.family.spouse)return MSG('ws.noWife');
-  if(W.lv===1&&wsFameTier(W.lines[0])==='normal')return MSG('ws.upNeedTalk',{p:wsName(W.lines[0].r)});
+  if(W.lv===1&&!W.lines.some(l=>wsFameTier(l)!=='normal'))return W.lines.length?MSG('ws.upNeedTalk',{p:wsName(W.lines[0].r)}):MSG('ws.upNeedFirst');
   if(W.lv===3&&!dadFound())return MSG('ws.upNeedDad');
   if(W.lv>=2&&!W.lines.some(l=>wsFameTier(l)==='famous'))return MSG('ws.upNeedFamous');
   if(G.silver<O.buildCost[W.lv])return MSG('ws.short',{a:fmt(O.buildCost[W.lv])});
@@ -25894,9 +25875,8 @@ function wsUpBlock(){
 }
 function wsUpgrade(){
   const why=wsUpBlock();if(why)return {ok:false,msg:why};
-  const W=G.ws,sp=G.family.spouse;spendAmt('wsBuild',WSO().buildCost[W.lv]);W.lv++;
-  const picks=[];for(let i=wsLineN(W.lv)-W.lines.length;i>0;i--){const r=wsPick(wsPoolFor(),sp);if(r){W.lines.push(wsNewLine(r));picks.push(wsName(r))}}
-  const n=wsFree(),v={lv:W.lv,p:(picks.length?UT('ws.upAdd',{p:picks.join(NAMES_SEP)}):'')+(n?UT('ws.upFree',{n}):'')};
+  const W=G.ws;spendAmt('wsBuild',WSO().buildCost[W.lv]);W.lv++;
+  const n=wsFree(),v={lv:W.lv,p:n?UT('ws.upFree',{n}):''};
   pushNews(NEWS('ws.up',v));
   return {ok:true,msg:MSG('ws.upMsg',v)};
 }
@@ -25910,49 +25890,22 @@ function wsKids(){
   });
   return out;
 }
-/** 場地上限（家人與派來的手代共用）。 */
-const wsField=()=>wsOn()?WSO().fieldPer*G.ws.lines.length:0;
-/** 能派去趕工的手代上限。 */
-function wsDispMax(){
-  if(!wsOn())return 0;
-  const fam=Math.min(wsKids().make.length,wsField());
-  return Math.max(0,Math.min(wsField()-fam,G.emps.filter(e=>e.rank==='clerk'&&!jailedEmp(e)&&!sevAway(e)).length));
-}
-/** 本旬人手：固定（街坊＋家人）與派來的。 */
-function wsHands(){
-  const O=WSO(),W=G.ws,K=wsKids().make.slice(0,wsField()),disp=Math.min(W.disp||0,wsDispMax());
-  const nb=wsNb(),fam=K.reduce((a,x)=>a+x.h,0),fixed=nb+fam,extra=disp*O.dispHand;
-  return {nb,fam,famN:K.length,disp,extra,fixed,total:fixed+extra};
-}
-/** 派手代：挑商才最低的幾位，這一旬不算店裡的手代（21_trade.js 的 nEmp、empsOf）。 */
-function wsMarkDispatch(){
-  if(!wsOn()||G.ws.halt)return;
-  const n=Math.min(G.ws.disp||0,wsDispMax());if(n<=0)return;
-  G.emps.filter(e=>e.rank==='clerk'&&!jailedEmp(e)&&!sevAway(e)).sort((a,b)=>statsOfEmp(a).commerce_skill-statsOfEmp(b).commerce_skill).slice(0,n).forEach(e=>{e.wsAway=G.turn});
-}
-/** 從河岸藏（本業、填貨）或工房倉（他行）取原料；回傳實際取到的量。 */
 /** 跑腿的現買一件要多少：別行的照底價加兩成；本業的照本旬牌價加一成。 */
 const wsRunCost=k=>wsIsOwn(k)?marketQuote(k)*WSO().runOwn:COMM_MAP[k].base*WSO().auxMul*ruleOthPrice(k);
-/** 全部現買還有賺，本業的料才叫跑腿的去補。 */
-const wsWorth=r=>{const R=wsRec(r);return R.m.reduce((a,[k,q])=>a+q*wsRunCost(k),0)<=R.y*wsPrice(r)*0.95};
-function wsAvail(k,r){
-  const W=G.ws;let n=(W.raw[k]||0);
-  if(wsIsOwn(k)){if(!W.feed[k])n+=(G.inv[k]||0)+(r&&(wsKind(r)!=='plain'||wsWorth(r))?1e6:0)}else if(COMM_MAP[k].cult)n+=(G.xinv||{})[k]||0;else n+=1e6;   // 修仙料只用倉庫裡有的，跑腿的不代買
-    // 缺多少，跑腿的就去買多少；本業的料停供或太貴時不買
-  return n;
-}
-function wsTake(k,q){
-  const W=G.ws;let need=q;
-  const r=Math.min(W.raw[k]||0,need);if(r>0){W.raw[k]-=r;need-=r;if(W.raw[k]<=0)delete W.raw[k]}
-  if(need>0&&wsIsOwn(k)&&!W.feed[k]){const t=Math.min(G.inv[k]||0,need);if(t>0){G.inv[k]-=t;need-=t;if(G.inv[k]<=0)delete G.inv[k]}}
-  if(need>0&&COMM_MAP[k].cult){const t=Math.min((G.xinv||{})[k]||0,need);if(t>0){G.xinv[k]-=t;need-=t;if(G.xinv[k]<=0)delete G.xinv[k]}return q-need}
-  if(need>0&&(!wsIsOwn(k)||!W.feed[k])){W.aux=(W.aux||0)+need*wsRunCost(k);(W.auxG=W.auxG||{})[k]=(W.auxG[k]||0)+need;need=0}
+/** 倉庫裡現有、能拿來用的料（訂單與掛賣留著的不動；本業的料停供就是 0）。工坊與夫人工房共用。 */
+const wsHave=k=>wsIsOwn(k)?(facFeed(k)?Math.floor(kakeFree(k)):0):Math.floor((G.xinv||{})[k]||0);
+/** 湊得到多少：修仙料只用倉庫裡有的；凡間料不夠的由跑腿的現買。 */
+const wsAvail=k=>!wsIsOwn(k)&&COMM_MAP[k].cult?wsHave(k):wsIsOwn(k)&&!facFeed(k)?0:wsHave(k)+1e6;
+/** 拿走 q 件料，不夠的現買，記在 B（G.ws 或 G.fac）的 aux、auxG；回傳實際取到的量。 */
+function wsTake(k,q,B){
+  const t=Math.min(wsHave(k),q);let need=q-t;
+  if(t>0){if(wsIsOwn(k)){G.inv[k]-=t;if(G.inv[k]<=0)delete G.inv[k]}else{G.xinv[k]-=t;if(G.xinv[k]<=0)delete G.xinv[k]}}
+  if(need>0&&wsAvail(k)>=1e5){B.aux=(B.aux||0)+need*wsRunCost(k);(B.auxG=B.auxG||{})[k]=(B.auxG[k]||0)+need;need=0}
   return q-need;
 }
-/** 本業原料清單（相場工房備料區塊用）。 */
+/** 兩邊產線用到的本業原料（行情頁備料區塊用）。 */
 function wsOwnMaterials(){
-  if(!wsOn())return [];
-  const S=new Set();G.ws.lines.forEach(l=>wsRec(l.r).m.forEach(([k])=>{if(wsIsOwn(k))S.add(k)}));
+  const S=new Set();facBusy().concat(wsOn()?G.ws.lines.map(l=>l.r):[]).forEach(r=>wsRec(r).m.forEach(([k])=>{if(wsIsOwn(k)&&!COMM_MAP[k].cult)S.add(k)}));
   return [...S];
 }
 /** 客流倍數（不含售價檔）。 */
@@ -25969,61 +25922,37 @@ function wsFlowMul(l){
 function wsTurn(log){
   if(!wsOn())return;
   const O=WSO(),W=G.ws,sp=G.family.spouse;
-  // 夫人在不在：沒有夫人由夥計照看，照常開；成親後夫人接手
+  // 換了夫人：手藝重新算
   W.halt=false;
   if(W.wk!==wifeKey(sp)){
     W.wk=wifeKey(sp);if(sp){delete sp.craft;wsTalent(sp)}
     const t=sp?NEWS('ws.takeover',{w:sp.name}):NEWS('ws.halt');pushNews(t);log.push(t);
   }
   let rev=0,tab=0,raw=0,run=0,made=0,sold=0;W.aux=0;W.auxG={};
-  // 變質
-  W.lines.forEach(l=>{const d=COMM_MAP[l.r].decay;if(d>0&&l.st>0){const lost=Math.min(l.st,Math.round(l.st*d*(0.6+rnd()*0.8)));l.st-=lost}});
-  // 生產
-  const H=wsHands(),T=wsTalent(sp),rough=H.extra>H.fixed*0.5,q=(T.craft/100)*(rough?O.rough:1),lines=Math.max(1,wsPlain().length),share=(H.fam+H.extra)/lines;
-  let free=Math.max(0,wsCapacity()-wsUsed()),idle=0;const bb=wsBantoBonus(),hb=wsHandBonus();
-  W.lines.forEach(l=>{
-    if(wsKind(l.r)!=='plain'){const x=crRun(l);raw+=x.raw;made+=x.made;free=Math.max(0,wsCapacity()-wsUsed());return}   // 修士顧的線（43_atelier.js）
-    const R=wsRec(l.r),sv=1-bb,bv=wsBatchVal(l.r)*sv,capVal=((l.nb||0)+share+(typeof wsTmpHands==='function'?wsTmpHands(l.r):0))*O.perHand*(typeof wsGloomMul==='function'?wsGloomMul():1);   // 這條線自己的街坊，加上平分的家人與派來的手代；工房番頭省料（每批用料少一點）
-    let want=capVal/bv+(l.cf||0),nb=Math.floor(want);l.cf=want-nb;
-    const by=R.m.map(([k,q])=>({k,n:Math.floor(wsAvail(k,l.r)/(q*sv))})).sort((a,b)=>a.n-b.n)[0],byMat=by.n,grow=R.y-R.m.reduce((a,[k,q])=>a+(W.raw[k]?q*sv:0),0),bySpace=grow>0?Math.floor(free/grow):1e9;   // 用掉工房倉裡的原料會空出位子
-    const n=Math.max(0,Math.min(nb,byMat,bySpace));
-    const nb1=Math.max(1,nb);l.need=byMat<nb1?by.k:'';   // 連一批都湊不出也算缺料（沒人的線不會先找人）
-    if(n>0){R.m.forEach(([k,q])=>wsTake(k,Math.round(n*q*sv)));l.st+=n*R.y;free=Math.max(0,wsCapacity()-wsUsed());raw+=n*bv;made+=n*R.y}
-    l.made=n*R.y;
-    if(l.need&&n<nb1*0.5){l.short=(l.short||0)+1;idle+=1}else l.short=0;
-  });
-  // 街坊：各產線自己的人；缺料連兩旬請走那條線的人，原料回來夫人慢慢找人（一旬一到兩人）
-  const gone=W.lines.filter(l=>l.short>=O.shortFire&&(l.nb||0)>0);
-  gone.forEach(l=>{l.nb--});
-  if(gone.length&&gone.some(l=>l.short===O.shortFire)){const t=NEWS('ws.nbGone',{p:gone.map(l=>wsName(l.r)).join(NAMES_SEP)});pushNews(t);log.push(t)}
-  let hire=1+(T.charm>=O.hire.charmFast&&chance(0.5)?1:0);
-  W.lines.forEach(l=>{if(hire>0&&wsKind(l.r)==='plain'&&!l.short&&(l.nb||0)<O.nbPer){l.nb=(l.nb||0)+1;hire--}});
-  W.nb=wsNb();
+  // 生產：修士顧的線（43_atelier.js）
+  const q=wsTalent(sp).craft/100,bb=wsBantoBonus(),hb=wsHandBonus();
+  W.lines.forEach(l=>{const x=crRun(l);raw+=x.raw;made+=x.made});
   // 店頭零售
   W.lines.forEach(l=>{
     if(!crShop(l.r)||defWant(l.r)){l.sold=0;return}                          // 別行的修仙貨與精品只入庫
     const p=wsTierPrice(l.r,l.tier)*(1+hb),dm=crDemand(l),flow=dm*shareStore()*wsFlowMul(l)*O.tier[l.tier||'mid'].f/wsPrice(l.r);
     let d=Math.floor(flow);if(rnd()<flow-d)d++;
-    const s=Math.min(l.st,d);l.st-=s;l.sold=s;sold+=s;if(wsKind(l.r)==='plain')rev+=s*p;else tab+=s*p;l.fame+=s*p*q*O.lineDemand/dm;   // 客流大的貨，名聲漲得一樣快
+    const s=Math.min(l.st,d);l.st-=s;l.sold=s;sold+=s;tab+=s*p;l.fame+=s*p*q*O.lineDemand/dm;   // 客流大的貨，名聲漲得一樣快
   });
   // 開銷
-  const wage=W.lines.reduce((a,l)=>a+(l.nb||0)*(l.short?1-O.idleWage:1),0)*(wifeSort(sp)==='commoner'?O.wageCommoner:O.wage);   // 缺料那條線的街坊閒著，工錢付一半
-  run=Math.round(raw*O.fee*(1-bb)+wage+H.disp*O.overtime+(typeof wsTmpWage==='function'?wsTmpWage():0));   // 短工工錢（第四百五十七節）   // 工房番頭也壓低加工費
+  run=Math.round(raw*O.fee*(1-bb));
   // 敗家子從店頭拿錢
   (G.family.kids||[]).filter(k=>kidAge(k)>=16&&k.prodigal).forEach(k=>{if(rev>0&&chance(O.prodigalP)){const a=Math.round(rev*(O.prodigalCut[0]+rnd()*(O.prodigalCut[1]-O.prodigalCut[0])));rev-=a;const t=NEWS('ws.prodigal',{n:k.name,a:fmt(a)});pushNews(t);log.push(t)}});
   rev=Math.round(rev);G.silver+=rev;noteSale(rev);tab=oweSale(tab);if(run>0)payPublic('cost:wsRun',run);
   const aux=Math.round(W.aux||0);if(aux>0)payPublic('cost:wsBuy',aux);   // 別行原料：跑腿的現買現付
   W.revQ=(W.revQ||0)+rev+tab;
-  W.last={rev:rev+tab,tab,raw:Math.round(raw),run,net:Math.round(rev+tab-raw-run),made,sold,rough};
+  W.last={rev:rev+tab,tab,raw:Math.round(raw),run,net:Math.round(rev+tab-raw-run),made,sold};
   if(TURNRP)TURNRP.wsRev=rev;
-  if(rough&&made>0){const t=NEWS('ws.rough');pushNews(t);log.push(t)}
   // 失火
   const fr=O.fire*(W.lines.some(l=>COMM_MAP[l.r].flam)?O.fireFlam:1)*(season()==='winter'?ODDS.fire.winter:1);
-  if(wsUsed()>0&&chance(fr)&&!(typeof wsWard==='function'&&wsWard('wsfire',log))){W.fireT=G.turn+1;const f=O.fireLoss[0]+rnd()*(O.fireLoss[1]-O.fireLoss[0]);const v0=W.lines.reduce((s,l)=>s+l.st*wsPrice(l.r),0);W.lines.forEach(l=>{l.st=Math.floor(l.st*(1-f))});lrnLoss('fire',v0*f);Object.keys(W.raw).forEach(k=>{W.raw[k]=Math.floor(W.raw[k]*(1-f));if(!W.raw[k])delete W.raw[k]});const t=NEWS('ws.fire',{a:Math.round(f*100)});pushNews(t);log.push(t)}
-  W.disp=0;
+  if(wsUsed()>0&&chance(fr)&&!(typeof wsWard==='function'&&wsWard('wsfire',log))){W.fireT=G.turn+1;const f=O.fireLoss[0]+rnd()*(O.fireLoss[1]-O.fireLoss[0]);const v0=W.lines.reduce((s,l)=>s+l.st*wsPrice(l.r),0);W.lines.forEach(l=>{l.st=Math.floor(l.st*(1-f))});lrnLoss('fire',v0*f);const t=NEWS('ws.fire',{a:Math.round(f*100)});pushNews(t);log.push(t)}
 }
 {const _a=autoShip;autoShip=function(log){const r=_a.apply(this,arguments);try{wsTurn(log)}catch(e){console.error(e)}return r}}
-{const _t=advanceTurn;advanceTurn=function(){if(G&&!G.ended)wsMarkDispatch();return _t.apply(this,arguments)}}
 /* 〔wsbuzz〕工房買氣：自身起伏、當季、城市事件與災難（第四百三十四節）
  *  W.mood：買氣（0.8～1.2 慢慢漂動）；W.fx：事件衝擊 [{k,i}]，i＝已過幾旬；ODDS.ws.buzz。 */
 const WS_SEASON_OF={};Object.entries(WS_SEASON).forEach(([s,a])=>a.forEach(r=>{WS_SEASON_OF[r]=s}));
@@ -26086,7 +26015,7 @@ EVENTS.forEach(e=>{if(e.k&&WSB().ev[e.k]){const _f=e.f;e.f=function(){const t=_f
 {const _p=bzPublish;bzPublish=function(log){const out=_p.apply(this,arguments);if(wsOn()){const R=recOf(),c=recCode(),row=R.t.find(x=>x[0]===c);if(row)row[3]=Math.round(G.ws.revQ||0);G.ws.revQ=0}return out}}
 {const _w=bzWorth;bzWorth=function(k){const v=_w.apply(this,arguments);return k==='me'?v+Math.round(wsStockVal()):v}}
 /** 遷居：工房清空，到了新城再開一間（wsStart）。 */
-{const _m=moveClearCity;moveClearCity=function(){G.ws=null;return _m.apply(this,arguments)}}
+{const _m=moveClearCity;moveClearCity=function(){G.ws=null;G.fac=null;return _m.apply(this,arguments)}}
 
 /* ---------- 夫人好事接上工房 ---------- */
 {const _g=wifeGoodPick;wifeGoodPick=function(){
@@ -26094,7 +26023,7 @@ EVENTS.forEach(e=>{if(e.k&&WSB().ev[e.k]){const _f=e.f;e.f=function(){const t=_f
   return _g.apply(this,arguments)}}
 {const _a=wifeGoodApply;wifeGoodApply=function(kind){
   const O=WSO();
-  if(kind==='wsFlavor'&&wsOn()){const l=pick(G.ws.lines),next=l.fame<O.fameAt.talk?O.fameAt.talk:O.fameAt.famous;l.fame+=Math.max(0,(next-l.fame)*O.good.flavor);return UT('wife.good.wsFlavor.eff',{p:wsName(l.r)})}
+  if(kind==='wsFlavor'&&wsOn()){if(!G.ws.lines.length)return '';const l=pick(G.ws.lines),next=l.fame<O.fameAt.talk?O.fameAt.talk:O.fameAt.famous;l.fame+=Math.max(0,(next-l.fame)*O.good.flavor);return UT('wife.good.wsFlavor.eff',{p:wsName(l.r)})}
   if(kind==='wsBulk'&&wsOn()){const L=G.ws.lines.filter(x=>x.st>0);if(!L.length)return '';const l=pick(L),f=O.good.bulk[0]+rnd()*(O.good.bulk[1]-O.good.bulk[0]),q=Math.max(1,Math.round(l.st*f)),a=q*wsPrice(l.r);
     l.st-=q;G.silver+=a;noteSale(a);G.carryIn=G.carryIn||{};G.carryIn.windfall=(G.carryIn.windfall||0)+a;sfx.coin();return UT('wife.good.wsBulk.eff',{p:wsName(l.r),q,a:fmt(a)})}
   return _a.apply(this,arguments)}}
@@ -26105,15 +26034,15 @@ PATHS.home={cost:0,stat:{commerce_skill:1,diplomacy_charm:1},name:NM('path','hom
 /* ---------- 畫面 ---------- */
 const wsNet=v=>'<b style="color:'+(v>=0?'#b3261e':'#1e7e34')+'">'+(v>=0?'+':'−')+fmt(Math.abs(v))+'</b>';
 /** 收合那一行寫誰在做：修士的名字，或幾位街坊。 */
-const wsWho=l=>{if(wsKind(l.r)==='plain')return UT('ws.whoNb',{n:l.nb||0});const a=crMan(l);return a?UT('ws.whoAd',{n:esc(adName(a))}):UT('ws.whoNone')};
+const wsWho=l=>{const a=crMan(l);return a?UT('ws.whoAd',{n:esc(adName(a))}):UT('ws.whoNone')};
 ACT.wsFold=el=>{const i=+el.dataset.i,l=G.ws&&G.ws.lines[i];if(!l||G.ws.lines.length<2)return;const k=l.base+'|'+l.r+'|'+i;UI.s.wsOpen=UI.s.wsOpen===k?null:k;sfx.tap();refreshSheet()};
 SHEETS.workshop=()=>{
   if(!wsOn())return {title:UT('ws.title'),html:'<div class="notice">'+UT('ws.none')+'</div>'};
-  const W=G.ws,O=WSO(),sp=G.family.spouse,H=wsHands(),L=W.last;
+  const W=G.ws,O=WSO(),sp=G.family.spouse,L=W.last;
   let h='<div class="card" style="display:flow-root">';
   if(sp){const T=wsTalent(sp);h+=portraitWife(sp,56)+'<div><b style="font-size:17px">'+esc(sp.name)+'</b> <span class="tag gray">'+UT('ws.boss')+'</span></div><div class="tiny muted">'+UT('ws.craft.'+wsTalentLv(T.craft))+UT('ws.charm.'+wsTalentLv(T.charm))+'</div>'}
   else h+='<div class="notice tiny">'+UT('ws.noWife')+'</div>';
-  h+='<div class="small" style="margin-top:4px">'+UT('ws.scale',{t:NM('wsType',W.type),lv:W.lv,n:wsNb(),u:wsUsed(),c:wsCapacity()})+'</div>';
+  h+='<div class="small" style="margin-top:4px">'+UT('ws.scale',{t:NM('wsType',W.type),lv:W.lv,n:W.lines.length,m:wsLineN(W.lv)})+'</div>';
   h+='<div class="small">'+UT('ws.lastNet')+(L?wsNet(L.net)+UT('ws.lastDetail',{r:fmt(L.rev),m:fmt(L.raw),o:fmt(L.run)})+(L.tab>0?UT('ws.lastTab',{a:fmt(L.tab)}):''):UT('ws.noLast'))+'</div>';
   if(L&&!L.halt&&L.why&&L.why.length)h+='<div class="tiny">'+L.why.map(([k,up])=>'<span style="color:'+(up?'#b3261e':'#1e7e34')+'">'+UT('ws.why.'+k)+'</span>').join(UT('ws.whySep'))+'</div>';   // 上旬買氣的原因（第四百三十四節）
   if(W.ward&&G.family.spouse)h+='<div class="tiny muted">'+UT('ws.wardNote')+'</div>';
@@ -26142,23 +26071,8 @@ SHEETS.workshop=()=>{
   h+=crFreeHtml();                                    // 空著的線（43_atelier.js）
   const stood=W.stand===G.turn;
   h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="wsStand"'+(stood||W.halt?' disabled':'')+'>'+UT('btn.wsStand')+'</button></div>';   // 幫忙看店：按過就變暗
-  // 產線與原料
-  h+='<div class="card"><b class="small">'+UT('ws.sec.line')+'</b>';
-  const raws=Object.entries(W.raw||{}).filter(([k,q])=>q>0);
-  h+='<div class="tiny muted" style="margin-top:4px">'+UT('ws.rawStock')+(raws.length?raws.map(([k,q])=>UT('ws.rawItem',{g:goodImg(k)+xName(k),q})).join(NAMES_SEP):UT('ws.rawNone'))+'</div>';
-  if(raws.length)h+='<div style="margin-top:3px">'+raws.map(([k,q])=>'<button class="pixel-btn btn-sm" data-act="wsBack" data-k="'+k+'">'+UT('btn.wsBack',{g:xName(k)})+'</button>').join(' ')+'</div>';   // 用不完的原料搬回河岸藏（變成他行貨）
-  const aux=Object.entries(W.auxG||{}).filter(([k,q])=>q>0);if(aux.length)h+='<div class="tiny muted" style="margin-top:3px">'+UT('ws.auxNote',{g:aux.map(([k,q])=>UT('ws.rawItem',{g:xName(k),q})).join(NAMES_SEP),a:fmt(Math.round(W.aux||0))})+'</div>';
-  const need=new Set();W.lines.forEach(l=>wsRec(l.r).m.forEach(([k])=>{if(!wsIsOwn(k)&&!COMM_MAP[k].cult)need.add(k)}));
-  const mv=[...need].filter(k=>(G.xinv||{})[k]>0);
-  if(mv.length)h+='<div style="margin-top:4px">'+mv.map(k=>'<button class="pixel-btn btn-sm" data-act="wsMove" data-k="'+k+'">'+UT('btn.wsMove',{g:xName(k),q:G.xinv[k]})+'</button>').join(' ')+'</div>';
-  h+='<div class="tiny muted" style="margin-top:4px">'+UT('ws.feedNote')+'</div></div>';
-  // 員工
-  h+='<div class="card"><b class="small">'+UT('ws.sec.staff')+'</b>';
-  h+='<div class="tiny" style="margin-top:3px">'+UT('ws.make',{n:wsNb(),m:O.nbPer*wsPlain().length})+(H.famN?UT('ws.kidsMake',{n:H.famN}):'')+'</div>';
-  const dm=wsDispMax();
-  h+='<div class="tiny" style="margin-top:3px">'+UT('ws.disp',{m:dm})+'</div>';
-  if(dm>0)h+='<div class="row" style="gap:8px;margin-top:2px"><input type="range" min="0" max="'+dm+'" step="1" value="'+Math.min(W.disp||0,dm)+'" data-chg="wsDisp" style="flex:1"><b class="small" id="ws-disp-v">'+UT('ws.dispN',{n:Math.min(W.disp||0,dm)})+'</b></div><div class="tiny muted">'+UT('ws.dispNote',{o:O.overtime})+'</div>';   // 派手代人數：拉桿
-  h+='</div>';
+  const aux=Object.entries(W.auxG||{}).filter(([k,q])=>q>0);if(aux.length)h+='<div class="tiny muted" style="margin:4px 2px">'+UT('ws.auxNote',{g:aux.map(([k,q])=>UT('ws.rawItem',{g:xName(k),q})).join(NAMES_SEP),a:fmt(Math.round(W.aux||0))})+'</div>';
+  h+=wsexHtml();
   // 工房手代、工房番頭：跟私宅店員一樣的卡片（私宅不列這兩個職位）
   const hands=G.emps.filter(e=>e.rank===WSHAND),bantos=G.emps.filter(e=>e.rank===WSBANTO);
   h+='<div class="card"><b class="small">'+UT('ws.sec.hand',{n:hands.length,m:wsStaffCap(WSHAND)})+'</b><div class="tiny muted">'+UT('ws.handHow')+'</div>'+'</div>';
@@ -26170,7 +26084,6 @@ SHEETS.workshop=()=>{
   return {title:UT('ws.title'),html:h};
 };
 ACT.wsTier=el=>{const l=G.ws&&G.ws.lines[+el.dataset.i];if(!l)return;l.tier=el.dataset.t;sfx.tap();refreshSheet()};
-CHG.wsDisp=el=>{if(!wsOn())return;G.ws.disp=Math.min(+el.value||0,wsDispMax());const v=$('#ws-disp-v');if(v)v.textContent=UT('ws.dispN',{n:G.ws.disp});save()};   // 拉的時候只改數字，不重畫視窗
 ACT.wsStand=()=>{
   if(!wsOn()||G.ws.halt)return;
   if(G.ws.stand===G.turn){toast(MSG('ws.stoodAlready'));return}
@@ -26180,11 +26093,6 @@ ACT.wsStand=()=>{
   UI.render();refreshSheet();
 };
 ACT.wsUp=()=>{const r=wsUpgrade();toast(r.msg,4600);if(r.ok)sfx.coin();UI.render();refreshSheet()};
-ACT.wsMove=el=>{
-  const k=el.dataset.k,W=G.ws;if(!W||!(G.xinv||{})[k])return;
-  const room=Math.max(0,wsCapacity()-wsUsed()),q=Math.min(G.xinv[k],room);if(q<=0){toast(MSG('ws.full'));return}
-  G.xinv[k]-=q;if(G.xinv[k]<=0)delete G.xinv[k];W.raw[k]=(W.raw[k]||0)+q;sfx.tap();toast(MSG('ws.moved',{g:xName(k),q}));UI.render();refreshSheet();
-};
 /** 做好的貨搬進倉庫：本業的進庫存，可以在行情頁批出去、交訂單；別行的算他行貨。 */
 ACT.wsOut=el=>{
   const l=wsOn()&&G.ws.lines[+el.dataset.i];if(!l||!(l.st>0)||wsKind(l.r)==='gag')return;
@@ -26192,28 +26100,21 @@ ACT.wsOut=el=>{
   l.st-=q;if(wsIsOwn(l.r)){addStock(l.r,q,wsBatchVal(l.r)/wsRec(l.r).y);stockAdd(l.r,q)}else{G.xinv=G.xinv||{};G.xinv[l.r]=(G.xinv[l.r]||0)+q}
   sfx.tap();toast(MSG('ws.backed',{g:wsName(l.r),q}));UI.render();refreshSheet();
 };
-/** 工房倉的原料搬回河岸藏：本業貨回庫存，他行貨變成他行貨物（可請旅商代售）；只搬河岸藏放得下的量。 */
-ACT.wsBack=el=>{
-  const k=el.dataset.k,W=G.ws;if(!W||!(W.raw[k]>0))return;
-  const room=Math.max(0,invCap()-invUsed()),q=Math.min(W.raw[k],room);if(q<=0){toast(MSG('ws.whFull'));return}
-  W.raw[k]-=q;if(W.raw[k]<=0)delete W.raw[k];
-  if(wsIsOwn(k))G.inv[k]=(G.inv[k]||0)+q;else{G.xinv=G.xinv||{};G.xinv[k]=(G.xinv[k]||0)+q}
-  sfx.tap();toast(MSG('ws.backed',{g:xName(k),q}));UI.render();refreshSheet();
-};
 /** 相場頁「工房備料」：本業原料逐項填貨／停供。 */
 /** 這項本業貨，工房一旬大約要用多少（停供的不算）。 */
 function wsTurnNeed(k){
-  if(!wsOn()||!wsIsOwn(k)||G.ws.feed[k])return 0;
-  return G.ws.lines.reduce((a,l)=>{const q=(wsRec(l.r).m.find(x=>x[0]===k)||[0,0])[1];if(q&&wsKind(l.r)!=='plain')return a+Math.ceil(crBatch(l.r)*q);return a+(q?Math.ceil(WSO().nbPer*WSO().perHand/wsBatchVal(l.r))*q:0)},0);
+  if(!facOn()||!wsIsOwn(k)||!facFeed(k))return 0;
+  const q=r=>(wsRec(r).m.find(x=>x[0]===k)||[0,0])[1];
+  return facBusy().reduce((a,r)=>a+Math.ceil(facBatch(r)*q(r)*(1-facBonus(G.fac.L[r]).save)),0)+(wsOn()?G.ws.lines.reduce((a,l)=>a+Math.ceil(crBatch(l.r)*q(l.r)),0):0);
 }
 function wsFeedCard(){
-  if(!wsOn())return '';
+  if(!facOn())return '';
   const L=wsOwnMaterials();if(!L.length)return '';
   let h='<div class="card" style="background:#f6f1e3"><b class="small">'+UT('ws.feed.t')+'</b><div class="tiny muted">'+UT('ws.feed.lead')+'</div>';
-  h+=L.map(k=>{const off=!!G.ws.feed[k];return '<div class="row" style="margin-top:3px"><span class="small">'+goodImg(k)+' '+esc(xName(k))+' <span class="tiny muted">'+UT('ws.feed.inv',{q:G.inv[k]||0})+'</span></span><span><span class="pill '+(off?'':'on')+'" data-act="wsFeed" data-k="'+k+'" data-v="0">'+UT('ws.feed.on')+'</span><span class="pill '+(off?'on':'')+'" data-act="wsFeed" data-k="'+k+'" data-v="1">'+UT('ws.feed.off')+'</span></span></div>'}).join('');
+  h+=L.map(k=>{const off=!facFeed(k);return '<div class="row" style="margin-top:3px"><span class="small">'+goodImg(k)+' '+esc(xName(k))+' <span class="tiny muted">'+UT('ws.feed.inv',{q:G.inv[k]||0})+'</span></span><span><span class="pill '+(off?'':'on')+'" data-act="wsFeed" data-k="'+k+'" data-v="0">'+UT('ws.feed.on')+'</span><span class="pill '+(off?'on':'')+'" data-act="wsFeed" data-k="'+k+'" data-v="1">'+UT('ws.feed.off')+'</span></span></div>'}).join('');
   return h+'</div>';
 }
-ACT.wsFeed=el=>{if(!wsOn())return;const k=el.dataset.k;if(el.dataset.v==='1')G.ws.feed[k]=true;else delete G.ws.feed[k];sfx.tap();UI.render()};
+ACT.wsFeed=el=>{if(!facOn())return;const k=el.dataset.k;if(el.dataset.v==='1')G.fac.feed[k]=true;else delete G.fac.feed[k];sfx.tap();UI.render()};
 {const _k=kakeCard;kakeCard=function(){return wsFeedCard()+_k.apply(this,arguments)}}
 /** 私宅夫人欄：工房概況。 */
 function wsEstateHtml(){
@@ -26221,23 +26122,23 @@ function wsEstateHtml(){
   return !wsOn()?'':'<div class="tiny" style="margin-top:3px">'+UT('ws.estateOn',{t:NM('wsType',G.ws.type),lv:G.ws.lv})+'</div>';
 }
 /** 主畫面：工房大按鈕。 */
-{const _r=UI.render;UI.render=function(){_r.apply(this,arguments);try{if(!$('#home-ws')||!wsOn())return;const W=G.ws;$('#ws-line').textContent=UT('home.ws',{t:NM('wsType',W.type),lv:W.lv,n:W.lines.length})}catch(e){}}}
+{const _r=UI.render;UI.render=function(){_r.apply(this,arguments);try{if(!$('#home-ws')||!facOn())return;const W=G.ws;$('#ws-line').textContent=UT('home.fac',{n:facBusy().length,w:facWorkers()})+(facPile()>=50?UT('home.facStock',{n:facPile()}):'')+(W?UT('home.ws',{t:NM('wsType',W.type),lv:W.lv,n:W.lines.length}):'')}catch(e){}}}
 
 /* ---------- 旅商求批（第四百二十三、四百二十六節；0.9 第二部分） ----------
  *  拜訪打勝、好感 ≥ ODDS.ws.qAff 的旅商，請託清單多一項「工房求批」：從他那一組（GTRADE_SYS）裡、工房產線用到的他行原料，
  *  每個行業挑一樣（最多兩樣；你本業那一邊不能批）。三個方案（低價多量／中間／高價少量），量照一條產線滿產用量的一倍半、一倍、一半，
- *  單價照基準價打九折到原價，好感越高再便宜一點。九旬、每旬送一次，貨到才付款；工房倉放不下的退回不付錢；
+ *  單價照基準價打九折到原價，好感越高再便宜一點。九旬、每旬送一次，貨到才付款，直接進倉庫；放不下的退回不付錢；
  *  他那一季行商被搶，偶爾少送。旅商過世、搬走、被延攬、成了仇家或下獄，單子就此結束。一位旅商同時一張。 */
-const wsqList=()=>wsOn()?(G.ws.orders||(G.ws.orders=[])):[];
+const wsqList=()=>facOn()?G.fac.orders:[];
 const wsqOf=cid=>wsqList().find(o=>o.cid===cid);
-/** 產線用到的他行原料 → 一條產線滿產時每旬的用量。 */
+/** 工坊用到的別行原料 → 照現在的工人，每旬的用量。 */
 function wsNeedGoods(){
-  const O=WSO(),M={};if(!wsOn())return M;
-  wsPlain().forEach(l=>{const bt=O.nbPer*O.perHand/wsBatchVal(l.r);wsRec(l.r).m.forEach(([k,q])=>{if(!wsIsOwn(k))M[k]=(M[k]||0)+bt*q})});
+  const M={};if(!facOn())return M;
+  facBusy().forEach(r=>{const b=facBatch(r);wsRec(r).m.forEach(([k,q])=>{if(!wsIsOwn(k))M[k]=(M[k]||0)+b*q})});
   return M;
 }
 function wsqOffer(cid){
-  const n=npc(cid);if(!wsOn()||!n||n.role!=='guest')return null;
+  const n=npc(cid);if(!facOn()||!n||n.role!=='guest')return null;
   const O=WSO(),ts=GTRADE_SYS[guestTrade(n)]||[],need=wsNeedGoods(),bySys={};
   Object.keys(need).forEach(k=>{const s=COMM_MAP[k].sys;if(ts.includes(s)&&s!==G.sysKey)(bySys[s]=bySys[s]||[]).push(k)});
   const have=new Set();wsqList().forEach(o=>o.goods.forEach(g=>have.add(g.k)));   // 已經有人在送的料排後面，同行業的其他料才批得到
@@ -26249,7 +26150,7 @@ function wsqOffer(cid){
 }
 /** 拜訪請託：工房開著、交情夠、他手上沒有你的單、他那一組有你要的料。 */
 function wsqReq(cid){
-  if(!wsOn()||G.ws.halt||wsqOf(cid)||R(cid).aff<WSO().qAff)return null;
+  if(!facOn()||wsqOf(cid)||R(cid).aff<WSO().qAff)return null;
   const O=wsqOffer(cid);if(!O)return null;
   return {k:'wsq',name:UT('wsq.req'),desc:UT('wsq.req.d',{g:O.goods.map(k=>xName(k)).join(NAMES_SEP)})};
 }
@@ -26270,7 +26171,7 @@ function wsqPickHtml(cid){
   if(el.dataset.k==='wsq'){BT=null;UI.showInfo(UT('wsq.pick.t',{a:nameOf(el.dataset.cid)}),wsqPickHtml(el.dataset.cid));return}
   return _r.apply(this,arguments)}}
 ACT.wsqTake=el=>{
-  const O=UI.s.wsqOffer,cid=el.dataset.cid;if(!O||O.cid!==cid||!wsOn()||wsqOf(cid))return;
+  const O=UI.s.wsqOffer,cid=el.dataset.cid;if(!O||O.cid!==cid||!facOn()||wsqOf(cid))return;
   const p=O.plans.find(x=>x.k===el.dataset.k);if(!p)return;
   const T=WSO().qTurns;UI.s.wsqOffer=null;
   wsqList().push({cid,goods:p.goods.map(g=>({k:g.k,q:g.q,u:g.u})),left:T,start:G.turn+1,plan:p.k});
@@ -26280,10 +26181,10 @@ ACT.wsqTake=el=>{
   UI.showInfo(UT('wsq.pick.t',{a:nameOf(cid)}),portraitHtml(cid,56)+'<div class="notice" style="margin-top:6px">'+esc(UT('wsq.signed',{n:nameOf(cid),g:gs,t:T}))+'</div><button class="pixel-btn btn-sm" data-act="reqDone" style="margin-top:6px">'+UT('cm.ok')+'</button>');
   sfx.coin();UI.render();refreshSheet();
 };
-/** 每旬交貨（生產之前）。 */
+/** 每旬交貨（生產之前，facTurn 呼叫）。 */
 function wsqTick(log){
-  if(!wsOn())return;
-  const O=WSO(),W=G.ws,bb=wsBantoBonus();let pay=0;
+  if(!facOn())return;
+  const O=WSO(),W=G.fac;let pay=0;
   W.orders=wsqList().filter(o=>{
     const n=npc(o.cid),ok=n&&alive(o.cid)&&n.cityId===G.cityId&&!n.hired&&!jailed(n)&&!isEnemy(o.cid);
     if(!ok){const t=NEWS('wsq.broken',{n:nameOf(o.cid)});pushNews(t);log.push(t);return false}
@@ -26291,8 +26192,8 @@ function wsqTick(log){
     let back=0,robbed=false;
     o.goods.forEach(g=>{
       let q=g.q;if(n.bzTrip==='rob'&&chance(O.qRobP)){q=Math.ceil(q/2);if(q<g.q)robbed=true}
-      const room=Math.max(0,wsCapacity()-wsUsed()),take=Math.min(q,room);back+=q-take;
-      if(take>0){W.raw[g.k]=(W.raw[g.k]||0)+take;pay+=take*g.u*(1-bb)}   // 工房番頭壓低求批單價
+      const room=Math.max(0,Math.floor(invCap()-invUsed())),take=Math.min(q,room);back+=q-take;
+      if(take>0){G.xinv=G.xinv||{};G.xinv[g.k]=(G.xinv[g.k]||0)+take;pay+=take*g.u}
     });
     if(robbed){const t=NEWS('wsq.rob',{n:nameOf(o.cid)});pushNews(t);log.push(t)}
     if(back>0){const t=NEWS('wsq.back',{n:nameOf(o.cid),q:back});pushNews(t);log.push(t)}
@@ -26302,8 +26203,7 @@ function wsqTick(log){
   });
   pay=Math.round(pay);if(pay>0){payPublic('cost:wsBuy',pay);W.qPaid=pay}else W.qPaid=0;
 }
-{const _t=wsTurn;wsTurn=function(log){try{wsqTick(log)}catch(e){console.error(e)}return _t.apply(this,arguments)}}
-/** 工房視窗：產線與原料區塊下加「求批」清單與缺料提示。 */
+/** 工坊頁：「求批」清單與缺料提示。 */
 function wsqHtml(){
   const L=wsqList(),need=Object.keys(wsNeedGoods());
   let h='<div class="card"><b class="small">'+UT('wsq.sec')+'</b>';
@@ -26312,7 +26212,6 @@ function wsqHtml(){
   if(S.size)h+='<div class="tiny muted" style="margin-top:4px">'+UT('wsq.who')+[...S].map(([tr,gs])=>UT('wsq.whoItem',{r:UT('role.guestTrade',{a:NM('gtrade',tr)}),g:gs.join(NAMES_SEP)})).join('；')+'</div>';
   return h+'</div>';
 }
-{const _s=SHEETS.workshop;SHEETS.workshop=function(){const d=_s.apply(this,arguments);if(wsOn()&&G.ws.lv>1){const i=d.html.indexOf('<div class="card"><b class="small">'+UT('ws.sec.staff'));if(i>=0)d.html=d.html.slice(0,i)+wsqHtml()+d.html.slice(i)}return d}}
 
 /* ---------- 工房手代、工房番頭（第四百三十一節） ---------- */
 /** 從工房物色：只看工房的兩個職位（12_people.js candidateHireRanks 看 G.recruit.ws）。 */
@@ -26536,7 +26435,7 @@ const WS_WIFE_BAD={bully:'wsBully',quarrel:'wsQuarrel',flame:'wsFlame'};
 {const _b=wifeBadPick;wifeBadPick=function(sp){
   if(!wsOn()||G.ws.halt)return _b.apply(this,arguments);
   const kind=WIFE_BAD[wifeSort(sp)]||'bully';
-  if(kind==='bully'){const L=G.emps.filter(e=>(WSRANKS.includes(e.rank)||e.wsAway===G.turn)&&!e.kidId&&!jailedEmp(e)&&!sevAway(e));
+  if(kind==='bully'){const L=G.emps.filter(e=>(WSRANKS.includes(e.rank))&&!e.kidId&&!jailedEmp(e)&&!sevAway(e));
     if(!L.length)return _b.apply(this,arguments);const sc=e=>{const s=statsOfEmp(e);return s.greed_index-s.integrity_loyalty};
     return {bad:true,kind:'wsBully',empId:L.slice().sort((a,b)=>sc(b)-sc(a))[0].id}}
   const c=_b.apply(this,arguments);if(c)c.kind=WS_WIFE_BAD[c.kind]||c.kind;return c}}
@@ -26548,7 +26447,7 @@ const WS_WIFE_BAD={bully:'wsBully',quarrel:'wsQuarrel',flame:'wsFlame'};
 /* ---------- 客人退貨（第四百四十三節）：吃食放久了，偶有客人拿回來退；夫人回府時說，選退錢、換新或不理（不理那樣貨名聲下降）。有工房番頭時少一半。 ---------- */
 function wsReturnTick(log){
   const W=G.ws,O=WSBD();if(W.halt||G.wsRet||!G.family.spouse)return;
-  const L=wsPlain().filter(l=>{const c=COMM_MAP[l.r];return c.decay>=0.01&&l.st>=O.retStock+(l.sold||0)*O.retTurns});
+  const L=W.lines.filter(l=>{const c=COMM_MAP[l.r];if(!crShop(l.r))return false;return c.decay>=0.01&&l.st>=O.retStock+(l.sold||0)*O.retTurns});
   if(!L.length)return;
   const p=O.retP*((G.emps||[]).some(e=>e.rank===WSBANTO&&!jailedEmp(e))?O.retBanto:1);if(!chance(p))return;
   const l=pick(L),q=rint(O.retQ[0],O.retQ[1]),pr=wsTierPrice(l.r,l.tier||'mid');
@@ -26964,9 +26863,9 @@ const WSX=()=>WSO().ex,WSL=()=>WSO().lot;
 const wsexList=()=>wsOn()?(G.ws.ex||(G.ws.ex=[])):[];
 const wsexOf=cid=>wsexList().find(o=>o.cid===cid);
 /** 一條產線滿產時每旬做得出幾件。 */
-const wsLineFull=r=>WSO().nbPer*WSO().perHand/wsBatchVal(r)*wsRec(r).y;
+const wsLineFull=r=>crBatch(r)*wsRec(r).y;
 /** 可以外銷的名物（還沒有別的仲買人在銷）。 */
-const wsexLines=()=>wsOn()?wsPlain().filter(l=>wsFameTier(l)==='famous'&&!wsexList().some(o=>o.r===l.r)):[];
+const wsexLines=()=>wsOn()?G.ws.lines.filter(l=>crShop(l.r)&&wsFameTier(l)==='famous'&&!wsexList().some(o=>o.r===l.r)):[];
 function wsexOffer(cid){
   const n=npc(cid);if(!wsOn()||!n||n.role!=='broker')return null;
   const L=wsexLines().sort((a,b)=>b.fame-a.fame);if(!L.length)return null;
@@ -27011,12 +26910,12 @@ function wsexTick(log){
   const W=G.ws,X=WSX(),sp=G.family.spouse,q=sp?wsTalent(sp).craft/100:0.5;let rev=0;
   W.ex=wsexList().filter(o=>{
     const n=npc(o.cid),l=W.lines.find(x=>x.r===o.r),ok=n&&l&&alive(o.cid)&&n.cityId===G.cityId&&!n.hired&&!jailed(n)&&!isEnemy(o.cid);
-    if(!ok){const t=NEWS('wsex.broken',{n:nameOf(o.cid)});pushNews(t);log.push(t);wsTmpGone(o,log);return false}
+    if(!ok){const t=NEWS('wsex.broken',{n:nameOf(o.cid)});pushNews(t);log.push(t);return false}
     if(G.turn<o.start)return true;
     const s=Math.min(l.st||0,o.q);l.st-=s;rev+=s*o.u;l.fame+=s*o.u*q;o.done=(o.done||0)+s;o.lastGive=s;o.lastShort=o.q-s;
     if(s<o.q){const r=R(o.cid);setAff(r,Math.max(0,(r.aff||0)-X.shortAff));const t=NEWS('wsex.short',{n:nameOf(o.cid),p:wsName(o.r),a:X.shortAff});pushNews(t);log.push(t)}
     o.left--;
-    if(o.left<=0){const t=NEWS('wsex.end',{n:nameOf(o.cid),p:wsName(o.r)});pushNews(t);log.push(t);wsTmpGone(o,log);return false}
+    if(o.left<=0){const t=NEWS('wsex.end',{n:nameOf(o.cid),p:wsName(o.r)});pushNews(t);log.push(t);return false}
     return true;
   });
   rev=Math.round(rev);
@@ -27035,12 +26934,11 @@ function wsexHtml(){
   h+=L.length?L.map(o=>wsexRowHtml(o)).join(''):'<div class="tiny muted" style="margin-top:3px">'+UT('wsex.empty')+'</div>';
   return h+'</div>';
 }
-{const _s=SHEETS.workshop;SHEETS.workshop=function(){const d=_s.apply(this,arguments);if(wsOn()){const x=wsexHtml();if(x){const i=d.html.indexOf('<div class="card"><b class="small">'+UT('ws.sec.staff'));if(i>=0)d.html=d.html.slice(0,i)+x+d.html.slice(i)}}return d}}
 
 /* ---------- 原料急售 ---------- */
 function wsLotTick(log){
-  if(!wsOn()||G.ws.halt||G.ws.lv<2||G.ws.lot)return;
-  const W=G.ws,P=WSL();
+  if(!facOn()||G.fac.lot)return;
+  const W=G.fac,P=WSL();
   if(W.lotT!=null&&G.turn-W.lotT<P.cd)return;
   if(!chance(P.p))return;
   const B=cityNpcs(G.cityId,'broker').filter(n=>alive(n.cid)&&!n.hired&&!jailed(n)&&!isEnemy(n.cid)&&R(n.cid).met&&(R(n.cid).aff||0)>=P.aff);
@@ -27054,44 +26952,29 @@ function wsLotTick(log){
 {const _t=wsTurn;wsTurn=function(log){const r=_t.apply(this,arguments);try{wsLotTick(log)}catch(e){console.error(e)}return r}}
 FACE_TITLE.wsLot='wsLot.title';
 FACE_EXT.wsLot=(e,name)=>{
-  const L=wsOn()&&G.ws.lot;if(!L||L.cid!==e.cid||L.turn!==e.turn)return null;
+  const L=facOn()&&G.fac.lot;if(!L||L.cid!==e.cid||L.turn!==e.turn)return null;
   const tot=Math.round(L.q*L.u);
   return {line:TX('wsLot.line',{g:xName(L.k)}),effect:UT('wsLot.eff',{g:xName(L.k),q:L.q,u:fmt1(L.u),a:fmt(tot)}),
     buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="wsLotOk">'+UT('wsLot.yes',{a:fmt(tot)})+'</button><button class="pixel-btn btn-sm" data-act="wsLotNo">'+UT('wsLot.no')+'</button></div>'};
 };
 ACT.wsLotOk=()=>{
-  const L=wsOn()&&G.ws.lot;if(!L){UI.hideInfo();return}
-  const room=Math.max(0,wsCapacity()-wsUsed()),q=Math.min(L.q,room);
+  const L=facOn()&&G.fac.lot;if(!L){UI.hideInfo();return}
+  const room=Math.max(0,Math.floor(invCap()-invUsed())),q=Math.min(L.q,room);
   if(q<=0){toast(MSG('wsLot.full'));return}
   const cost=Math.round(q*L.u);
-  G.ws.raw[L.k]=(G.ws.raw[L.k]||0)+q;payPublic('cost:wsBuy',cost);G.ws.lot=null;
+  G.xinv=G.xinv||{};G.xinv[L.k]=(G.xinv[L.k]||0)+q;payPublic('cost:wsBuy',cost);G.fac.lot=null;
   logRel(L.cid,UT('wsLot.log',{g:xName(L.k),q}));
   toast(MSG(q<L.q?'wsLot.part':'wsLot.done',{g:xName(L.k),q,a:fmt(cost),b:L.q-q}),4800);sfx.coin();UI.hideInfo();UI.render();refreshSheet();
 };
-ACT.wsLotNo=()=>{if(wsOn())G.ws.lot=null;sfx.tap();UI.hideInfo()};
+ACT.wsLotNo=()=>{if(facOn())G.fac.lot=null;sfx.tap();UI.hideInfo()};
 /* 沒回應的急售：下一旬作廢 */
-{const _t=wsTurn;wsTurn=function(log){if(wsOn()&&G.ws.lot&&G.ws.lot.turn<G.turn)G.ws.lot=null;return _t.apply(this,arguments)}}
-
-/* ---------- 外銷單的短工（第四百五十七節） ----------
- * 有名物外銷單才能雇，一張單對應那樣名物的產線，每張最多 tmp.max 人；每人產量 tmp.hand、每旬工錢 tmp.wage（工房開銷）。
- * 不算粗製、不佔場地、不扣店裡的手代；工房停擺時暫停、不收錢；單子期滿或中斷自動離開。o.tmp＝人數。 */
-const WSTMP=()=>WSX().tmp;
-/** 這條產線上的短工產量（人手數）。 */
-function wsTmpHands(r){return wsexList().filter(o=>o.r===r).reduce((a,o)=>a+(o.tmp||0),0)*WSTMP().hand}
-/** 這一旬短工的工錢（停擺時 wsTurn 不會走到開銷，自然不收錢）。 */
-function wsTmpWage(){return wsexList().reduce((a,o)=>a+(o.tmp||0),0)*WSTMP().wage}
-function wsTmpGone(o,log){if(!(o.tmp>0))return;const t=NEWS('wsex.tmpGone',{p:wsName(o.r),n:o.tmp});pushNews(t);if(log)log.push(t);o.tmp=0}
-/** 工房視窗裡的一張外銷單：剩幾旬、上旬做了／交了幾件、短工增減。 */
+{const _t=wsTurn;wsTurn=function(log){if(facOn()&&G.fac.lot&&G.fac.lot.turn<G.turn)G.fac.lot=null;return _t.apply(this,arguments)}}
+/** 工房視窗裡的一張外銷單：剩幾旬、上旬做了／交了幾件。 */
 function wsexRowHtml(o){
-  const l=G.ws.lines.find(x=>x.r===o.r),M=WSTMP(),n=o.tmp||0,i=wsexList().indexOf(o);
-  let h='<div style="border-top:1px dashed #bcc3da;margin-top:4px;padding-top:4px"><div class="tiny">'+UT('wsex.row',{n:esc(nameOf(o.cid)),p:esc(wsName(o.r)),q:o.q,t:o.left})+'</div>';
-  if(o.lastGive!=null)h+='<div class="tiny muted">'+UT('wsex.last',{m:l?l.made||0:0,g:o.lastGive})+(o.lastShort>0?' <b style="color:#b3261e">'+UT('wsex.lastShort',{s:o.lastShort})+'</b>':'')+'</div>';
-  h+='<div class="row" style="margin-top:3px"><span class="tiny">'+UT('wsex.tmp',{n,a:fmt(n*M.wage)})+'</span><span>'
-    +'<button class="pixel-btn btn-sm" data-act="wsexTmp" data-i="'+i+'" data-d="-1" '+(n<=0?'disabled':'')+'>－</button> '
-    +'<button class="pixel-btn btn-sm btn-gold" data-act="wsexTmp" data-i="'+i+'" data-d="1" '+(n>=M.max?'disabled':'')+'>＋</button></span></div>';
-  return h+'</div>';
+  const l=G.ws.lines.find(x=>x.r===o.r);
+  return '<div style="border-top:1px dashed #bcc3da;margin-top:4px;padding-top:4px"><div class="tiny">'+UT('wsex.row',{n:esc(nameOf(o.cid)),p:esc(wsName(o.r)),q:o.q,t:o.left})+'</div>'
+    +(o.lastGive!=null?'<div class="tiny muted">'+UT('wsex.last',{m:l?l.made||0:0,g:o.lastGive})+(o.lastShort>0?' <b style="color:#b3261e">'+UT('wsex.lastShort',{s:o.lastShort})+'</b>':'')+'</div>':'')+'</div>';
 }
-ACT.wsexTmp=el=>{const o=wsexList()[+el.dataset.i];if(!o)return;o.tmp=clamp((o.tmp||0)+(+el.dataset.d),0,WSTMP().max);sfx.tap();refreshSheet()};
 
 /* ═════ [staffjail] ═════ */
 'use strict';
@@ -28043,7 +27926,7 @@ function marry(id){
   const b=brides().find(x=>x.id===id);if(!b)return {ok:false,msg:MSG('marry.pick')};
   const O=ODDS.marry,k=BRIDE_COST[b.kind];if(!afford(k))return {ok:false,msg:shortMsg(k)};
   spend(k);G.brides=brides().filter(x=>x!==b);
-  G.family.spouse={name:b.name,kind:b.kind,fid:b.fid,birthYear:b.birthYear,since:G.turn,look:b.look};G.family.married=true;G.life.spouseKind=b.kind;
+  G.family.spouse={name:b.name,kind:b.kind,fid:b.fid,birthYear:b.birthYear,since:G.turn,look:b.look};G.family.married=true;G.life.spouseKind=b.kind;wsStart();
   const f=addFame(b.kind==='clan'?O.clanFame:O.fame,'mid');let extra=MSG('marry.good.'+b.kind,{f});
   if(b.kind==='sect'){
     Object.values(G.world.npcs).filter(n=>n.sp&&n.sp.sid===b.fid&&alive(n.cid)).forEach(n=>{addAffTo(n.cid,O.sectAff);logRel(n.cid,UT('marry.log',{a:O.sectAff}))});
@@ -28211,7 +28094,7 @@ ACT.pactFocus=el=>{UI.s.pactX=el.dataset.n;UI.render()};
 ACT.pactSignAll=()=>{if(guideOn()&&G.guide.s<4)G.guide.s=4;const k=tradeComms().filter(c=>!shipLocked(c.name)&&pactSign(c.name)).length;toast(k?UT('pt2.say',{w:pactWho(),l:pactLine()})+' '+MSG('pt2.signAll',{n:k}):MSG('pt2.signNone'),4200);save();UI.render()};
 const pactEach=(f,m)=>{const L=pactList().filter(pactOwn);L.forEach(n=>pactSet(n,f(n)));toast(MSG(L.length?m:'pt2.none'));UI.render()};
 ACT.planMax=()=>pactEach(pactMax,'plan.max');
-ACT.planQuota=()=>pactEach(n=>quotaOf(n)+Math.max(0,wsTurnNeed(n)-((G.ws&&G.ws.raw[n])||0)),'plan.quota');
+ACT.planQuota=()=>pactEach(n=>quotaOf(n)+Math.max(0,wsTurnNeed(n)),'plan.quota');
 ACT.planClear=()=>pactEach(pactMin,'plan.clear');
 /** 老爹留下的舊約：本業能賣的原料裡，一旬生意最大的那一樣。 */
 function pactOpening(){
@@ -28773,9 +28656,9 @@ function fireTitleMount(){
 
 /* =====================================================================
  * 43_atelier.js — 創意工房（JINDAN 筆記第 070 條，第五塊第二次）
- *  - 成親後，工房的每條產線都能改做：民生貨（街坊做，照舊）、修仙貨（二十四種）、搞笑雜貨。後兩種每條線要派一位修士顧。
+ *  - 夫人工房的產線：修仙貨（二十四種）、搞笑雜貨，每條線要派一位修士顧。民生用品歸工坊（63_factory.js，JINDAN 筆記第 105 條）。
  *  - 產線仍是 G.ws.lines 的一筆，名聲、售價檔、季節、買氣都沿用；多出的欄位：
- *    base 夫人原本挑的民生貨、ad 顧線的修士（G.adepts 的 id）、keep 先留幾件在倉庫、hold 停做的原因、pg 精品還要幾旬。
+ *    ad 顧線的修士（G.adepts 的 id）、keep 先留幾件在倉庫、hold 停做的原因、pg 精品還要幾旬。
  *    各樣貨的名聲記在 G.ws.fm[貨]＝{f 名聲, n 看店次數}，改做再做回來時接續。
  *  - 生產 crRun（wsTurn 呼叫）：一旬做幾批看貨的等級；修仙料只用倉庫裡有的，凡間料不夠由跑腿的現買；缺料或沒人顧就停做。
  *  - 只做本業的貨（JINDAN 筆記第 078 條）。去處：半成品與成品在店頭賣白銀；精品直接入庫；搞笑雜貨只在店頭賣，不入庫。
@@ -28810,7 +28693,7 @@ function crStore(l,n){
 }
 /** 一條修士顧的線做一旬；回傳 {raw 用掉的料值, made 件數}。 */
 function crRun(l){
-  const a=crMan(l),g=crGrade(l.r),R=wsRec(l.r),out={raw:0,made:0},cost=k=>COMM_MAP[k].cult?cultPrice(k):COMM_MAP[k].base;
+  const a=crMan(l),g=crGrade(l.r),R=wsRec(l.r),sv=wsBantoBonus(),gm=wsGloomMul(),out={raw:0,made:0},cost=k=>COMM_MAP[k].cult?cultPrice(k):COMM_MAP[k].base;
   l.need='';l.hold='';l.short=0;l.nb=0;l.made=0;
   if(!crShop(l.r)&&l.st>0)crStore(l,l.st);
   const go=()=>{
@@ -28823,9 +28706,10 @@ function crRun(l){
     const extra=g==='gag'?0:CRO().extra[crWife()]||0;
     for(let i=g==='fine'?1:CRO().batch[g];i>0;i--){
       if(g==='gag'&&l.st>=Math.max(R.y,crFlow(l)*CRO().hold)){if(!l.made)l.hold='enough';return}
+      if(gm<1&&!chance(gm))continue;   // 夫人悶悶不樂，手上的活慢了
       if(!(l.pg>0)){
-        const lack=R.m.find(([k,q])=>wsAvail(k,l.r)<q);if(lack){l.need=lack[0];return}
-        R.m.forEach(([k,q])=>{wsTake(k,q);out.raw+=cost(k)*q});
+        const lack=R.m.find(([k,q])=>wsAvail(k)<q);if(lack){l.need=lack[0];return}
+        R.m.forEach(([k,q])=>{let n=0;for(let z=0;z<q;z++)if(!chance(sv))n++;wsTake(k,n,G.ws);out.raw+=cost(k)*n});   // 工房管事省料
         if(g==='fine')l.pg=CRO().fineT;
       }
       if(g==='fine'&&--l.pg>0)return;
@@ -28840,15 +28724,13 @@ function crRun(l){
   return out;
 }
 /** 是不是本業做得來的貨。 */
-const crOwn=r=>wsKind(r)==='plain'?wsIsOwn(r):COMM_MAP[r].line===G.sysKey;
-/** 夫人換了或工房變小：超出她肯做的搞笑雜貨改回本業的民生貨；民生貨都有人做了，那條線就空下來。 */
+const crOwn=r=>wsKind(r)!=='plain'&&COMM_MAP[r].line===G.sysKey;
+/** 夫人換了：她不肯做的修仙雜貨停掉，那條線空下來。 */
 function crSync(){
   if(!wsOn()||!crWife())return;
   let n=0;const ok=crGags(),max=crGagMax(),bad=G.ws.lines.filter(l=>wsKind(l.r)==='gag'?!ok.includes(l.r)||++n>max:!crOwn(l.r));
   bad.forEach(l=>{
-    const i=G.ws.lines.indexOf(l),P=wsPoolFor(),r=P.includes(l.base)?l.base:P[0];
-    if(r){crChange(i,r,true);return}
-    crClear(l);G.ws.lines.splice(i,1);
+    crClear(l);G.ws.lines.splice(G.ws.lines.indexOf(l),1);
   });
 }
 /** 線上的存貨清掉：雜貨便宜賣（回傳進帳），其他搬進倉庫。 */
@@ -28872,10 +28754,9 @@ function crChange(i,r,force){
     if(!neu&&old!=='gag'&&l.st>0&&invCap()-invUsed()<l.st)return no(MSG('ws.whFull'));
   }
   const a=neu?0:crClear(l);
-  if(old==='plain')l.base=l.r;
+  l.base=l.r||r;
   W.fm=W.fm||{};const f=W.fm[r]||{f:0,n:0};
   Object.assign(l,{r,fame:f.f,standN:f.n,st:0,sold:0,made:0,short:0,cf:0,need:'',hold:'',nb:0,keep:0});delete l.pg;
-  if(k==='plain')delete l.ad;
   if(neu)W.lines.push(l);
   return {ok:true,msg:MSG(neu?'cr.start':'cr.done',{p:wsName(r)})+(a>0?MSG('cr.clear',{a:fmt(a)}):'')+(k!=='plain'&&!crMan(l)?MSG('cr.needMan'):'')};
 }
@@ -28913,15 +28794,15 @@ function crRow(i,r,opt){
 }
 /** 改做的選單。 */
 function crMenu(i){
-  const l=G.ws.lines[i],tab=UI.s.crTab||'cult',C=Object.keys(WS_CULT).filter(crOwn),by=g=>C.filter(r=>crGrade(r)===g).sort((a,b)=>crKnown(b)-crKnown(a));
-  let h='<div class="tiny muted">'+(l?UT('cr.menu',{p:wsName(l.r)}):UT('cr.menuNew'))+'</div><div style="margin:5px 0">'+['cult','gag','plain'].map(k=>'<span class="pill '+(tab===k?'on':'')+'" data-act="crTab" data-i="'+i+'" data-k="'+k+'">'+UT('cr.tab.'+k)+'</span>').join('')+'</div>';
+  const l=G.ws.lines[i],tab=UI.s.crTab==='gag'?'gag':'cult',C=Object.keys(WS_CULT).filter(crOwn),by=g=>C.filter(r=>crGrade(r)===g).sort((a,b)=>crKnown(b)-crKnown(a));
+  let h='<div class="tiny muted">'+(l?UT('cr.menu',{p:wsName(l.r)}):UT('cr.menuNew'))+'</div><div style="margin:5px 0">'+['cult','gag'].map(k=>'<span class="pill '+(tab===k?'on':'')+'" data-act="crTab" data-i="'+i+'" data-k="'+k+'">'+UT('cr.tab.'+k)+'</span>').join('')+'</div>';
   if(tab==='cult'){
     h+='<div class="tiny muted">'+UT('cr.ownNote')+'</div>';
     ['semi','good','fine'].forEach(g=>{h+='<div class="small bold" style="margin-top:6px">'+UT('cr.kind.'+g)+'</div>'+(g==='fine'&&!dadFound()?'<div class="tiny muted">'+UT('cr.fineNote')+'</div>':'')+by(g).map(r=>crKnown(r)?crRow(i,r,{lock:g==='fine'&&!dadFound()}):crUnkRow(r)).join('')});
-  }else if(tab==='gag'){
+  }else{
     const m=crGagMax(),full=crGagN(l)>=m;
     h+='<div class="notice tiny">'+UT('cr.gag.'+crWife()+(crWife()==='official'&&crGags().some(g=>!WS_GAG[g].hi)?'2':''),{n:esc(G.family.spouse.name)})+'</div><div class="tiny muted">'+UT('cr.gagN',{a:crGagN(),b:m})+'</div>'+Object.keys(WS_GAG).filter(crOwn).map(r=>crKnown(r)?crRow(i,r,{lock:full&&!(l&&l.r===r)}):crUnkRow(r)).join('');
-  }else h+='<div class="tiny muted">'+UT('cr.plainNote')+'</div>'+(WS_BASE[G.sysKey]||[]).map(r=>crRow(i,r)).join('');
+  }
   return h;
 }
 const crShow=i=>UI.showInfo(UT(G.ws.lines[i]?'cr.t':'cr.tNew'),crMenu(i));
@@ -29416,7 +29297,7 @@ const lrnAll=()=>Object.keys(WS_CULT).concat(Object.keys(WS_GAG)).filter(crOwn);
 const lrnGrade=r=>wsKind(r)==='gag'?(WS_GAG[r].hi?'hi':'gag'):crGrade(r);
 /** 要用到幾樣自家還不會做的修仙半成品。 */
 const lrnHard=(L,r)=>wsRec(r).m.filter(([k])=>WS_CULT[k]&&crOwn(k)&&!L.k.includes(k)).length;
-const crKnown=r=>wsKind(r)==='plain'||lrn().k.includes(r);
+const crKnown=r=>lrn().k.includes(r);
 /** 還不會的；精品要等老爹築基。 */
 const lrnLeft=gs=>lrnAll().filter(r=>!crKnown(r)&&gs.includes(lrnGrade(r))&&(lrnGrade(r)!=='fine'||dadFound()));
 /** 挑一樣：現在就做得出來的優先，修仙用品再照半成品、成品、精品的順序。 */
@@ -30851,13 +30732,13 @@ const defShelf=n=>Math.floor(defShop(n).reduce((s,l)=>s+(l.st||0),0));
 const defWant=n=>!!(G.defOrd&&defList().some(o=>o.name===n&&(o.filled||0)+defShelf(n)<o.qty));
 /** 接了單，倉裡能動用的貨先留給它（照到期先後）。 */
 const defFill=()=>defList().slice().sort((a,b)=>a.due-b.due).forEach(o=>{if(COMM_MAP[o.name])o.filled=Math.min(o.qty,(o.filled||0)+Math.floor(kakeFree(o.name)))});
-/** 開一張單：工房正在做（外地要倉裡有貨）的成品先挑，不然訂原料。量看城裡的需求與備得到的量。rd＝亂數來源。 */
+/** 開一張單：工坊做得出來的成品先挑（照一條線十個工人的產量，外地少算一旬），不然訂原料。量看城裡的需求與備得到的量。rd＝亂數來源。 */
 function defMake(rush,mode,rd){
   const D=DFO(),O=D[rush?'rush':'calm'],T=D.goods[G.sysKey];if(!T)return null;
   const val=O.val[0]+(O.val[1]-O.val[0])*rd();
   const mk=n=>{const c=COMM_MAP[n];if(!c||!G.mk[n]||!tradeOK(n)||shipLocked(n))return null;
-    const p=marketQuote(n),unit=Math.round(p*(1+O.up)*10)/10,have=kakeFree(n)+(mode?0:defShelf(n)),made=!mode&&defShop(n).length>0;
-    const can=c.recipe?have+(made?D.line*O.turns/p:0):Math.max(have+pactCap(n)*(O.turns-1),G.mk[n].D*D.dem);
+    const p=marketQuote(n),unit=Math.round(p*(1+O.up)*10)/10,have=kakeFree(n)+(mode?0:defShelf(n)),made=WS_RECIPES[n]&&facOn();
+    const can=c.recipe?have+(made?facFull(n)*(O.turns-(mode?1:0)):0):Math.max(have+pactCap(n)*(O.turns-1),G.mk[n].D*D.dem);
     const q=Math.floor(Math.min(val/unit,can,itemCap(n),invCap()*0.8,mode?capOf(n,mode):1e9));return q>=D.min?{name:n,unit,qty:q}:null};
   const V=x=>x.qty*x.unit,A=T[0].map(mk).filter(x=>x&&V(x)>=O.val[0]*0.6),B=T[1].map(mk).filter(Boolean),C=A.length?A:B;
   if(!C.length)return null;
@@ -31920,6 +31801,119 @@ const warMapIcon=(x,y)=>'<g transform="translate('+x+' '+(y-11)+')" style="point
     c.globalAlpha=Math.sin(p*Math.PI)*.9;c.fillStyle=k;for(let j=0;j<20;j++){c.globalAlpha=Math.sin(p*Math.PI)*(1-j/20);c.fillRect(Math.round(x-d*j*2),Math.round(y+j*.35),2,j<9?2:1)}c.fillStyle='#ffffff';c.globalAlpha=Math.sin(p*Math.PI);c.fillRect(Math.round(x),Math.round(y),3,2);c.globalAlpha=1}
 }}
 {const _t=tourTick;tourTick=function(log){_t.apply(this,arguments);warTick(log||[])}}
+
+/* ═════ [factory] ═════ */
+'use strict';
+/* ★檔案總覽：民生工坊（JINDAN 筆記第 105 條）
+ *  開局就有，跟有沒有夫人無關：本業四樣民生用品各一條線，能賣的就能做，缺商帖的鎖住；不用擴建。
+ *  只管生產：工人 0～10 人，做好直接進倉庫，要賣多少到行情頁決定。每條線可以從店裡派一位學徒、夥計或掌櫃顧著（產量多、原料省，這個人不算店裡人手）。
+ *  原料先用倉庫的，不夠由跑腿的現買（wsTake，35_late_game.js）；本業的料可以在行情頁「備料」停供。倉庫滿了、錢不夠、沒料就少做，完全停工時工錢付一半。
+ *  旅商求批、牙人急售的原料直接進倉庫；在家的孩子分到有人的線幫忙。
+ *  狀態 G.fac＝{L:{貨:{w 工人, ad 顧線的店員 id, made, raw, run, hold, need, cf}}, feed:{停供的料}, orders 求批, lot 急售}。數值 ODDS.fac；文字 fac.*。 */
+const FCO=()=>ODDS.fac;
+const facOn=()=>!!(G&&G.fac);
+const facList=()=>WS_BASE[G.sysKey]||[];
+const facFeed=k=>!(G.fac&&G.fac.feed[k]);
+/** 正在做的：有工人而且能賣。 */
+const facBusy=()=>facOn()?facList().filter(r=>G.fac.L[r].w>0&&tradeOK(r)):[];
+/** 倉庫裡堆著幾件工坊的成品。 */
+const facPile=()=>facOn()?facList().reduce((a,r)=>a+Math.floor(goodHave(r)),0):0;
+const facWorkers=()=>facBusy().reduce((a,r)=>a+G.fac.L[r].w,0);
+/** 這位店員在工坊顧線嗎（顧線的不算店裡人手）。 */
+const facHas=e=>facOn()&&facBusy().some(r=>G.fac.L[r].ad===e.id)&&!!FCO().man[e.rank];
+/** 顧線的人；離開店裡或換了職位就清掉，關押、出遠門時沒有加成。 */
+function facMan(l){if(!l.ad)return null;const e=G.emps.find(x=>x.id===l.ad&&FCO().man[x.rank]);if(!e)delete l.ad;return e||null}
+function facBonusOf(e){const [a,b]=FCO().man[e.rank],k=(FCO().skill[0]+FCO().skill[1]*statsOfEmp(e).commerce_skill/100)*stPerf(e);return {out:a*k,save:Math.min(0.2,b*k)}}
+function facBonus(l){const e=facMan(l);return e&&!jailedEmp(e)&&!sevAway(e)?facBonusOf(e):{out:0,save:0}}
+/** 在家的孩子分到每條線的份量。 */
+const facKids=()=>{const n=facBusy().length;return n?wsKids().make.reduce((a,x)=>a+x.h,0)/n:0};
+/** 這條線一旬做得出幾批（照現在的工人）。 */
+const facBatch=r=>{const l=G.fac.L[r];return l.w>0?(l.w+facKids())*FCO().hand*(1+facBonus(l).out)/wsBatchVal(r):0};
+/** 滿十個工人一旬做得出幾件（訂單照這個開）。 */
+const facFull=r=>FCO().max*FCO().hand/wsBatchVal(r)*wsRec(r).y;
+function facStart(){
+  if(!G||G.ended)return;
+  G.fac={L:{},feed:{},orders:[],lot:null};facList().forEach(r=>{G.fac.L[r]={w:0,made:0,raw:0,run:0,hold:'',cf:0}});
+  const r=facList().find(x=>tradeOK(x));if(r)G.fac.L[r].w=FCO().start;
+}
+/** 舊存檔：補上工坊，夫人工房裡的民生產線收掉。 */
+function facMigrate(){
+  if(!G||G.ended)return;if(!G.fac)facStart();
+  if(G.ws){G.ws.lines=G.ws.lines.filter(l=>wsKind(l.r)!=='plain');if(!G.family.spouse&&!G.ws.lines.length)G.ws=null}
+  wsStart();
+}
+{const _n=newGame;newGame=function(){const r=_n.apply(this,arguments);facStart();wsStart();return r}}
+{const _d=moveDepart;moveDepart=function(){const r=_d.apply(this,arguments);facStart();wsStart();return r}}
+/** 每旬生產。 */
+function facTurn(log){
+  if(!facOn())return;
+  wsqTick(log);
+  const O=FCO(),F=G.fac,kid=facKids(),out=[];let run=0,raw=0;F.aux=0;F.auxG={};
+  facList().forEach(r=>{
+    const l=F.L[r],R=wsRec(r),B=facBonus(l);Object.assign(l,{made:0,raw:0,run:0,hold:'',need:''});
+    if(!(l.w>0)||!tradeOK(r))return;
+    const want=(l.w+kid)*O.hand*(1+B.out)/wsBatchVal(r)+(l.cf||0),n0=Math.floor(want);l.cf=want-n0;
+    const use=(n,q)=>Math.max(n>0?1:0,Math.round(n*q*(1-B.save))),have=R.m.map(([k])=>wsHave(k)),free=Math.floor(invCap()-invUsed()),cash=Math.max(0,G.silver-O.keep-F.aux);
+    let n=n0;const stop=(h,f)=>{if(n>0&&f()){l.hold=h;while(n>0&&f())n--}};
+    const lack=R.m.find(([k])=>wsAvail(k)<1e5);if(lack)stop('lack',()=>use(n,lack[1])>wsAvail(lack[0]));
+    if(l.hold)l.need=lack[0];
+    stop('full',()=>n*R.y-R.m.reduce((a,[,q],i)=>a+Math.min(have[i],use(n,q)),0)>free);
+    stop('cash',()=>{const c=R.m.reduce((a,[k,q],i)=>a+Math.max(0,use(n,q)-have[i])*wsRunCost(k),0);return c>0&&c>cash});
+    if(n>0){
+      const a0=F.aux;let v=0;
+      R.m.forEach(([k,q],i)=>{const u=use(n,q),t=Math.min(have[i],u);v+=t*(wsIsOwn(k)?avgCostOf(k)||COMM_MAP[k].base:COMM_MAP[k].base);wsTake(k,u,F)});
+      l.raw=v+F.aux-a0;l.made=n*R.y;
+    }
+    l.run=l.raw*WSO().fee+O.wage*l.w*(n0>0&&!n?O.idle:1);
+    if(l.made>0){addStock(r,l.made,(l.raw+l.run)/l.made);stockAdd(r,l.made);out.push(UT('ws.rawItem',{g:wsName(r),q:l.made}))}
+    raw+=l.raw;run+=l.run;l.raw=Math.round(l.raw);l.run=Math.round(l.run);
+  });
+  run=Math.round(run);if(run>0)payPublic('cost:wsRun',run);
+  const aux=Math.round(F.aux);if(aux>0)payPublic('cost:wsBuy',aux);
+  if(out.length)log.push(NEWS('fac.made',{l:out.join(NAMES_SEP)}));
+}
+{const _t=wsTurn;wsTurn=function(log){try{facTurn(log);wsStart()}catch(e){console.error(e)}return _t.apply(this,arguments)}}
+/** 主畫面的工房：成親前只有工坊，照一級的樣子畫。 */
+const facYard=()=>wsOn()?G.ws:{lv:1,type:G.sysKey,halt:false,lines:facBusy().map(r=>({st:G.fac.L[r].made})),last:null};
+
+/* ---------- 畫面 ---------- */
+function facLineHtml(r){
+  const l=G.fac.L[r],R=wsRec(r),ok=tradeOK(r),id='fac-'+facList().indexOf(r);
+  let h='<div class="card"><div class="row"><b>'+goodImg(r)+' '+esc(wsName(r))+'</b><span class="tiny muted">'+UT('fac.stock',{n:goodHave(r)})+'</span></div>'+recHtml(R.m,r,R.y);
+  if(!ok)return h+'<div class="notice tiny" style="margin-top:4px">🔒 '+UT('fac.lock')+'</div></div>';
+  h+='<div class="small" style="margin-top:4px">'+UT('fac.w',{n:'<b id="'+id+'-v">'+l.w+'</b>'})+' <span class="tiny muted" id="'+id+'-e">'+facEst(r)+'</span></div>'
+    +stepRow('<input id="'+id+'" type="range" min="0" max="'+FCO().max+'" step="1" value="'+l.w+'" data-chg="facW" data-r="'+r+'" data-lbl="'+id+'-v">',id,l.w<=0,l.w>=FCO().max);
+  if(l.w>0){
+    const on=facMan(l),E=G.emps.filter(e=>FCO().man[e.rank]&&!jailedEmp(e)&&!sevAway(e)&&(e===on||!facHas(e)));
+    h+='<div class="tiny" style="margin-top:4px">'+UT('fac.man')+(E.length?E.map(e=>'<span class="pill '+(e===on?'on':'')+'" data-act="facMan" data-r="'+r+'" data-id="'+e.id+'">'+esc(e.name)+'·'+rankName(e.rank)+'</span>').join(''):'<span class="muted">'+UT('fac.noMan')+'</span>')+'</div>';
+    if(on){const b=facBonusOf(on);h+='<div class="tiny muted">'+UT(jailedEmp(on)||sevAway(on)?'fac.away':'fac.bonus',{n:esc(on.name),a:Math.round(b.out*100),b:Math.round(b.save*100)})+'</div>'}
+  }
+  if(l.made>0)h+='<div class="tiny muted" style="margin-top:3px">'+UT('fac.last',{n:l.made,a:fmt(l.raw),b:fmt(l.run)})+'</div>';
+  if(l.hold)h+='<div class="tiny" style="margin-top:3px;color:#b3261e">'+UT('fac.hold.'+l.hold+(l.made>0?'1':''),{g:l.need?xName(l.need):''})+'</div>';
+  return h+'</div>';
+}
+const facEst=r=>G.fac.L[r].w>0?UT('fac.est',{n:Math.round(facBatch(r)*wsRec(r).y)}):UT('fac.idle');
+function facHtml(){
+  const k=wsKids().make.length;
+  return '<div class="tiny muted" style="margin:4px 2px">'+UT('fac.lead',{a:FCO().wage})+(k?UT('ws.kidsMake',{n:k}):'')+'</div>'+facList().map(facLineHtml).join('')
+    +(Object.keys(G.fac.auxG||{}).length?'<div class="tiny muted" style="margin:4px 2px">'+UT('ws.auxNote',{g:Object.entries(G.fac.auxG).map(([g,q])=>UT('ws.rawItem',{g:xName(g),q})).join(NAMES_SEP),a:fmt(Math.round(G.fac.aux))})+'</div>':'')
+    +wsqHtml()+'<div class="tiny muted" style="margin:4px 2px">'+UT('fac.feedNote')+'</div>';
+}
+CHG.facW=el=>{const l=facOn()&&G.fac.L[el.dataset.r];if(!l)return;const was=l.w;l.w=clamp(Math.round(+el.value)||0,0,FCO().max);const x=document.getElementById(el.id+'-e');if(x)x.textContent=facEst(el.dataset.r);save();if((was>0)!==(l.w>0)){UI.render();refreshSheet()}};
+ACT.facMan=el=>{
+  const r=el.dataset.r,l=facOn()&&G.fac.L[r],e=G.emps.find(x=>x.id===el.dataset.id);if(!l||!e)return;
+  if(l.ad===e.id)delete l.ad;else{Object.values(G.fac.L).forEach(x=>{if(x.ad===e.id)delete x.ad});l.ad=e.id}
+  sfx.tap();save();UI.render();refreshSheet();
+};
+ACT.facTab=el=>{UI.s.facTab=el.dataset.k;sfx.tap();refreshSheet()};
+/** 工房視窗分兩頁：民生用品（工坊）、修仙用品（夫人工房）。 */
+{const _s=SHEETS.workshop;SHEETS.workshop=function(){
+  if(!facOn())return _s.apply(this,arguments);
+  const t=UI.s.facTab||(wsOn()?'wife':'plain'),tab='<div class="grid2" style="margin-bottom:4px">'+['plain','wife'].map(k=>'<button class="pixel-btn btn-sm'+(t===k?' btn-gold':'')+'" data-act="facTab" data-k="'+k+'">'+UT('fac.tab.'+k)+'</button>').join('')+'</div>';
+  if(t==='plain')return {title:UT('ws.title'),html:tab+facHtml()};
+  if(!wsOn())return {title:UT('ws.title'),html:tab+'<div class="notice">'+UT(marryOpen()?'fac.noWife':'fac.noWife0')+'</div>'};
+  const d=_s.apply(this,arguments);d.html=tab+d.html;return d;
+}}
 
 'use strict';
 /* ★檔案總覽：啟動與全域事件
