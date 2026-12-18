@@ -6020,6 +6020,26 @@ Object.assign(UI_TXT,{   /* 宗門頁供收明細與護持道場移入請託（�
   'fav.mendHigh':'護持·護城靈陣',
   'fav.mendHigh.d':'捐銀 {a} 兩修繕護城靈陣（不扣好感，一年一處）。宗門中上層與本城築基以上好感 +{b}，每年獸潮城防 +{c}。'
 });
+Object.assign(UI_TXT,{   /* 階段目標／輕量新手引導（第 123 條） */
+  'goal.title':'🧭 眼下目標',
+  'goal.hide':'收起',
+  'goal.show':'展開目標',
+  'goal.tag.start':'起步',
+  'goal.tag.mortal':'凡人篇',
+  'goal.tag.qi':'練氣篇',
+  'goal.tag.found':'築基篇',
+  'goal.tag.up':'破境',
+  'goal.pact':'先去行情頁簽好本業商約，穩住每旬貨源與白銀進帳。',
+  'goal.emp':'人手不足容易吃緊，去人手頁雇第一位學徒替你分擔店務。',
+  'goal.mortalQi':'賺白銀到錢莊換靈石，餵給老爹補滿靈氣（{a}／{b}），為恢復練氣鋪路。',
+  'goal.mortalPill':'老爹靈氣已滿！留意拍賣會標下「復靈丹」，即可助老爹重回練氣境。',
+  'goal.mortalUp':'復靈丹與靈氣都齊了！快進老爹面板服丹，助老爹恢復練氣境。',
+  'goal.wife':'老爹已恢復練氣！可到仙坊結交良配成親，開張「夫人工房」煉製修仙貨。',
+  'goal.qiFeed':'經營夫人工房與宗門往來攢靈石，繼續餵老爹蓄滿靈氣（{a}／{b}）備戰築基。',
+  'goal.qiUp':'老爹練氣靈氣已滿！進老爹面板籌備「衝擊築基」所需丹藥與條件。',
+  'goal.foundStory':'築基已成！一邊壯大夫人工房與宗門人脈，一邊追查《金丹舊事》線索（第 {a}／5 幕）。',
+  'goal.foundEnd':'家業已成氣候！廣結宗門長老、穩住正魔風向與商路，蓄積底蘊靜待衝擊金丹。'
+});
 
 /* =====================================================================
  * 05_messages.js — 訊息總表
@@ -7471,6 +7491,7 @@ const CHANGELOG=[
     '倉庫新增兩階「保鮮靈陣」：老爹練氣後可花 8 靈石布設「寒玉保鮮陣」（腐敗減六成且不畏盛夏），築基後可花 20 靈石升級「玄冰靈窖」（貨物從此不腐，火災與盜賊仍須防範）；搬家不帶走。',
     '宗門頁頂部介紹卡改成雙列並排圖示清楚列出該宗門「提供」與「收購」的貨物（戰時也會標出急收）；原本的「護持道場」移入管轄本城宗門的請託中並精簡為兩項：找下層管事可捐修道觀（2,000 兩），找中層長老可捐修護城靈陣（8,000 兩），皆不扣好感、一年一處。',
     '拜訪送禮名稱微調為四字對齊，更貼合對應軟肋：名伶酒宴、家眷贈禮、延壽祈運、武具遁符。',
+    '新增輕量「眼下目標」引導條（顯示在主畫面與老爹面板，可隨時收起），依商約、人手、老爹境界、成親開夫人工房與《金丹舊事》進度自動提醒下一步；行情頁出貨拉桿現在會記住上次拉的數字，不用每旬重拉（統一漲價那季會自動退回講定量避免誤罰）。',
   ]},
   {date:'2026年12月17日',items:[
     '城市有了歸屬：正道城由一到三個宗門共有，魔道城只歸一個魔宗，每局開局重排，地圖上紫圈就是魔宗的城。店開在魔宗的城裡，魔修什麼時候都收貨，違禁品也沒人查；反倒是正當貨物，魔宗的執事常常上門找麻煩。',
@@ -13455,10 +13476,38 @@ function renderHome(){
   const w=$('#wh-state');w.textContent=UT('home.wh.'+st[0]);w.className='tag '+st[1];
   dadHomeSync();                                   // 父親面板（20_sheets.js〔father〕）
   const tip=$('#home-tip');
-  if(!G.emps.length){tip.innerHTML=UT('home.tipNoEmp');tip.classList.remove('hidden')}
-  else tip.classList.add('hidden');
+  if(tip){
+    const gh=stageGoalHtml();
+    if(gh){tip.innerHTML=gh;tip.classList.remove('hidden')}
+    else tip.classList.add('hidden');
+  }
   sceneSync();
 }
+/** 輕量階段目標／新手引導（第 123 條）：依目前進度回傳 {tag,text}。 */
+function stageGoal(){
+  if(!G||G.ended)return null;
+  if(!Object.keys(G.pacts||{}).length)return {tag:UT('goal.tag.start'),text:UT('goal.pact')};
+  if(!G.emps.length)return {tag:UT('goal.tag.start'),text:UT('goal.emp')};
+  const D=dadOf(),O=DADO(),full=dadFull();
+  if(D.realm==='mortal'){
+    if(!full)return {tag:UT('goal.tag.mortal'),text:UT('goal.mortalQi',{a:D.qi,b:O.cap})};
+    if(!((D.pill||0)>0))return {tag:UT('goal.tag.mortal'),text:UT('goal.mortalPill')};
+    return {tag:UT('goal.tag.up'),text:UT('goal.mortalUp')};
+  }
+  if(D.realm==='qi'){
+    if(!G.wife)return {tag:UT('goal.tag.qi'),text:UT('goal.wife')};
+    if(!full)return {tag:UT('goal.tag.qi'),text:UT('goal.qiFeed',{a:D.qi,b:O.cap})};
+    return {tag:UT('goal.tag.up'),text:UT('goal.qiUp')};
+  }
+  if(G.dadStory&&!G.dadStory.end&&G.dadStory.step<5)return {tag:UT('goal.tag.found'),text:UT('goal.foundStory',{a:Math.max(1,G.dadStory.step+1)})};
+  return {tag:UT('goal.tag.found'),text:UT('goal.foundEnd')};
+}
+function stageGoalHtml(inSheet){
+  const g=stageGoal();if(!g)return '';
+  if(!inSheet&&G.goalHide)return '<div class="row tiny muted"><span>'+UT('goal.title')+' · <span class="tag">'+esc(g.tag)+'</span></span><span style="text-decoration:underline;cursor:pointer" data-act="goalToggle">'+UT('goal.show')+'</span></div>';
+  return '<div class="row"><b class="small">'+UT('goal.title')+' <span class="tag gold">'+esc(g.tag)+'</span></b>'+(inSheet?'':'<span class="tiny muted" style="text-decoration:underline;cursor:pointer" data-act="goalToggle">'+UT('goal.hide')+'</span>')+'</div><div class="tiny" style="margin-top:3px">'+esc(g.text)+'</div>';
+}
+ACT.goalToggle=()=>{if(!G)return;G.goalHide=!G.goalHide;sfx.tap();save();renderHome()};
 /** 商邸可拜訪的人（同行、座客、掮客…，不含已聘者）。 */
 const resident=()=>cityNpcs(G.cityId).filter(n=>['rival','guest','broker','smuggler','manager'].includes(n.role)&&!hiddenSmuggler(n.cid)&&!jailed(n)&&!n.hired&&!G.emps.some(e=>e.cid===n.cid));
 
@@ -13576,8 +13625,8 @@ function shipBarSync(){
   {const rt=$('#q-ret'),t=v>0&&v>shipCap(UI.s.focus)?UT('mk.returnWarn'):'';if(rt&&rt.textContent!==t)rt.textContent=t}
 }
 const updateQuote=refreshTrade;
-/** 單項出貨設定（滑桿用）。 */
-function setShipPlan(v){const n=UI.s.focus;G.plan=G.plan||{};G.plan[n]=shipLocked(n)?0:clamp(v,0,kakeFree(n));UI.s.ship=G.plan[n];if(G.sold)delete G.sold[n]}
+/** 單項出貨設定（滑桿用）；記住上次拉的數字供下旬沿用（第 123 條）。 */
+function setShipPlan(v){const n=UI.s.focus;G.plan=G.plan||{};const val=shipLocked(n)?0:clamp(v,0,kakeFree(n));G.plan[n]=val;UI.s.ship=val;if(!shipLocked(n)){G.shipMemo=G.shipMemo||{};G.shipMemo[n]=val}if(G.sold)delete G.sold[n]}
 /** 選取貨物。 */
 ACT.focus=el=>{UI.s.focus=el.dataset.n;renderMarket();sfx.tap()};
 /** 主人不在店裡：遠島，或出門到外城友人家作客（31_trips.js〔outfriend〕）。 */
@@ -13660,10 +13709,10 @@ const infoBtn=n=>'<span class="ibtn" data-act="commInfo" data-n="'+esc(n)+'">'+U
 /** 某物品本旬的預定出貨量：預設為講定量。不超過庫存，可被滑桿覆蓋（存在 G.plan）。 */
 /** 停賣鎖（第二百九十九節）：鎖住的貨每旬預設出貨 0；只有出貨量是 0 時才能上鎖。G.shipLock={貨:true}。 */
 const shipLocked=name=>!!(G&&G.shipLock&&G.shipLock[name]);
-/** 開局（含遷居後的新城）：本業奢侈品預設停賣。 */
-function shipLockInit(){G.shipLock={}}
+/** 開局（含遷居後的新城）：清空停賣鎖與出貨記憶。 */
+function shipLockInit(){G.shipLock={};G.shipMemo={}}
 ACT.shipLock=()=>{const n=UI.s.focus;if(!n)return;G.shipLock=G.shipLock||{};
-  if(shipLocked(n)){delete G.shipLock[n];G.plan=G.plan||{};delete G.plan[n];toast(MSG('shipLock.off',{n:COMM_MAP[n].short}))}
+  if(shipLocked(n)){delete G.shipLock[n];G.plan=G.plan||{};delete G.plan[n];if(G.shipMemo)delete G.shipMemo[n];toast(MSG('shipLock.off',{n:COMM_MAP[n].short}))}
   else{if(planOf(n)>0){toast(MSG('shipLock.need'));return}G.shipLock[n]=true;G.plan=G.plan||{};G.plan[n]=0;toast(MSG('shipLock.on',{n:COMM_MAP[n].short}))}
   sfx.tap();renderMarket()};
 /** 出貨區的停賣鈕與說明：出貨量是 0 或已鎖住時才出現。 */
@@ -13676,7 +13725,10 @@ function shipLockHtml(name,ship){
 function planOf(name){
   if(shipLocked(name)||!tradeOK(name)){G.plan=G.plan||{};G.plan[name]=0;return 0}   // 停賣鎖；禁酒令；沒有交易許可只能買不能賣   // 停賣鎖；禁酒令（34_industry.js〔sake〕）
   const have=kakeFree(name);G.plan=G.plan||{};       // 定約掛賣保留的貨不能出貨（31_trips.js〔kake〕）
-  if(G.plan[name]===undefined)G.plan[name]=Math.min(quotaOf(name),have);   // 預設照本旬講定量
+  if(G.plan[name]===undefined){
+    const memo=ruleNow()!=='hike'&&G.shipMemo&&G.shipMemo[name]!==undefined?G.shipMemo[name]:null;
+    G.plan[name]=Math.min(memo!==null?memo:quotaOf(name),have);   // 記住上次出貨量；統一漲價那一季改回講定量以免誤罰（第 123 條）
+  }
   return clamp(G.plan[name],0,have);
 }
 /** 【穩定供貨線】本城該物品需求 × 你的市佔率，四捨五入（可以是 0：冷門奢侈品在小城常如此）。出貨量達此線才算穩定供貨；0 的貨不列入判定。 */
@@ -14510,6 +14562,7 @@ function dadHomeSync(){
 SHEETS.father=()=>{
   const D=dadOf(),O=DADO(),full=dadFull();
   let h='<div class="card" style="display:flow-root">'+portraitDad(56)+'<b>'+esc(dadName())+'</b><div class="small" style="margin:4px 0">「'+esc(dadLook())+'」</div></div>'
+    +(typeof stageGoalHtml==='function'&&stageGoalHtml(true)?'<div class="notice" style="margin:6px 0">'+stageGoalHtml(true)+'</div>':'')
     +'<div class="card"><div class="row small"><b>'+UT('dad.qiT')+'</b><span>'+D.qi+'／'+O.cap+'</span></div>'+bar(D.qi,O.cap,full?'gold':'')+'<div class="tiny muted" style="margin-top:3px">'+UT('dad.lead.'+D.realm)+(D.realm==='mortal'&&!full&&(D.pill||0)>0?'<br>'+UT('dad.hasPill'):'')+'</div></div>';
   if(!full){
     const room=dadRoom(),m=dadFeedMax(),q=bankQ('dadQ',m);
