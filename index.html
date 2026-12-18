@@ -238,6 +238,7 @@ img.pt,.pt-ani{float:left;margin:0 9px 3px 0;border:2px solid #666f94;border-rad
 button,.pill,.mkt-row,.loc,.tag.clk,.ibtn,.hbtn,[data-act],[data-chg],nav#bottom button{touch-action:manipulation}
 .pill{padding:6px 9px;margin:0 4px 5px 0;min-height:30px;line-height:1.35}
 .btn-sm{min-height:30px}
+.btn-wide{display:block;width:100%;margin-top:5px}   /* 挑選清單：按鈕在說明下方整行橫放 */
 .hbtn{min-height:32px}
 .ibtn{position:relative;display:inline-block;padding:3px 6px}
 .ibtn::after{content:'';position:absolute;inset:-8px -6px}
@@ -1233,7 +1234,7 @@ const ODDS={
   riot:{name:'打毀：主食或鹽的收市價同時高於「基準價幾倍」與「近幾旬平常價的幾倍」、連續幾旬（平常價紀錄未滿 minHist 旬時只看基準價倍數；第二百七十、二百七十三節）；打毀時搶走的庫存比例（主食／其他）、當替罪羊時罰現款的比例',idx:2.5,rel:1.1,hist:27,minHist:9,streak:5,omen:3,loot:{staple:1/3,other:0.25},fine:0.125},
   pact:{name:'王朝商約（40_pact.js，JINDAN 筆記第 064、113 條）：price 官價是本旬牌價的幾成（不低於牌價地板）；made 加工品全城供應是原料的幾成；min 最低量是上限的幾成；cool 廢約後幾旬才肯再簽；other 別行官價是基準價的幾倍；otherShare 別行上限是本城需求的幾成（再乘人手倍數）',price:0.90,made:0.6,min:0.3,cool:9,other:1.1,otherShare:0.1},
   hall:{name:'總商會與全城市佔（25_guild.js，JINDAN 筆記第 065 條）：rule 行規——同業供應是穩定供應量的幾倍（hike 也是你的講定量）；vote 同業各自的主張比重；follow 同業跟你投一樣的機率上限（×好感）；fineCut 超賣利潤繳給官吏的比例；overAff 超賣時同業扣的好感；candTier 參選會長的名望階；win 市佔看近幾旬；small 零星小鋪占你以外生意的幾成；otherPrice 別行的貨平均賣到基準價幾倍；othPrice 別行的貨現買與商約的價錢隨那一行行規的倍數；stapleRule 靈米行不是你的本行時，行規對米鹽供給的影響打幾折；store／storeMax 市佔每一成店頭客流加多少與上限；haggle／haggleMax 代售與銷貨的議價；cap 運量、riskCut 遇險倍數、introAff 引見好感',
-    rule:{plain:1.05,hike:0.7,calm:1.3},vote:{plain:0.4,hike:0.4,calm:0.2},follow:0.8,fineCut:2/3,overAff:10,candTier:3,win:9,small:0.2,otherPrice:1.6,othPrice:{plain:1,hike:1.2,calm:0.9},stapleRule:0.5,store:2,storeMax:0.5,haggle:0.5,haggleMax:0.15,cap:1.2,riskCut:0.5,introAff:30},
+    rule:{plain:1.05,hike:0.8},vote:{plain:0.5,hike:0.5},follow:0.8,fineCut:2/3,overAff:10,candTier:3,win:9,small:0.2,otherPrice:1.6,othPrice:{plain:1,hike:1.2},stapleRule:0.5,store:2,storeMax:0.5,haggle:0.5,haggleMax:0.15,cap:1.2,riskCut:0.5,introAff:30},
   shareGrow:{name:'本業份額（幕後）越大漲得越慢：超過幾成時漲幅乘幾',steps:[[0.20,0.5],[0.30,1/3]]},
   buyLimit:{name:'商約每旬撥給你的上限（需求×本業份額，加上穩定供貨線；番頭與大番頭每人加成；無條件捨去，至少 1）',mult:0.8,perBantou:0.3},
   chief:{name:'大番頭每旬自理事務（70%自動問候／10%意外之財／20%無事；大番頭累計賺得的意外之財超過當前現款，下一旬必捲款潛逃）',visitP:0.7,windfallP:0.1,visitMin:1,visitMax:3,gainMin:5,gainMax:10,newFriendP:0.25,windfallMin:0.01,windfallMax:0.10},
@@ -1459,8 +1460,8 @@ ODDS.ws.buzz={name:'工房買氣（35_late_game.js〔wsbuzz〕，第四百三十
 
 /** 擲骰：以 ODDS[k].p（或自訂 p）判定是否發生。 */
 const roll=(k,p)=>chance(p===undefined?ODDS[k].p:p);
-ODDS.tide={name:'獸潮（46_tide.js，JINDAN 筆記第 077 條）：calm 開局幾個月內到不了本城；warn 預警月糧食、草藥、鐵料的行情；far 別城獸料折扣；mix 在獸潮城買獸料：三樣平均、偏重一樣的機率，其餘只挑兩樣；pact 封城時商約送到幾成；sell 本城上門兜售：n 人數（神獸行、別行）、price 行情幾折、q 各貨一個人帶幾件',
-  calm:3,warn:1.35,far:0.7,pact:0.5,mix:{balanced:0.7,biased:0.2},
+ODDS.tide={name:'獸潮（46_tide.js，JINDAN 筆記第 077 條）：calm 開局幾個月內到不了本城；dem 本城獸潮時四行本業貨的需求倍數（warn 預警月、siege 封城月、raw 產獸料月；修仙貨不變，JINDAN 筆記第 127 條）；far 別城獸料折扣；mix 在獸潮城買獸料：三樣平均、偏重一樣的機率，其餘只挑兩樣；pact 封城時商約送到幾成；sell 本城上門兜售：n 人數（神獸行、別行）、price 行情幾折、q 各貨一個人帶幾件',
+  calm:3,dem:{warn:{grain:1.3,iron:1.3,beast:1.1,jade:0.9},siege:{grain:1.2,iron:1.2,beast:1,jade:0.7},raw:{grain:1,iron:1,beast:0.8,jade:1}},far:0.7,pact:0.5,mix:{balanced:0.7,biased:0.2},
   sell:{n:[[4,6],[1,2]],price:0.6,q:{b01:[30,60],b02:[30,60],b03:[30,60],b11:[8,12],b12:[3,5],b13:[3,5],b15:[1,2]}}};
 ODDS.lrn={name:'夫人學做新產品（47_learn.js，JINDAN 筆記第 081 條）：start 三種出身一開始會幾樣（半成品、成品、普通雜貨、講究貨）；gap 學到後幾旬內不再學；heavy 一次損失占家當幾成老爹才出面；cd 各管道至少隔幾旬；p 機率（友人來訪、逛祭典、賴帳抵債、每旬有人兜售、祕方是假的）；pity 幾旬沒學到就自己琢磨；price 兜售價（靈石）',
   start:{commoner:{semi:1,good:0,gag:2,hi:0},rival:{semi:2,good:0,gag:1,hi:0},official:{semi:2,good:1,gag:0,hi:1}},
@@ -1882,9 +1883,8 @@ const LINES={
       enemy:['「喲，還有臉來？」','「哼，有些人坐在這裡，茶都變味了。」','「我跟某些人沒什麼好說的。」','「{me}，你做過的事，大家心裡都有數。」','「別看我，今天我不想跟你說話。」']
     },
     stance:{
-      plain:['「行情好好的，照常就好，別折騰。」','「我主張照常。各賣各的，客人也習慣了。」','「城裡剛安穩，別動價錢。照常吧。」','「漲價？跌價？我看都免了，老老實實做生意。」'],
-      hike:['「行情這麼軟，再不一起漲，大家都要喝西北風了。」','「價錢是大家一起撐的，這回請各位投漲價。」','「貨堆在倉裡也是爛，少出一點，價錢自然上來。」','「統一漲價！我倉裡的貨可不想賤賣。」'],
-      calm:['「城裡的人臉色不對了，再漲下去，門板要被拆了。」','「今年先讓利吧，鬧出搶糧誰擔得起？」','「平價安民，官府看在眼裡，往後好說話。」','「多出點貨，圖個太平。」'],
+      plain:['「行情好好的，照常供貨就好，別折騰。」','「我主張穩定供貨。各賣各的，客人也習慣了。」','「城裡剛安穩，別動價錢。照常吧。」','「漲價？跌價？我看都免了，老老實實做生意。」'],
+      hike:['「行情這麼軟，再不一起漲，大家都要喝西北風了。」','「價錢是大家一起撐的，這回請各位投減量。」','「貨堆在倉裡也是爛，少出一點，價錢自然上來。」','「減量供貨！我倉裡的貨可不想賤賣。」'],
       enemy:['「別人怎麼投我不管，反正不會跟某些人一樣。」','「誰說要漲價，自己就別偷偷多賣。」','「我投我的，省得有人又在背後搞鬼。」']
     },
     hall:['「一家一票，誰也別嫌誰家小。」','「會長提什麼，我們就投什麼，反正投完還是要吃飯。」','「貨要進得來、出得去，城才活得下去。」','「這一季外頭風浪不小，得好好議一議。」','「跟著外地的大人打好關係，以後好做生意。」'],
@@ -3121,15 +3121,13 @@ const UI_TXT={
   'fav.pactEase':'商約寬限',
   'fav.pactEase.d':'到這一季報帳為止，商約的最低量減半。只少派貨，不減價。',
   'mk.trade.line':'穩定供貨線 {l}',
-  'mk.trade.lineHike':'統一漲價：講定每旬賣 {q}（平常 {l}），多賣的利潤要交給官吏',
+  'mk.trade.lineHike':'減量供貨：講定每旬賣 {q}（平常 {l}），多賣的利潤要交給官吏',
   'mk.share.use':'市佔大，店頭客人多、議價有底氣，也選得上會長候選人。',
   'btn.levyCancel':'再想想',
-  'rule.plain':'照常',
-  'rule.hike':'統一漲價',
-  'rule.calm':'平價安民',
+  'rule.plain':'穩定供貨',
+  'rule.hike':'減量供貨',
   'rule.plain.d':'各賣各的，不限量。',
-  'rule.hike.d':'大家都少出貨，行情漲。多賣的話，利潤三分之二歸官吏，同業也會翻臉。',
-  'rule.calm.d':'同業都多出貨，行情跌，比較不會搶糧。',
+  'rule.hike.d':'大家都只出八成，行情漲。多賣的話，利潤三分之二歸官吏，同業也會翻臉。',
   'rule.lead':'總會散了，各行自己關起門來談出貨。{s}在座 {n} 家，一家一票，管到下次例會。上一季是「{a}」。交情越深的，越可能跟你投一樣的。',
   'rule.tally':'開票結果',
   'rule.votes':'{n} 票',
@@ -3138,7 +3136,7 @@ const UI_TXT={
   'rule.mine':'你每旬講定的數量',
   'rule.unit':'{a} 單位',
   'rule.warn':'⚠ 超出行規 {n} 件，大約要交 {a} 兩給官吏，同業好感 -{d}。',
-  'rule.log.over':'統一漲價那一季偷偷多賣，惹他不快',
+  'rule.log.over':'減量供貨那一季偷偷多賣，惹他不快',
   'spend.ruleFine':'超賣繳給官吏',
   'hall.name':'{c}總商會',
   'hall.home':'⚖️ 總商會例會',
@@ -3192,6 +3190,7 @@ const UI_TXT={
   'rt.crewFree':'{n}（空閒 {f}）',
   'rt.title':'🗺️ 委託採買·船老大與車把式',
   'rt.slots':'船老大 {c}／{cc}·車把式 {f}／{fc}',
+  'rt.slotsSea':'船老大 {c}／{cc}',
   'rt.sea':'海運許可',
   'rt.allRegions':'全地區',
   'rt.nRegions':'{n} 地區',
@@ -3207,6 +3206,9 @@ const UI_TXT={
   'rt.left':'剩 {n} 旬',
   'rt.outSub':'前往【{c}】·委託金 {b} 兩·買什麼由{w}決定，歸來才知道',
   'rt.noneOut':'目前沒有出門採買的船老大或車把式。',
+  'rt.noneOutSea':'目前沒有出門採買的船老大。',
+  'rt.titleSea':'🗺️ 委託採買·船老大',
+  'rt.footSea':'一名船老大帶一艘船，聘船老大時另付造船費。南溟沒有官府，船隻自由進出，也沒有陸路可走。',
   'rt.entrust':'📦 委託採買',
   'rt.foot':'一名船老大帶一艘船、一名車把式帶一支車隊。聘船老大時另付造船費。名額由官府核發：船老大看「船隻行帖」，車把式看「車隊行帖」。',
   'pos.none':'查無此職位。',
@@ -3844,9 +3846,9 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.3':'📅 時間與行動',
   'wiki.WIKI_GUIDE.4':'一個月分上、中、下三旬。每旬有幾點行動，出門拜訪、請託、辦事都要用掉一點；用完或不想動了，就「推進一旬」。推進時，排好的出貨與商約的收貨會自動辦理，旬報會告訴你這一旬的收支與大事。遊戲每旬自動存在這個瀏覽器，換裝置時可以在設定裡匯出存檔。',
   'wiki.WIKI_GUIDE.5':'📊 行情買賣',
-  'wiki.WIKI_GUIDE.6':'貨的來源有兩條：官府與產地。王朝把民生貨運進城，官員懶得自己賣，就找幾家商人簽「王朝商約」，一種貨一份，貨每旬自動送到、自動收錢。官員只在意收到貨款，所以每份約都有最低量，巴不得你多收，價錢卻一文不讓：市面冷清不降，市面漲了跟著漲。倉庫放不下，貨就丟在碼頭，錢照收；付不出錢，這份約作廢，要過一陣子才肯再簽。要多收隨時可以，要退約得等季末報帳。跟稅課司有交情，可以求他這一季少派一點。商約只簽本業的貨。加工品官府只供一點點，全城都不夠用，想多賣就得靠工坊自己做。\n每旬市面掛出固定牌價；出貨要等全城都出完貨、收市價揭曉後才結算，這個收市價就是下一旬的牌價。全城出貨越多，價格越低，壓價的影響還會留上一陣子：必需品退得快，一般貨退得慢。所以分批出貨，比一次倒完划算。官價比產地貴上許多，只夠日常零售，真正的利潤在商路與工房。本業最貴的兩樣貨，要先向官府取得「商帖特許」才能買賣。城裡的貨夠用，人口會慢慢增加；全城長期缺貨，人就會流失——統一漲價時城裡容易吃緊。市佔要靠實際出貨撐著，囤貨不賣，老主顧也會跑掉。城裡的行商會替作坊來談「定約掛賣」：先立約收定金，連著九旬每旬交一批貨，價錢說定就不改，交完才收尾款。這些貨不算本城出貨，不受行規限制，也不壓行情；只是要派掌櫃經手，交不出貨就是失約，尾款也可能收不回來。',
+  'wiki.WIKI_GUIDE.6':'貨的來源有兩條：官府與產地。王朝把民生貨運進城，官員懶得自己賣，就找幾家商人簽「王朝商約」，一種貨一份，貨每旬自動送到、自動收錢。官員只在意收到貨款，所以每份約都有最低量，巴不得你多收，價錢卻一文不讓：市面冷清不降，市面漲了跟著漲。倉庫放不下，貨就丟在碼頭，錢照收；付不出錢，這份約作廢，要過一陣子才肯再簽。要多收隨時可以，要退約得等季末報帳。跟稅課司有交情，可以求他這一季少派一點。商約只簽本業的貨。加工品官府只供一點點，全城都不夠用，想多賣就得靠工坊自己做。\n每旬市面掛出固定牌價；出貨要等全城都出完貨、收市價揭曉後才結算，這個收市價就是下一旬的牌價。全城出貨越多，價格越低，壓價的影響還會留上一陣子：必需品退得快，一般貨退得慢。所以分批出貨，比一次倒完划算。官價比產地貴上許多，只夠日常零售，真正的利潤在商路與工房。本業最貴的兩樣貨，要先向官府取得「商帖特許」才能買賣。城裡的貨夠用，人口會慢慢增加；全城長期缺貨，人就會流失——減量供貨時城裡容易吃緊。市佔要靠實際出貨撐著，囤貨不賣，老主顧也會跑掉。城裡的行商會替作坊來談「定約掛賣」：先立約收定金，連著九旬每旬交一批貨，價錢說定就不改，交完才收尾款。這些貨不算本城出貨，不受行規限制，也不壓行情；只是要派掌櫃經手，交不出貨就是失約，尾款也可能收不回來。',
   'wiki.WIKI_GUIDE.7':'⚖️ 商會',
-  'wiki.WIKI_GUIDE.8':'城裡的商號都是總商會的會員。例會在三、六、九、十二月的上旬召開，要親自出席，先開總會，再散開各行聚會。總會是米、獸、玉、鐵四行的商家一起來，一家一票；會長提兩件事，大家選一件：加強海路、加強陸路、打擊盜匪或防火防盜，全城受惠。接著本行關起門來談出貨：照常、統一漲價，或平價安民。各行談各行的，只影響自己的貨；靈米行漲價，城裡才容易搶糧，別行漲價，工房補料也跟著貴。統一漲價時，各家每旬只賣講定的數量，行情上漲，城裡也容易缺貨；你要多賣也行，但多賺的錢三分之二要交給官吏，同業也會翻臉。平價安民時同業都多出貨，行情下跌，街上比較太平。\n每年三月先改選會長。名望到三階就能出來跟全城市佔最高的一家競選，不限哪一行。本行要一家一家去拉票，別行只要說動行頭。當上會長，名望至少視同四階，每季由你提案、同票由你裁決，還能結識外地的大人；同業糾紛、朝廷攤派也要你來扛。\n市佔看的是你在全城生意裡占多少，行情、工房店頭、訂單、掛賣、代售都算。市佔越大，店頭客人越多，議價越有底氣。城裡人口連月減少時，鎮域總督會派人到例會督促，可以接下官府的「平糶賑售」照數補貨。',
+  'wiki.WIKI_GUIDE.8':'城裡的商號都是總商會的會員。例會在三、六、九、十二月的上旬召開，要親自出席，先開總會，再散開各行聚會。總會是米、獸、玉、鐵四行的商家一起來，一家一票；會長提兩件事，大家選一件：加強海路、加強陸路、打擊盜匪或防火防盜，全城受惠。接著本行關起門來談出貨：穩定供貨，或減量供貨。各行談各行的，只影響自己的貨；靈米行減量，城裡才容易搶糧，別行減量，工房補料也跟著貴。減量供貨時，各家每旬只賣八成，行情上漲，城裡也容易缺貨；你要多賣也行，但多賺的錢三分之二要交給官吏，同業也會翻臉。\n獸潮會牽動全城買氣：本城預警那個月大家搶糧、打兵器，糧行、鐵行生意大好；封城時布、紙這些日用貨沒人買；獸料滿街那個月，獸行的貨賣不動。\n每年三月先改選會長。名望到三階就能出來跟全城市佔最高的一家競選，不限哪一行。本行要一家一家去拉票，別行只要說動行頭。當上會長，名望至少視同四階，每季由你提案、同票由你裁決，還能結識外地的大人；同業糾紛、朝廷攤派也要你來扛。\n市佔看的是你在全城生意裡占多少，行情、工房店頭、訂單、掛賣、代售都算。市佔越大，店頭客人越多，議價越有底氣。城裡人口連月減少時，鎮域總督會派人到例會督促，可以接下官府的「平糶賑售」照數補貨。',
   'wiki.WIKI_GUIDE.9':'🚢 商路與委託採買',
   'wiki.WIKI_GUIDE.10':'派船老大走海路、車把式走陸路，帶著委託金到外地產地採買，價錢比官價便宜得多。要去的地區得先有泊位許可或關隘通行路引。帶回什麼，由受託人看當地物產與行情決定。產地每月有豐有歉，同一個月出發、去同一城的人太多，後去的人就買得少；空手回來的不算。路上有海難與山賊。商路頁頂端的地圖畫著各地航路，出門在外的人會在上面來回。人丁冊拿到五級可僱車隊管事、六級再僱船隊管事；有了他們，車把式、船老大可以排進自動排程，每旬照設定自動出發，不必親自交代。拿到外地某個地區的泊位許可與關隘通行路引後，大掌櫃會建議把船隊和車隊接起來，在那頭拉一條產地直達線，每旬固定送貨。',
   'wiki.WIKI_GUIDE.11':'🤝 人脈',
@@ -4073,9 +4075,9 @@ const UI_TXT={
   'bt.msg':'{a}（好感 +{b}）',
   'bt.battleEnd.7':'📜 請託·{a}',
   'bt.errandVisit':'學徒代為送上禮金 {a} 兩，好感 +{b}。',
-  'bt.requestHtml':'{a}">開口</button></div><div class="tiny muted">{b}',
+  'bt.requestHtml':'開口',
   'bt.requestHtml.2':'{a}</div></div><div class="small bold" style="margin-top:6px">趁著對方高興，要不要開口請託？</div>{b}<div style="margin-top:7px;text-align:right"><button class="pixel-btn btn-sm" data-act="reqDone">今日只敘舊</button></div>',
-  'bt.reconcilePick':'{a}">說和</button></div></div>',
+  'bt.reconcilePick':'說和',
   'bt.reconcilePick.2':'{a}<div style="margin-top:7px;text-align:right"><button class="pixel-btn btn-sm" data-act="reqDone">作罷</button></div>',
   'bt.reqAsk':'開口請他「{a}」，好感 -{b}。',
   'bt.reqAsk.2':'📜 請託結果·{a}',
@@ -6875,8 +6877,8 @@ const NEWS_TXT={
   "owe.flee":"🏃【逃債】「{n}」半夜翻牆跑了，鋪蓋疊得很整齊。",
   "owe.fleeOut":"🏃【逃債】「{n}」出門採{g}，連人帶貨沒有回來。",
   "owe.done":"📒【債工】「{n}」做滿工期，向老爹磕了個頭，走了。",
-  "rule.over":"⚖️【超賣】統一漲價期間多賣了 {g}，官吏收走 {a} 兩，你留下 {k} 兩；同業好感 -{d}。",
-  "rule.overFree":"⚖️【超賣】統一漲價期間多賣了 {g}，沒賺到錢，官吏不罰；同業好感 -{d}。",
+  "rule.over":"⚖️【超賣】減量供貨期間多賣了 {g}，官吏收走 {a} 兩，你留下 {k} 兩；同業好感 -{d}。",
+  "rule.overFree":"⚖️【超賣】減量供貨期間多賣了 {g}，沒賺到錢，官吏不罰；同業好感 -{d}。",
   "hall.resN":"⚖️【總商會】總會決議，這一季{a}。",
   "hall.visitN":"🏮【總商會】{r}的{p}{n}路過本城，這一旬歇在城裡。",
   "gm.elected":"⚖️【總商會】「{n}」當選會長。",
@@ -7492,6 +7494,13 @@ const CHANGELOG=[
     '宗門頁頂部介紹卡改成雙列並排圖示清楚列出該宗門「提供」與「收購」的貨物（戰時也會標出急收）；原本的「護持道場」移入管轄本城宗門的請託中並精簡為兩項：找下層管事可捐修道觀（2,000 兩），找中層長老可捐修護城靈陣（8,000 兩），皆不扣好感、一年一處。',
     '拜訪送禮名稱微調為四字對齊，更貼合對應軟肋：名伶酒宴、家眷贈禮、延壽祈運、武具遁符。',
     '新增輕量「眼下目標」引導條（顯示在主畫面與老爹面板，可隨時收起），依商約、人手、老爹境界、成親開夫人工房與《金丹舊事》進度自動提醒下一步；行情頁出貨拉桿現在會記住上次拉的數字，不用每旬重拉（統一漲價那季會自動退回講定量避免誤罰）。',
+    '獸潮只讓你所在那座城的管轄宗門進入戰時；別的城鬧獸潮，宗門照常買賣。',
+    '人物清單在同一旬內不再換位置，連續拜訪不會找錯人；換旬後才依好感重新排序。',
+    '請託時要挑貨、挑單、挑人的清單，按鈕改到說明下方整行一顆，手機上比較好按；修正宗門收購單的價錢顯示成一串程式碼。',
+    '總商會各行聚會改成兩選一：「穩定供貨」或「減量供貨」（大家只出八成），取消平價安民。',
+    '獸潮會牽動本城買氣：預警那個月搶糧、打兵器，糧行、鐵行生意大好；封城時布紙日用貨滯銷；獸料滿街那個月獸行的貨賣不動。',
+    '找上門的訂單不再開你沒貨、也做不出來的東西；宗門打仗時改成搶現貨，你倉裡有什麼就收什麼，數量以手上的為限。',
+    '店開在南溟時，商路不再出現陸運，物色人才也不會找來車把式。',
   ]},
   {date:'2026年12月17日',items:[
     '城市有了歸屬：正道城由一到三個宗門共有，魔道城只歸一個魔宗，每局開局重排，地圖上紫圈就是魔宗的城。店開在魔宗的城裡，魔修什麼時候都收貨，違禁品也沒人查；反倒是正當貨物，魔宗的執事常常上門找麻煩。',
@@ -8257,7 +8266,7 @@ function itemCap(name){const m=G.mk[name];return Math.max(5,Math.round((m?m.D:ci
 const itemRoom=()=>Math.max(0,invCap()-invUsed());
 
 /** 本旬有效需求（含節慶與市佔率係數）。 */
-const demandEff=(c,m,noLux)=>m.D*festMult(c)*daimyoMult(c)*sumoMult(c)*wifeMult(c)*(c.sys===G.sysKey?shareFactor():1);
+const demandEff=(c,m,noLux)=>m.D*tideDem(c)*festMult(c)*daimyoMult(c)*sumoMult(c)*wifeMult(c)*(c.sys===G.sysKey?shareFactor():1);
 /** 本旬同業有效供給；維持／減供的九成／七成目標已在 rivalSupply 計入，不再另外重複折減。 */
 const supplyEff=(c,m)=>m.so;
 /** 本旬可售上限（超量退貨）：max(穩定供貨線, 當旬有效需求 × ODDS.shipReturn.mult − 同業實際出貨)。 */
@@ -8392,7 +8401,7 @@ function settleSaleQuote(name,qty){
   return {price:p,tot,mult,revenue:Math.round(qty*p*mult),perUnit:p*mult};
 }
 /** 商約每旬最多撥給你多少（本業）：（本城需求×你的本業份額，加上穩定供貨線）×人手倍數×加工品比例；無條件捨去，至少 1。委託採買不受限。 */
-const buyLimit=name=>{const sh=((G.share&&G.share.me)||0.05)+suspBonus(),made=madeMul(COMM_MAP[name]),base=(G.mk[name].D||0)*sh*made+supplyLine(name);return kyusaiBonus(name)+Math.max(1,Math.floor(base*buyLimitMult()*(reliefImportOn()?ODDS.relief.importMult:1)*(monoItem(name)?ODDS.f8.monoBuyX:1)))};   // 株札暫扣的份額、專賣株進貨上限加倍（29_favors.js〔favor8〕）
+const buyLimit=name=>{const sh=((G.share&&G.share.me)||0.05)+suspBonus(),made=madeMul(COMM_MAP[name]),base=(G.mk[name].D||0)*tideDem(COMM_MAP[name])*sh*made+supplyLine(name);return kyusaiBonus(name)+Math.max(1,Math.floor(base*buyLimitMult()*(reliefImportOn()?ODDS.relief.importMult:1)*(monoItem(name)?ODDS.f8.monoBuyX:1)))};   // 株札暫扣的份額、專賣株進貨上限加倍（29_favors.js〔favor8〕）
 /** 入倉前呼叫：把新進貨依數量加權，更新該貨的平均入庫價（G.avgCost）。 */
 function addStock(name,q,unit){
   if(!(q>0)||!(unit>0))return;G.avgCost=G.avgCost||{};
@@ -9219,7 +9228,8 @@ function fireEmp(id){
   return grudge(e.cid)?MSG('fire.enemy',{n:nameOf(e.cid)}):MSG('fire.aff',{n:nameOf(e.cid),d:FIRE_AFF});
 }
 /** 某職位是否還有名額（名額由許可決定，見 24_visit.js〔permits〕 的 slotCap）。 */
-function slotFree(rank){return G.emps.filter(e=>e.rank===rank).length<slotCap(rank)}
+function slotFree(rank){if(LAND_RANKS.includes(rank)&&noCrown())return false;return G.emps.filter(e=>e.rank===rank).length<slotCap(rank)}   // 南溟沒有陸運，不請車把式、陸運番頭（第 128 條）
+const LAND_RANKS=['courier','landBanto'];
 /** 名冊的角色代號 → 可聘職位；丁稚只由 hireApprentice 另行招收。 */
 const EMP_SUITABLE=[
   ['manager',['clerk','shopHand','banto','wsBanto','chief','landBanto','seaBanto']],
@@ -9235,7 +9245,7 @@ function suitableEmpRanks(cid){
   const c=CH(cid);if(!c)return [];
   const out=new Set(),roles=c.roles||[];
   EMP_SUITABLE.forEach(([role,ranks])=>{if(roles.includes(role))ranks.forEach(r=>out.add(r))});
-  return RECRUIT_RANKS.filter(r=>out.has(r));
+  return RECRUIT_RANKS.filter(r=>out.has(r)&&!(noCrown()&&LAND_RANKS.includes(r)));
 }
 /** 此人能聘任的職位：從工房物色只看工房的兩個職位，私宅物色不看工房職位。 */
 function candidateHireRanks(cid,ws){ws=ws===undefined?!!(G.recruit&&G.recruit.ws):ws;return suitableEmpRanks(cid).filter(r=>WSRANKS.includes(r)===ws)}
@@ -13379,7 +13389,7 @@ function wsScenePeople(now,dt){
 /* ★檔案總覽：主介面（首頁、行情、商路）
  * - UI.s：介面暫存狀態（分頁、選取物品、面板…，不存檔）。ACT[name]：data-act 按鈕處理；CHG：data-chg 變更處理。
  * - renderHome/renderMarket/renderRoutes：三個主畫面；說明視窗 UI.showInfo。畫面文字在 04_ui_text.js（home.*、mk.*、rt.*、pos.*、ci.*）。
- * - planOf/autoShip：出貨預設＝講定量（統一漲價時是穩定供貨線的七成，其他時候就是穩定供貨線）。未按「出貨」則推進一旬時自動出貨。 */
+ * - planOf/autoShip：出貨預設＝講定量（減量供貨時是穩定供貨線的八成，其他時候就是穩定供貨線）。未按「出貨」則推進一旬時自動出貨。 */
 /* ======================= 14_ui 介面核心：頂欄、分頁、跑馬燈、行情、商路 ======================= */
 /** 介面暫存狀態（不存檔）：分頁、選取物品、面板、筆記篩選、商路設定… */
 const UI={s:{tab:'home',focus:null,ship:0,buy:10,sheet:null,sheetLock:false,notesQ:'',notesF:'all',route:{mode:'sea',dest:null},intro:null,openNote:null}};
@@ -13614,9 +13624,9 @@ function refreshTrade(){
   {const rb=$('#riot-bar');if(rb)rb.innerHTML=riotBarHtml(riotLevelLive());riotKeys().forEach(k=>{const e=$('#si-'+k);if(e){const si=stapleIndexLive(k);e.textContent=Math.round(si*100)+'%';e.className=si>2?'up':''}})}   // 打毀指數跟著出貨拉霸即時變（第三百一十五節）
   shipBarSync();
 }
-/** 出貨拉霸的講定量色（樣式見 rangeFill）：講定量以內紅色，超出的那一段黑色閃爍，下方一行小字（只在統一漲價時）。 */
+/** 出貨拉霸的講定量色（樣式見 rangeFill）：講定量以內紅色，超出的那一段黑色閃爍，下方一行小字（只在減量供貨時）。 */
 function shipBarSync(){
-  const el=$('#slider-ship'),bar=$('#q-over-bar'),tip=$('#q-over');if(!el)return;
+  const el=$('#slider-ship'),bar=$('#q-over-bar'),tip=$('#q-over');if(!el||!G||!G.mk[UI.s.focus])return;   // 焦點貨本城沒有行情（換城、重開局後）：不畫
   const max=Math.max(1,+el.max),v=el.disabled?0:+el.value,q=ruleNow()==='hike'&&!monoItem(UI.s.focus)?quotaOf(UI.s.focus):Infinity,pc=x=>clamp(x/max*100,0,100);
   const vp=pc(v),a=Math.min(vp,q===Infinity?100:pc(q)),over=q!==Infinity&&v>q;
   el.style.background='linear-gradient(to right,var(--red) 0 '+rangeAt(a)+',transparent '+rangeAt(a)+' '+rangeAt(vp)+','+RANGE_BG+' '+rangeAt(vp)+' 100%)';
@@ -13646,13 +13656,14 @@ document.addEventListener('input',e=>{if(e.target.id==='slider-buy'){pactSet(UI.
 function renderRoutes(){
   const R_=UI.s.route;
   const crew=m=>UT('rt.crewFree',{n:crewCount(m),f:Math.max(0,crewCount(m)-crewBusy(m))});
-  let h='<div class="pixel-box" style="padding:8px"><div class="row" style="border-bottom:1px solid #a3aac4;padding-bottom:5px"><div><b>'+UT('rt.title')+'</b></div><span class="tag navy">'+UT('rt.slots',{c:crewCount('sea'),cc:slotCap('captain'),f:crewCount('land'),fc:slotCap('courier')})+'</span></div>';
+  let h='<div class="pixel-box" style="padding:8px"><div class="row" style="border-bottom:1px solid #a3aac4;padding-bottom:5px"><div><b>'+UT(noCrown()?'rt.titleSea':'rt.title')+'</b></div><span class="tag navy">'+UT(noCrown()?'rt.slotsSea':'rt.slots',{c:crewCount('sea'),cc:slotCap('captain'),f:crewCount('land'),fc:slotCap('courier')})+'</span></div>';
   h+=routeMapCard();                               // 商路地圖（23_map.js〔routemap〕）
-  h+='<div class="grid2 small" style="margin:6px 0;text-align:center"><div class="card" style="margin:0">'+UT('rt.sea')+'<br><b>'+(permitsOf().sea.all?UT('rt.allRegions'):UT('rt.nRegions',{n:Object.keys(permitsOf().sea).length}))+'</b><div class="tiny muted">'+UT('rt.captains',{c:crew('sea')})+'</div></div><div class="card" style="margin:0">'+UT('rt.land')+'<br><b>'+UT(landPermit()?'rt.got':'rt.notGot')+'</b><div class="tiny muted">'+UT('rt.couriers',{c:crew('land')})+'</div></div></div>';
+  const isle=noCrown();if(isle&&R_.mode==='land')R_.mode='sea';   // 南溟：沒有陸運（第 128 條）
+  h+='<div class="'+(isle?'':'grid2 ')+'small" style="margin:6px 0;text-align:center"><div class="card" style="margin:0">'+UT('rt.sea')+'<br><b>'+(permitsOf().sea.all?UT('rt.allRegions'):UT('rt.nRegions',{n:Object.keys(permitsOf().sea).length}))+'</b><div class="tiny muted">'+UT('rt.captains',{c:crew('sea')})+'</div></div>'+(isle?'':'<div class="card" style="margin:0">'+UT('rt.land')+'<br><b>'+UT(landPermit()?'rt.got':'rt.notGot')+'</b><div class="tiny muted">'+UT('rt.couriers',{c:crew('land')})+'</div></div>')+'</div>';
   if(!anySea()&&!landPermit())h+='<div class="notice tiny">'+UT('rt.needPermit')+'</div>';
   if(G.ships.length){h+='<div class="small bold">'+UT('rt.outTitle')+'</div>'+G.ships.map(s=>'<div class="card"><div class="row"><b class="small">'+UT(s.mode==='land'?'rt.outLand':'rt.outSea',{n:esc(s.captName)})+'</b><span class="tag '+(s.eta<=1?'green':'gray')+'">'+UT('rt.left',{n:s.eta})+'</span></div><div class="tiny muted">'+(s.cult?UT('adp.cv.out',{c:esc(CITY(s.origId).name),g:esc(xName(s.cult.g)),a:s.cult.st}):s.out?UT('rt.outSubOut',{c:esc(CITY(s.origId).name),g:COMM_MAP[s.out.name].short,q:s.out.q,b:fmt(s.budget)}):UT('rt.outSub',{c:esc(CITY(s.origId).name),b:fmt(s.budget),w:NM('crew',s.mode==='land'?'land':'sea')}))+'</div></div>').join('')}
-  else h+='<div class="notice">'+UT('rt.noneOut')+'</div>';
-  h+='<hr class="sep"><div class="small bold">'+UT('rt.entrust')+'</div><div style="margin:4px 0">'+['sea','land'].map(m=>'<span class="pill '+(R_.mode===m&&!R_.adept?'on':'')+'" data-act="rMode" data-m="'+m+'">'+UT(m==='sea'?'opt.modeSea':'opt.modeLand')+'</span>').join('')+'<span class="pill '+(R_.adept?'on':'')+'" data-act="rAdept">'+UT('adp.tab')+'</span></div>';
+  else h+='<div class="notice">'+UT(noCrown()?'rt.noneOutSea':'rt.noneOut')+'</div>';
+  h+='<hr class="sep"><div class="small bold">'+UT('rt.entrust')+'</div><div style="margin:4px 0">'+(isle?['sea']:['sea','land']).map(m=>'<span class="pill '+(R_.mode===m&&!R_.adept?'on':'')+'" data-act="rMode" data-m="'+m+'">'+UT(m==='sea'?'opt.modeSea':'opt.modeLand')+'</span>').join('')+'<span class="pill '+(R_.adept?'on':'')+'" data-act="rAdept">'+UT('adp.tab')+'</span></div>';
   if(R_.adept)h+=adeptPanel();                     // 修士採集（41_adept.js）
   else{
   h+=voyCapCard(R_.mode==='land'?'land':'sea');    // 本業貨一趟能運多少（21_trade.js〔voyage〕）
@@ -13666,7 +13677,7 @@ function renderRoutes(){
   h+=VOY_NOTE;VOY_NOTE='';                         // 順序：加入出運清單 → 一起出發 → 自動排程／產地直達線／官飛舟 → 長說明
   h+=voyLogCard();
   }
-  h+='<hr class="sep"><div class="tiny muted">'+UT('rt.foot')+'</div></div>';
+  h+='<hr class="sep"><div class="tiny muted">'+UT(noCrown()?'rt.footSea':'rt.foot')+'</div></div>';
   $('#view-routes').innerHTML=h;
 }
 /** 商路：選海運/陸路。 */
@@ -13727,12 +13738,12 @@ function planOf(name){
   const have=kakeFree(name);G.plan=G.plan||{};       // 定約掛賣保留的貨不能出貨（31_trips.js〔kake〕）
   if(G.plan[name]===undefined){
     const memo=ruleNow()!=='hike'&&G.shipMemo&&G.shipMemo[name]!==undefined?G.shipMemo[name]:null;
-    G.plan[name]=Math.min(memo!==null?memo:quotaOf(name),have);   // 記住上次出貨量；統一漲價那一季改回講定量以免誤罰（第 123 條）
+    G.plan[name]=Math.min(memo!==null?memo:quotaOf(name),have);   // 記住上次出貨量；減量供貨那一季改回講定量以免誤罰（第 123 條）
   }
   return clamp(G.plan[name],0,have);
 }
 /** 【穩定供貨線】本城該物品需求 × 你的市佔率，四捨五入（可以是 0：冷門奢侈品在小城常如此）。出貨量達此線才算穩定供貨；0 的貨不列入判定。 */
-function supplyLine(name){if(monoItem(name))return Math.max(0,Math.round(G.mk[name].D||0));const sh=((G.share&&G.share.me)||0.05)+suspBonus();return Math.max(0,Math.round((G.mk[name].D||0)*sh*supplyCut()*madeMul(COMM_MAP[name])))}   // 專賣＝本城全部需求；株札暫扣的份額轉給你（29_favors.js〔favor8〕）
+function supplyLine(name){if(!G.mk[name])return 0;const td=tideDem(COMM_MAP[name]);if(monoItem(name))return Math.max(0,Math.round((G.mk[name].D||0)*td));const sh=((G.share&&G.share.me)||0.05)+suspBonus();return Math.max(0,Math.round((G.mk[name].D||0)*td*sh*supplyCut()*madeMul(COMM_MAP[name])))}   // 專賣＝本城全部需求；株札暫扣的份額轉給你（29_favors.js〔favor8〕）
 /** 推進一旬前，對本旬沒按『出貨』的物品自動按預定量出貨，並清空本旬計畫。 */
 function autoShip(log){
   G.sold=G.sold||{};G.plan=G.plan||{};
@@ -13751,7 +13762,7 @@ function autoShip(log){
         rep.ret.push({n:c.short,ret,loss});
       }
     }
-    /* 穩定供貨線＝本城需求 × 你的市佔率；出貨量沒達到就算未能穩定供貨。統一漲價那一季，出到講定量就算數。 */
+    /* 穩定供貨線＝本城需求 × 你的市佔率；出貨量沒達到就算未能穩定供貨。減量供貨那一季，出到講定量就算數。 */
     const line=c.luxury||tradeGrace(c.name)?0:quotaOf(c.name);if(line>0)judged++;   // 奢侈品不計入穩定供貨的判定（第二百七十五節）；許可剛下來的前三旬不判（第三百一十二節）
     if(line>0&&shipped<line){short.push(c.short);allMet=false}
   });
@@ -14060,6 +14071,19 @@ function goWalk(k){const i=GO_INFO[k];
 
 /** 人物卡是否為「見不到」（巡迴在外、嫌你不善言辭、名氣不足）——與 personBlock 的判斷相同。 */
 function cardLocked(cid){const n=npc(cid);return awayNow(n)||snubbed(cid)||fameLocked(cid)}
+/* ---------- 人物清單的順序一旬內固定（JINDAN 筆記第 125 條） ----------
+ * 每旬第一次排序時，把所有認識的人的「見不見得到、是不是仇人、好感」記下來，這一旬都照它排；卡片上的數字照常即時更新。
+ * 這一旬才出現的人排在最後（依出現先後），下一旬再歸位。只放在記憶體，不存檔。 */
+let LIST_SNAP={id:'',k:{},n:0};
+function listKey(cid){
+  const id=G.rs+'|'+G.turn;
+  if(LIST_SNAP.id!==id){LIST_SNAP={id,k:{},n:0};Object.keys(G.rel).forEach(c=>{if(CH(c))LIST_SNAP.k[c]={b:isEnemy(c)?2:cardLocked(c)?1:0,e:isEnemy(c)?1:0,a:G.rel[c].aff||0}})}
+  return LIST_SNAP.k[cid]||(LIST_SNAP.k[cid]={b:3,e:1,a:-1-(++LIST_SNAP.n)/1e6});
+}
+/** 見得到的在前、見不到與仇人在後，再按好感（依本旬記下的順序）。 */
+const listCmp=(x,y)=>{const a=listKey(x),b=listKey(y);return a.b-b.b||b.a-a.a};
+/** 只按好感（依本旬記下的順序）。 */
+const listCmpAff=(x,y)=>listKey(y).a-listKey(x).a;
 /** 索引標籤列：tabs＝[[key,名稱,人數]]，cur＝目前選中，act＝點選時的動作。 */
 function tabPills(tabs,cur,act){return '<div class="tabrow">'+tabs.map(([k,nm,c])=>'<span class="pill '+(cur===k?'on':'')+'" data-act="'+act+'" data-k="'+k+'">'+nm+' '+c+'</span>').join('')+'</div>'}
 /** 分類小標題（「全部」頁用）。 */
@@ -14068,7 +14092,7 @@ const groupHead=t=>'<div class="tiny muted bold" style="margin:8px 0 2px;text-al
 const RES_ORDER=['rival','guest','manager','broker'];
 SHEETS.residences=()=>{
   /* 見得到的在前、見不到與仇人在後，再按好感高低 */
-  const back=n=>isEnemy(n.cid)?2:cardLocked(n.cid)?1:0,by=(a,b)=>back(a)-back(b)||R(b.cid).aff-R(a.cid).aff;
+  const by=(a,b)=>listCmp(a.cid,b.cid);
   const all=resident().filter(n=>n.role!=='smuggler'),A=all.filter(n=>n.role==='rival').sort(by),B=all.filter(n=>n.role!=='rival').sort((a,b)=>RES_ORDER.indexOf(a.role)-RES_ORDER.indexOf(b.role)||by(a,b));
   xiuEnsure();
   const tab=['cult','evil'].includes(UI.s.locTab)?UI.s.locTab:'mer';
@@ -14189,7 +14213,7 @@ function renderNotes(){
     if(f==='all')return true;if(f==='other')return !['official','rival','manager','guest','broker','smuggler','oiran'].includes(role);
     if(f==='guest'&&UI.s.notesG&&x.n&&guestTrade(x.n)!==UI.s.notesG)return false;   // 旅商再依行當篩（第四百二十六節）
     return role===f;
-  }).sort((a,b)=>b.r.aff-a.r.aff);
+  }).sort((a,b)=>listCmpAff(a.id,b.id));
   const overdue=G.known.filter(noteSeen).some(id=>R(id).promises.some(p=>!p.done&&G.turn>p.due));
   let h='<div class="pixel-box" style="padding:8px">'+UT('ppl.h.13',{a:notesTabsHtml(),b:G.known.filter(id=>CH(id)&&noteSeen(id)).length,c:CHARS.length})+'</span></div>';
   h+=UT('ppl.renderNotes',{a:esc(UI.s.notesQ)})+'"></div>';
@@ -15561,7 +15585,7 @@ var VOY_S=null;
 let VOY_NOTE='';
 function voyagePanel(){
   VOY_NOTE='';
-  const R_=UI.s.route;if(R_.mode!=='sea'&&R_.mode!=='land')R_.mode='sea';
+  const R_=UI.s.route;if(R_.mode!=='sea'&&R_.mode!=='land'||noCrown())R_.mode='sea';   // 南溟沒有陸運（第 128 條）
   const mode=R_.mode;
   if(mode==='land'&&!landPermit())return UT('voy.voyagePanel',{a:REG_NAME(homeCity().region_id)});
   if(mode==='sea'&&!anySea())return UT('voy.voyagePanel.2');
@@ -17147,6 +17171,11 @@ function queueFaceEvent(e){if(G&&e)faceEventQueue().push(e)}
 const FACE_EXT={},FACE_TITLE={};
 
 /** 人物事件卡；官吏查貨（賄賂／公事公辦）、商人借錢（接受／婉拒）附選項，其餘事件用「知道了」接續。查貨、借錢、硬塞都只在這裡呈現，旬報不另列卡片。 */
+/** 跳脫成純文字，但保留 coinHtml 產生的錢幣圖示（事件卡的說明會用到 {st:a}／{ag:a}）。 */
+function escKeepCoin(s){
+  s=String(s==null?'':s);const RX=/<span class="money m[gs]"><i class="cmark (?:lingshi|zeni)" aria-label="[^"<>]*"><\/i>[\d,.\-]+<\/span>/g;
+  let o='',i=0,m;while((m=RX.exec(s))){o+=esc(s.slice(i,m.index))+m[0];i=m.index+m[0].length}return o+esc(s.slice(i));
+}
 function faceEventCard(e){
   let pt='',name='',tag='',line='',effect='',buttons=UT('face.buttons');
   if(e.empId){
@@ -17180,7 +17209,7 @@ function faceEventCard(e){
   }else if(FACE_EXT[e.type]){
     const C=FACE_EXT[e.type](e,name);if(!C)return null;line=C.line;effect=C.effect;if(C.buttons)buttons=C.buttons;
   }else return null;
-  return '<div class="card warn" style="display:flow-root">'+pt+'<div><b style="font-size:17px">'+esc(name)+'</b> <span class="tag gray">'+UT('face.faceEventCard.12',{a:esc(tag),b:esc(line),c:esc(effect)})+'</div>'+buttons+'</div>';
+  return '<div class="card warn" style="display:flow-root">'+pt+'<div><b style="font-size:17px">'+esc(name)+'</b> <span class="tag gray">'+UT('face.faceEventCard.12',{a:esc(tag),b:escKeepCoin(line),c:escKeepCoin(effect)})+'</div>'+buttons+'</div>';
 }
 
 /** 顯示佇列最前面那件來訪。處理完（視窗關掉）才從佇列移除並存檔，重新整理後讀檔會接著跳（第四百一十節）。
@@ -17923,13 +17952,13 @@ function reqList(cid){
 }
 function requestHtml(cid,msg,blush){   // blush：拜訪打穿後延續這一場的臉紅（第三百四十三節）
   const L=reqList(cid);
-  return '<div style="display:flow-root">'+portraitHtml(cid,56,blush?{blush}:undefined)+'<div class="notice tiny">'+UT('bt.requestHtml.2',{a:esc(msg),b:L.map(f=>f.info?'<div class="irow" style="margin-top:4px"><b class="small">'+esc(f.name)+'</b><div class="tiny muted">'+esc(f.desc||'')+'</div></div>':'<div class="irow" style="margin-top:4px"><div class="row"><b class="small">'+esc(f.name)+'</b><button class="pixel-btn btn-sm btn-gold" data-act="reqAsk" data-cid="'+cid+'" data-k="'+UT('bt.requestHtml',{a:f.k,b:esc(f.desc||'')})+'</div></div>').join('')});
+  return '<div style="display:flow-root">'+portraitHtml(cid,56,blush?{blush}:undefined)+'<div class="notice tiny">'+UT('bt.requestHtml.2',{a:esc(msg),b:L.map(f=>f.info?'<div class="irow" style="margin-top:4px"><b class="small">'+esc(f.name)+'</b><div class="tiny muted">'+esc(f.desc||'')+'</div></div>':'<div class="irow" style="margin-top:4px"><b class="small">'+esc(f.name)+'</b>'+(f.desc?'<div class="tiny muted">'+esc(f.desc)+'</div>':'')+'<button class="pixel-btn btn-sm btn-gold btn-wide" data-act="reqAsk" data-cid="'+cid+'" data-k="'+f.k+'">'+UT('bt.requestHtml')+'</button></div>').join('')});
 }
 ACT.reqDone=()=>{BT=null;UI.hideInfo()};
 /** 解仇：先挑一位仇人（在世的仇人都列出，不分城市）。 */
 function reconcilePick(cid){
   const L=enemies();
-  return portraitHtml(cid,56)+'<div class="notice tiny">'+esc(MSG('favor.reconcilePick'))+'</div>'+UT('bt.reconcilePick.2',{a:L.map(t=>'<div class="irow" style="margin-top:4px"><div class="row"><b class="small">'+esc(nameOf(t))+'</b><button class="pixel-btn btn-sm btn-gold" data-act="reqAsk" data-cid="'+cid+'" data-k="reconcile" data-t="'+UT('bt.reconcilePick',{a:t})).join('')});
+  return portraitHtml(cid,56)+'<div class="notice tiny">'+esc(MSG('favor.reconcilePick'))+'</div>'+UT('bt.reconcilePick.2',{a:L.map(t=>'<div class="irow" style="margin-top:4px"><b class="small">'+esc(nameOf(t))+'</b><button class="pixel-btn btn-sm btn-gold btn-wide" data-act="reqAsk" data-cid="'+cid+'" data-k="reconcile" data-t="'+t+'">'+UT('bt.reconcilePick')+'</button></div>').join('')});
 }
 /** 請託辦成後扣的好感：一般 −10、許可 −20、減罪狀 −30；特殊請託 −30。 */
 const REQ_AFF={normal:10,apply:20,lessen:30,special:30};
@@ -19667,9 +19696,9 @@ function dealerTick(log){
 'use strict';
 /* ======================= 行規與超賣（JINDAN 筆記第 065、073 條） =======================
  *  - 本城商號都是「｛城名｝總商會」的會員，不必加入。每季例會時各行自己聚會，投票決定自己那一行的行規，管到下次例會：
- *    plain 照常；hike 統一漲價：各家的講定量是穩定供貨線的 ODDS.hall.rule.hike；calm 平價安民：同業多出貨，你的講定量照常。
+ *    plain 穩定供貨；hike 減量供貨：各家的講定量是穩定供貨線的 ODDS.hall.rule.hike（八成）。平價安民已取消（JINDAN 筆記第 127 條）。
  *    G.rule 本行；G.rules 別行（{行業:行規}）。一行的行規只影響那一行的貨：靈米行漲價，糧價才會飛漲。
- *  - 統一漲價時行情頁的出貨超過講定量：那幾件扣掉成本後的利潤，官吏收走 ODDS.hall.fineCut，本城同業好感各扣 ODDS.hall.overAff（扣到 0 為止，不會因此結仇）。
+ *  - 減量供貨時行情頁的出貨超過講定量：那幾件扣掉成本後的利潤，官吏收走 ODDS.hall.fineCut，本城同業好感各扣 ODDS.hall.overAff（扣到 0 為止，不會因此結仇）。
  *    只算行情頁的出貨；工房店頭、訂單、掛賣不算。同業一律照講定量出貨。 */
 const HO=()=>ODDS.hall;
 /** 某一行現在的行規（不寫＝本行）。 */
@@ -19679,7 +19708,7 @@ const ruleName=k=>UT('rule.'+k);
 const policySupplyRatio=sys=>HO().rule[ruleNow(sys)];
 /** 別行的貨沒有自己的行情：現買與商約的價錢跟著那一行的行規漲跌。 */
 const ruleOthPrice=n=>HO().othPrice[ruleNow(COMM_MAP[n].sys)];
-/** 講定量：統一漲價時是穩定供貨線的七成，其他時候就是穩定供貨線；專賣的貨不受行規約束。 */
+/** 講定量：減量供貨時是穩定供貨線的八成，其他時候就是穩定供貨線；專賣的貨不受行規約束。 */
 const quotaOf=name=>{const l=supplyLine(name);return ruleNow(COMM_MAP[name].sys)==='hike'&&!monoItem(name)?Math.max(l>0?1:0,Math.round(l*HO().rule.hike)):l};
 /** 這一項出貨 q 件，超過講定量幾件、多賺多少（unit＝每件賣得的錢）。 */
 function ruleOver(name,q,unit){
@@ -19783,9 +19812,9 @@ function rivalHeirTick(log){
  *    扣 1 行動、照常擲遇襲與路遇；關掉視窗後可再按按鈕繼續，不再扣行動。
  *  - 先開總會（四行的會員 hallFolk，一家一票），再散開各行聚會。步驟 M.step：0 選會長（3 月，〔gm〕）→ 1 總會事務（〔hall〕）→ 2 本行聚會 → 3 散會。
  *  - 本行聚會：你、同業與做這一行的行商，一家一票，三選一。每人跟你投一樣的機率＝80%×好感÷100，否則照 ODDS.hall.vote 的比重各投各的。
- *    同票照上一季；上一季不在同票之中就取「照常」。沒出席：他們自己投。開局第一年一律投照常。別行的結果同時定下（ruleOthers）。
+ *    同票照上一季；上一季不在同票之中就取「穩定供貨」。沒出席：他們自己投。開局第一年一律投穩定供貨。別行的結果同時定下（ruleOthers）。
  *  - 決議當旬生效，立即重算同業供給。狀態：G.guild＝{mt, att, step, voted, tally, prev, el, hall, done}。 */
-const RULES=['plain','hike','calm'];
+const RULES=['plain','hike'];
 /** 本旬的例會資料（不是例會旬或還沒建立時回傳 null）。 */
 const meetNow=()=>G&&G.guild&&G.guild.mt===G.turn?G.guild:null;
 const meetPending=()=>{const M=meetNow();return !!(M&&!M.done)};
@@ -19811,7 +19840,7 @@ const hallFollow=cid=>HO().follow*((G.rel[cid]&&!isEnemy(cid)&&G.rel[cid].aff)||
 /** 本行聚會的投票。me＝你的票（沒出席為 null）。 */
 function meetVote(me){
   const M=meetNow();if(!M||M.voted)return M&&M.tally;
-  const cnt={plain:0,hike:0,calm:0};if(me)cnt[me]++;
+  const cnt={plain:0,hike:0};if(me)cnt[me]++;
   sysFolk(G.sysKey).forEach(x=>{cnt[me&&chance(hallFollow(x.cid))?me:ruleLean()]++});
   const mx=Math.max(...RULES.map(k=>cnt[k])),top=RULES.filter(k=>cnt[k]===mx),pol=top.includes(M.prev)?M.prev:top[0];
   if(pol!==ruleNow()){const S=G.sold||{},P={};Object.keys(S).forEach(k=>{if(S[k])P[k]=0});G.plan=P}   // 行規改了，出貨預設改照新的講定量；本旬已出過的貨維持 0
@@ -19823,7 +19852,7 @@ function meetVote(me){
 function ruleOthers(){
   const old=G.rules||{},R={};
   SYS.filter(x=>x.key!==G.sysKey).forEach(x=>{
-    const cnt={plain:0,hike:0,calm:0};for(let i=Math.max(3,sysFolk(x.key).length);i>0;i--)cnt[ruleLean()]++;
+    const cnt={plain:0,hike:0};for(let i=Math.max(3,sysFolk(x.key).length);i>0;i--)cnt[ruleLean()]++;
     const mx=Math.max(...RULES.map(k=>cnt[k])),top=RULES.filter(k=>cnt[k]===mx);R[x.key]=top.includes(old[x.key])?old[x.key]:top[0];
   });
   G.rules=R;const t=NEWS('rule.others',{l:ruleOthTxt()});pushNews(t);GM_LOG.push(t);
@@ -20514,7 +20543,9 @@ function migrateSave(){
     const sh=c=>((rows.find(r=>r.cid===c)||{}).share||0),top=L.slice().sort((a,b)=>sh(b.cid)-sh(a.cid))[0];
     G.gm=top?{cid:top.cid,other:null,year:G.year}:null;
   }
-  if(!G.rule)G.rule='plain';
+  if(!G.rule||G.rule==='calm')G.rule='plain';   // 平價安民已取消（JINDAN 筆記第 127 條）
+  if(G.rules)Object.keys(G.rules).forEach(k=>{if(G.rules[k]==='calm')G.rules[k]='plain'});
+  if(G.guild&&G.guild.prev==='calm')G.guild.prev='plain';
   if(!G.cityRoutes)G.cityRoutes={};
   if(!G.openedRoads)G.openedRoads=[];                // 開闢的道路（地區 id）
   if(!G.debts)G.debts=[];
@@ -21751,7 +21782,7 @@ function unloadWindow(){
 function unloadPick(cid){
   const o=unloadOffer(npc(cid));if(!o)return '<div class="notice tiny">'+esc(MSG('r4.unloadNone'))+'</div>';
   return portraitHtml(cid,56)+'<div class="notice tiny">'+esc(MSG('r4.unloadPick',{g:COMM_MAP[o.name].short}))+'</div>'
-    +o.ports.map(id=>{const ct=CITY(id),ok=seaPermitFor(ct);return '<div class="irow" style="margin-top:4px"><div class="row"><b class="small">'+esc(ct.name)+(ok?'':UT('voy.voyagePanel.8'))+'</b><button class="pixel-btn btn-sm btn-gold" data-act="reqAsk" data-cid="'+cid+'" data-k="runload" data-t="'+id+'">'+UT('btn.r4pick')+'</button></div></div>'}).join('');
+    +o.ports.map(id=>{const ct=CITY(id),ok=seaPermitFor(ct);return '<div class="irow" style="margin-top:4px"><b class="small">'+esc(ct.name)+(ok?'':UT('voy.voyagePanel.8'))+'</b><button class="pixel-btn btn-sm btn-gold btn-wide" data-act="reqAsk" data-cid="'+cid+'" data-k="runload" data-t="'+id+'">'+UT('btn.r4pick')+'</button></div>'}).join('');
 }
 {const _ask=ACT.reqAsk;ACT.reqAsk=el=>{
   if(el.dataset.k==='runload'&&!el.dataset.t){BT=null;UI.showInfo(UT('bt.reqAsk.4',{a:nameOf(el.dataset.cid)}),unloadPick(el.dataset.cid));return}
@@ -22218,7 +22249,7 @@ const FAVOR_PICK={};
   if((k==='mono5'||k==='mono6')&&G.silver<F8().mono[k].cost)return MSG('f8.short',{a:fmt(F8().mono[k].cost)});
   return _chk.apply(this,arguments);
 }}
-const pickRow=(cid,k,t,label,note)=>'<div class="irow" style="margin-top:4px"><div class="row"><b class="small">'+label+'</b><button class="pixel-btn btn-sm btn-gold" data-act="reqAsk" data-cid="'+cid+'" data-k="'+k+'" data-t="'+t+'">'+UT('f8.pick')+'</button></div>'+(note?'<div class="tiny muted">'+note+'</div>':'')+'</div>';
+const pickRow=(cid,k,t,label,note)=>'<div class="irow" style="margin-top:4px"><b class="small">'+label+'</b>'+(note?'<div class="tiny muted">'+note+'</div>':'')+'<button class="pixel-btn btn-sm btn-gold btn-wide" data-act="reqAsk" data-cid="'+cid+'" data-k="'+k+'" data-t="'+t+'">'+UT('f8.pick')+'</button></div>';
 
 /* ---------- 二、破舟賑、盜難賑（詐領） ---------- */
 const fraudMode=k=>k==='rwreck'?'sea':'land';
@@ -23677,7 +23708,7 @@ const kakeItems=()=>tradeComms().filter(c=>!c.luxury);
 function kakeAssets(){return Math.max(0,bzWorth('me')-kakeList().reduce((s,c)=>s+c.dep,0))}
 /** 這位旅商人這一旬想訂的貨與方案（同一人同一旬固定貨物；數量照當下的資產）。 */
 function kakeOffer(cid){
-  const K=KK(),cs=kakeItems(),n=npc(cid);if(!cs.length||!n)return null;
+  const K=KK(),cs=kakeItems().filter(c=>canSupply(c.name)),n=npc(cid);if(!cs.length||!n)return null;   // 只開供得出的貨（第 128 條）
   const c=cs[Math.floor(seeded('kake|'+cid+'|'+G.turn)()*cs.length)],quote=marketQuote(c.name);
   const cap=Math.max(1,Math.floor(itemCap(c.name)*K.capHalf)),worth=bzInit(n).bzw*kakeK('worthCap'),base=kakeAssets()*kakeK('frac');
   const plans=[];let prev=Infinity,q0=0;const P0=K.plans[0];
@@ -24005,7 +24036,7 @@ function tripFriendCard(){
   const regs=REG_LIST.filter(rg=>all.some(c=>outCity(c).region_id===rg.id));
   let tab=UI.s.ofTab||'all';if(tab!=='all'&&!regs.some(rg=>rg.id===tab))tab=UI.s.ofTab='all';
   const tabs=[['all',UT('ppl.yamen.2'),all.length]].concat(regs.map(rg=>[rg.id,UT('rmap.reg.'+rg.id),all.filter(c=>outCity(c).region_id===rg.id).length]));
-  const L=(tab==='all'?all:all.filter(c=>outCity(c).region_id===tab)).sort((a,b)=>isEnemy(a)-isEnemy(b)||R(b).aff-R(a).aff);
+  const L=(tab==='all'?all:all.filter(c=>outCity(c).region_id===tab)).sort((a,b)=>listKey(a).e-listKey(b).e||listCmpAff(a,b));   // 一旬內順序固定（第 125 條）
   return h+tabPills(tabs,tab,'ofTab')+L.map(cid=>personBlock(cid,'out')).join('')+'<div class="tiny muted" style="margin-top:4px">'+UT('trip.friend.foot')+'</div>';
 }
 ACT.ofTab=el=>{UI.s.ofTab=el.dataset.k;refreshSheet()};
@@ -24037,7 +24068,7 @@ function chumonRoll(){
   const O=OF(),L=shuffle(outFriends().filter(c=>R(c).aff>=O.chumonAff&&!isEnemy(c)&&!chumonList().some(o=>o.cid===c)));
   for(const cid of L){
     const ct=outCity(cid),mode=chumonMode(ct);if(!mode)continue;
-    const prod=cityProds(ct),cs=tradeComms().filter(c=>!c.luxury&&!prod.includes(c.name));if(!cs.length)continue;
+    const prod=cityProds(ct),cs=tradeComms().filter(c=>!c.luxury&&!prod.includes(c.name)&&canSupply(c.name));if(!cs.length)continue;
     const c=pick(cs),af=clamp((R(cid).aff-O.chumonAff)/(100-O.chumonAff),0,1);
     const up=O.chumonUp[0]+(O.chumonUp[1]-O.chumonUp[0])*af,unit=Math.round(marketQuote(c.name)*(1+up)*10)/10;
     /* 數量（第四百一十六節）：照友人那座城這項貨 2～4 旬的需求（最少 10 件），總金額不超過他的身家（依身分，好感越高最多再加五成），
@@ -24183,7 +24214,7 @@ NOTE_FILTERS.splice(NOTE_FILTERS.length-1,0,['out',UT('opt.nf_out')]);
 function noteListHtml(list,f){
   if(f!=='out')return list.slice(0,40).map(x=>noteCard(x)).join('');
   const key=x=>{const ct=outCity(x.id);return ct.region_id+'|'+ct.id};
-  const L=list.slice().sort((a,b)=>key(a).localeCompare(key(b))||b.r.aff-a.r.aff).slice(0,60);let last='';
+  const L=list.slice().sort((a,b)=>key(a).localeCompare(key(b))||listCmpAff(a.id,b.id)).slice(0,60);let last='';
   return L.map(x=>{const ct=outCity(x.id),k=key(x),hd=k!==last?'<div class="small bold" style="margin:6px 0 2px">'+UT('of.group',{r:REG_NAME(ct.region_id),c:ct.name})+'</div>':'';last=k;return hd+noteCard(x)}).join('');
 }
 /** 外城友人的名冊卡：住處與來歷；展開時提示寄信、作客要到「外城出遊」（第二百四十四節）。 */
@@ -25116,7 +25147,7 @@ const govPending=k=>homeQ().filter(e=>e.type===k&&e.turn===G.turn).length;
 const govHas=k=>govOrders().some(o=>o.kind===k)||govPending(k)>0;
 /** 平時小單的開價。 */
 function govSmallOffer(cid){
-  const P=GV(),n=npc(cid),L=(P.smallGoods[n.pos.posId]||[]).filter(k=>COMM_MAP[k]&&tradeOK(k));
+  const P=GV(),n=npc(cid),L=(P.smallGoods[n.pos.posId]||[]).filter(k=>COMM_MAP[k]&&tradeOK(k)&&canSupply(k));   // 只開供得出的貨（第 128 條）
   const turns=rint(P.smallTurns[0],P.smallTurns[1]),val=rint(P.smallVal[0],P.smallVal[1]);
   const cs=L.map(k=>{const unit=Math.round(marketQuote(k)*P.smallMarkup*10)/10,q=Math.min(Math.floor(val/turns/unit),Math.floor(itemCap(k)*0.5));return {name:k,unit,qty:q}}).filter(x=>x.qty>=1);
   if(!cs.length)return null;
@@ -25124,7 +25155,7 @@ function govSmallOffer(cid){
 }
 /** 軍需大單的開價。 */
 function govWarOffer(cid){
-  const P=GV(),cs=tradeComms().filter(c=>commTag(c,'military'));if(!cs.length)return null;
+  const P=GV(),cs=tradeComms().filter(c=>commTag(c,'military')&&canSupply(c.name));if(!cs.length)return null;
   const c=pick(cs),cap=Math.max(1,Math.round((G.mk[c.name]?G.mk[c.name].D:cityD(homeCity(),c))*P.warCap)),m=G.mk[c.name]||{},V=P.warVal[Math.min(6,npc(cid).pos.rank)]||P.warVal[4];
   const calm=marketQuote(c.name)/Math.max(0.01,m.ev||1);   // 不含軍需漲幅的平時牌價
   const rk=Math.min(6,Math.max(4,npc(cid).pos.rank)),WP=P.warPrice[rk]||P.warPrice[4],WF=P.warFloor[rk]||P.warFloor[4];   // 開價依官階：五、六階不常在城，出價較好（第三百五十一節）
@@ -25353,7 +25384,7 @@ const kuraItemsTxt=(L,withPrice)=>L.map(x=>withPrice?UT('kura.item',{g:COMM_MAP[
 /** 產生本期御藏納開價（1～2 項本業日常貨，整張 3 旬總價上限 5,000 兩）。 */
 function kuraOffer(){
   const K=KU(),off=kuraOfficial();if(!off)return null;
-  const pool=tradeComms().filter(c=>!c.luxury);
+  const pool=tradeComms().filter(c=>!c.luxury&&canSupply(c.name));   // 只開供得出的貨（第 128 條）
   if(!pool.length)return null;
   const cnt=pool.length>=2&&rnd()<0.5?2:1;
   const picked=shuffle(pool).slice(0,cnt);
@@ -28268,11 +28299,11 @@ const sectLockTxt=n=>{const k=sectLock(n);return k?UT('sec.lock.'+k):''};
 /** 貨：本業貨看倉裡能動用的，別行貨看他行貨。 */
 const secHave=g=>goodHave(g);
 const secGood=x=>!!COMM_MAP[x.g];
-/** 戰時判定（獸潮預警／圍城或正魔大戰波及該宗門，JINDAN 筆記第 114 條）。 */
+/** 戰時判定（正魔大戰波及該宗門；或店所在的城獸潮預警／封城，且這個宗門管這座城，JINDAN 筆記第 114、124 條）。別城的獸潮只影響那座城。 */
 function secWar(f){
   if(!f)return false;
   if(G&&G.war&&G.war.on&&(G.war.on.or===f.id||G.war.on.ev===f.id))return true;
-  if(typeof tideAt==='function'&&CITIES.some(c=>c.region_id===f.region_id&&(tideAt(c.id)===0||tideAt(c.id)===1)))return true;
+  if(G&&typeof tideAt==='function'&&[0,1].includes(tideAt(G.cityId))&&domainOf(G.cityId).some(x=>x&&x.id===f.id))return true;
   return false;
 }
 const secSell=f=>secWar(f)?[]:(f.supply||[]).filter(secGood);
@@ -28342,7 +28373,7 @@ function secCarry(kind){
   const O=SEC().carry[kind],u=Math.max(0.01,marketQuote(c.name,true))*O.mul/ST_LIANG,cost=Math.max(O.pay,Math.ceil(u));
   return {g:c.name,q:Math.max(1,Math.floor(cost/u)),cost,t:O.t};
 }
-const secRow=(cid,k,t,name,sub,off)=>'<div class="irow" style="margin-top:4px"><div class="row"><span><b class="small">'+name+'</b>'+(sub?'<div class="tiny muted">'+sub+'</div>':'')+'</span><button class="pixel-btn btn-sm btn-gold" data-act="reqAsk" data-cid="'+cid+'" data-k="'+k+'" data-t="'+t+'"'+(off?' disabled':'')+'>'+UT('btn.r4pick')+'</button></div></div>';
+const secRow=(cid,k,t,name,sub,off)=>'<div class="irow" style="margin-top:4px"><b class="small">'+name+'</b>'+(sub?'<div class="tiny muted">'+sub+'</div>':'')+'<button class="pixel-btn btn-sm btn-gold btn-wide" data-act="reqAsk" data-cid="'+cid+'" data-k="'+k+'" data-t="'+t+'"'+(off?' disabled':'')+'>'+UT('btn.r4pick')+'</button></div>';
 /** 要先挑貨或挑人的請託：回傳選單；不用挑的回傳 null。 */
 function sectMenu(cid,k){
   const n=npc(cid),f=FAC(n.sp.sid),head=t=>'<div style="display:flow-root">'+portraitHtml(cid,56)+'<div class="notice tiny">'+esc(t)+'</div></div>';
@@ -28514,17 +28545,22 @@ function secAutoOrdTick(){
   const rid=homeCity().region_id,S=sectsOf(rid);
   for(const f of shuffle(S)){
     if(secOrdOf(f.id)||(typeof warBan==='function'&&warBan(f.id)))continue;
-    const W=secWant(f);if(!W.length)continue;
-    const war=secWar(f);
+    const war=secWar(f),W=war?secWarGrab():secWant(f).filter(x=>canSupply(x.g));if(!W.length)continue;   // 戰時搶現貨、平時看收貨表（第 128 條）
     if(!chance(war?O.warP:O.p))continue;
     const who=Object.values(G.world.npcs).find(n=>n.sp&&n.sp.sid===f.id&&alive(n.cid)&&!jailed(n)&&!isEnemy(n.cid)&&(n.sp.t===2||(n.sp.t===1&&secDuty(n,'buy')))&&R(n.cid).aff>=O.aff);
     if(!who)continue;
     const k=who.sp.t>=2?'sBulk':'sSell';
-    const x=war&&W.some(z=>z.war)&&chance(0.7)?pick(W.filter(z=>z.war)):pick(W);
-    const {q,c}=secAskLot(k,x),t=SEC().order[k].t;
+    const x=pick(W);
+    let {q,c}=secAskLot(k,x);const t=SEC().order[k].t;
+    if(war){const h=Math.floor(secHave(x.g));if(q>h){c=Math.round(c*h/q);q=h}if(q<1||c<1)continue}   // 戰時只收現貨：不超過手上有的
     queueFaceEvent({type:'secAutoOrd',cid:who.cid,sid:f.id,k,g:x.g,q,c,t,war:!!x.war,turn:G.turn});
     return;
   }
+}
+/** 戰時主動收購的候選：手上有的貨都收（本業、別行、修仙貨），整批至少值 1 靈石。 */
+function secWarGrab(){
+  const L=Object.keys(G.inv||{}).concat(Object.keys(G.xinv||{})).filter((g,i,A)=>A.indexOf(g)===i&&COMM_MAP[g]&&Math.floor(secHave(g))>=1);
+  return L.filter(g=>goodRef(g)*Math.floor(secHave(g))*SEC().order.sSell.warMul/ST_LIANG>=1).map(g=>({g,qty:'中',war:true}));
 }
 FACE_TITLE.secAutoOrd='sec.auto.t';
 FACE_EXT.secAutoOrd=e=>{
@@ -29973,11 +30009,14 @@ function tideTick(log){
   if(home===1)tideHold(log);
   if(home===2)tideSellers();
 }
-/** 預警那個月：糧食、草藥、鐵料搶手。放在隨機事件之後，跟其他事件一樣只影響收市。 */
-function tideEv(){
-  if(tideHome()!==0)return;const m=TDO().warn;
-  Object.keys(G.mk).forEach(n=>{const c=COMM_MAP[n];if(commTag(c,'grain')||c.sys==='grain'||commTag(c,'med')||c.sys==='iron')G.mk[n].ev=Math.max(G.mk[n].ev,m)});
+/** 本城獸潮牽動需求（JINDAN 筆記第 127 條）：預警搶糧打兵器、封城日用貨沒人買、獸料滿街獸行貨賣不動。只看店所在的城；修仙貨不變。
+ *  取代原本預警月糧鐵行情 ×1.35 的事件：需求變了，行情自然跟著動。穩定供貨線、講定量、商約撥貨量也照這個需求算。 */
+function tideDem(c){
+  if(!G||!c||c.cult)return 1;const k=tideHome();if(k<0)return 1;
+  const T=TDO().dem[['warn','siege','raw'][k]];return (T&&T[c.sys])||1;
 }
+/** 隨機事件之後的行情掛點：獸潮本身不再改行情（改由 tideDem），正魔大戰的戰時行情掛在這裡（62_war.js）。 */
+function tideEv(){}
 /** 封城：這一旬該到的船車停在城外，下一旬再說。 */
 function tideHold(log){
   const L=[];
@@ -30524,7 +30563,7 @@ function maSell(cid,k){
 const maKnown=()=>resident().filter(n=>n.role==='smuggler');
 /** 本地人物的「魔道」頁：上面是認識的魔修，下面是裡巷黑市。 */
 function maTabHtml(){
-  const L=maKnown().sort((a,b)=>R(b.cid).aff-R(a.cid).aff),e=homeEvil();
+  const L=maKnown().sort((a,b)=>listCmpAff(a.cid,b.cid)),e=homeEvil();
   return '<div class="notice tiny">'+UT(e?'ma.leadEvil':'ma.lead',{s:(e||bmBoss()).name})+'</div>'
     +(L.map(n=>personBlock(n.cid,'res')).join('')||'<div class="card tiny muted">'+UT('ma.none')+'</div>')+groupHead(UT('ma.bm'))+bmTabHtml();
 }
@@ -31960,7 +31999,7 @@ ACT.xiuHire=el=>{
 /** 修士頁。 */
 function xiuTabHtml(){
   xiuEnsure();
-  const back=n=>isEnemy(n.cid)?2:cardLocked(n.cid)?1:0,L=xiuAll().sort((a,b)=>back(a)-back(b)||R(b.cid).aff-R(a.cid).aff);
+  const L=xiuAll().sort((a,b)=>listCmp(a.cid,b.cid));   // 一旬內順序固定（第 125 條）
   return '<div class="notice tiny">'+UT('xiu.lead')+'</div>'+(L.map(n=>{const h=personBlock(n.cid,'res'),i=h.lastIndexOf('</div>'),row=jailed(n)?'':xiuHireRow(n.cid);return h.slice(0,i)+row+h.slice(i)}).join('')||'<div class="notice tiny">'+UT('xiu.empty')+'</div>');
 }
 
@@ -32827,6 +32866,17 @@ ACT.facTab=el=>{UI.s.facTab=el.dataset.k;sfx.tap();refreshSheet()};
   const d=_s.apply(this,arguments);d.html=tab+d.html;return d;
 }}
 
+/* ---------- 主動上門的訂單只開供得出的貨（JINDAN 筆記第 128 條） ----------
+ * 倉裡有、商約在撥、工坊有商帖做得出來（還沒開線也算）、夫人工房學會了（還沒開線也算）。貴人訂貨與城防訂單不套用。 */
+function canSupply(n){
+  const c=COMM_MAP[n];if(!c||!G)return false;
+  if(goodHave(n)>=1)return true;
+  if(pactOf(n))return true;
+  if(facOn()&&facList().includes(n)&&tradeOK(n))return true;
+  if(wsOn()&&(WS_CULT[n]||WS_GAG[n])&&crOwn(n)&&crKnown(n))return true;
+  return false;
+}
+
 /* ═════ [destiny] ═════ */
 'use strict';
 /* =====================================================================
@@ -33549,6 +33599,8 @@ if(typeof mendDo==='function'){const _md=mendDo;mendDo=function(){
 // 6. 開局與舊存檔遷移
 {const _n=newGame;newGame=function(){const r=_n.apply(this,arguments);G.align=ALO().start;alignSyncHeat();return r}}
 {const _m=migrateSave;migrateSave=function(){const r=_m.apply(this,arguments);if(G){if(typeof G.align!=='number')G.align=ALO().start;alignSyncHeat()}return r}}
+/* 換旬全部跑完才重記人物清單的順序（JINDAN 筆記第 125 條）：換旬途中畫過的不算。 */
+{const _a=advanceTurn;advanceTurn=function(){const r=_a.apply(this,arguments);LIST_SNAP.id='';return r}}
 
 'use strict';
 /* ★檔案總覽：啟動與全域事件
