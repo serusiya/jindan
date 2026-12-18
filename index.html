@@ -1189,7 +1189,7 @@ function shortMsg(k,mul){
 const ODDS={
   realm:{name:'境界（10_world.js〔realmrank〕）：境界順序；各境界壽元（凡人不算，照年齡）；壽元四檔的門檻（年紀占壽元的比例）；官階優先挑的境界，照順序（一二階先凡人再練氣、三階以上先練氣再凡人；升上築基的年底辭官）',order:['mortal','qi','found','core','nascent'],life:{qi:120,found:250,core:500,nascent:1000},lifeCut:[0.5,0.75,0.9],rank:{1:[0,1],2:[0,1],3:[1,0],4:[1,0],5:[1,0],6:[1,0]}},
   stone:{name:'靈石與坊市錢莊（20_sheets.js〔bank〕，JINDAN 筆記第 030 條）：開局靈石；行情上下限（兩）、每旬最多漲跌；賣出折數（扣掉後低買高賣沒有賺頭）',start:5,rate:[950,1050],step:30,sell:0.9},
-  dad:{name:'父親的靈氣（20_sheets.js〔father〕，JINDAN 筆記第 033 條）：靈氣上限（1 塊靈石補 1 點，各階段相同）；各境界每旬最多餵幾塊；做事消耗的靈氣（第三塊起陸續開放，論道等父親能升築基時才扣）；intro 引薦（不耗靈氣）：依境界的拒見機率、面子倍數（初見好感）、看人眼光（評價誤差）；start 各行業開局時老爹的境界；found 衝擊築基：護法長老的好感門檻、謝禮（靈石）、知名度、認識的修士好感；talk 主畫面的話：有事時說那件事的機率、幾句內不重複、成親幾旬內算新婚、白銀少於多少算缺錢',start:{grain:'mortal',beast:'mortal',jade:'qi',iron:'found'},talk:{when:0.35,keep:8,wed:6,poor:800},cap:100,feed:{mortal:5,qi:10,found:15},cost:{look:5,debt:2,dao:3,clan:10},found:{aff:60,fee:5,fame:5,cultAff:3},intro:{mortal:{refuse:0.15,w:1,eye:0.9},qi:{refuse:0.06,w:1.5,eye:1.2},found:{refuse:0,w:2,eye:1.4}}},
+  dad:{name:'父親的靈氣（20_sheets.js〔father〕，JINDAN 筆記第 033 條）：靈氣上限（1 塊靈石補 1 點，各階段相同）；各境界每旬最多餵幾塊；做事消耗的靈氣（第三塊起陸續開放，論道等父親能升築基時才扣）；intro 引薦（不耗靈氣）：依境界的拒見機率、面子倍數（初見好感）、看人眼光（評價誤差）；start 各行業開局時老爹的境界；found 衝擊築基：護法長老的好感門檻、謝禮（靈石）、知名度、認識的修士好感；talk 主畫面的話：有事時說那件事的機率、幾句內不重複、成親幾旬內算新婚、白銀少於多少算缺錢',start:{grain:'mortal',beast:'mortal',jade:'qi',iron:'found'},startSlot:['mortal','mortal','qi','found'],talk:{when:0.35,keep:8,wed:6,poor:800},cap:100,feed:{mortal:5,qi:10,found:15},cost:{look:5,debt:2,dao:3,clan:10},found:{aff:60,fee:5,fame:5,cultAff:3},intro:{mortal:{refuse:0.15,w:1,eye:0.9},qi:{refuse:0.06,w:1.5,eye:1.2},found:{refuse:0,w:2,eye:1.4}}},
   rare:{name:'稀有物品（37_auction.js〔rare〕）：送人的好感——合軟肋、不合軟肋',hit:25,miss:8},
   auction:{name:'每季小拍（37_auction.js〔auction〕）：月份與旬、對手人數；各類拍品的估價（整數靈石）、起價占估價比例、每次加價、對手底價範圍（占估價）；修仙貨幾批、稀有物品件數；寄拍落槌範圍（占估價）與抽成',months:[1,4,7,10],cycle:2,rivals:3,
     pill:{v:[10,19],start:0.5,step:1,cap:[1,1]},good:{v:[3,9],n:[2,3],start:0.5,step:1,cap:[0.75,1.05]},rare:{v:[24,48],n:[1,2],start:0.6,step:2,cap:[0.85,1.05]},sell:{lo:0.75,hi:1.05,fee:0.1},goodSell:{lo:0.8,hi:1,n:3}},
@@ -7480,6 +7480,9 @@ Object.assign(NEWS_TXT,{   /* 倉庫保鮮靈陣（第 120 條） */
  *  每次送出新版時，在最上面加一筆當天的更新內容；同一天併進同一筆。
  * ===================================================================== */
 const CHANGELOG=[
+  {date:'2026年12月19日',items:[
+    '開局畫面的四個行業每次隨機排列；排在第三個的老爹已回練氣、第四個的老爹已回築基。',
+  ]},
   {date:'2026年12月18日',items:[
     '拜訪登門後的交涉廳堂改成中式了：依官階、商號身代、正魔宗門與修為，擺出不同的花窗、圓月窗、屏風、中堂、丹爐、劍架與蒲團椅座。',
     '店門口的樹、道路、圍籬和飄落景致會跟著領地變了：魔宗城改枯樹灰燼與玄灰石路，北荒改寒松青石，南溟呼應遠景左暗礁枯樹、右海島椰樹且冬天不下雪。',
@@ -7871,7 +7874,7 @@ function newGame(sysKey,regionPref,startTier=0){
   G={ver:GAME_VER,rs:(Math.random()*4294967296)>>>0,year:0,month:3,cycle:1,turn:0,
     sysKey,startTier:tier,fmt:SAVE_GEN,firm:UT('me.firm',{firm:firmPick(sysKey),sys:S.name}),
     me:{family:S.family,given:'',name:'',birthYear:-20,gen:1},
-    silver:T.silver,stone:ODDS.stone.start,dad:{realm:ODDS.dad.start[sysKey]||'mortal',qi:0},   // 老爹開局的境界看行業（JINDAN 筆記第 071 條）
+    silver:T.silver,stone:ODDS.stone.start,dad:{realm:dadStartRealm(sysKey),qi:0},   // 老爹開局的境界看開局畫面上的位置（JINDAN 筆記第 071、131 條）
    
     wh:{n:1,cap:300},guards:0,lic:{wh:0,ship:0,horse:0,guard:0,staff:0},trade:[],lessen:0,
     inv:{},mk:{},flags:{port:false,pass:false,info:null},
@@ -14196,7 +14199,7 @@ SHEETS.menu=()=>{
 };
 /** 開關音效。 */
 /** 放棄並重開。 */
-ACT.newLife=()=>{if(UI.s.sheetLock||confirm(UT('ppl.newLife'))){UI.s.sheetLock=false;UI.s.sheet=null;UI.s.startSys=null;$('#sheet-bd').classList.add('hidden');clearSave();G=null;musicWant(null);UI.showStart()}};
+ACT.newLife=()=>{if(UI.s.sheetLock||confirm(UT('ppl.newLife'))){UI.s.sheetLock=false;UI.s.sheet=null;UI.s.startSys=null;UI.s.startOrder=null;$('#sheet-bd').classList.add('hidden');clearSave();G=null;musicWant(null);UI.showStart()}};
 
 /* ======================= 筆記（千人手帳） ======================= */
 /** 筆記分類標籤。 */
@@ -14474,14 +14477,16 @@ SHEETS.legacy=()=>{
 const START_SYS=['grain','beast','jade','iron'];
 /** 顯示開局畫面（選流派、地區）。 */
 UI.showStart=function(){
-  if(!START_SYS.includes(UI.s.startSys))UI.s.startSys=START_SYS[0];
+  /* 四個行業每次隨機排順序；老爹的修為看位置（第三個練氣、第四個築基），不看行業（JINDAN 筆記第 131 條）。 */
+  if(!UI.s.startOrder||UI.s.startOrder.length!==START_SYS.length)UI.s.startOrder=START_SYS.map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);   // 還沒開局（沒有 G.rs），不能用 rnd()
+  if(!UI.s.startOrder.includes(UI.s.startSys))UI.s.startSys=UI.s.startOrder[0];
   let sv=loadSave();if(sv&&sv.ended){clearSave();sv=null}   // 舊版留下的已落幕存檔：清除
   let h=UT('ppl.h.18',{a:GAME_VER})+'</span></div>';
   h+=UT('ppl.showStart');
   if(!sv&&OLD_SAVE_FOUND)h+=UT('ppl.showStart.2',{a:GAME_VER});
   if(sv)h+='<button class="pixel-btn btn-gold" style="width:100%;padding:8px;margin-bottom:10px" data-act="resume">'+UT('btn.resume',{n:esc(sv.me.name),y:yearStr(sv.year)})+'</button>';
   h+=UT('ppl.showStart.3')+(ODDS.startSame?UT('ppl.showStart.same'):'');
-  h+=START_SYS.map(key=>{const s=SYS_BY_KEY[key];return '<div class="sys-card '+(UI.s.startSys===key?'sel':'')+'" data-act="pickSys" data-k="'+key+'"><h3>'+esc(s.name)+'·'+esc(firmPick(key))+'</h3><p>'+esc(s.tip)+'</p><p style="margin-top:4px">'+esc(UT('ppl.showStart.dad.'+ODDS.dad.start[key]))+'</p></div>'}).join('');
+  h+=UI.s.startOrder.map(key=>{const s=SYS_BY_KEY[key];return '<div class="sys-card '+(UI.s.startSys===key?'sel':'')+'" data-act="pickSys" data-k="'+key+'"><h3>'+esc(s.name)+'·'+esc(firmPick(key))+'</h3><p>'+esc(s.tip)+'</p><p style="margin-top:4px">'+esc(UT('ppl.showStart.dad.'+dadStartRealm(key)))+'</p></div>'}).join('');
   h+='<button class="pixel-btn btn-red" style="width:100%;padding:10px;margin-top:14px;font-size:17px" data-act="begin">'+UT('btn.begin')+'</button>';
   h+=saveIoHtml(!!sv);                               // 匯出（有存檔時）與匯入存檔（26_system.js〔saveio〕）
   h+='<button class="pixel-btn" style="width:100%;padding:7px;margin-top:12px" data-act="changelog">'+UT('btn.changelog')+'</button>';   // 更新紀錄（07_changelog.js）
@@ -14489,12 +14494,14 @@ UI.showStart=function(){
 };
 /** 更新紀錄視窗：新的在上，日期加條列說明。 */
 ACT.changelog=()=>{$('#info-bd').classList.add('over-start');UI.showInfo(UT('ppl.changelog'),CHANGELOG.map(c=>'<div style="margin-bottom:8px"><b>'+esc(c.date)+'</b>'+c.items.map(t=>'<div class="small" style="margin-top:3px;padding-left:1em;text-indent:-1em">• '+esc(t)+'</div>').join('')+'</div>').join(''))};
+/** 老爹開局的修為：看這個行業排在開局畫面第幾個（ODDS.dad.startSlot）；沒經過開局畫面（測試）時照行業（ODDS.dad.start）。 */
+function dadStartRealm(k){const O=UI.s&&UI.s.startOrder,i=O?O.indexOf(k):-1;return i>=0?(ODDS.dad.startSlot[i]||'mortal'):(ODDS.dad.start[k]||'mortal')}
 /** 選擇流派。 */
 ACT.pickSys=el=>{UI.s.startSys=el.dataset.k;UI.showStart();sfx.tap()};
 /** 開始新局。 */
 ACT.begin=()=>{
   musicWant('market');                                // 點擊開局＝使用者手勢，可以開始播放音樂
-  newGame(UI.s.startSys,'rand');UI.s.firms=null;$('#start').classList.add('hidden');
+  newGame(UI.s.startSys,'rand');UI.s.firms=null;UI.s.startOrder=null;$('#start').classList.add('hidden');   // 下次開局重新排順序
   SCENE.sig='';sceneSync(true);_tk='';UI.go('home');say(TX('protag.open',{firm:G.firm}),4200);
   save();
   LASTREP=null;showTurnReport([{}],G.news.map(x=>x.t).reverse(),0,'open');   // 開業旬報：進出貨皆空，列開局消息
