@@ -3821,7 +3821,7 @@ const UI_TXT={
   'btn.tripSumoNo':'不感興趣',
   'trip.sumo.yesEff':'白銀 −{a} 兩；{d}修士擂台開場，記得備貨。',
   'home.sumo':'🏟️ 修士擂台',
-  'mk.sumo':'修士擂台開場，需求大增',
+  'mk.sumo':'靈火大典，買氣大旺',
   'trip.artisan.price':'借他 {a} 兩（白銀）；往後九旬，每旬送一批「{g}」來。',
   'btn.tripArtYes':'出資扶持 {ag:a}',
   'btn.tripArtNo':'不借',
@@ -6266,6 +6266,7 @@ const CHANGELOG=[
     '補充原本產地過少的四樣貨物（靈米、白米、麥穀、草藥）的產地城與海運港口，出船採買不再動輒無處可買。',
     '調整定約掛賣規模：總資產現在會算入靈石與全部存貨，並提高合約上限（依行當與旅商身家在上下限間浮動，不再因換成靈石而縮水）。',
     '民生工坊調整工人數量時會同步顯示每旬所需原料；只要產線已解鎖商帖，就算還沒拉工人開工也能先找對應行商求批他行原料囤貨。',
+    '取消道觀出遊中與宗門大比、鬥法擂台重複的「贊助修士擂台」奇遇事件。',
   ]},
   {date:'2026年12月18日',items:[
     '拜訪登門後的交涉廳堂改成中式了：依官階、商號身代、正魔宗門與修為，擺出不同的花窗、圓月窗、屏風、中堂、丹爐、劍架與蒲團椅座。',
@@ -19594,8 +19595,8 @@ const tripYearOK=k=>!(G.tripY&&G.tripY[k]===G.year);
 const tripYearMark=k=>{(G.tripY=G.tripY||{})[k]=G.year};
 const quoteNow=name=>{const m=G.mk[name];return (m&&m.quote>0)?m.quote:marketIndex(name)};
 const plainComms=()=>tradeComms().filter(c=>!c.luxury);
-function sumoActive(){return !!(G&&G.sumo&&G.sumo.turn===G.turn)}
-function sumoMult(c){return sumoActive()?ODDS.trip.sumo.mult:1}
+function sumoActive(){return false}
+function sumoMult(c){return 1}
 function sumoAfter(){
   let n=ODDS.trip.sumo.after;const f=homeCity().special_festival,D=G.daimyo;
   for(let i=0;i<9;i++){const d=dateAfter(n);
@@ -19613,7 +19614,6 @@ function rushOffer(){
 function tripEnc2(k,E){
   const O=ODDS.trip;
   if(k==='temple'){
-    if(!G.sumo&&tripYearOK('sumo')&&G.silver>=O.sumo.cost&&chance(O.sumo.p)){tripYearMark('sumo');E.kind='sumo';E.amt=O.sumo.cost;return E}
     if(!G.artisan&&tripYearOK('artisan')&&chance(O.artisan.p)){
       const cs=plainComms(),A=O.artisan,amt=Math.round(rint(A.amt[0],A.amt[1])/A.step)*A.step;
       if(cs.length&&G.silver>=amt){tripYearMark('artisan');E.kind='artisan';E.amt=amt;E.name=pick(cs).name;return E}
@@ -19689,14 +19689,7 @@ ACT.rushBust=el=>{
 };
 function tripEvTick(log){
   const O=ODDS.trip,put=t=>{pushNews(t);log.push(t)};
-  const S=G.sumo;
-  if(S){
-    if(S.turn===G.turn){
-      if(festActive()||daimyoActive()||isMeetingTurn()){S.turn++;S.rem=true;put(NEWS('sumo.delay'))}
-      else{const f=addFame(O.sumo.fame,'mid');put(NEWS(f>0?'sumo.open':'sumo.open0',{firm:G.firm,f}))}
-    }else if(S.turn===G.turn+1&&!S.rem){S.rem=true;put(NEWS('sumo.remind'))}
-    else if(S.turn<G.turn)G.sumo=null;
-  }
+  if(G.sumo)G.sumo=null;
   const A=G.artisan;
   if(A){const c=COMM_MAP[A.name];
     if(!c||(A.stop&&A.sent>=A.stop)){G.artisan=null;put(NEWS('artisan.fail'))}
