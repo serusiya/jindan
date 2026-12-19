@@ -369,7 +369,7 @@ const ODDS={
   imperial:{name:'欽差突查：風聲高於此值才會被罰款',heat:4},
   calm:{name:'巡見使口添：一般風聲不增加的旬數（重罪照加）',turns:9},
   out:{name:'外城友人（31_trips.js〔outfriend〕）：幾旬沒往來就淡忘、幾旬起標久未聯絡；牽線機率與起始好感、順道問候好感；寄信的送信費、好感增量、最多加到；作客與來訪的好感門檻；來訪機率、好感、減壓；作客的好感、減壓、經友人引見的機率、每旬路費、沒有大番頭時每旬短少的現款比例；注文的好感門檻、每旬出現機率、加價範圍（好感門檻～100）、幾旬內要出發、交齊加好感、失約扣好感；遠國奉行引薦的起始好感；注文數量（第四百一十六節）：對方城市這項貨幾旬的需求、最少幾件、依友人身分的總金額上限（好感越高最多再加幾成）',meetP:0.25,meetAff:20,greetAff:5,letterFee:50,letterGain:[4,8],letterCap:60,visitAff:60,comeP:0.03,comeAff:3,comeRelief:5,tripAff:10,tripRelief:10,tripMeetP:0.3,tripCost:60,awayLoss:0.02,chumonAff:40,chumonP:0.10,chumonUp:[0.1,0.3],chumonTurns:6,chumonDemT:[2,4],chumonMin:10,chumonCapV:{guest:3000,rival:5000,broker:6000,manager:8000},chumonCapAff:0.5,chumonDone:5,chumonFail:20,introAff:40,forget:72,forgetWarn:54},
-  kake:{name:'定約掛賣（31_trips.js〔kake〕，JINDAN 筆記第 114 條）：解鎖市佔、請託好感、主動上門的好感與機率、每旬標記人數、合約旬數、每張合約佔有效總資產、三個方案的數量與價格倍率、手付比例、不超過旅商身代的比例、每旬不超過單項庫存上限的比例、大單門檻（台詞用）；貸倒機率、番頭商才每幾點減多少、災情年倍數、旅商不在時的貸倒機率、貸倒扣好感；拖一季的機率（好感 60 時）與旬數；失約扣好感',unlock:0.10,aff:40,selfAff:80,selfP:0.10,marks:[3,5],turns:9,frac:1/9,plans:[{k:'lo',q:1.2,p:1.05},{k:'mid',q:1,p:1.12},{k:'hi',q:0.8,p:1.18}],dep:0.2,worthCap:0.3,capHalf:0.5,bigTotal:5000,bad:0.05,skillPer:20,skillCut:0.01,disasterX:2,goneBad:0.5,badAff:20,late:0.10,lateTurns:9,failAff:30,iron:{frac:1/5,worthCap:0.6}},
+  kake:{name:'定約掛賣（31_trips.js〔kake〕，JINDAN 筆記第 114、136 條）：解鎖市佔、請託好感、主動上門的好感與機率、每旬標記人數、合約旬數、每張合約佔有效總資產上限（frac，含靈石與存貨）、下限為上限比例（minFrac）、三個方案的數量與價格倍率（最高檔為上限本身）、手付比例、不超過旅商身代的比例、每旬不超過單項庫存上限的比例、大單門檻（台詞用）；貸倒機率、番頭商才每幾點減多少、災情年倍數、旅商不在時的貸倒機率、貸倒扣好感；拖一季的機率（好感 60 時）與旬數；失約扣好感',unlock:0.10,aff:40,selfAff:80,selfP:0.10,marks:[3,5],turns:9,frac:1/4,minFrac:0.5,plans:[{k:'lo',q:1,p:1.05},{k:'mid',q:0.85,p:1.12},{k:'hi',q:0.7,p:1.18}],dep:0.2,worthCap:0.5,capHalf:0.5,bigTotal:5000,bad:0.05,skillPer:20,skillCut:0.01,disasterX:2,goneBad:0.5,badAff:20,late:0.10,lateTurns:9,failAff:30,iron:{frac:1/2,worthCap:0.5}},
   btMerchant:{name:'拜訪商人（24_visit.js〔battle〕，第四百五十三節）：同業大手與其他商人的心防；三檔價錢與猜中時打掉的心防比例；沒猜中白給；台詞暗示準確度',rivalHp:120,hp:50,tier:[0.2,0.4,0.6],hintAcc:0.85,friendAff:80,friendStart:0.5},
   btTell:{name:'拜訪時對方說謊露出破綻（24_visit.js〔battle〕，第四百六十四節）：提示台詞是謊話時，露出破綻的機率；說謊時只要不選他說的那一檔都算猜中',p:0.5},
   evil:{name:'惡德（31_trips.js〔tripev2〕，JINDAN 筆記第 117 條；太上長老只管傷天害理不管正魔）：闕所、暗殺、放火、栽贓、打壓、逼走髮妻、獸潮刻意不幫忙、正魔大戰兩頭賺戰爭財；黑市已移出惡德（0）；失手或事敗的倍率',kessho:5,assassin:3,arson:3,frame:2,suppress:2,divorce:3,wallSkip:1,warBoth:3,blackmarket:0,bmPer:10000,failMul:0.5},
@@ -533,8 +533,8 @@ const WS_GAG={};
  ['xj1','jade',100,10,[['j12',1],['g05',1]]],['xj2','jade',230,8,[['j11',1],['j01',2],['j03',1]]],['xj3','jade',600,3,[['j31',2],['j21',3]]],['xj4','jade',1650,4,[['j32',2],['j31',1]],1],
  ['xi1','iron',130,12,[['i12',1],['i04',1]]],['xi2','iron',250,12,[['i13',1],['i01',1]]],['xi3','iron',580,4,[['i11',1],['i22',1]]],['xi4','iron',1950,3,[['i32',1],['i31',1]],1]
 ].forEach(([id,line,p,y,m,hi])=>{WS_GAG[id]={m,y,line,hi:!!hi};COMM_MAP[id]={id,name:id,short:NAMES.gag[id][0],desc:NAMES.gag[id][1],sys:'gag',line,cls:'修仙雜貨',base:p,tags:[],decay:0,gag:true,hi:!!hi}});
-ODDS.fac={name:'工坊（63_factory.js，JINDAN 筆記第 105 條）：max 一條線最多幾個工人、hand 一個工人一旬處理多少兩的原料（基準價）、wage 每旬工錢、idle 停工時工錢付幾成、start 開局第一條線幾個工人；keep 白銀剩這麼多就不再買料；man 顧線的人：產量多幾成、原料省幾成；skill 照商才的倍率（底、每一百點）',
-  max:10,hand:85,wage:2,idle:0.5,start:2,keep:1000,man:{apprentice:[0.1,0.03],clerk:[0.2,0.06],banto:[0.3,0.1]},skill:[0.7,0.6]};
+ODDS.fac={name:'工坊（63_factory.js，JINDAN 筆記第 105、137 條）：max 一條線最多幾個工人、hand 一個工人一旬處理多少兩的原料（基準價）、wage 每旬工錢、idle 停工時工錢付幾成、start 開局第一條線幾個工人、qMinW 行商求批未開工時的基準工人數；keep 白銀剩這麼多就不再買料；man 顧線的人：產量多幾成、原料省幾成；skill 照商才的倍率（底、每一百點）',
+  max:10,hand:85,wage:2,idle:0.5,start:2,qMinW:5,keep:1000,man:{apprentice:[0.1,0.03],clerk:[0.2,0.06],banto:[0.3,0.1]},skill:[0.7,0.6]};
 ODDS.ws.cr={name:'創意工房（43_atelier.js）：batch 一位修士一旬做幾批（半成品、成品、搞笑雜貨）；fineT 精品幾旬一件；price 修仙貨店頭價是行情的幾成；demand 每條線平常一旬的客流貨值（修仙貨、搞笑雜貨、講究貨）；gagMax 各位夫人的搞笑雜貨最多幾條線（依工房等級）；gagFlow 散修庶女的客流倍數；extra 多做出一件的機率；hold 店頭存貨超過幾旬的客流就搬進倉庫或先停做；clear 改做時搞笑雜貨清倉折數；keepMax 先留拉桿上限',
   batch:{semi:2,good:1,gag:2},fineT:3,price:1.1,demand:{cult:1000,gag:800,hi:1200},gagMax:{commoner:[1,2,4,6],rival:[1,1,2,3],official:[1,1,1,1]},gagFlow:1.3,extra:{commoner:0,rival:0.1,official:0.25},hold:3,clear:0.5,keepMax:20};
 ODDS.owe={name:'月結、賴帳與債工（44_owe.js，JINDAN 筆記第 074 條）：p 每月底有人賴帳的機率；min 當月記帳至少多少兩才會有人賴；amt 欠款占當月記帳；rogue 欠債的是散修的機率；found 老爹築基後是築基修士的機率、foundX 欠款倍數；late 晚點自己還的機率、lateT 晚幾旬；hp 催帳的心防倍數（知道軟肋、不知道）；half 沒談成先還幾成、failAff 好感；add 鎮壓時加進債裡的成本、per 做一個月抵多少、max 最長幾個月；kin 家族或宗門子弟，同門扣的好感；flee 每月逃跑機率（顧線或在家、採集途中）、fleeAff；doneAff 做滿放行、freeAff 提早放走的好感',
@@ -4515,6 +4515,7 @@ Object.assign(UI_TXT,{
   'wsq.sec':'📦 行商求批',
   'wsq.row':'{n}（{r}）：每旬{g}，還有 {t} 旬',
   'wsq.noneYet':'還沒有向行商求批。',
+  'wsq.noOther':'目前可做的產線只用本業料，本業料走商約或產地採買即可。',
   'wsq.who':'他行原料找這些行商：',
   'wsq.whoItem':'{r}（{g}）',
   'duty.shopHand':'工房夥計：在夫人的工房招呼客人，如才越高，店頭賣價越好。名額照工房等級，年資夠可晉升為工房管事。',
@@ -4820,7 +4821,7 @@ Object.assign(UI_TXT,{
 Object.assign(UI_TXT,{
   'home.fac':'工坊 {n} 條線、{w} 個工人。','home.facStock':'成品堆了 {n} 件，記得到行情頁出貨。','fac.tab.plain':'民生用品','fac.tab.wife':'修仙用品',
   'fac.lead':'工坊只管做，做好直接進倉庫，要賣多少到行情頁決定。工人每旬 {a} 兩。','fac.stock':'倉庫 {n} 件','fac.lock':'要先有這樣貨的商帖，才能做。',
-  'fac.w':'工人 {n} 人','fac.est':'一旬約做 {n} 件','fac.idle':'沒有人在做','fac.man':'派誰顧著：','fac.noMan':'店裡沒有閒著的學徒、夥計或掌櫃。',
+  'fac.w':'工人 {n} 人','fac.est':'一旬約做 {n} 件｜需 {m}','fac.idle':'沒有人在做','fac.man':'派誰顧著：','fac.noMan':'店裡沒有閒著的學徒、夥計或掌櫃。',
   'fac.bonus':'{n}顧著：多做 {a}%，省料 {b}%。','fac.away':'{n}現在不在，這條線沒人顧。','fac.last':'上旬做了 {n} 件，用料 {a} 兩，工錢與雜支 {b} 兩',
   'fac.hold.lack':'{g}停供了，停工','fac.hold.lack1':'{g}停供了，只做了一部分','fac.hold.full':'倉庫滿了，停工','fac.hold.full1':'倉庫滿了，只做了一部分','fac.hold.cash':'白銀剩不到一千兩，先不買料','fac.hold.cash1':'白銀剩不到一千兩，只做了一部分',
   'fac.feedNote':'原料先用倉庫的，不夠的由跑腿的現買，比市價貴一點。本業的料可以在行情頁「備料」停供。',
@@ -6262,6 +6263,9 @@ const CHANGELOG=[
     '招學徒、物色無名冊成年人手（船老大、車把式、保鏢）與新生子女現在會避開重複名字，不會再出現好幾個「狗蛋」；成年無名冊人手改用常見姓名。',
     '老爹現在每旬會自行吐納恢復 1 點靈氣（上戰場出征時暫停）；每次恢復修為（練氣、築基、金丹）頭像也會跟著逆齡變年輕好看。',
     '優化檔案體積並新增網頁多檔版輸出（資料、程式與圖片拆開，加快網頁載入與更新速度）。',
+    '補充原本產地過少的四樣貨物（靈米、白米、麥穀、草藥）的產地城與海運港口，出船採買不再動輒無處可買。',
+    '調整定約掛賣規模：總資產現在會算入靈石與全部存貨，並提高合約上限（依行當與旅商身家在上下限間浮動，不再因換成靈石而縮水）。',
+    '民生工坊調整工人數量時會同步顯示每旬所需原料；只要產線已解鎖商帖，就算還沒拉工人開工也能先找對應行商求批他行原料囤貨。',
   ]},
   {date:'2026年12月18日',items:[
     '拜訪登門後的交涉廳堂改成中式了：依官階、商號身代、正魔宗門與修為，擺出不同的花窗、圓月窗、屏風、中堂、丹爐、劍架與蒲團椅座。',
@@ -19734,16 +19738,17 @@ const kakeFree=name=>Math.max(0,(G.inv[name]||0)-kakeHeld(name));
 const kakeBantos=()=>(G.emps||[]).filter(e=>e.rank==='banto'&&!jailedEmp(e)&&!empLent(e));
 const kakeFreeBanto=()=>kakeBantos().find(e=>!kakeList().some(c=>c.banto===e.id));
 const kakeItems=()=>tradeComms().filter(c=>!c.luxury);
-function kakeAssets(){return Math.max(0,bzWorth('me')-kakeList().reduce((s,c)=>s+c.dep,0))}
+function kakeAssets(){return Math.max(0,netWorth()-kakeList().reduce((s,c)=>s+c.dep,0))}
 function kakeOffer(cid){
   const K=KK(),cs=kakeItems().filter(c=>canSupply(c.name)),n=npc(cid);if(!cs.length||!n)return null;
   const c=cs[Math.floor(seeded('kake|'+cid+'|'+G.turn)()*cs.length)],quote=marketQuote(c.name);
-  const cap=Math.max(1,Math.floor(itemCap(c.name)*K.capHalf)),worth=bzInit(n).bzw*kakeK('worthCap'),base=kakeAssets()*kakeK('frac');
+  const cap=Math.max(1,Math.floor(itemCap(c.name)*K.capHalf)),hi=Math.min(kakeAssets()*kakeK('frac'),bzInit(n).bzw*kakeK('worthCap'));
+  const mf=K.minFrac===undefined?1:K.minFrac,amt=hi*(mf+(1-mf)*seeded('kakeAmt|'+cid+'|'+G.turn)());
   const plans=[];let prev=Infinity,q0=0;const P0=K.plans[0];
   for(const P of K.plans){
     const unit=Math.max(0.1,Math.round(quote*P.p*10)/10);
     let q;
-    if(!plans.length)q0=q=Math.max(1,Math.min(cap,Math.round(Math.min(base*P.q,worth)/K.turns/unit)));
+    if(!plans.length)q0=q=Math.max(1,Math.min(cap,Math.round(amt/K.turns/unit)));
     else q=Math.floor(q0*P.q/P0.q);
     q=Math.min(q,prev-1);if(q<1)break;
     const total=Math.round(unit*q*K.turns);
@@ -22385,7 +22390,11 @@ const wsqList=()=>facOn()?G.fac.orders:[];
 const wsqOf=cid=>wsqList().find(o=>o.cid===cid);
 function wsNeedGoods(){
   const M={};if(!facOn())return M;
-  facBusy().forEach(r=>{const b=facBatch(r);wsRec(r).m.forEach(([k,q])=>{if(!wsIsOwn(k))M[k]=(M[k]||0)+b*q})});
+  const minW=FCO().qMinW||5;
+  facList().filter(tradeOK).forEach(r=>{
+    const b=Math.max(facBatch(r),minW*FCO().hand/wsBatchVal(r));
+    wsRec(r).m.forEach(([k,q])=>{if(!wsIsOwn(k))M[k]=(M[k]||0)+b*q});
+  });
   return M;
 }
 function wsqOffer(cid){
@@ -22454,9 +22463,9 @@ function wsqTick(log){
 }
 function wsqHtml(){
   const L=wsqList(),need=Object.keys(wsNeedGoods());
-  let h='<div class="card"><b class="small">'+UT('wsq.sec')+'</b>';
-  h+=L.length?L.map(o=>'<div class="tiny" style="margin-top:3px">'+UT('wsq.row',{n:esc(nameOf(o.cid)),r:esc(npcRoleLabel(npc(o.cid))),g:o.goods.map(g=>UT('wsq.item.short',{g:xName(g.k),q:g.q})).join(NAMES_SEP),t:o.left})+'</div>').join(''):'<div class="tiny muted" style="margin-top:3px">'+UT('wsq.noneYet')+'</div>';
   const S=new Map();need.forEach(k=>{const tr=GTRADES.find(x=>GTRADE_SYS[x].includes(COMM_MAP[k].sys));if(tr)S.set(tr,(S.get(tr)||[]).concat([xName(k)]))});
+  let h='<div class="card"><b class="small">'+UT('wsq.sec')+'</b>';
+  h+=L.length?L.map(o=>'<div class="tiny" style="margin-top:3px">'+UT('wsq.row',{n:esc(nameOf(o.cid)),r:esc(npcRoleLabel(npc(o.cid))),g:o.goods.map(g=>UT('wsq.item.short',{g:xName(g.k),q:g.q})).join(NAMES_SEP),t:o.left})+'</div>').join(''):'<div class="tiny muted" style="margin-top:3px">'+UT(S.size?'wsq.noneYet':'wsq.noOther')+'</div>';
   if(S.size)h+='<div class="tiny muted" style="margin-top:4px">'+UT('wsq.who')+[...S].map(([tr,gs])=>UT('wsq.whoItem',{r:UT('role.guestTrade',{a:NM('gtrade',tr)}),g:gs.join(NAMES_SEP)})).join('；')+'</div>';
   return h+'</div>';
 }
@@ -27231,7 +27240,12 @@ function facLineHtml(r){
   if(l.hold)h+='<div class="tiny" style="margin-top:3px;color:#b3261e">'+UT('fac.hold.'+l.hold+(l.made>0?'1':''),{g:l.need?xName(l.need):''})+'</div>';
   return h+'</div>';
 }
-const facEst=r=>G.fac.L[r].w>0?UT('fac.est',{n:Math.round(facBatch(r)*wsRec(r).y)}):UT('fac.idle');
+function facEst(r){
+  const l=G.fac.L[r];if(!(l.w>0))return UT('fac.idle');
+  const b=facBatch(r),R=wsRec(r),sv=facBonus(l).save;
+  const m=R.m.map(([k,q])=>UT('ws.rawItem',{g:xName(k),q:Math.max(1,Math.round(b*q*(1-sv)))})).join(NAMES_SEP);
+  return UT('fac.est',{n:Math.round(b*R.y),m});
+}
 function facHtml(){
   const k=wsKids().make.length;
   return '<div class="tiny muted" style="margin:4px 2px">'+UT('fac.lead',{a:FCO().wage})+(k?UT('ws.kidsMake',{n:k}):'')+'</div>'+facList().map(facLineHtml).join('')
