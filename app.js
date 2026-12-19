@@ -6222,15 +6222,15 @@ Object.assign(NEWS_TXT,{
   'mv.adept':'🧘【搬家】聘來的 {n} 位修士不肯離鄉，留在舊城了。','mv.adeptDebt':'🧘【搬家】聘來的 {n} 位修士留在舊城；其中 {d} 位債工的債一筆勾銷，他們揮手的樣子特別真誠。'
 });
 Object.assign(NEWS_TXT,{
-  'des.born':'🌟【奇人】江湖新起一名奇人「{n}」（{tag}），{intro}。',
-  'des.world':'🌟【奇人】「{n}」（{tag}）{txt}',
+  'des.born':'🌟【奇人】江湖新起一名奇人「{n}」，{intro}。',
+  'des.world':'🌟【奇人】「{n}」{txt}',
   'des.up':'⚡【突破】奇人「{n}」竟已突破至{r}，坊市議論紛紛。',
   'des.clash':'💥【奇聞】{txt}',
   'des.tipUp':'📈【應驗】「{n}」先前看好的「{g}」果然暴漲，提前囤貨的人賺翻了！',
   'des.tipDown':'📉【翻車】「{n}」算準要漲的「{g}」竟因局勢改歪反跌，坊市一片錯愕。',
   'des.betWin':'💰【分紅】你與「{n}」合夥押注「{g}」大獲全勝，分得 {a} 兩！',
   'des.betLose':'💸【翻車】「{n}」把未來改歪了，合夥押注「{g}」失利，只收回 {a} 兩。',
-  'des.bye':'🌫️【失蹤】奇人「{n}」（{tag}）{bye}。'
+  'des.bye':'🌫️【失蹤】奇人「{n}」{bye}。'
 });
 Object.assign(NEWS_TXT,{
   'ds.s1':'📜【舊事】老爹翻出當年衝關剩的藥渣，直呼苦得像隔夜醬菜水，懷疑被人調包。',
@@ -6267,6 +6267,8 @@ const CHANGELOG=[
     '調整定約掛賣規模：總資產現在會算入靈石與全部存貨，並提高合約上限（依行當與旅商身家在上下限間浮動，不再因換成靈石而縮水）。',
     '民生工坊調整工人數量時會同步顯示每旬所需原料；只要產線已解鎖商帖，就算還沒拉工人開工也能先找對應行商求批他行原料囤貨。',
     '取消道觀出遊中與宗門大比、鬥法擂台重複的「贊助修士擂台」奇遇事件。',
+    '奇人（天命之子）的旬報、辭別卡與奇人誌不再直接寫出套路標籤，並修正奇人事件偶爾露出貨物代碼的問題。',
+    '依五大地區特色補足全部 34 座原本只有單一產物的城市（特別補齊北荒的銅鐵礦、石炭與硫磺港口，以及東嶺江港物產）。',
   ]},
   {date:'2026年12月18日',items:[
     '拜訪登門後的交涉廳堂改成中式了：依官階、商號身代、正魔宗門與修為，擺出不同的花窗、圓月窗、屏風、中堂、丹爐、劍架與蒲團椅座。',
@@ -27301,7 +27303,7 @@ function desPickSlot(){
 }
 function desPickGood(){
   const list=ownComms().filter(c=>G.mk&&G.mk[c.name]);
-  return list.length?pick(list).name:(Object.keys(G.mk||{})[0]||'白米');
+  return list.length?pick(list).name:(Object.keys(G.mk||{})[0]||'g01');
 }
 function desSpawn(put){
   const S=desS(),O=DESO();
@@ -27336,10 +27338,10 @@ function desGrow(d,put){
   }
 }
 function desWorldEvent(d,put){
-  const M=LINES.destiny.modes[d.mode],g=desPickGood();
-  const raw=pick(M.world).replace(/\{g\}/g,g);
+  const M=LINES.destiny.modes[d.mode],g=desPickGood(),gn=xName(g);
+  const raw=pick(M.world).replace(/\{g\}/g,gn);
   desLog(d,raw);
-  put(NEWS('des.world',{n:d.name,tag:d.tag,txt:raw}));
+  put(NEWS('des.world',{n:d.name,txt:raw}));
   if(d.mode==='reborn'){
     desS().tips.push({good:g,who:d.name,atT:G.turn+DESO().reborn.tipDelay,ok:chance(DESO().reborn.tipOk)});
   }else if(d.mode==='gou'){
@@ -27368,14 +27370,14 @@ function desSettleTips(put){
   S.tips=S.tips.filter(t=>{
     if(G.turn<t.atT)return true;
     setEv(c=>c&&c.name===t.good,t.ok?1.52:0.78);
-    put(NEWS(t.ok?'des.tipUp':'des.tipDown',{n:t.who,g:t.good}));
+    put(NEWS(t.ok?'des.tipUp':'des.tipDown',{n:t.who,g:xName(t.good)}));
     return false;
   });
   S.bets=S.bets.filter(b=>{
     if(G.turn<b.atT)return true;
     const win=chance(O.ok),amt=win?O.win:O.back;
     G.silver+=amt;
-    put(NEWS(win?'des.betWin':'des.betLose',{n:b.who,g:b.good,a:fmt(amt)}));
+    put(NEWS(win?'des.betWin':'des.betLose',{n:b.who,g:xName(b.good),a:fmt(amt)}));
     return false;
   });
 }
@@ -27422,9 +27424,9 @@ FACE_TITLE.desVisit='des.t.visit';
 FACE_TITLE.desLeave='des.t.leave';
 FACE_EXT.desVisit=e=>{
   const d=desById(e.did);if(!d)return null;
-  const O=DESO(),M=LINES.destiny.modes[d.mode],g=e.good||desPickGood();
-  const line=pick(M.visit).replace(/\{g\}/g,g);
-  const eff=UT('des.eff.'+d.mode,{g});
+  const O=DESO(),M=LINES.destiny.modes[d.mode],g=e.good||desPickGood(),gn=xName(g);
+  const line=pick(M.visit).replace(/\{g\}/g,gn);
+  const eff=UT('des.eff.'+d.mode,{g:gn});
   const btn=(k,lbl,cls)=>'<button class="pixel-btn btn-sm '+(cls||'')+'" data-act="desDo" data-id="'+d.id+'" data-k="'+k+'" data-g="'+esc(g)+'">'+lbl+'</button>';
   let b='';
   if(d.mode==='face'){
@@ -27444,10 +27446,10 @@ FACE_EXT.desVisit=e=>{
 };
 FACE_EXT.desLeave=e=>{
   const b='<button class="pixel-btn btn-sm btn-gold" data-act="desBye" data-n="'+esc(e.name||nameOf(e.cid))+'">'+UT('des.b.ok')+'</button>';
-  return {line:LINES.destiny.leaveGood,effect:e.tag||'',buttons:'<div style="margin-top:6px">'+b+'</div>'};
+  return {line:LINES.destiny.leaveGood,effect:'',buttons:'<div style="margin-top:6px">'+b+'</div>'};
 };
 ACT.desDo=el=>{
-  const d=desById(+el.dataset.id),k=el.dataset.k,g=el.dataset.g||desPickGood(),O=DESO();
+  const d=desById(+el.dataset.id),k=el.dataset.k,g=el.dataset.g||desPickGood(),gn=xName(g),O=DESO();
   if(!d){desShut();return}
   if(k==='face1'){
     if(G.silver<O.face.loan){toast(MSG('des.poor'));return}
@@ -27488,8 +27490,8 @@ ACT.desDo=el=>{
   }else if(k==='ring1'){
     G.silver+=O.ring.fair;d.bond+=2;
     desS().tips.push({good:g,who:d.name,atT:G.turn+3,ok:true});
-    desLog(d,'平價買走冷門貨，留下「'+g+'」商機提示');
-    toast(MSG('des.ring1',{n:d.name,a:fmt(O.ring.fair),g}),4400);sfx.coin();
+    desLog(d,'平價買走冷門貨，留下「'+gn+'」商機提示');
+    toast(MSG('des.ring1',{n:d.name,a:fmt(O.ring.fair),g:gn}),4400);sfx.coin();
   }else if(k==='ring2'){
     G.silver+=O.ring.gouge;d.bond-=1;desLog(d,'被你坐地起價敲了一筆');
     toast(MSG('des.ring2',{a:fmt(O.ring.gouge),n:d.name}),3800);sfx.coin();
@@ -27506,12 +27508,12 @@ ACT.desDo=el=>{
     G.silver-=O.reborn.bet;d.bond+=2;
     desS().bets.push({good:g,who:d.name,atT:G.turn+O.reborn.tipDelay});
     desS().tips.push({good:g,who:d.name,atT:G.turn+O.reborn.tipDelay,ok:chance(O.reborn.tipOk)});
-    desLog(d,'邀你合夥押注「'+g+'」未來行情');
-    toast(MSG('des.reborn1',{a:fmt(O.reborn.bet),n:d.name,g}),4200);sfx.coin();
+    desLog(d,'邀你合夥押注「'+gn+'」未來行情');
+    toast(MSG('des.reborn1',{a:fmt(O.reborn.bet),n:d.name,g:gn}),4200);sfx.coin();
   }else if(k==='reborn2'){
     d.bond+=1;desS().tips.push({good:g,who:d.name,atT:G.turn+O.reborn.tipDelay,ok:chance(O.reborn.tipOk)});
-    desLog(d,'向你透露了「'+g+'」的行情風聲');
-    toast(MSG('des.rebornNo',{g}),3800);sfx.tap();
+    desLog(d,'向你透露了「'+gn+'」的行情風聲');
+    toast(MSG('des.rebornNo',{g:gn}),3800);sfx.tap();
   }
   desShut();
 };
@@ -27534,7 +27536,7 @@ function desCardHtml(d,isPast){
   const pt=d.cid&&typeof portraitHtml==='function'?portraitHtml(d.cid,44,{gray:isPast}):'';
   const logs=(d.log||[]).slice(-5).map(l=>'<div class="tiny" style="margin-top:2px">· '+esc(yearStr(l.y))+l.m+'月：'+esc(l.txt)+'</div>').join('');
   return '<div class="card'+(isPast?'':' good')+'" style="margin-top:6px;display:flow-root">'+pt
-    +'<div><b>'+esc(d.name)+'</b> <span class="tag purple">'+esc(d.tag)+'</span> '+(rTxt?'<span class="tag">'+esc(rTxt)+'</span> ':'')+bondTag+'</div>'
+    +'<div><b>'+esc(d.name)+'</b> '+(rTxt?'<span class="tag">'+esc(rTxt)+'</span> ':'')+bondTag+'</div>'
     +'<div class="tiny muted" style="margin-top:2px">'+esc(span)+'</div>'
     +logs+'</div>';
 }
