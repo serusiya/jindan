@@ -357,7 +357,8 @@ const ODDS={
   skim:{name:'員工私吞（每旬；其餘倍率見 27_staff.js〔staffcare〕 的 STAFF）',greed:0.6,betray:0.5,loyal:0.7,cap:0.6},
   flee:{name:'番頭／大番頭捲款潛逃',p:0.004},
   auditDetect:{name:'查帳查出私吞',base:0.5,commerceDiv:200,max:0.95},
-  marry:{name:'成親（38_marry.js）：成親加的知名度、娶宗姓女加的知名度、娶外門女弟子時她宗門每個人的好感',fame:3,clanFame:15,sectAff:20},
+  marry:{name:'成親（38_marry.js，第 059、142 條）：成親加的知名度、娶宗姓女加的知名度、娶外門女弟子時她宗門每個人的好感；dowryTurns 首次成親分批送嫁妝原料總旬數（3 個月＝9 旬）；dowryDebt 三種夫人附帶的不逃跑債工（kind、工期月數）',fame:3,clanFame:15,sectAff:20,
+    dowryTurns:9,dowryDebt:{loose:{kind:'dad',months:3},clan:{kind:'bro',months:6},sect:{kind:'simp',months:12}}},
   prodigal:{name:'子女淪為敗家子（每年）',p:0.3},
   birth:{name:'添丁（每年）',p:0.24,male:0.5},
   death:{name:'主角死亡（每年新年擲一次；rollAge 歲起才擲，startAge 歲起每年遞增）',rollAge:40,startAge:45,perYear:0.022,base:0.003},
@@ -637,7 +638,10 @@ const LINES={
     open:['「哎呀，是掌櫃的。我正要出門……不，我正要閉關。」','「帳？什麼帳？啊，那個帳。坐，先喝茶。」','「我這不是沒錢，是錢還在路上。」'],
     win:['「行了行了，給你，別再念了。」','「你這張嘴，比飛劍還利。」'],
     lose:['「就這些了，你把我倒過來抖也一樣。」','「先拿一半去，剩下的……下次一定。」'],
-    end:['掌櫃，債我算過了，三遍，真的還清了。','這幾個月伙食不錯。我是說，我可以走了嗎？']},
+    end:['掌櫃，債我算過了，三遍，真的還清了。','這幾個月伙食不錯。我是說，我可以走了嗎？'],
+    end_dad:['三個月盯下來，你小子對我閨女還算厚道。老夫也該回山裡清靜清靜了。','工期到了。以後若敢欺負她，不用她寫信，老夫自己會飛過來。'],
+    end_bro:['半年終於熬完了！姐夫，我保證以後再也不碰牌九……大概吧。','總算刑滿釋放了！不過你店裡伙食比家裡好，要留我領月俸也不是不行。'],
+    end_simp:['一年期滿了。看在她過得還不錯的份上，我就不賴著不走了……真不留我嗎？','替你們白幹了一整年，連口喜酒都沒多喝兩杯。罷了，告辭——除非你開靈石留我。']},
   cardGag:['「我還以為是本人，沒想到是他兒子。」','她看看名帖，又看看你：「……我還特地換了身衣裳。」','「長得倒有幾分像。」她往你身後又望了一眼，「他真的沒來？」','「老{f}的名帖？快請！」門一開，她臉上的笑停了一下，「喔，是兒子啊。」'],
   marryTell:['「咳……有件事一直沒敢說。當年我喝多了，替你訂過親。」他頓了頓，「三門。」'],
   rare:{hit:['「這、這是{a}？你從哪裡弄來的……坐，快上座！」','「{a}……老夫找了一輩子。」他捧著捨不得放下。','他把{a}看了三遍，又看了你三遍：「以後有事，說一聲。」'],
@@ -4984,6 +4988,20 @@ Object.assign(UI_TXT,{
   'ta.log':'替你收走魔蝕原料「{a}」{b} 單位，好感 -{c}。',
   'ta.sold':'「{a}」壓低斗笠收走「{b}」{c} 單位，白銀 +{d} 兩（好感 -{e}）。'
 });
+Object.assign(UI_TXT,{
+  'marry.dowry.loose':'🎁 首次成親附嫁妝：娘家每旬送最省料產品原料（連送 3 個月），岳父附贈白做 3 個月。',
+  'marry.dowry.clan':'🎁 首次成親附嫁妝：娘家每旬送最省料產品原料（連送 3 個月），小舅子附贈勞改半年。',
+  'marry.dowry.sect':'🎁 首次成親附嫁妝：每旬送最省料產品原料（連送 3 個月），死忠愛慕者附贈白做 1 年。',
+  'marry.debtTag.dad':'岳父',
+  'marry.debtTag.bro':'小舅子',
+  'marry.debtTag.simp':'愛慕者',
+  'marry.debtBond.dad':'陪女兒過門盯女婿的岳父',
+  'marry.debtBond.bro':'被娘家塞進嫁妝勞改的小舅子',
+  'marry.debtBond.simp':'哭著跟來白做苦力的愛慕者',
+  'marry.debtLog.dad':'陪「{w}」過門，留在店裡免費幫工 {m} 個月。',
+  'marry.debtLog.bro':'隨「{w}」嫁妝送來店裡勞改 {m} 個月，不領月俸。',
+  'marry.debtLog.simp':'聽聞「{w}」出嫁，甘願留店白做 {m} 個月。'
+});
 const MSG_TXT={
   'hb.short':'白銀不足，這一檔要 {a} 兩。',
   'dc.short':'白銀不足，出資要 {a} 兩。',
@@ -5514,7 +5532,9 @@ Object.assign(MSG_TXT,{
   'sec.guard':'往後 {t} 旬，出門的商隊都有修士同行。','sec.press':'宗門遞了話，「{n}」停業 {t} 旬。他心知肚明（好感 −{d}）。',
   'sec.excl':'說定了：{g}每 {t} 旬送一批，每批 {q} 件、{a} 靈石，共 {n} 批。','sec.shelter':'往後 {t} 旬，誰也不敢來找你的麻煩。',
   'auc.sold':'「{g}」賣出，到手 {n} 靈石。',
-  'marry.lock':'老爹還沒恢復練氣，這事急不得。','marry.pick':'先挑一位。','marry.good.loose':'小倆口第一晚就在對帳。','marry.good.clan':'親戚來了八桌，知名度 +{f}。','marry.good.sect':'{s}的人從此改口叫你姑爺，好感 +{a}。'
+  'marry.lock':'老爹還沒恢復練氣，這事急不得。','marry.pick':'先挑一位。','marry.good.loose':'小倆口第一晚就在對帳。','marry.good.clan':'親戚來了八桌，知名度 +{f}。','marry.good.sect':'{s}的人從此改口叫你姑爺，好感 +{a}。',
+  'marry.dowryOk':'另附「{p}」嫁妝原料每旬送來（連送 {m} 個月），{r}「{n}」留店白做 {dm} 個月。',
+  'marry.dowryMatOnly':'另附「{p}」嫁妝原料每旬送來（連送 {m} 個月）。'
 });
 Object.assign(MSG_TXT,{
   'tide.buy':'收下{g} × {q}，味道先進了倉庫。'
@@ -6276,10 +6296,19 @@ Object.assign(NEWS_TXT,{
   'ta.mix':'☠️【魔蝕】從【{c}】買回的貨裡混進了發黑異變的 {g}，已另置倉中。',
   'ta.mixDl':'☠️【直達線】從【{c}】送來的貨裡混進了發黑異變的 {g}，已另置倉中。'
 });
+Object.assign(NEWS_TXT,{
+  'marry.dowry0':'🎁【嫁妝】{w}帶嫁妝入門：「{p}」原料每旬送來、連送 {m} 個月（首旬 {g} 已入倉）。',
+  'marry.dowryTick':'🎁【嫁妝】娘家送來本旬原料：{g}（尚餘 {n} 旬）。',
+  'marry.dowryEnd':'🎁【嫁妝】娘家送來最後一批原料：{g}，三個月嫁妝全數送齊。',
+  'marry.dowryDebt.dad':'🧓【嫁妝債工】岳父「{n}」捲起袖子留下替你白做 {m} 個月，說是順便盯著女婿。',
+  'marry.dowryDebt.bro':'🎲【嫁妝債工】小舅子「{n}」被娘家打包送來勞改 {m} 個月，不領月俸。',
+  'marry.dowryDebt.simp':'🥲【嫁妝債工】愛慕者「{n}」哭著跟進門，甘願白做 {m} 個月免費苦力。'
+});
 const CHANGELOG=[
   {date:'2026年12月20日',items:[
     '新增四種「魔蝕原料」（魔蝕米、魔蝕獸、魔蝕木、魔蝕鐵）：在魔宗領地城或偏魔道家族城採買對應民生原料時會混入倉中，非違禁品但凡人市面不收；囤著同樣會引來魔修登門，只能以正常基準價兩倍白銀賣給魔修。',
     '正魔風向計改為金額累積制：賣魔道貨、賣違禁品、接黑市訂單與賣魔蝕原料共用累積池，每累積 1,000 兩往魔道偏移 1 點（餘數保留），偏魔道時每旬會自然緩慢回升。',
+    '首次成親新增嫁妝與親隨免費幫工：娘家會從夫人起手會的產品裡挑最省料便宜的一樣，成親起每旬分批送來原料（連送三個月）；並依夫人出身附帶不逃跑的免費練氣債工（散修庶女附岳父 3 個月、家族宗姓女附小舅子半年、外門女弟子附愛慕者 1 年）。',
   ]},
   {date:'2026年12月19日',items:[
     '開局畫面的四個行業每次隨機排列；排在第三個的老爹已回練氣、第四個的老爹已回築基。',
@@ -23970,11 +23999,100 @@ function bridesNew(){
 const brides=()=>{if(!G.brides||!G.brides.length)G.brides=bridesNew();return G.brides};
 const brideFrom=b=>UT('marry.from.'+b.kind,{f:b.fid?FAC(b.fid).name:''});
 const wifeFrom=sp=>BRIDE_KINDS.includes(sp.kind)?brideFrom(sp):NM('marryKind',sp.kind);
+function dowryPickRecipe(){
+  const L=lrn(),cand=L.k.filter(r=>crOwn(r)&&wsRec(r)).map(r=>{
+    const bt=Math.max(1,Math.round(crBatch(r)));
+    const items=wsRec(r).m.map(([k,q])=>[k,Math.max(1,Math.round(q*bt))]);
+    const cost=items.reduce((s,[k,q])=>s+(COMM_MAP[k]?COMM_MAP[k].base:0)*q,0);
+    const qty=items.reduce((s,[,q])=>s+q,0);
+    return {r,items,cost,qty};
+  }).sort((a,b)=>a.cost-b.cost||a.qty-b.qty);
+  return cand[0]||null;
+}
+function dowryDeliver(isFirst,log){
+  const D=G&&G.dowry,sp=G&&G.family&&G.family.spouse;
+  if(!D||!(D.left>0)||!sp)return '';
+  D.items.forEach(([k,q])=>{
+    const c=COMM_MAP[k];if(!c||!(q>0))return;
+    if(c.sys===G.sysKey){addStock(k,q,0);stockAdd(k,q)}
+    else{G.xinv=G.xinv||{};G.xinv[k]=(G.xinv[k]||0)+q}
+  });
+  D.left--;
+  const g=D.items.map(([k,q])=>xName(k)+' × '+q).join(NAMES_SEP);
+  if(isFirst){
+    const m=Math.max(1,Math.round((ODDS.marry.dowryTurns||9)/3));
+    pushNews(NEWS('marry.dowry0',{w:sp.name,p:wsName(D.r),g,m}));
+  }else{
+    const t=NEWS(D.left>0?'marry.dowryTick':'marry.dowryEnd',{w:sp.name,g,n:D.left});
+    pushNews(t);if(log)log.push(t);
+  }
+  if(D.left<=0)delete G.dowry;
+  return g;
+}
+function dowryPickDebtor(b,dKind){
+  const no=['official','sect','oiran','concubine','rival','smuggler'];
+  const base=strict=>everyone().filter(n=>{
+    const c=CH(n.cid);
+    return c&&c.gender==='m'&&realmIdx(c)===1&&alive(n.cid)&&!n.hired&&!n.pos&&!n.sp&&!n.kessho&&!jailed(n)&&!isEnemy(n.cid)
+      &&c.fpos!=='家主'&&c.spos!=='掌門'&&ageOf(n.cid)>=18&&!oweList().some(o=>o.cid===n.cid)&&!(G.gm&&G.gm.cid===n.cid)
+      &&!adFixed().some(a=>a.cid===n.cid)&&(!strict||(!no.includes(n.role)&&sideFit(c,G.cityId)));
+  });
+  let pool=base(true);if(!pool.length)pool=base(false);if(!pool.length)return null;
+  const bAge=G.year-b.birthYear,sur=b.name.slice(0,1);
+  const scored=pool.map(n=>{
+    const c=CH(n.cid),age=ageOf(n.cid);let s=0;
+    if(dKind==='dad'){
+      if(age>=bAge+18)s+=4;else if(age>=bAge+12)s+=2;
+      if(c.name.startsWith(sur))s+=3;
+      if(!sectOf(c)&&!c.fam)s+=1;
+    }else if(dKind==='bro'){
+      if(b.fid&&c.fam===b.fid)s+=6;
+      if(age>=18&&age<=28)s+=3;else if(age<=35)s+=1;
+    }else{
+      if(b.fid&&sectOf(c)===b.fid)s+=6;
+      if(age>=18&&age<=32)s+=3;else if(age<=40)s+=1;
+    }
+    return {n,s};
+  });
+  const mx=Math.max(...scored.map(x=>x.s));
+  return pick(scored.filter(x=>x.s===mx)).n;
+}
+function dowryGrant(b){
+  const O=ODDS.marry,turns=O.dowryTurns||9,m=Math.max(1,Math.round(turns/3));
+  G.dowryGiven=true;
+  const best=dowryPickRecipe();
+  if(best){G.dowry={r:best.r,items:best.items,left:turns};dowryDeliver(true)}
+  const cfg=O.dowryDebt&&O.dowryDebt[b.kind];
+  let dn='';
+  if(cfg){
+    const picked=dowryPickDebtor(b,cfg.kind);
+    if(picked){
+      const n=enter(picked,G.cityId);n.hired=true;n.cityId=G.cityId;addKnown(n.cid);
+      const r=R(n.cid);if(!r.bond)r.bond={mult:1,label:UT('marry.debtBond.'+cfg.kind)};r.met=true;r.seen=true;
+      setAff(r,Math.max(r.aff,cfg.kind==='simp'?20:35));
+      adepts().push({id:'ad'+G.turn+'_'+Math.floor(rnd()*1e6),cid:n.cid,since:G.turn,job:null,eta:0,rest:0,
+        debt:{end:G.turn+cfg.months*3,amt:0,noFlee:true,rel:cfg.kind}});
+      logRel(n.cid,UT('marry.debtLog.'+cfg.kind,{w:b.name,m:cfg.months}));
+      dn=nameOf(n.cid);
+      pushNews(NEWS('marry.dowryDebt.'+cfg.kind,{n:dn,m:cfg.months}));
+    }
+  }
+  if(!best)return '';
+  return dn&&cfg?MSG('marry.dowryOk',{p:wsName(best.r),m,r:UT('marry.debtTag.'+cfg.kind),n:dn,dm:cfg.months}):MSG('marry.dowryMatOnly',{p:wsName(best.r),m});
+}
+function dowryTick(log){
+  if(!G||!G.dowry)return;
+  if(!G.family||!G.family.spouse){delete G.dowry;return}
+  dowryDeliver(false,log);
+}
+{const _s=shipsTick;shipsTick=function(log){const r=_s.apply(this,arguments);dowryTick(log);return r}}
+{const _m=moveDepart;moveDepart=function(){if(G)delete G.dowry;return _m.apply(this,arguments)}}
 function marry(id){
   if(G.family.spouse)return {ok:false,msg:MSG('marry.1')};
   if(!marryOpen())return {ok:false,msg:MSG('marry.lock')};
   const b=brides().find(x=>x.id===id);if(!b)return {ok:false,msg:MSG('marry.pick')};
   const O=ODDS.marry,k=BRIDE_COST[b.kind];if(!afford(k))return {ok:false,msg:shortMsg(k)};
+  const firstMarry=!G.family.married&&!G.dowryGiven;
   spend(k);G.brides=brides().filter(x=>x!==b);
   G.family.spouse={name:b.name,kind:b.kind,fid:b.fid,birthYear:b.birthYear,since:G.turn,look:b.look};G.family.married=true;G.life.spouseKind=b.kind;wsStart();
   const f=addFame(b.kind==='clan'?O.clanFame:O.fame,'mid');let extra=MSG('marry.good.'+b.kind,{f});
@@ -23982,6 +24100,7 @@ function marry(id){
     Object.values(G.world.npcs).filter(n=>n.sp&&n.sp.sid===b.fid&&alive(n.cid)).forEach(n=>{addAffTo(n.cid,O.sectAff);logRel(n.cid,UT('marry.log',{a:O.sectAff}))});
     extra=MSG('marry.good.sect',{s:FAC(b.fid).name,a:O.sectAff});
   }
+  if(firstMarry){const d=dowryGrant(b);if(d)extra+=' '+d}
   pushNews(NEWS('marry.1',{name:G.me.name,name2:UT('marry.full',{f:brideFrom(b),n:b.name})}));
   return {ok:true,msg:MSG('marry.5',{extra})};
 }
@@ -23995,9 +24114,9 @@ ACT.marryOpen=()=>{if(!marryOpen()){toast(MSG('marry.lock'));return}UI.hideInfo(
 const marryCard=()=>'<div class="card"><b>'+UT('marry.none')+'</b><div class="tiny muted">'+UT(marryOpen()?'marry.ready':'marry.wait')+'</div>'+(marryOpen()?'<button class="pixel-btn btn-sm btn-gold" style="margin-top:4px" data-act="marryOpen">'+UT('btn.marryOpen')+'</button>':'')+'</div>';
 SHEETS.marry=()=>{
   if(G.family.spouse||!marryOpen())return {title:UT('marry.t'),html:'<div class="notice tiny">'+MSG(G.family.spouse?'marry.1':'marry.lock')+'</div>'};
-  const L=brides(),s=L.find(b=>b.id===UI.s.bride);
+  const L=brides(),s=L.find(b=>b.id===UI.s.bride),first=!G.family.married&&!G.dowryGiven;
   let h='<div class="notice tiny">'+UT('marry.lead')+'</div>'+L.map(b=>'<div class="card'+(s===b?' good':'')+'" style="display:flow-root;cursor:pointer" data-act="bridePick" data-id="'+b.id+'">'+portraitWife(Object.assign({since:0},b),56)
-    +'<b>'+esc(b.name)+'</b> <span class="tag gray">'+esc(brideFrom(b))+'</span><div class="small" style="margin-top:3px">'+esc(UT('marry.d.'+b.kind))+'</div><div class="tiny" style="margin-top:3px">'+UT('marry.good.'+b.kind,{s:b.fid?esc(FAC(b.fid).name):''})+'</div><div class="tiny muted">'+UT('marry.cost',{a:costTxt(BRIDE_COST[b.kind])})+'</div></div>').join('');
+    +'<b>'+esc(b.name)+'</b> <span class="tag gray">'+esc(brideFrom(b))+'</span><div class="small" style="margin-top:3px">'+esc(UT('marry.d.'+b.kind))+'</div><div class="tiny" style="margin-top:3px">'+UT('marry.good.'+b.kind,{s:b.fid?esc(FAC(b.fid).name):''})+'</div>'+(first?'<div class="tiny" style="margin-top:2px;color:#27407a">'+UT('marry.dowry.'+b.kind)+'</div>':'')+'<div class="tiny muted">'+UT('marry.cost',{a:costTxt(BRIDE_COST[b.kind])})+'</div></div>').join('');
   const ok=s&&afford(BRIDE_COST[s.kind]);
   h+='<button class="pixel-btn btn-gold" style="width:100%;margin-top:8px" data-act="marryGo"'+(ok?'':' disabled')+'>'+(s?UT(ok?'btn.marryGo':'btn.marryPoor',{n:esc(s.name)}):UT('btn.marryPick'))+'</button>';
   return {title:UT('marry.t'),html:h};
@@ -24322,7 +24441,7 @@ function adeptCard(){
   let h='<div class="card"><div class="row"><b class="small">'+UT('adp.t')+'</b>'+(adeptOpen()?'<span class="tag navy">'+adFixed().length+'／'+adCap()+'</span>':'')+'</div>';
   if(!adeptOpen())return h+'<div class="tiny muted">'+UT('adp.locked')+'</div></div>';
   h+='<div class="tiny muted">'+UT('adp.d',{a:stoneBill(true)})+'</div>'+(G.adStop?'<div class="notice tiny">'+UT('adp.stopNote')+'</div>':'');
-  h+=adepts().map(a=>'<div class="irow" style="margin-top:4px;display:flow-root">'+(a.cid?portraitBtn(a.cid,40):'')+'<b class="small">'+esc(adName(a))+'</b>'+(a.cid?realmTag(a.cid):'')+(a.debt?' <span class="tag red">'+UT('owe.tag')+'</span>':'')+'<div class="tiny muted">'+(a.debt?UT('owe.left',{n:Math.max(1,a.debt.end-G.turn)})+'·':'')+(a.cid?UT('adp.brave',{b:adStars(a.cid)})+'·':'')+adState(a)+'</div>'
+  h+=adepts().map(a=>'<div class="irow" style="margin-top:4px;display:flow-root">'+(a.cid?portraitBtn(a.cid,40):'')+'<b class="small">'+esc(adName(a))+'</b>'+(a.cid?realmTag(a.cid):'')+(a.debt?' <span class="tag red">'+oweTag(a)+'</span>':'')+'<div class="tiny muted">'+(a.debt?UT('owe.left',{n:Math.max(1,a.debt.end-G.turn)})+'·':'')+(a.cid?UT('adp.brave',{b:adStars(a.cid)})+'·':'')+adState(a)+'</div>'
     +(a.temp?'':'<button class="pixel-btn btn-sm" data-act="adFire" data-id="'+a.id+'"'+(a.eta>0?' disabled':'')+'>'+UT(a.debt?'btn.oweFree':'btn.fire')+'</button>')+'</div>').join('');
   const ok=recruitLeft()>0&&adFixed().length<adCap(),C=(G.adCand||[]).filter(c=>npc(c)&&!npc(c).hired&&alive(c));
   return h+'<div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;margin-top:5px"><button class="pixel-btn btn-sm btn-gold" data-act="adFind"'+(ok?'':' disabled')+'>'+UT('btn.adFind',{c:costBtn('recruitIntro')})+'</button>'
@@ -24676,7 +24795,7 @@ function crLineHtml(l,i){
   const k=wsKind(l.r);let h='<div style="margin-top:3px"><button class="pixel-btn btn-sm" data-act="crOpen" data-i="'+i+'">'+UT('btn.crOpen')+'</button>'+(k==='plain'?'':' <span class="tag '+(k==='gag'?'red':'gold')+'">'+UT('cr.kind.'+crGrade(l.r))+'</span>'+(crShop(l.r)?'':' <span class="tiny muted">'+UT('cr.storeOnly')+'</span>'))+'</div>';
   if(k==='plain')return h;
   const F=adFixed().filter(a=>{const o=adLine(a);return !o||o===l});
-  h+='<div class="tiny" style="margin-top:4px">'+UT('cr.man')+(F.length?F.map(a=>{const on=l.ad===a.id;return '<span class="pill '+(on?'on':'')+'" data-act="crMan" data-i="'+i+'" data-id="'+a.id+'">'+esc(adName(a))+(a.debt?'·'+UT('owe.tag'):'')+(a.eta>0?' '+UT('rt.left',{n:a.eta}):a.rest>0?' '+UT('cr.rest'):'')+'</span>'}).join(''):'<span class="muted">'+UT(adFixed().length?'cr.busy':'cr.noMan')+'</span>')+'</div>';
+  h+='<div class="tiny" style="margin-top:4px">'+UT('cr.man')+(F.length?F.map(a=>{const on=l.ad===a.id;return '<span class="pill '+(on?'on':'')+'" data-act="crMan" data-i="'+i+'" data-id="'+a.id+'">'+esc(adName(a))+(a.debt?'·'+oweTag(a):'')+(a.eta>0?' '+UT('rt.left',{n:a.eta}):a.rest>0?' '+UT('cr.rest'):'')+'</span>'}).join(''):'<span class="muted">'+UT(adFixed().length?'cr.busy':'cr.noMan')+'</span>')+'</div>';
   if(k==='cult'&&crShop(l.r)){const M=CRO().keepMax,v=l.keep||0,id='cr-k'+i;
     h+='<div class="tiny" style="margin-top:3px">'+UT('cr.keep',{n:'<b id="'+id+'-v">'+v+'</b>',h:goodHave(l.r)})+'</div>'+stepRow('<input id="'+id+'" type="range" min="0" max="'+M+'" step="1" value="'+v+'" data-chg="crKeep" data-i="'+i+'" data-lbl="'+id+'-v">',id,v<=0,v>=M)}
   return h;
@@ -24714,6 +24833,7 @@ ACT.crPick=el=>{const i=+el.dataset.i,r=crChange(i,el.dataset.r);if(r.ok){const 
 'use strict';
 const OWO=()=>ODDS.owe;
 const oweList=()=>G.owe||(G.owe=[]);
+const oweTag=a=>a&&a.debt&&a.debt.rel?UT('marry.debtTag.'+a.debt.rel):UT('owe.tag');
 function oweSale(a){a=Math.round(a);if(!(a>0))return 0;G.tab=(G.tab||0)+a;noteSale(a);return a}
 const oweKin=cid=>{const c=CH(cid);return sectOf(c)||c.fam||null};
 function owePick(){
@@ -24751,7 +24871,7 @@ function oweTick(log){
   adFixed().filter(a=>a.debt).forEach(a=>{
     const n=nameOf(a.cid);
     if(a.debt.ask!==undefined&&a.debt.ask<G.turn){oweFree(a,true);put(NEWS('owe.done',{n}));return}
-    if(G.cycle===1&&G.turn-a.since>=3&&a.debt.ask===undefined){
+    if(!a.debt.noFlee&&G.cycle===1&&G.turn-a.since>=3&&a.debt.ask===undefined){
       const out=a.eta>0;
       if(chance((out?O.flee[1]:O.flee[0])*soft)){
         const g=out&&a.cur?xName(a.cur.g):'';adGone(a);const r=R(a.cid);setAff(r,Math.max(0,r.aff-O.fleeAff));logRel(a.cid,UT('owe.log.flee'));
@@ -24814,7 +24934,8 @@ function dunEnd(){
 FACE_TITLE.oweEnd='owe.end.t';
 FACE_EXT.oweEnd=e=>{
   const a=adFixed().find(x=>x.cid===e.cid&&x.debt&&x.debt.ask===e.turn);if(!a)return null;
-  return {line:TX('owe.end'),effect:UT('owe.end.eff',{d:OWO().doneAff,w:adFee(a.cid,'wage')}),
+  const line=a.debt.rel?TX('owe.end_'+a.debt.rel):TX('owe.end');
+  return {line,effect:UT('owe.end.eff',{d:OWO().doneAff,w:adFee(a.cid,'wage')}),
     buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="oweEnd" data-id="'+a.id+'" data-v="1">'+UT('btn.oweStay')+'</button><button class="pixel-btn btn-sm" data-act="oweEnd" data-id="'+a.id+'" data-v="0">'+UT('btn.oweLet')+'</button></div>'};
 };
 ACT.oweEnd=el=>{
