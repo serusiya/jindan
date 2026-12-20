@@ -567,7 +567,7 @@ ODDS.wall={name:'總商會守城（53_wall.js，JINDAN 筆記第 092 條）：ot
   others:[35,60],sect:25,fee:{or:2,evil:3},step:500,per:2,max:10000,guard:[3,8],hold:40,solid:80,loss:[0.2,0.3],fame:[3,2,1],gmFame:2,aff:5,hurt:0.1,rest:[2,4]};
 ODDS.hallMore={name:'總商會平常事務（54_hallmore.js，JINDAN 筆記第 093 條）：debtP 賴帳黑名單生效時賴帳機會乘幾、debtBack 交給商會收回幾成；feast 會長擺和頭酒的價錢；shun 每一家排擠少幾成客人、shunMax 上限',
   debtP:0.5,debtBack:0.7,feast:0.5,shun:0.1,shunMax:0.2};
-ODDS.licWorth={name:'資格看總資產（24_visit.js〔permits〕，JINDAN 筆記第 094 條）：step 每一級多要多少兩（一級不限）、turns 審理旬數',step:20000,turns:3};
+ODDS.licWorth={name:'五項資格請託（24_visit.js〔permits〕，JINDAN 筆記第 094、143 條）：不再看總資產；turns 審理旬數（1 旬）、cd 核准後各項獨立冷卻旬數（3 個月＝9 旬）',step:0,turns:1,cd:9};
 ODDS.defOrd={name:'城防訂單與官兵守倉（55_defense.js，JINDAN 筆記第 094 條）：calm 平時訂單、rush 急單（總值、比牌價高幾成、期限旬數、交齊好感）；min 最少件數；fail 失約扣好感；fame 急單交齊知名度；wall 本地急單加多少城防；guard 官兵守倉扣多少城防；dem 原料最少訂城裡幾旬的需求；goods 各行訂什麼 [工房成品, 原料]',
   calm:{val:[3000,6000],up:0.2,turns:6,aff:5},rush:{val:[5000,8000],up:0.4,turns:3,aff:10},rushMid:{val:[2500,4500],up:0.25,turns:3,aff:6,affMin:20},min:5,dem:2.5,fail:15,fame:1,wall:10,guard:5,
   goods:{grain:[['g23','g21'],['g01','g04']],beast:[['b21','b22'],['b02','b01']],jade:[['j21'],['j04','j02']],iron:[['i21','i23'],['i03','i01']]}};
@@ -609,7 +609,7 @@ ODDS.align={name:'正魔風向計（66_align.js，JINDAN 筆記第 116、141 條
   poolUnit:1000,poolStep:1,decay:0.15,
   smugOk:-3,smugNo:2,charity:2,crime:5,
   move:15,hush:8,evilPay:1.10,evilBonus:1};
-ODDS.taint={name:'魔蝕原料（67_taint.js，JINDAN 筆記第 141 條）：p 在魔宗領地城或偏魔道家族城採買對應民生原料時每件混入機率；sellMul 魔修收購價為正常基準價幾倍（收白銀）；capPerSmug 每位魔修每旬最多收幾單位；map 正常民生原料對應的魔蝕原料代號',
+ODDS.taint={name:'魔蝕原料（67_taint.js，JINDAN 筆記第 141、143 條）：p 在魔宗領地城採買對應民生原料時每件混入機率；sellMul 魔修收購價為正常基準價幾倍（收白銀）；capPerSmug 每位魔修每旬最多收幾單位；map 正常民生原料對應的魔蝕原料代號',
   p:0.10,sellMul:2,capPerSmug:30,
   map:{g01:'m01',g02:'m01',b01:'m02',b02:'m02',j02:'m03',i03:'m03',i02:'m04',i01:'m04'}};
 ODDS.whKeep={name:'倉庫保鮮靈陣（20_sheets.js、11_market.js，JINDAN 筆記第 120 條）：兩階靈石花費 cost、各階腐敗倍率 mul（一階不受夏季高溫加劇、二階歸零）、所需老爹境界序號 realm（1 練氣、2 築基）',
@@ -2247,7 +2247,7 @@ const UI_TXT={
   'ci.trade.civil':'行情頁買賣，收付白銀。',
   'ci.trade.cult':'不上市面，價錢看季節與事件；宗門、小拍、貴人之間流通，收付靈石。',
   'ci.trade.demon':'正道城裡的違禁貨，只在魔宗與後巷流通，收付靈石。',
-  'ci.trade.taint':'只在魔宗領地城與偏魔道家族城採買時混入，非違禁品；凡人市面與一般商人不收，僅能賣給魔修，收價為基準價兩倍（收白銀）。',
+  'ci.trade.taint':'只在魔宗領地城採買時混入，非違禁品；凡人市面與一般商人不收，僅能賣給魔修，收價為基準價兩倍（收白銀）。',
   'ci.recipe':'怎麼做',
   'ci.made':'可以做成',
   'ci.sell':'誰在賣',
@@ -4721,7 +4721,7 @@ Object.assign(UI_TXT,{
   'hm.feastD':'用總商會的名義請，半價。行動 1。','hm.shunNote':'他們在會上叫大家別跟你做生意。這一季工房店頭的客人少 {a} 成，和好就停。','ws.why.shun':'有家族叫大家別上門'
 });
 Object.assign(UI_TXT,{
-  'lic.short':'總資產要到 {a} 兩才辦得下來（現在 {b} 兩）。','lic.posWorth':'一級一級辦，總資產每滿 {a} 兩才能再上一級。',
+  'lic.short':'此項資格冷卻中，尚餘 {n} 旬。','lic.cd':'此項資格冷卻中，尚餘 {n} 旬才可再請下一級。','lic.cdWho':'資格冷卻','lic.posWorth':'一級一級辦，審理 {t} 旬，核准後冷卻 {m} 個月。',
   'lic.worth':'總資產 {a} 兩，資格最多辦到{b}；滿 {c} 兩可再上一級。','lic.worthMax':'總資產 {a} 兩，各級資格都辦得下來。',
   'pt2.xend':'王朝不再簽別行的貨，這幾份送到季末為止。',
   'fav.defOrd':'城防訂單','fav.defOrd.d':'訂一批本業的城防用品，比牌價高兩成。本地的六旬內交齊；外地的六旬內派船送到當地港口，官府自己轉運。',
@@ -4980,7 +4980,7 @@ Object.assign(UI_TXT,{
 });
 Object.assign(UI_TXT,{
   'ta.cardT':'☠️ 魔蝕原料',
-  'ta.cardD':'魔宗與偏魔道家族領地採買時混入的異變原料，非違禁品但市面不收；囤在倉裡會引來魔修登門，只能賣給魔修（收白銀）。',
+  'ta.cardD':'魔宗領地城採買時混入的異變原料，非違禁品但市面不收；囤在倉裡會引來魔修登門，只能賣給魔修（收白銀）。',
   'ta.price':'魔修收價 {a} 兩',
   'ta.req':'脫手：{a} × {b}',
   'ta.reqD':'這批魔蝕原料照基準價兩倍收走，可得 {a} 兩白銀（每單位 {b} 兩；本旬此人尚可收 {c} 單位）。',
@@ -6309,6 +6309,7 @@ const CHANGELOG=[
     '新增四種「魔蝕原料」（魔蝕米、魔蝕獸、魔蝕木、魔蝕鐵）：在魔宗領地城或偏魔道家族城採買對應民生原料時會混入倉中，非違禁品但凡人市面不收；囤著同樣會引來魔修登門，只能以正常基準價兩倍白銀賣給魔修。',
     '正魔風向計改為金額累積制：賣魔道貨、賣違禁品、接黑市訂單與賣魔蝕原料共用累積池，每累積 1,000 兩往魔道偏移 1 點（餘數保留），偏魔道時每旬會自然緩慢回升。',
     '首次成親新增嫁妝與親隨免費幫工：娘家會從夫人起手會的產品裡挑最省料便宜的一樣，成親起每旬分批送來原料（連送三個月）；並依夫人出身附帶不逃跑的免費練氣債工（散修庶女附岳父 3 個月、家族宗姓女附小舅子半年、外門女弟子附愛慕者 1 年）。',
+    '調整魔蝕原料混入範圍：改為僅在魔宗領地城採買才會混入，偏魔道家族城不再混入；倉庫、店員、船老大、車把式、保鏢五項資格請託改為不看總資產，審理只需 1 旬，核准後各自獨立冷卻 3 個月。',
   ]},
   {date:'2026年12月19日',items:[
     '開局畫面的四個行業每次隨機排列；排在第三個的老爹已回練氣、第四個的老爹已回築基。',
@@ -13486,7 +13487,7 @@ function appName(f,n){return UT('reg.appName',{a:f.name,b:nameOf(n.cid)})}
 function applyFavor(cid,n,r,f,arg){
   if(favorDone(f,n))return {ok:true,status:'held',msg:MSG(f.lic?'doFavor.licHeld':'doFavor.3')};
   if(favorPending(f))return {ok:true,status:'held',msg:MSG('applyFavor.1')};
-  if(f.lic&&licShort(f.lic))return {ok:true,status:'held',msg:licShortTxt(f.lic)};
+  if(f.lic&&licCdLeft(f.lic))return {ok:true,status:'held',msg:licCdTxt(f.lic)};
   {const s=favorSkip(f,n);if(s)return {ok:true,status:'held',msg:s.trade?MSG('applyFavor.trade',{a:COMM_MAP[s.trade].short}):MSG('applyFavor.skip',{a:s.need})}}
   if(appsList().some(a=>a.key===f.k&&a.cid===cid))return {ok:true,status:'held',msg:MSG('applyFavor.1')};
   const A={id:G.turn+'_'+Math.floor(rnd()*1e5),key:f.k,cid,cityId:n.cityId,name:f.name,start:G.turn,rank:f.lic?licGrantAt(f.lic,n.pos.rank):n.pos.rank,lic:f.lic,trade:f.trade,state:'wait',left:f.lic?ODDS.licWorth.turns:appDuration(n),arg:arg===undefined?null:arg};
@@ -13514,6 +13515,7 @@ function appsTick(log){
 function cdList(){
   const out=[],favName=k=>{for(const L of Object.values(FAVORS)){const f=(L||[]).find(x=>x.k===k);if(f)return f.name||UT('fav.'+k)}return UT('fav.'+k)};
   Object.entries(G.rel||{}).forEach(([cid,r])=>{if(!r||!r.cd||!alive(cid))return;Object.entries(r.cd).forEach(([k,t])=>{if(t>G.turn)out.push({name:favName(k),who:nameOf(cid),left:t-G.turn})})});
+  Object.entries(G.licCd||{}).forEach(([k,t])=>{if(t>G.turn&&LIC[k])out.push({name:LIC[k].name,who:UT('lic.cdWho'),left:t-G.turn})});
   if(typeof newTownCool==='function'&&newTownCool())out.push({name:favName('newTown'),who:homeCity().name,left:NT().cd-G.turn+1});
   const WN={port:'rport2',road:'rroad2',kokusan:'rkokusan'};
   if(G.works&&G.works.cd)Object.entries(G.works.cd).forEach(([key,t])=>{if(!(t>=G.turn))return;const [k,rid]=key.split(':');if(WN[k])out.push({name:favName(WN[k]),who:REG_NAME(rid),left:t-G.turn+1})});
@@ -14571,9 +14573,11 @@ const licPosts=k=>FAVORS.crown.find(f=>f.lic===k).pos.map(id=>OFF_POS[id]).sort(
 function licGrantAt(k,rank){const L=licPosts(k),top=L[L.length-1].rank;return rank<top?licGrantLv(rank):Math.max(top,licNextLv(k))}
 const licFavorName=(k,rank)=>UT('lic.licFavorName',{a:LIC[k].name,b:LIC_RANK_NAME[licGrantLv(rank)]});
 const licOf=()=>G.lic||(G.lic={wh:0,ship:0,horse:0,guard:0,staff:0});
-const licNeed=lv=>Math.max(0,lv-1)*ODDS.licWorth.step;
-const licShort=k=>{const L=licNextLv(k);return L&&netWorth()<licNeed(L)?licNeed(L):0};
-const licShortTxt=k=>UT('lic.short',{a:fmt(licShort(k)),b:fmt(netWorth())});
+const licNeed=()=>0;
+const licCdLeft=k=>Math.max(0,((G&&G.licCd&&G.licCd[k])||0)-(G?G.turn:0));
+const licShort=()=>0;
+const licShortTxt=k=>licCdTxt(k);
+const licCdTxt=k=>UT('lic.cd',{n:licCdLeft(k)});
 const licLv=k=>noCrown()?LIC_MAX:Math.min(LIC_MAX,licOf()[k]||0);
 const whMax=()=>LIC.wh.caps[licLv('wh')];
 const APPRENTICE_CAP=2;
@@ -14611,7 +14615,7 @@ function resolveFavor(f,n){
   if(!f)return f;
   {const x=regFavorResolve(f,n);if(x)return x}
   if(f.trade!==undefined)return Object.assign({},f,{name:tradeFavorName(f.trade)});
-  if(f.lic&&n&&n.pos)return Object.assign({},f,{name:licFavorName(f.lic,licGrantAt(f.lic,n.pos.rank))},licShort(f.lic)?{info:true,desc:licShortTxt(f.lic)}:{});
+  if(f.lic&&n&&n.pos)return Object.assign({},f,{name:licFavorName(f.lic,licGrantAt(f.lic,n.pos.rank))},licCdLeft(f.lic)?{info:true,desc:licCdTxt(f.lic)}:{});
   return f;
 }
 function favorDone(f,n){
@@ -14629,7 +14633,7 @@ function favorSkip(f,n){
 }
 function licPrevLv(k,lv){const C=LIC[k].caps;for(let L=lv-1;L>=1;L--)if(JSON.stringify(C[L])!==JSON.stringify(C[L-1]))return L;return 0}
 function posSkipNote(f,p){
-  if(f.lic)return UT('lic.posWorth',{a:fmt(ODDS.licWorth.step)});
+  if(f.lic)return UT('lic.posWorth',{t:ODDS.licWorth.turns,m:Math.round((ODDS.licWorth.cd||9)/3)});
   if(f.trade===0&&G&&G.sysKey&&lockedTrade().length>1)return UT('lic.posTrade');
   return '';
 }
@@ -14641,7 +14645,7 @@ function favorPending(f){
   return false;
 }
 function grantFavorApp(A){
-  if(A.lic)return UT('lic.grantFavorApp',{a:licFavorName(A.lic,A.rank||2),b:grantLic(A.lic,A.rank||2)});
+  if(A.lic){G.licCd=G.licCd||{};G.licCd[A.lic]=G.turn+(ODDS.licWorth.cd||9);return UT('lic.grantFavorApp',{a:licFavorName(A.lic,A.rank||2),b:grantLic(A.lic,A.rank||2)})}
   if(A.key==='firebreak'){G.flags.firebreak=true;return UT('lic.grantFavorApp.2')}
   if(A.trade!==undefined){const nm=lockedTrade()[A.trade];G.trade=G.trade||[];if(!G.trade.includes(nm)){G.trade.push(nm);G.tradeT=G.tradeT||{};G.tradeT[nm]=G.turn}return UT('lic.grantFavorApp.3',{a:COMM_MAP[nm].short})}
   return null;
@@ -14658,8 +14662,7 @@ function licCard(){
   lockedTrade().slice().reverse().forEach(n=>{if((G.trade||[]).includes(n))rows.push([UT('lic.tradeFavorName',{a:COMM_MAP[n].short}),UT('lic.licCard.6')])});
   if((G.lessen||0)>0)rows.push([UT('lic.licCard.7'),UT('lic.licCard.8',{a:G.lessen})]);
   if(G.flags&&G.flags.firebreak)rows.push([UT('fav.firebreak'),UT('lic.licCard.fire')]);
-  const w=netWorth(),lv=clamp(1+Math.floor(w/ODDS.licWorth.step),1,LIC_MAX);
-  return UT('lic.licCard.10',{a:rows.length?rows.map(([k,v])=>licRow(esc(k),esc(v))).join(''):UT('lic.licCard.9')})+'<div class="tiny muted" style="margin-top:5px;border-top:1px dashed #bcc3da;padding-top:4px">'+UT(lv<LIC_MAX?'lic.worth':'lic.worthMax',{a:fmt(w),b:LIC_RANK_NAME[lv],c:fmt(licNeed(lv+1))})+'</div></div>';
+  return UT('lic.licCard.10',{a:rows.length?rows.map(([k,v])=>licRow(esc(k),esc(v))).join(''):UT('lic.licCard.9')})+'</div>';
 }
 function regLicCard(){
   const P=permitsOf(),rows=[],ch=G.flags.charter||0;
@@ -20765,7 +20768,7 @@ function moveDepart(sysKey,takeIds){
 }
 function moveClearCity(){
   G.inv={};G.xinv={};G.contra={};
-  G.lic={wh:0,ship:0,horse:0,guard:0,staff:0};G.trade=[];G.wh.n=1;G.wh.keep=0;G.flags.firebreak=false;
+  G.lic={wh:0,ship:0,horse:0,guard:0,staff:0};G.licCd={};G.trade=[];G.wh.n=1;G.wh.keep=0;G.flags.firebreak=false;
   G.apps=[];G.heat=0;G.fame=Math.max(0,G.fameFloor||0);
   G.avgCost={};G.plan={};G.pacts={};G.pactCd={};G.pactEase=0;G.sold={};G.rec={r:[],b:[],t:[]};G.arrived=[];
   delete G.mybias;G.mytmp=1;G.share=null;G.shareMem=null;G.shareSlow=null;G.shareEst=false;G.shipOk=null;
@@ -28095,9 +28098,7 @@ const TAO=()=>ODDS.taint;
   COMM.push(c);COMM_MAP[c.name]=c;
 });
 function isTaintCity(cityId){
-  if(!cityId)return false;
-  if(typeof evilOwner==='function'&&evilOwner(cityId))return true;
-  return Object.values(FAC_MAP).some(f=>!f.isSect&&f.dark&&f.city===cityId);
+  return !!(cityId&&typeof evilOwner==='function'&&evilOwner(cityId));
 }
 function taintRoll(goodId,qty){
   const tid=TAO().map[goodId];
