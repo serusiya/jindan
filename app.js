@@ -205,6 +205,13 @@ function fameGain(f,x,tier){
 function addFame(x,tier){if(!G)return 0;const f=G.fame||0;setFame(f+fameGain(f,x,tier));return Math.round((G.fame-f)*10)/10}
 function addHeat(x,severe){if(!G||!(x>0))return 0;if(!severe&&(G.flags&&G.flags.calm>0))return 0;G.heat=(G.heat||0)+x;return x}
 const fameCut=()=>clamp((G.fame||0)/ODDS.fame.cap*0.30,0,0.30);
+const fameOrderMul=()=>1+clamp((G.fame||0)/ODDS.fame.cap,0,1)*(ODDS.fame.orderMax||0.30);
+const fameFlowMul=()=>1+clamp((G.fame||0)/ODDS.fame.cap,0,1)*(ODDS.fame.flowMax||0.50);
+function worthTier(){
+  const w=typeof netWorth==='function'?netWorth():(G?G.silver||0:0),A=(ODDS.worthScale&&ODDS.worthScale.at)||[50000,200000,600000];
+  return (w>=A[0])+(w>=A[1])+(w>=A[2]);
+}
+const worthMul=()=>((ODDS.worthScale&&ODDS.worthScale.mul)||[1,2,4,8])[worthTier()]||1;
 function fameTier(){const f=G.fame||0,T=ODDS.fame.tiers;return Math.min(4,1+(f>=T[0])+(f>=T[1])+(f>=T[2]))}
 const needTierOfRank=rk=>rk<=3?1:Math.min(4,rk-1);
 const oiranTier=cid=>realmIdx(CH(cid))<=1?1:oiranClass(cid);
@@ -337,6 +344,7 @@ const ODDS={
   cult:{name:'修仙貨與魔道貨的行情（37_auction.js〔cult〕，JINDAN 筆記第 063 條）：平日起伏的幅度；事件的倍數與維持幾旬（sword 名匠開爐：精鐵行與神獸行成品；plague 疫病：丹藥；military 邊關戰事：符器、甲、劍、療傷藥；tide 靈氣充沛：修仙原料變便宜）',wave:0.08,ev:{sword:{m:1.25,t:6},plague:{m:1.4,t:6},military:{m:1.3,t:6},tide:{m:0.8,t:6}},tideP:0.03},
   priceWin:{name:'收市價計算視窗（旬數）：必需品快漲快跌',staple:3,normal:6},
   fest:{name:'節慶當旬需求倍率（一般貨／節慶搶手貨）',all:2,hot:2.5},
+  disasterDemand:{name:'災難當旬受影響貨物的實際需求倍率（火災／饑荒／颱風／疫病，第 149 條）',mult:1.5},
   enlist:{name:'延攬熟人：各職階所需好感、各職能力下限、婉拒扣好感（28_relations.js〔enlist〕）',aff:{clerk:50,shopHand:50,captain:50,courier:50,guard:50,banto:65,wsBanto:65,landBanto:65,seaBanto:65,chief:80},stat:{clerk:{commerce_skill:40},shopHand:{diplomacy_charm:40},wsBanto:{commerce_skill:40},banto:{commerce_skill:50},landBanto:{commerce_skill:50},seaBanto:{commerce_skill:50},chief:{commerce_skill:50,integrity_loyalty:40},courier:{diplomacy_charm:50},captain:{audacity_courage:50},guard:{audacity_courage:50,integrity_loyalty:45}},
   refuse:2},
   drift:{name:'另謀高就：本城沒見過面的人才多於保留數時，每旬一人搬到別的城的機率',p:0.35,keep:12},
@@ -390,7 +398,7 @@ const ODDS={
   xForce:{name:'役人硬塞貨物（每旬）',p:0.04},
   smugglerArrest:{name:'闇商人落網（每旬，近期替你脫手者）',from:3,perHeat:0.02,max:0.12,window:36,jail:36},
   chatMix:{name:'點人聊天聊到店員流言的比例（其餘為閒聊）',staff:0.3},
-  fame:{name:'知名度：上限、階級門檻；gate 以上小事件不加、中事件三分之一、大事件一律照原值',gate:125,midCut:1/3,cap:200,tiers:[30,80,150]},
+  fame:{name:'知名度：上限、階級門檻；gate 以上小事件不加、中事件三分之一、大事件一律照原值；orderMax 滿知名度訂單機率加成（+30%）；flowMax 滿知名度夫人工房人潮加成（+50%，第 148 條）',gate:125,midCut:1/3,cap:200,tiers:[30,80,150],orderMax:0.30,flowMax:0.50},
   fameLoss:{name:'醜聞扣知名度',kakeFail:1,patronFail:2,govFail:2,govWarFail:5,kuraFail:2,staffEv:1,inspect:6,scapegoat:3,stall:1,urgeRefuse:3,kyusaiFail:2,riot:8,raid1:2,raid2:6,raid3:12,region:3,arrest:6,flowerPer200:0.5,raidRival:2,disown:2,tributeFail:1,gmLevy:5},
   assassin:{name:'暗殺成功率',base:0.45,courageDiv:250,commerceDiv:400,perRank:0.06,min:0.12,max:0.85},
   assInvestigate:{name:'命案後官府追查',base:0.12,perHeat:0.03,perRank:0.04,min:0.15,max:0.6},
@@ -442,7 +450,7 @@ const ODDS={
   ,wife:{name:'夫人事件（30_life.js〔wife〕）：壞事每年發生率、成親後幾旬才開始、一生上限；幫夫人添丁加成與當年上限；連續幾次視而不見離家、離家扣知名度；欺負店員被逼退時其他店員好感、視而不見後揩油大膽旬數；爭執站夫人大番頭好感、站大番頭好感；擋下官員好感；捧場倍率與旬數；娘家消息降風聲',badP:0.6,badAfter:18,badMax:3,birthUp:0.12,birthCap:0.3,leaveAfter:2,leaveFame:5,bullyOthers:2,boldTurns:9,quarrelAff:15,chiefUp:5,flameAff:15,fansMult:1.5,fansTurns:2,heatCut:1}
   ,spoil:{name:'庫存損耗的季節起伏：七月最高、一月最低，中間逐月過渡，一年平均照各貨的損耗率；amp＝起伏幅度（肉與糕點三分之一；糧、藥、酒三成）；沒列的貨四季一樣',peak:7,amp:{b01:1/3,g24:1/3,b22:0.3,g01:0.3,g02:0.3,g04:0.3,g05:0.3,g21:0.3}}
   ,patron:{name:'貴人訂貨（33_orders.js〔patron〕，JINDAN 筆記第 114 條）：好感門檻、同時最多幾張、上門提前幾旬（最近、最遠）、在上門期間每旬每位貴人上門的機率、平時每季小窗口機率、各等級件數、大年倍數與間隔（年）、開價倍數（照接單當下的行情，付靈石）、交齊好感與知名度、失約扣好感、旅商轉手利潤（基準價的幾倍記進身代）',aff:60,max:8,lead:[3,6],p:0.35,calmP:0.20,qty:{4:[1,1],5:[1,2],6:[2,3]},bigMult:2,bigEvery:[3,5],price:[1.4,1.9],doneAff:10,fame:[2,3],failAff:30,resell:0.1}
-  ,gov:{name:'官府注文（33_orders.js〔govorder〕，只給礦產）：官員好感門檻、最低官階；平時小單每旬上門機率、總值、旬數、牌價加成、可訂的貨（依官署）、交完好感；軍需大單每次軍需有人開口的機率、一年最多幾張、每張總值（依官階 4～6）、件數上限（本城每旬需求的幾倍，warCap）、最少件數、開價（依官階：基準價倍數，不低於平時牌價的幾倍；越高階越好，第三百五十一節）、交貨期限（旬）、交齊好感與知名度；失約扣好感',aff:60,rank:4,smallP:0.12,smallVal:[2000,5000],smallTurns:[3,4],smallMarkup:1.2,smallGoods:{of_guard:['i21','i02','i01'],of_vault:['i02','i04','i23']},smallAff:5,warP:0.5,warPerYear:2,warVal:{4:[8000,15000],5:[15000,25000],6:[25000,40000]},warMin:5,warPrice:{4:[1.6,2.0],5:[2.0,2.4],6:[2.4,2.8]},warFloor:{4:1.2,5:1.5,6:1.8},warCap:12,warTurns:[4,6],warAff:10,warFame:2,failAff:30}
+  ,gov:{name:'官府注文（33_orders.js〔govorder〕，只給礦產；第 147 條：平時小單取消，軍需大單改歸四階鎮守且好感 ≥ 30 主動上門）',aff:30,rank:4,smallP:0.12,smallVal:[2000,5000],smallTurns:[3,4],smallMarkup:1.2,smallGoods:{of_guard:['i21','i02','i01']},smallAff:5,warP:0.5,warPerYear:2,warVal:{4:[8000,15000],5:[15000,25000],6:[25000,40000]},warMin:5,warPrice:{4:[1.6,2.0],5:[2.0,2.4],6:[2.4,2.8]},warFloor:{4:1.2,5:1.5,6:1.8},warCap:12,warTurns:[4,6],warAff:10,warFame:2,failAff:30}
   ,dline:{name:'產地直達線（35_late_game.js〔dline〕，第三百六十八節）：建立費、為期旬數、建立後幾旬開始送、每旬運量（海運上限的幾成）、運費加成、遇險（委託採買的幾成）、凶作的份量倍數、連幾旬付不出就斷線、每次金額每格幾兩（第四百一十五節）',fee:5000,turns:36,wait:3,load:0.5,freight:0.1,risk:1/3,famine:0.5,failMax:2,amtStep:500}
   ,kura:{name:'御藏納（33_orders.js〔kura〕，第四百節）：官方物資採買；連交旬數、例會後隨機發布窗口（第幾旬到第幾旬）、每旬件數佔穩定供貨線比例、單價（當旬牌價倍數）、整張合約總價上限',turns:3,winLo:1,winHi:5,mulLo:0.5,mulHi:0.8,priceLo:1.30,priceHi:1.35,maxVal:5000}
   ,kanbune:{name:'御飛舟年寄借（35_late_game.js〔kanbune〕，第三百八十四節）：一年租期費用、租期旬數、最多同時艘數、同一位飛舟奉行冷卻旬數、到期前幾旬提醒、運量（海運上限的幾成）、遇險（一般海運的幾成）、官飛舟固定商才與膽識、預設與最高每趟委託金',fee:4000,turns:36,max:3,cd:12,warnAt:3,capMul:0.7,riskMul:0.5,cs:55,ca:55,defBudget:1000,maxBudget:10000}
@@ -494,13 +502,19 @@ const ODDS={
     mid:{big:3,mid:2,small:1},noHead:['sect_shenlou'],hp:[50,300,1800],rank:[2,4,6],sell:{小:1,中:3,大:5},want:{小:2,中:4,大:8},buyMul:0.9,goodAff:90,buyGood:0.85,farTurns:3,
     cap:{sBuy:150,con:150,sSell:180,sBulk:450},order:{sSell:{mul:1.15,warMul:1.35,t:6},sBulk:{mul:1.3,warMul:1.5,t:12,pay:15}},autoOrd:{aff:40,p:0.08,warP:0.22},orderAff:6,failAff:15,
     carry:{beast:{pay:2,mul:0.72,t:3},fly:{pay:5,mul:0.8,t:2}},con:{every:3,times:12,max:5,n:3,mul:{1:0.85,3:0.75},miss:2,aff:10},
-    guardTurns:12,shelterTurns:18,aff:[6,12,25],cd:{sBuy:4,sSell:4,sBeast:9,sFly:9,sRecon:6,sGuard:12,sBulk:12,sPress:18,sCon:3,sExcl:3,sShelter:36},cost:{sRecon:2,sGuard:3,sPress:5,sShelter:10},
+    guardTurns:12,shelterTurns:18,aff:[6,12,25],cd:{sBuy:4,sSell:4,sBeast:9,sFly:9,sRecon:6,sGuard:12,sBulk:12,sPress:18,sQuell:6,sCon:3,sExcl:3,sShelter:36},cost:{sRecon:2,sGuard:3,sPress:5,sQuell:3,sShelter:10},
     lic:['licWh','licStaff','licShip','licHorse','licGuard']}
-  ,adept:{name:'修士人手（41_adept.js，JINDAN 筆記第 066 條）：cap 工房與採集合計人數（依工房一到四級）；wage 每月薪俸（靈石，不收聘金）；fireShort 辭退時補不出薪俸，多扣的好感；found 築基修士的薪俸倍數；tenure 到職滿幾旬才開始在月底領；temp 臨時幫忙每趟酬勞；trip 一趟幾旬、fee 採集費；rest 受傷休養旬數；season 當季產量倍數；site 四個地點的受傷機率與各貨一趟產量；cv 去產地買貨：貨價是行情的幾成、本金上限、每樣列最近幾處',
-    cap:[4,6,9,13],fireShort:10,found:2,wage:1,tenure:3,temp:2,trip:3,fee:1,rest:3,season:1.3,
-    site:{herb:{risk:0.02,src:'藥谷採集',out:{g12:[6,8],g13:[3,5],g14:[5,7],g15:[4,6]}},vein:{risk:0.03,src:'靈玉礦脈採集',out:{j12:[8,12],j13:[2,3],j14:[1,3]}},
-      mine:{risk:0.05,src:'深礦採集',out:{i12:[6,8],i13:[3,4],i14:[1,2]}},wood:{risk:0.08,src:'妖林採集',out:{b12:[3,5],b13:[3,5],b14:[6,8],b15:[1,3]}}},
-    cv:{price:0.5,max:10,near:3}}
+  ,adept:{name:'修士人手（41_adept.js，JINDAN 筆記第 066、150、151 條）：cap 工房與採集合計人數（依工房一到四級）；wage 每月薪俸（靈石，不收聘金）；fireShort 辭退時補不出薪俸，多扣的好感；found 築基修士的薪俸倍數；foundYield 築基採集件數倍率；foundRisk 築基採集受傷倍率；tenure 到職滿幾旬才開始在月底領；temp 臨時幫忙每趟酬勞；trip 一趟幾旬、fee 採集費；rest 受傷休養旬數；season 當季產量倍數；site 四個秘境的受傷機率與各貨 [最小件, 最大件, 練氣權重, 築基權重]；cv 修士採買參數',
+    cap:[4,6,9,13],fireShort:10,found:2,foundYield:1.2,foundRisk:0.5,wage:1,tenure:3,temp:2,trip:3,fee:1,rest:3,season:1.3,
+    site:{
+      herb:{risk:0.04,src:'藥谷採集',out:{g14:[4,6,45,20],g15:[3,6,35,30],g13:[3,5,20,50]}},
+      vein:{risk:0.04,src:'靈玉礦脈採集',out:{j13:[1,3,75,40],j14:[1,2,25,60]}},
+      mine:{risk:0.04,src:'深礦採集',out:{i13:[3,4,85,40],i14:[1,1,15,60]}},
+      wood:{risk:0.04,src:'妖林採集',out:{b12:[3,4,45,25],b13:[3,4,45,25],b15:[1,2,10,50]}}
+    },
+    cv:{price:0.5,max:10,near:3,fee:[1,2,3],trip:1}}
+  ,sectCargo:{name:'宗門倉位（41_adept.js，JINDAN 筆記第 145 條）：aff 本地宗門中層長老好感門檻；setup 建立／改地方費（靈石）；turns 期效（旬）；price 單價倍率（cultPrice×0.55×產地豐歉）；min／max 每旬預算上下限（靈石）；miss 連幾旬付不出停線',
+    aff:60,setup:10,turns:36,price:0.55,min:1,max:10,miss:2}
   ,adeptEye:{name:'修士店員看出稀有物品（41_adept.js）：每位每旬機率、全店上限、看出的人好感、稀有物品估價（靈石）、各行原料對應的稀有物品',p:0.004,cap:0.02,aff:5,v:[24,48],
     map:{grain:['recipe','tripod','seed','vase'],beast:['core','bone','egg','scale'],jade:['slip','stele','array','token'],iron:['embryo','mirror','seal','armor']}}
   ,adeptGuard:{name:'修士保鏢（41_adept.js）：逮住仇家小偷的機率；專屬事件每位每旬機率、上限、最短間隔；win 勝算（膽識除以百再加 add，夾在上下限）；各事件數值',thief:0.5,p:0.02,cap:0.06,gap:9,win:{add:0.1,min:0.25,max:0.9},
@@ -559,20 +573,21 @@ ODDS.domain={name:'城市歸屬（49_domain.js，JINDAN 筆記第 084 條）：e
 ODDS.side={name:'正道、魔宗各住各的城（49_domain.js〔side〕，JINDAN 筆記第 088 條）：want 開局與遷居時本城做黑貨買賣的魔修人數（evil 魔道城、or 正道城）；min 每季檢查，低於這個數就補；short 每年收人時，買賣的魔修不到這個數就由新人轉行；p 魔道城的散修每人每年入魔宗的機率；cap 一座城最多幾位魔宗的人（含管事）',
   want:{evil:[6,8],or:[1,2]},min:{evil:3,or:1},short:6,p:0.1,cap:15};
 ODDS.oiranStory={name:'名伶的故事（49_domain.js〔oiranstory〕，JINDAN 筆記第 085 條）：lv 三段故事的好感門檻；elder 撞見長老微服的機率；wife 成親後被夫人唸的機率、nag 被唸多的壓力',lv:[0,40,80],elder:0.12,wife:0.3,nag:1};
-ODDS.arena={name:'鬥法擂台（50_arena.js，JINDAN 筆記第 089 條）：ap 行動、relief 減壓；min／max／step 押注（兩；大場上限加倍）；p 左邊贏的機率（看好左邊、五五波、看好右邊）；back 押 100 兩拿回多少（看好、五五波、冷門）；guest 外地宗門弟子來踢館的機率；fum 敗方出糗的機率（練氣、築基、金丹）',
-  ap:1,relief:4,min:50,max:500,step:50,p:[0.7,0.5,0.3],back:[130,180,300],guest:0.4,fum:[0.9,0.65,0.5]};
-ODDS.ghost={name:'鬼市地攤（52_ghost.js，JINDAN 筆記第 090 條）：ap 行動、relief 減壓、junkRelief 開到垃圾再減；tier 三樣東西的價錢（cur 錢種、lo～hi、step）；p 開出垃圾、普通、好貨的機率（剩下的是撿到寶）；mul 貨值是付的錢的幾倍；rare 每付 1 靈石多少機率開出稀有物品；qmax 一次最多幾件；room 倉庫至少要空幾格',
-  ap:1,relief:3,junkRelief:1,tier:[{cur:'silver',lo:100,hi:500,step:50},{cur:'stone',lo:1,hi:2,step:1},{cur:'stone',lo:3,hi:6,step:1}],p:{junk:0.4,ok:0.33,good:0.22},mul:{ok:0.85,good:1.6,big:4},rare:0.002,qmax:10,room:10};
-ODDS.wall={name:'總商會守城（53_wall.js，JINDAN 筆記第 092 條）：others 別家合計出多少城防；sect 宗門來援加多少；fee 每家分攤幾靈石（or 正道、evil 魔宗）；step 出錢一格、per 一格加多少城防、max 出錢上限；guard 一位保鏢加多少（看膽識，修士算最高）；hold／solid 守得住、固若金湯的門檻；loss 吃緊時每樣貨損失幾成；fame 前三名的知名度、gmFame 會長守住再加；aff 上榜或沒出力的同業好感；hurt 保鏢受傷的機率、rest 休養幾旬',
-  others:[35,60],sect:25,fee:{or:2,evil:3},step:500,per:2,max:10000,guard:[3,8],hold:40,solid:80,loss:[0.2,0.3],fame:[3,2,1],gmFame:2,aff:5,hurt:0.1,rest:[2,4]};
+ODDS.arena={name:'鬥法擂台（50_arena.js，JINDAN 筆記第 089、153 條）：ap 行動、relief 減壓；min／max／step 押注（兩；大場上限加倍）；p 左邊贏的機率（看好左邊、五五波、看好右邊）；back 押 100 兩拿回多少（看好、五五波、冷門）；guest 外地宗門弟子來踢館的機率；fum 敗方出糗的機率（練氣、築基、金丹）；flyP 贏錢笑太開心被打飛的機率、flyTurns 療傷旬數（2＝完整躺下一旬）；meetP 贏錢或觀戰結識獲勝修士的機率、meetAff 已認識加好感',
+  ap:1,relief:4,min:50,max:500,step:50,p:[0.7,0.5,0.3],back:[130,180,300],guest:0.4,fum:[0.9,0.65,0.5],flyP:0.08,flyTurns:2,meetP:0.08,meetAff:5};
+ODDS.ghost={name:'鬼市地攤（52_ghost.js，JINDAN 筆記第 090、153 條）：ap 行動、relief 減壓、junkRelief 開到垃圾再減；tier 三樣東西的價錢（cur 錢種、lo～hi、step）；p 開出垃圾、普通、好貨的機率（剩下的是撿到寶）；mul 貨值是付的錢的幾倍；rare 每付 1 靈石多少機率開出稀有物品；qmax 一次最多幾件；room 倉庫至少要空幾格；artisanP 逛鬼市遇見落魄手藝人的機率',
+  ap:1,relief:3,junkRelief:1,tier:[{cur:'silver',lo:100,hi:500,step:50},{cur:'stone',lo:1,hi:2,step:1},{cur:'stone',lo:3,hi:6,step:1}],p:{junk:0.4,ok:0.33,good:0.22},mul:{ok:0.85,good:1.6,big:4},rare:0.002,qmax:10,room:10,artisanP:0.10};
+ODDS.worthScale={name:'總資產身家分級（01_core.js，JINDAN 筆記第 154 條）：at 三道門檻（兩：5萬／20萬／60萬）；mul 四檔費用倍率（×1／×2／×4／×8）',at:[50000,200000,600000],mul:[1,2,4,8]};
+ODDS.wall={name:'總商會守城（53_wall.js，JINDAN 筆記第 092、154 條）：others 別家合計出多少城防；sect 宗門來援基準城防、sectT 四檔城防加成、sectAff 四檔宗門好感回饋；fee 每家分攤基準靈石（乘身家倍率）；step 出錢一格、per 一格加多少城防、max 基準出錢上限（乘身家倍率）；guard 一位保鏢加多少；hold／solid 門檻；loss 損失成數；fame／gmFame／aff／hurt／rest',
+  others:[35,60],sect:25,sectT:[25,30,38,45],sectAff:[0,2,4,6],fee:{or:2,evil:3},step:500,per:2,max:10000,guard:[3,8],hold:40,solid:80,loss:[0.2,0.3],fame:[3,2,1],gmFame:2,aff:5,hurt:0.1,rest:[2,4]};
 ODDS.hallMore={name:'總商會平常事務（54_hallmore.js，JINDAN 筆記第 093 條）：debtP 賴帳黑名單生效時賴帳機會乘幾、debtBack 交給商會收回幾成；feast 會長擺和頭酒的價錢；shun 每一家排擠少幾成客人、shunMax 上限',
   debtP:0.5,debtBack:0.7,feast:0.5,shun:0.1,shunMax:0.2};
 ODDS.licWorth={name:'五項資格請託（24_visit.js〔permits〕，JINDAN 筆記第 094、143 條）：不再看總資產；turns 審理旬數（1 旬）、cd 核准後各項獨立冷卻旬數（3 個月＝9 旬）',step:0,turns:1,cd:9};
 ODDS.defOrd={name:'城防訂單與官兵守倉（55_defense.js，JINDAN 筆記第 094 條）：calm 平時訂單、rush 急單（總值、比牌價高幾成、期限旬數、交齊好感）；min 最少件數；fail 失約扣好感；fame 急單交齊知名度；wall 本地急單加多少城防；guard 官兵守倉扣多少城防；dem 原料最少訂城裡幾旬的需求；goods 各行訂什麼 [工房成品, 原料]',
   calm:{val:[3000,6000],up:0.2,turns:6,aff:5},rush:{val:[5000,8000],up:0.4,turns:3,aff:10},rushMid:{val:[2500,4500],up:0.25,turns:3,aff:6,affMin:20},min:5,dem:2.5,fail:15,fame:1,wall:10,guard:5,
   goods:{grain:[['g23','g21'],['g01','g04']],beast:[['b21','b22'],['b02','b01']],jade:[['j21'],['j04','j02']],iron:[['i21','i23'],['i03','i01']]}};
-ODDS.dabi={name:'宗門大比（56_dabi.js，JINDAN 筆記第 095 條）：ask 招商的月份（上旬例會）、m／c 大比的月與旬；stall 擺攤、title 冠名（兩）；goods 供貨約值、up 比牌價高幾成、dem 最少訂城裡幾旬的需求；aff 主辦宗門的好感（供貨、冠名、供不出貨）；fame 冠名知名度；guest 外地修士的好感；flow 擺攤與冠名的店頭客人倍數、cult 修仙用品、food 節慶吃食的需求；parade 巡街那旬全城買氣',
-  ask:9,m:10,c:3,stall:500,title:5000,goods:2000,up:0.2,dem:2.5,aff:{goods:8,title:15,fail:10},fame:3,guest:40,flow:2,cult:1.5,food:1.5,parade:1.5};
+ODDS.dabi={name:'宗門大比（56_dabi.js，JINDAN 筆記第 095、154 條）：ask 招商的月份（上旬例會）、m／c 大比的月與旬；stall 擺攤（兩）；titleStone 冠名基準靈石（乘身家倍率）；affTitleT／fameT／flowTitleT 冠名四檔好感／知名度／客流倍數；goods 供貨約值、up 溢價、dem 需求倍數；aff 主辦宗門好感；guest 外地修士好感；flow／cult／food／parade 買氣倍數',
+  ask:9,m:10,c:3,stall:500,title:5000,titleStone:5,affTitleT:[15,20,26,32],fameT:[3,5,7,10],flowTitleT:[2.0,2.3,2.6,3.0],goods:2000,up:0.2,dem:2.5,aff:{goods:8,title:15,fail:10},fame:3,guest:40,flow:2,cult:1.5,food:1.5,parade:1.5};
 ODDS.xiu={name:'本城修士、出遊遇見清官（57_xiu.js，JINDAN 筆記第 096 條）：n 修士頁人數（開局少～多，之後每季補到少的那個數）、hi 築基以上最多幾位、core 其中金丹最多幾位、age 年紀；wsGain 工房題字好感；meetP 出遊碰到卡住的清官、築基以上修士的機率、meetAff 好感（到 60 為止）',
   n:[8,14],hi:4,core:1,age:[18,80],wsGain:5,meetP:0.6,meetAff:5};
 ODDS.present={name:'築基以上的來往（58_present.js，JINDAN 筆記第 097 條）：gain 送禮好感（剛好達標、高一級、高兩級）、hit 小禮投其所好、cap 送禮只到多少、ask 登門請託的好感、fame 知名度',
@@ -586,8 +601,8 @@ ODDS.patronage={name:'名伶的常客、女修的口碑（61_fans.js，JINDAN �
   tell:40,word:60,table:80,cost:10,up:10,cap:60,price:300,seat:15,sis:60,sisP:0.35,sisAff:10};
 ODDS.disc={name:'師徒（60_disc.js，JINDAN 筆記第 102 條）：card 已認識的徒弟跑腿時跳卡片的機率、oops 其中闖禍的機率（每季一次）；tea／tip 喝茶、點心錢的好感、tipCost 點心錢（兩）；cover／tell 遮掩、告訴師父的好感、mad 告狀後徒弟扣多少；weak 說出師父軟肋、word 替你美言、plead 替你求情的好感；cost／up／top 美言時徒弟扣、長老加、掌門加的好感，cap 美言加到多少為止；age 徒弟最大幾歲',
   card:0.4,oops:0.55,tea:3,tip:6,tipCost:20,cover:15,tell:10,mad:20,weak:30,word:60,plead:80,cost:10,up:8,top:4,cap:60,age:45};
-ODDS.mend={name:'護持道場（59_quest.js，JINDAN 筆記第 099 條）：m 每年宗門開口的月份；cost 三處的花費（兩）；aff 修好時的好感、cap 加到多少為止；heard 初次登門多給的好感；trip 同遊再加的好感、wall 護城靈陣的城防；fame 知名度；title／goods 宗門大比冠名、供貨時主辦宗門中上層的好感',
-  m:3,cost:{temple:2000,onsen:4000,array:8000},aff:8,cap:60,heard:10,trip:{temple:3,onsen:5},wall:10,fame:2,title:8,goods:4};
+ODDS.mend={name:'護持道場（59_quest.js，JINDAN 筆記第 099、121、154 條）：m 開口月；cost 基準靈石（乘身家倍率）；aff／affT 四檔好感、cap／capT 四檔上限；heard 初見加好感；trip／tripT 同遊好感四檔；wall／wallT 護城靈陣城防四檔；fame／fameT 知名度四檔；title／goods 大比好感',
+  m:3,cost:{temple:2,onsen:4,array:8},aff:8,affT:[8,11,15,20],cap:60,capT:[60,70,80,90],heard:10,trip:{temple:3,onsen:5},tripT:{temple:[3,4,5,6],onsen:[5,6,8,10]},wall:10,wallT:[10,15,22,30],fame:2,fameT:{temple:[2,3,4,6],array:[2,4,6,8]},title:8,goods:4};
 ODDS.evilVisit={name:'魔宗執事查正貨（49_domain.js〔evilvisit〕，JINDAN 筆記第 087 條）：p 每旬上門機率；fee 供奉（兩）、aff 好感；giftAff 送黑貨的好感、cd 之後幾旬不來；grab 不理時扛貨的機率、part 扛走幾成',
   p:0.3,fee:80,aff:5,giftAff:10,cd:9,grab:0.4,part:0.3};
 ODDS.destiny={name:'天命之子（64_destiny.js，JINDAN 筆記第 110 條）：max 同場最多人數；first 開局幾旬後出第一位；gap 補人間隔（旬）；life 單人活躍旬數（3～4年）；step 每次動向間隔（旬）；visit 登門機率；clash 雙人撞車機率；各模式花費與回報（兩）',
@@ -612,8 +627,10 @@ ODDS.align={name:'正魔風向計（66_align.js，JINDAN 筆記第 116、141 條
 ODDS.taint={name:'魔蝕原料（67_taint.js，JINDAN 筆記第 141、143 條）：p 在魔宗領地城採買對應民生原料時每件混入機率；sellMul 魔修收購價為正常基準價幾倍（收白銀）；capPerSmug 每位魔修每旬最多收幾單位；map 正常民生原料對應的魔蝕原料代號',
   p:0.10,sellMul:2,capPerSmug:30,
   map:{g01:'m01',g02:'m01',b01:'m02',b02:'m02',j02:'m03',i03:'m03',i02:'m04',i01:'m04'}};
-ODDS.whKeep={name:'倉庫保鮮靈陣（20_sheets.js、11_market.js，JINDAN 筆記第 120 條）：兩階靈石花費 cost、各階腐敗倍率 mul（一階不受夏季高溫加劇、二階歸零）、所需老爹境界序號 realm（1 練氣、2 築基）',
-  cost:[8,20],mul:[1,0.4,0],realm:[1,2]};
+ODDS.whKeep={name:'倉庫保鮮靈陣（20_sheets.js、11_market.js，JINDAN 筆記第 120、146 條）：兩階靈石花費 cost、各階腐敗倍率 mul、火災機率副作用倍率 fireMul（+20%／+30%）、倉內有貨時每旬陣眼走火底率 fireBase（0.3%／0.5%）、所需老爹境界序號 realm（1 練氣、2 築基）',
+  cost:[8,20],mul:[1,0.4,0],fireMul:[1,1.2,1.3],fireBase:[0,0.003,0.005],realm:[1,2]};
+ODDS.whFireWard={name:'倉庫防火靈陣（20_sheets.js、11_market.js，JINDAN 筆記第 146 條；與保鮮靈陣互斥）：兩階靈石花費 cost、各階火災倍率 fireMul（減半／歸零）、自然損耗副作用倍率 spoilMul（+20%／+30%）、所需老爹境界序號 realm（1 練氣、2 築基）',
+  cost:[8,20],fireMul:[1,0.5,0],spoilMul:[1,1.2,1.3],realm:[1,2]};
 const LINES={
   dad:{
    upFxQi:['經脈通了！屋頂的瓦片應該還撐得住。','練氣而已，熱個身。去跟隔壁說一聲。'],
@@ -1025,15 +1042,15 @@ const LINES={
       worn:['客官，您這肩膀硬得跟門板似的，小的使點勁了。','忙壞了吧？泡湯的時候，什麼都別想。','您這背上的結，小的揉了三回才鬆開。','今晚早點歇著，明天起來保證換個人似的。']
     },
     peddler:{
-      pitch:['客官留步！這是祖傳的金剛丸，一帖下肚，三天三夜不知累。只要十兩！','看客官氣色，八成是操勞過度。小號的強身藥，一帖見效，十兩就好。','走過路過別錯過！強筋健骨、提神醒腦，一帖才十兩。'],
-      excuse:['哎呀，是您！上回那批……受了潮，藥性走了樣。這回是新熬的，加了老參，五十兩，保管有效。','上回那帖？咳，那是給牛吃的，小的一時拿錯了。這帖才是人吃的，五十兩。','客官息怒！上回是學徒配的藥，小的已經把他趕走了。這帖小的親手配，五十兩。'],
-      excuse2:['客官……小的這回把壓箱底的拿出來了，師父傳下來的方子，一百兩，再不靈小的把藥箱給您。','又是您……小的實在沒臉。這帖是看家的真貨，一百兩，不靈您砸了小的招牌。']
+      pitch:['客官留步！這是祖傳的金剛丸，一帖下肚，三天三夜不知累。只要 {a} 兩！','看客官氣色，八成是操勞過度。小號的強身藥，一帖見效，{a} 兩就好。','走過路過別錯過！強筋健骨、提神醒腦，一帖才 {a} 兩。'],
+      excuse:['哎呀，是您！上回那批……受了潮，藥性走了樣。這回是新熬的，加了老參，{a} 兩，保管有效。','上回那帖？咳，那是給牛吃的，小的一時拿錯了。這帖才是人吃的，{a} 兩。','客官息怒！上回是學徒配的藥，小的已經把他趕走了。這帖小的親手配，{a} 兩。'],
+      excuse2:['客官……小的這回把壓箱底的拿出來了，師父傳下來的方子，{a} 兩，再不靈小的把藥箱給您。','又是您……小的實在沒臉。這帖是看家的真貨，{a} 兩，不靈您砸了小的招牌。']
     },
     ssk:{
       ask:{
-        0:['客官，小的跟您說件好事：山上要開一家新靈泉湯屋，缺點本錢。您先借小的五十兩，下回來，小的還您一百兩。','客官手頭寬裕吧？小的有門路收靈泉煮蛋賣到城裡，借五十兩周轉，下回加倍奉還。'],
-        1:['客官上回那筆生意做得漂亮吧？這回湯屋要添座露天靈湯池，借一百兩，下回還您二百。','客官信得過小的了吧？這回再借一百兩，下回連本帶利，二百兩奉上。'],
-        2:['客官，大生意來了！山那頭有座舊客棧要賣，小的湊不夠錢，您出五百兩，往後的利錢分您一半。','這回是千載難逢的機會：五百兩盤下整間湯屋，往後客官泡湯不用錢，紅利年年有。']
+        0:['客官，小的跟您說件好事：山上要開一家新靈泉湯屋，缺點本錢。您先借小的 {a} 兩，下回來，小的還您 {b} 兩。','客官手頭寬裕吧？小的有門路收靈泉煮蛋賣到城裡，借 {a} 兩周轉，下回加倍奉還 {b} 兩。'],
+        1:['客官上回那筆生意做得漂亮吧？這回湯屋要添座露天靈湯池，借 {a} 兩，下回還您 {b} 兩。','客官信得過小的了吧？這回再借 {a} 兩，下回連本帶利，{b} 兩奉上。'],
+        2:['客官，大生意來了！山那頭有座舊客棧要賣，小的湊不夠錢，您出 {a} 兩，往後的利錢分您一半。','這回是千載難逢的機會：{a} 兩盤下整間湯屋，往後客官泡湯不用錢，紅利年年有。']
       },
       paid:['多謝客官！下回來，連本帶利奉還。','客官爽快！小的這就去辦，包您不吃虧。'],
       back:['客官，說好的錢，小的分文不少，您點點。','小的說話算話，這是您的本錢加利錢。'],
@@ -1584,6 +1601,16 @@ LINES.clanSmug={
   ask:['這趟貨底我順手塞了幾份「{g}」，麻煩東家轉交城裡接頭的魔修，運費 {a} 靈石少不了你的。','家主託我在這批貨裡夾帶「{g}」，事成奉上 {a} 靈石腳力錢。東家不會見外吧？'],
   steal:'竟敢黑吃黑吞我家的貨！從今往後，全族上下跟你不死不休！'
 };
+LINES.arena.fly=[
+  '你捧著銀子在台下笑得前仰後合，剛下台的{n}臉一黑，順手一掌把你轟出三丈遠：「笑夠了沒有！」',
+  '你得意忘形大喊「多謝承讓」，輸了場子的{n}青筋暴起，抬腳把你踹進了旁邊的藥鋪門口。',
+  '銀袋還沒揣熱，你那聲狂笑就惹毛了落敗的{n}——一道氣勁掃過來，你在半空轉了兩圈才落地。'
+];
+LINES.arena.meet=[
+  '「方才在台下替我喝彩的就是東家吧？好眼光，改日上貴號坐坐！」',
+  '「多謝東家捧場！這場贏得痛快，咱們算是交個朋友了。」',
+  '「原來是貴號掌櫃！方才看你押得乾脆，是個爽快人。」'
+];
 const UI_TXT={
   'fac.tab':'勢力',
   'fac.all':'各地',
@@ -1810,15 +1837,15 @@ const UI_TXT={
   'adp.fullTag':'<span class="text-meta muted">人手已滿，工房擴建後能再請</span>',
   'adp.log.hire':'請他來替商號做事。',
   'adp.stopNote':'薪俸付不出，修士都停了工。有了靈石就復工，欠的不補。',
-  'adp.lead':'去一趟 {t} 旬，採集費 {a} 靈石。回來後照原樣再去，直到你改派或叫停。當季的貨採得多。',
-  'adp.who':'派誰去','adp.where':'去哪裡',
+  'adp.lead':'派修士進入秘境採集，去一趟 {t} 旬、採集費 {a} 靈石（不指定品項與數量）。練氣偏向中低階、築基偏向中高階且收穫較豐、受傷減半。回來後照原秘境再去，直到改派或叫停。',
+  'adp.who':'派誰去','adp.where':'進入哪處秘境',
   'adp.site.herb':'藥谷','adp.site.vein':'靈玉礦脈','adp.site.mine':'荒山深礦','adp.site.wood':'妖林',
-  'adp.siteD.herb':'山谷清靜，很少出事。','adp.siteD.vein':'坑道老舊，偶爾塌一角。','adp.siteD.mine':'礦坑深，黑得看不見自己的手。','adp.siteD.wood':'四處最險，樹叢裡有東西盯著你看。',
+  'adp.siteD.herb':'山谷霧氣繚繞，藥香四溢。','adp.siteD.vein':'坑道老舊，靈氣自石縫滲出。','adp.siteD.mine':'礦坑幽深，偶見雷光與金石。','adp.siteD.wood':'古木參天，樹叢裡偶有靈獸出沒。',
   'adp.inSeason':'當季','adp.have':'庫存 {n}','adp.yield':'一趟 {a}～{b}',
   'adp.apNote':'每旬第一次派遣用 1 行動，同一旬再派別人不另扣。受傷的人帶回一半，要休養。',
-  'adp.st.out':'在{p}採{g}，{t} 旬後回來','adp.st.then':'，下一趟改採{g}','adp.st.last':'，回來後歇著',
+  'adp.st.out':'在{p}採集，{t} 旬後回來','adp.st.then':'，下一趟改去{p}','adp.st.last':'，回來後歇著',
   'adp.st.rest':'受傷休養，還要 {t} 旬','adp.st.stop':'停工，等薪俸','adp.st.room':'倉庫滿了，在家等','adp.st.stone':'採集費不夠，在家等','adp.st.idle':'閒著',
-  'adp.gotRow':'{n}採回{g} {q} 件',
+  'adp.gotRow':'{n}自{p}採回{l}',
   'adp.cv.plain':'買民生貨','adp.cv.cult':'買修仙貨',
   'adp.cv.pick':'📍 買什麼、去哪裡買',
   'adp.cv.none':'去得到的地方都不產靈米、靈獸血骨、靈蠶繭、靈檀鐵木。多拿幾個地區的許可，或換另一路走走看。',
@@ -2125,7 +2152,7 @@ const UI_TXT={
   'btn.levyCancel':'再想想',
   'rule.plain':'穩定供貨',
   'rule.hike':'減量供貨',
-  'rule.plain.d':'各賣各的，不限量。',
+  'rule.plain.d':'各賣各的，不限量；本季會收到鎮守的官庫採買。',
   'rule.hike.d':'大家都只出八成，行情漲。多賣的話，利潤三分之二歸官吏，同業也會翻臉。',
   'rule.lead':'總會散了，各行自己關起門來談出貨。{s}在座 {n} 家，一家一票，管到下次例會。上一季是「{a}」。交情越深的，越可能跟你投一樣的。',
   'rule.tally':'開票結果',
@@ -2845,7 +2872,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.21':'💎 修仙貨',
   'wiki.WIKI_GUIDE.22':'靈米、丹藥、靈符、飛劍這些是賣給修士的，行情頁上沒有。價錢只跟著季節和事件走，一律收付靈石。跟宗門管出貨的人買，或上每季小拍去搶；倉裡有貨，可以交宗門的收購單、接貴人的節禮訂單，也能拿到小拍上寄賣。魔道貨只有後巷肯收，風聲也大。',
   'wiki.g.stress':'😮‍💨 身心與出遊',
-  'wiki.g.stress.b':'每用一點行動都會累一點。累了，行動就少，談生意時也容易失手；再撐下去會病倒。家人在家、辦宴會、逢節慶都能喘口氣，也可以從主畫面「出遊」去道觀上香、看擂台、逛地攤、泡溫泉。',
+  'wiki.g.stress.b':'每用一點行動都會累一點。累了，行動就少，談生意時也容易失手；再撐下去會病倒。家人在家、辦宴會、逢節慶都能喘口氣，也可以從主畫面「出遊」去道觀上香、看擂台、逛地攤、泡靈泉。',
   'wiki.g.big':'🏯 做大以後',
   'wiki.g.big.b':'市佔看的是全城所有的生意，單做本業很難做大；工房、訂單、代售都做起來，才撐得起門面。名望到三階可以競選總商會會長。不想纏鬥，也可以搬家。',
   'wiki.g.move':'🧳 遷居與地區',
@@ -2938,9 +2965,9 @@ const UI_TXT={
   'silver.debtCard.5':'{a} 兩·{b}',
   'silver.debtCard.6':'<div class="row tiny" style="margin-top:4px;border-top:1px solid #bcc3da;padding-top:3px"><span>合計</span><b>{a} 兩</b></div>',
   'silver.fameInfo':'🌟 商號知名度',
-  'silver.fameInfo.2':'<div class="notice tiny" style="margin-top:6px">名聲已響徹全城，尋常小事不再為人稱道。要結識高官、上貢、饑荒時施粥這類大事，名聲才會再往上。</div>',
+  'silver.fameInfo.2':'<div class="notice tiny" style="margin-top:6px">名聲已響徹全城，尋常小事不再為人稱道。要結識高官、清剿賊亂、饑荒時施粥或大工程這類大事，名聲才會再往上。</div>',
   'silver.fameInfo.3':'<div class="row small"><span>知名度</span><b>{a}·名望{b}',
-  'silver.fameInfo.4':'<div class="tiny muted" style="margin-top:6px">名聲越響，登門越少吃閉門羹，老主顧也越多；高階官員只見有名望的商號。</div>{a}',
+  'silver.fameInfo.4':'<div class="tiny muted" style="margin-top:6px">名聲越響，登門越少吃閉門羹，老主顧與各方上門訂單越多，夫人工房人潮也越旺；鎮守與名門也更看重名望。</div>{a}',
   'face.buttons':'<button class="pixel-btn btn-sm btn-gold" data-act="faceNext">知道了</button>',
   'face.faceEventCard':'來客',
   'face.faceEventCard.2':'東家，我談成一筆臨時買賣，替店裡添了 {a} 兩。',
@@ -3682,7 +3709,7 @@ const UI_TXT={
   'stress.way.party':'年底忘年會：壓力 −{a}',
   'stress.way.idle':'少用行動點數：每省一點，壓力 −{a}',
   'stress.way.temple':'出遊·道觀上香：壓力 −{a}',
-  'stress.way.onsen':'出遊·溫泉：壓力 −{a}',
+  'stress.way.onsen':'出遊·靈泉：壓力 −{a}',
   'stress.rules':'每辦一件事、碰一次釘子，心裡都會多壓一點；日子平順、家人在旁，就慢慢鬆下來。累積到疲憊，每旬行動少一次，交涉時手忙腳亂，進出貨也容易手抖（用加減鈕就不會）；心力交瘁時再少一次行動，上了年紀更傷身；壓力極大時會病倒。',
   'stress.k.ap':'出門辦事',
   'stress.k.refuse':'登門被拒',
@@ -3707,12 +3734,12 @@ const UI_TXT={
   'stress.k.temple':'道觀上香',
   'stress.k.gift':'捐香油錢',
   'stress.k.company':'有人作伴',
-  'stress.k.onsen':'溫泉',
+  'stress.k.onsen':'靈泉',
   'trip.title':'🧳 出遊',
   'trip.intro':'離開店裡走走，散散心。道觀近、不花錢；靈泉遠一些，要花上三次行動。',
   'trip.temple':'⛩️ 道觀上香',
   'trip.temple.d':'到城外的古寺上香、求籤，聽聽鐘聲。參拜不花錢，香油錢隨意。每旬一次。',
-  'trip.onsen':'♨️ 溫泉',
+  'trip.onsen':'♨️ 靈泉',
   'trip.onsen.d':'到山間的靈泉客棧泡湯住一晚。每旬一次。',
   'trip.meta':'行動 {ap} 點·{c}·壓力 −{r}',
   'trip.free':'免費',
@@ -3728,7 +3755,7 @@ const UI_TXT={
   'trip.no.exile':'流放期間不能出遊。',
   'trip.no.hurt':'身子還沒好，出不了門。',
   'trip.no.turn.temple':'這一旬已經去參拜過了。',
-  'trip.no.turn.onsen':'這一旬已經去過溫泉了。',
+  'trip.no.turn.onsen':'這一旬已經去過靈泉了。',
   'trip.no.ap':'這一旬剩下的行動不夠。',
   'trip.no.money':'白銀不夠。',
   'trip.friend':'🏠 外城友人',
@@ -3742,11 +3769,11 @@ const UI_TXT={
   'btn.tripCompYes':'一起去',
   'btn.tripCompNo':'婉拒（好感 −{a}）',
   'trip.log.no.temple':'想一起去參拜，被婉拒了，好感 −{g}。',
-  'trip.log.no.onsen':'想一起去泡溫泉，被婉拒了，好感 −{g}。',
+  'trip.log.no.onsen':'想一起去泡靈泉，被婉拒了，好感 −{g}。',
   'trip.log.with.temple':'一同到道觀上香，好感 +{g}。',
-  'trip.log.with.onsen':'一同去泡溫泉，由你作東，好感 +{g}。',
-  'trip.log.bather':'在溫泉裡坦誠相見，好感 +{g}。',
-  'trip.bond':'溫泉同浴',
+  'trip.log.with.onsen':'一同去泡靈泉，由你作東，好感 +{g}。',
+  'trip.log.bather':'在靈泉裡坦誠相見，好感 +{g}。',
+  'trip.bond':'靈泉同浴',
   'trip.fig.monk':'住持',
   'trip.fig.miko':'女冠',
   'trip.fig.sansuke':'湯屋夥計',
@@ -3757,14 +3784,14 @@ const UI_TXT={
   'trip.bather.newEff':'結識 {f}，好感 +{g}',
   'trip.comp.eff':'{f} 好感 +{g}',
   'trip.comp.relief':'有人作伴，壓力再 −{r}',
-  'btn.tripGo.onsen':'前往溫泉',
+  'btn.tripGo.onsen':'前往靈泉',
   'trip.done.temple':'⛩️ 道觀上香',
-  'trip.done.onsen':'♨️ 溫泉',
+  'trip.done.onsen':'♨️ 靈泉',
   'trip.eff':'壓力 −{r}',
   'trip.fig.peddler':'游方丹師',
   'trip.figTag.peddler':'行商',
   'trip.fig.novice':'小沙彌',
-  'trip.ssk.name':'{n}助',
+  'trip.ssk.name':'阿{n}',
   'trip.pill.price':'一帖 {a} 兩',
   'btn.tripPillBuy':'買一帖 {ag:a}',
   'btn.tripPillNo':'不必了',
@@ -3798,7 +3825,7 @@ const UI_TXT={
   'stress.pill.bad':'服了金剛丸，心浮氣躁，藥效還有 {a} 旬。',
   'staff.tagTea':'<span class="tag gold">寺中奉茶</span>',
   'bz.g.komon':'聽說【{c}】的「{a}」被一位帶著兩名隨從的雲遊老叟當眾揭了底，如今閉門不出。',
-  'bz.g.meScam':'聽說「{a}」的老闆在湯屋被搓澡的騙走了五百兩，還四處打聽那人的下落。',
+  'bz.g.meScam':'聽說「{a}」的老闆在靈泉湯屋被搓澡的騙走了一千五百兩，還四處打聽那人的下落。',
   'mk.daimyo':'外宗巡行過境，需求大增',
   'mk.wifeFans':'夫人娘家街坊捧場，需求較旺',
   'cm.title':'🍵 拜訪·{a}',
@@ -4634,7 +4661,7 @@ Object.assign(UI_TXT,{
   'tide.noRoom':'倉位不足','tide.noCash':'錢不夠','btn.tide.all':'全收 {q} 件','btn.tide.half':'收一半 {q} 件','btn.tide.no':'不要'
 });
 Object.assign(UI_TXT,{
-  'rule.plain.b':'各賣各的','rule.hike.b':'少出貨，行情漲','rule.calm.b':'多出貨，行情跌',
+  'rule.plain.b':'各賣各的，本季有官庫採買','rule.hike.b':'少出貨，行情漲','rule.calm.b':'多出貨，行情跌',
   'hall.optb.sea':'海運運量 +20%','hall.optb.land':'陸運運量 +20%','hall.optb.pirate':'遇險減半','hall.optb.fire':'不失火、不遭竊',
   'urge.home.d':'不去會重罰','hire.noFee':'修士不收聘金。','hire.ship':'聘為船老大，另付造船費 {ag:a}。',
   'nom.note':'指名一次，好感 +5。','dl.to':'目的地：{c}'
@@ -4664,7 +4691,7 @@ Object.assign(UI_TXT,{
   'spend.clanFeast':'擺和頭酒：{n}'
 });
 Object.assign(UI_TXT,{
-  'dom.line':'歸屬：','dom.evil':'魔宗的城','dom.legend':'🟣 紫圈是魔宗的城。',
+  'dom.line':'歸屬：','dom.evil':'魔宗的城','dom.evilCity':'魔宗城市','dom.legend':'🟣 紫圈是魔宗的城。',
   'ma.lead':'檯面上沒有這種人。這一帶的黑市歸{s}管；魔修只在節慶或出事的時候收貨。','ma.leadEvil':'這座城歸{s}，違禁品沒人查，魔修大白天就在街上收貨，直接登門就行。只是正當貨物反而常被找麻煩。','ma.none':'還沒認識半個魔修。走私貨運回來的時候、仙坊的夜裡，比較容易碰上。','ma.log.turn':'入了{s}。','ma.bm':'裡巷黑市',
   'ma.sell.d':'魔道貨，照行情打九折，整批約可得 {b} 靈石。',
   'os.t':'🌸 仙坊一敘','os.yao':'{a}化形','os.eff':'好感 +5，壓力 −{a}','os.nag':'；被夫人唸了，壓力 +{a}','stress.k.wifeNag':'被夫人唸'
@@ -4749,7 +4776,7 @@ Object.assign(UI_TXT,{
   'db.ask.t':'{s}招商','db.ask.d':'十月下旬宗門大比，三種選一種，也可以都不要。',
   'db.opt.stall':'擺攤','db.optb.stall':'{a}','db.optd.stall':'大比那一旬，工房店頭的客人多一倍。',
   'db.opt.goods':'供貨','db.optb.goods':'{g} × {q}','db.optd.goods':'每件 {u} 兩（共約 {a} 兩），比牌價高兩成，大比那天交。交齊好感 +{b}，交不齊會得罪人。',
-  'db.opt.title':'冠名','db.optb.title':'{a}','db.optd.title':'全城只有一家。店頭客人多一倍，知名度 +{f}，主辦宗門好感 +{b}，魁首巡街掛你的旗。',
+  'db.opt.title':'冠名','db.optb.title':'{a}','db.optd.title':'全城只有一家。店頭客流大增，知名度 +{f}，主辦宗門好感 +{b}，魁首巡街掛你的旗。',
   'db.did.stall':'攤位訂好了。','db.did.goods':'說好供貨 {g} × {q}，大比那天交。','db.did.title':'今年的大比由你冠名。',
   'pact.dabi.sub':'大比供貨·{t} 旬後交，每件 {u} 兩','pact.dabi.subNow':'大比供貨·這旬推進就交，每件 {u} 兩','deal2.dabi':'宗門大比：替{s}備 {g} × {q}',
   'db.guest.t':'🏆 慕名而來','db.guest.eff':'「{n}」從{c}來看巡街，跟你結為外地友人，好感 {a}。'
@@ -4954,9 +4981,9 @@ Object.assign(UI_TXT,{
   'sec.hdr.want':'收購',
   'sec.hdr.none':'無',
   'fav.mendLow':'護持·修繕道觀',
-  'fav.mendLow.d':'捐銀 {a} 兩修繕道觀（不扣好感，一年一處）。宗門中上層與本城築基以上好感 +{b}，同遊道觀好感再 +{c}。',
+  'fav.mendLow.d':'捐 {a} 靈石修繕道觀（不扣好感，一年一處）。宗門中上層與本城築基以上好感 +{b}，同遊道觀好感再 +{c}。',
   'fav.mendHigh':'護持·護城靈陣',
-  'fav.mendHigh.d':'捐銀 {a} 兩修繕護城靈陣（不扣好感，一年一處）。宗門中上層與本城築基以上好感 +{b}，每年獸潮城防 +{c}。'
+  'fav.mendHigh.d':'捐 {a} 靈石修繕護城靈陣（不扣好感，一年一處）。宗門中上層與本城築基以上好感 +{b}，每年獸潮城防 +{c}。'
 });
 Object.assign(UI_TXT,{
   'goal.title':'🧭 眼下目標',
@@ -5001,6 +5028,86 @@ Object.assign(UI_TXT,{
   'marry.debtLog.dad':'陪「{w}」過門，留在店裡免費幫工 {m} 個月。',
   'marry.debtLog.bro':'隨「{w}」嫁妝送來店裡勞改 {m} 個月，不領月俸。',
   'marry.debtLog.simp':'聽聞「{w}」出嫁，甘願留店白做 {m} 個月。'
+});
+Object.assign(UI_TXT,{
+  'adp.buyTab':'修士採買',
+  'adp.buyLead':'派散修自行前往產地買修仙原料，不須飛舟或路引，一旬來回。路費依遠近收 1～3 靈石，派出去會離開工房產線與採集。',
+  'adp.buyShut':'本城正值戰事或獸潮圍城，暫時無法派修士外出採買。',
+  'adp.buyNeed':'店裡還沒有聘請散修，請先在私宅物色修士。',
+  'adp.onGather':'（採集中）',
+  'adp.st.buy':'前往「{c}」採買「{g}」（剩 {t} 旬）',
+  'adp.buyMeta':'{r}·路費 {f} 靈石·一旬來回',
+  'adp.buyPoor':'靈石不足（此處路費即需 {f} 靈石，另須至少 1 靈石貨款）。',
+  'adp.buyVal':'貨款 {a}＋路費 {f} 靈石（約得 {q} 件）',
+  'adp.buyNote':'裝不下退還剩餘靈石',
+  'btn.adBuySend':'派去採買（共 {a} 靈石）',
+  'fav.sCargo':'租宗門倉位',
+  'fav.sCargoChg':'改租宗門倉位',
+  'fav.sCargo.d':'付 {a} 靈石租借宗門轉運倉位一年，隔旬起每旬由產地直送修仙原料（不扣好感）。',
+  'sc.pick':'挑一處固定產地，建立費 {a} 靈石、期效一年（{t} 旬），隔旬起依你在商路頁設的預算自動送貨。',
+  'sc.pickChg':'更換產地或貨物須重付 {a} 靈石，並重新起算一年（{t} 旬）。',
+  'sc.pickSub':'{r}·以每旬 3 靈石估算約得 {q} 件',
+  'btn.scPick':'選定此處（{a} 靈石）',
+  'sc.cardT':'📦 宗門倉位直送',
+  'sc.stOn':'運作中·剩 {n} 旬',
+  'sc.stPause':'已暫停·剩 {n} 旬',
+  'sc.stWar':'戰時暫停',
+  'sc.cardSub':'承辦：{s}｜【{c}】直送「{g}」',
+  'sc.budgetL':'每旬預算',
+  'sc.budgetV':'{a} 靈石（本旬約 {q} 件，實付 {p}）',
+  'btn.scPause':'暫停送貨',
+  'btn.scResume':'恢復送貨',
+  'btn.scEnd':'退租停線',
+  'sc.renewT':'📦 宗門倉位期滿',
+  'sc.renewLine':'貴號租借的【{c}】「{g}」轉運倉位一年期滿了。既然交情還在，若要續用，本宗免費再續一年。',
+  'sc.renewEff':'{s}中層長老主動詢問是否免費續約一年（36 旬）。',
+  'btn.scRenew':'免費續約一年',
+  'btn.scStop':'暫不續約',
+  'sc.log':'向其租借宗門倉位，由「{c}」直送「{g}」。'
+});
+Object.assign(UI_TXT,{
+  'wh.arrayT':'✨ 倉庫靈陣',
+  'wh.arrayNote':'保鮮與防火兩陣互斥，倉庫只能擇一布設；改布另一陣須重付 8 靈石覆蓋，搬家皆不帶走。',
+  'wh.keep.0':'凡俗木倉（無靈陣）',
+  'wh.keep.1':'寒玉保鮮陣（損耗 −60%／火患加重）',
+  'wh.keep.2':'玄冰靈窖（貨物不腐／火患加重）',
+  'wh.keepD.1':'❄️ 寒玉保鮮陣：損耗減六成、不畏盛夏；副作用：火災機率提高且陣眼偶有走火風險。',
+  'wh.keepD.2':'❄️ 玄冰靈窖：全倉貨物不腐；副作用：火災與陣眼走火風險較一階更高。',
+  'wh.keepMax':'❄️ 已布玄冰靈窖（最高階）：全倉不腐，須留意火患。',
+  'wh.fire.1':'避火靈陣（火災減半／損耗加重）',
+  'wh.fire.2':'鎮火玄壇（永不失火／損耗加重）',
+  'wh.fireD.1':'🔥 避火靈陣：火災機率減半；副作用：靈火烘燥，自然損耗略增。',
+  'wh.fireD.2':'🔥 鎮火玄壇：倉庫不再失火；副作用：燥氣較重，自然損耗增加。',
+  'wh.fireMax':'🔥 已布鎮火玄壇（最高階）：永不失火，須留意自然損耗。',
+  'btn.whKeepSwap':'改布寒玉保鮮陣（{a} 靈石）',
+  'btn.whFire1':'布避火靈陣（{a} 靈石）',
+  'btn.whFire2':'升級鎮火玄壇（{a} 靈石）',
+  'btn.whFireSwap':'改布避火靈陣（{a} 靈石）'
+});
+Object.assign(UI_TXT,{
+  'fav.sQuell':'清剿賊亂',
+  'fav.sQuell.d':'付 {a} 靈石請宗門出手清剿本地區賊亂，立刻解除商路封鎖並增知名度。',
+  'sec.quell.sea':'海賊',
+  'sec.quell.land':'山賊'
+});
+Object.assign(UI_TXT,{
+  'adp.lootT':'可能採獲的靈材（依境界與運勢隨機帶回）',
+  'adp.highTag':'築基較易得',
+  'adp.biasQi':'練氣偏向中低階靈材',
+  'adp.biasFound':'築基偏向中高階靈材，受傷減半',
+  'adp.noneGot':'空手而歸'
+});
+Object.assign(UI_TXT,{
+  'ar.flyT':'💥 樂極生悲',
+  'ar.flyEff':'獎金照拿，但你被打飛掛彩，須療傷一旬！',
+  'ar.meetT':'🤝 台下結交·{n}',
+  'ar.meetBond':'擂台喝彩結識',
+  'ar.meetLog':'於鬥法擂台替其喝彩，相談甚歡，好感 +{g}。',
+  'ar.meetLogNew':'於鬥法擂台替其喝彩，就此結識。',
+  'ar.meetEffOld':'與「{n}」寒暄一番，好感 +{g}。',
+  'ar.meetEffNew':'與獲勝的「{n}」攀談結識，已記進名冊（好感 {g}）。',
+  'gh.artT':'🏮 鬼市暗角',
+  'gh.artLead':'剛要離開鬼市，暗巷角落裡一名衣衫襤褸的手藝人拉住了你的衣角……'
 });
 const MSG_TXT={
   'hb.short':'白銀不足，這一檔要 {a} 兩。',
@@ -5106,7 +5213,7 @@ const MSG_TXT={
   'adp.fire1':'再按一次確認辭退。','adp.fireOwe':'他還沒領過薪俸，辭退要補一個月：{a} 靈石。再按一次確認。','adp.firePaid':'補了一個月薪俸 {a} 靈石。','adp.fireShort':'補不出薪俸，他罵著走的，好感再 -{d}。',
   'adp.tempOut':'臨時幫忙的人還在外頭。',
   'adp.no.stop':'薪俸沒付清，他們不肯動。','adp.no.room':'倉庫滿了，採回來也沒地方放。','adp.no.stone':'靈石不夠付採集費。','adp.no.me':'你現在走不開，沒法交代差事。',
-  'adp.go':'「{n}」往{p}去採{g}，{t} 旬後回來。','adp.next':'記下了。「{n}」回來休息夠了，就去{p}採{g}。',
+  'adp.go':'「{n}」進入{p}採集，{t} 旬後回來。','adp.next':'記下了。「{n}」回來休息夠了，就改去{p}採集。',
   'adp.halt':'「{n}」留在家裡歇著。','adp.haltOut':'「{n}」這趟回來後就歇著。',
   'adp.cvAdd':'{n}排進清單：帶 {a} 靈石去【{c}】買{g}。',
   'gev.brawl.win':'{n}往那散修面前一站，對方忽然想起家裡還燉著湯，賠了 {a} 靈石才走。知名度 +{f}。',
@@ -5373,8 +5480,8 @@ const MSG_TXT={
   'stress.shake':'手一抖，從 {a} 滑到了 {b}。可以用加減鈕修正。',
   'trip.fx.temple':'前往城外的古寺……',
   'trip.fxSub.temple':'道觀上香',
-  'trip.fx.onsen':'翻過山嶺，前往溫泉……',
-  'trip.fxSub.onsen':'溫泉',
+  'trip.fx.onsen':'翻過山嶺，前往靈泉……',
+  'trip.fxSub.onsen':'靈泉',
   'trip.comp.no':'你婉拒了{f}，他有些掃興。好感 −{g}。',
   'trip.fxSubWith.temple':'與{f}同行',
   'trip.fxSubWith.onsen':'與{f}同行',
@@ -5560,7 +5667,7 @@ Object.assign(MSG_TXT,{
 });
 Object.assign(MSG_TXT,{
   'qs.take':'答應了。到「行情」的合約看這件密託。','qs.no':'「{n}」的紙鶴在你頭上轉了一圈，飛走了。','qs.short':'倉裡還不夠 {q} 件。','qs.done':'「{n}」：{l} 好感 +{a}，收 {p} 靈石。','qs.sent':'{n}出發去{c}，{t} 旬後回來。','qs.mailed':'寫信託了{n}，{t} 旬後寄到。','qs.stone':'靈石不夠。',
-  'mend.ok':'{k}，開工大吉。{n} 位修士記住你的字號。','mend.poor':'銀兩不夠。','pr.heard':'「{n}」早就聽過你的字號，請你進門喝茶。好感 +{a}'
+  'mend.ok':'{k}，開工大吉。{n} 位修士記住你的字號。','mend.poor':'靈石不夠。','pr.heard':'「{n}」早就聽過你的字號，請你進門喝茶。好感 +{a}'
 });
 Object.assign(MSG_TXT,{
   'ds.bye':'「{n}」鞠了三個躬，撞到門框。','ds.tea':'「{n}」喝了三杯茶，吃光一盤花生。好感 +{a}','ds.tip':'「{n}」把點心錢縫進衣領。好感 +{a}','ds.poor':'銀兩不夠。',
@@ -5624,6 +5731,27 @@ Object.assign(MSG_TXT,{
   'wh.keepOk1':'倉庫布好「寒玉保鮮陣」，腐敗大幅減少。',
   'wh.keepOk2':'倉庫升級為「玄冰靈窖」，往後貨物不再腐敗！',
   'wh.keepPoor':'靈石不夠。'
+});
+Object.assign(MSG_TXT,{
+  'adp.buyShut':'本城正值戰事或獸潮圍城，暫時無法外出採買。',
+  'adp.buyNoMan':'請先挑選一位店裡的散修。',
+  'adp.buyBusy':'這位修士正在外頭奔波，回來再派。',
+  'adp.buyGo':'派「{n}」前往「{c}」採買「{g}」（貨款 {a}＋路費 {f} 靈石），一旬後回來。',
+  'sc.setOk':'已付 {a} 靈石向「{s}」租好宗門倉位，隔旬起由「{c}」直送「{g}」。',
+  'sc.chgOk':'已重付 {a} 靈石改租「{s}」宗門倉位，隔旬起改由「{c}」直送「{g}」。',
+  'sc.renewOk':'宗門倉位已免費續約一年（36 旬）。',
+  'sc.stopOk':'已退租宗門倉位。',
+  'sc.paused':'已暫停宗門倉位送貨。',
+  'sc.resumed':'已恢復宗門倉位送貨。'
+});
+Object.assign(MSG_TXT,{
+  'wh.keepSwap':'已改布「寒玉保鮮陣」（原防火陣已覆蓋）。',
+  'wh.fireOk1':'倉庫布好「避火靈陣」，火災機率減半，但損耗略增。',
+  'wh.fireOk2':'倉庫升級為「鎮火玄壇」，從此不再失火！',
+  'wh.fireSwap':'已改布「避火靈陣」（原保鮮陣已覆蓋）。'
+});
+Object.assign(MSG_TXT,{
+  'sec.quell':'{s}出手清剿本地區{k}，商路立刻恢復暢通，知名度 +{f}。'
 });
 const NEWS_TXT={
   "newGame.1":"📜【開業】{name}接掌家業，於【{CITY}】掛起「{firm}」招牌。",
@@ -5796,8 +5924,8 @@ const NEWS_TXT={
   "adp.stop":"💎【停工】修士的薪俸要 {a} 靈石，帳上湊不出來，他們都放下了手裡的活。",
   "adp.resume":"💎【復工】補上了修士薪俸 {a} 靈石，大家各自回去幹活。",
   "adp.got":"🌿【採集】{l}。",
-  "adp.hurt":"🩹【採集】「{n}」在{p}受了傷，只帶回{g} {q} 件，要休養 {t} 旬。",
-  "adp.hurtT":"🩹【採集】臨時幫忙的人在{p}受了傷，放下{g} {q} 件就走了，說這行不好做。",
+  "adp.hurt":"🩹【採集】「{n}」在{p}受了傷，帶回{l}，要休養 {t} 旬。",
+  "adp.hurtT":"🩹【採集】臨時幫忙的人在{p}受了傷，放下{l}就走了，說這行不好做。",
   "adp.well":"🌿【採集】「{n}」養好了傷。",
   "adp.drop":"📦【倉庫】倉庫放不下，「{n}」採回來的有 {q} 件擱在門外，隔天就不見了。",
   "adp.wait.room":"🌿【採集】倉庫滿了，「{n}」在家等著。",
@@ -6304,12 +6432,46 @@ Object.assign(NEWS_TXT,{
   'marry.dowryDebt.bro':'🎲【嫁妝債工】小舅子「{n}」被娘家打包送來勞改 {m} 個月，不領月俸。',
   'marry.dowryDebt.simp':'🥲【嫁妝債工】愛慕者「{n}」哭著跟進門，甘願白做 {m} 個月免費苦力。'
 });
+Object.assign(NEWS_TXT,{
+  'adp.buyBack':'🧙【修士採買】「{n}」從「{c}」買回「{g}」× {q}{b}。',
+  'sc.open':'📦【宗門倉位】向「{s}」租借倉位，由「{c}」定期直送「{g}」。',
+  'sc.got':'📦【宗門倉位】「{s}」自「{c}」送來「{g}」× {q}（實付 {a}）。',
+  'sc.war':'📦【宗門倉位】戰事波及，「{s}」由「{c}」直送暫停一旬。',
+  'sc.full':'📦【宗門倉位】倉庫已滿，「{s}」本旬暫緩送入「{g}」。',
+  'sc.miss':'📦【宗門倉位】靈石不足（須 {a}），「{s}」本旬暫未送貨；若連兩旬付不出將停線。',
+  'sc.cut':'📦【宗門倉位】連兩旬未付貨款，「{s}」已停掉「{c}」的「{g}」直送倉位。',
+  'sc.expired':'📦【宗門倉位】「{s}」的「{c}」「{g}」倉位期滿結束。'
+});
+Object.assign(NEWS_TXT,{
+  'wh.fire1':'🔥【避火陣】貴號倉庫布成「避火靈陣」，火患大減，唯燥氣令貨損略增。',
+  'wh.fire2':'🔥【鎮火壇】貴號倉庫升格「鎮火玄壇」，從此再無火患之憂！'
+});
+Object.assign(NEWS_TXT,{
+  'sec.quellN':'⚔️【清剿賊亂】受貴號所託，「{s}」長老「{n}」率弟子蕩平本地區{k}，商路重開！'
+});
+Object.assign(NEWS_TXT,{
+  'ar.fly':'💥【鬥法】東家在擂台下贏錢笑得太囂張，被落敗的「{n}」一掌打飛，須回家療傷一旬！'
+});
 const CHANGELOG=[
+  {date:'2026年12月21日',items:[
+    '商路新增「修士採買」分頁，聘請的散修可直接前往產地一旬來回買修仙原料（依遠近收 1～3 靈石路費）；修士不再擔任船老大與車把式，委託採買移除買修仙貨選項。',
+    '本地宗門中層長老好感達標後可「租宗門倉位」（建立費 10 靈石、期效一年，期滿免費續約），於商路頁自訂每旬靈石預算直送四樣固定產地修仙原料；同步取消「商路密託」，保留護持道場與贈稀有物品。',
+    '倉庫靈陣改為「保鮮靈陣」與「防火靈陣」互斥擇一：寒玉保鮮陣／玄冰靈窖雖可減腐防腐，但會加重火患與陣眼走火風險；新設避火靈陣／鎮火玄壇可減半或杜絕火災，但會增加自然損耗；搬家兩者皆不帶走。',
+    '凡人王朝官制精簡為四階九職，取消五六階官員、高階拒賄與多項冗餘請託；四階統一改稱「鎮守」（統轄外港開闢、開闢道路、外海舟符、官庫採買、軍需大單與督促），官庫採買限定同行投票「穩定供貨」季出現，清剿賊亂移至宗門中層長老。',
+    '強化知名度效益：知名度越高，貴人訂貨、宗門主動收購、鎮守軍需大單、外城友人注文的上門機會與夫人工房客流同步提升。',
+    '節慶與災難期間，受影響貨物的實際需求、穩定供貨線與商約進貨上限同步放大，預設出貨量亦會自動暫時拉高；出滿平時常態線即不倒扣知名度，出滿新需求線再額外加知名度與市佔。',
+    '重整修仙原料產地與採集分工：四行各挪出 1 樣基礎靈材（聚氣靈草、靈蜂毒蟲、靈木漿、赤銅礦）改為固定產地，連同原有 4 樣共 8 樣基礎靈材各配 4 座產地城（可走修士採買與宗門倉位），採集地點專攻中高階靈材；其餘受影響城市依地區特色補足民生原料。',
+    '修士採集改為秘境探索：只能指定進入哪處秘境（藥谷、妖林、靈玉礦脈、荒山深礦），不再指定品項與固定數量；練氣偏向採集中低階靈材，築基偏向中高階靈材且收穫較豐、受傷率減半，四秘境遇險率統一為 4%（築基 2%）並平衡單趟期望貨值。',
+    '出遊「溫泉」改稱「靈泉」，「三助」改稱「阿三」（後續換人依序為阿四、阿五……），並修正阿三合夥與游方丹師（賣藥郎）台詞與實際扣款金額對不上的問題。',
+    '豐富出遊奇遇：道觀保留但刪除舊「祈福」事件；鬥法擂台新增彩蛋——贏錢時低機率因笑得太開心被輸家修士打飛（獎金照領、療傷一旬），觀戰或贏錢亦有機會與獲勝修士寒暄結識；鬼市地攤逛完離開時也有機會遇見落魄的手藝人。',
+    '總商會守城、護持道場與宗門大比冠名改依商號總資產分四檔（×1／×2／×4／×8），費用與效果同步升級；護持道場與宗門大比冠名改以靈石計價。',
+  ]},
   {date:'2026年12月20日',items:[
-    '新增四種「魔蝕原料」（魔蝕米、魔蝕獸、魔蝕木、魔蝕鐵）：在魔宗領地城或偏魔道家族城採買對應民生原料時會混入倉中，非違禁品但凡人市面不收；囤著同樣會引來魔修登門，只能以正常基準價兩倍白銀賣給魔修。',
+    '新增四種「魔蝕原料」（魔蝕米、魔蝕肉、魔蝕木、魔蝕鐵）：在魔宗領地城或偏魔道家族城採買對應民生原料時會混入倉中，非違禁品但凡人市面不收；囤著同樣會引來魔修登門，只能以正常基準價兩倍白銀賣給魔修。',
     '正魔風向計改為金額累積制：賣魔道貨、賣違禁品、接黑市訂單與賣魔蝕原料共用累積池，每累積 1,000 兩往魔道偏移 1 點（餘數保留），偏魔道時每旬會自然緩慢回升。',
     '首次成親新增嫁妝與親隨免費幫工：娘家會從夫人起手會的產品裡挑最省料便宜的一樣，成親起每旬分批送來原料（連送三個月）；並依夫人出身附帶不逃跑的免費練氣債工（散修庶女附岳父 3 個月、家族宗姓女附小舅子半年、外門女弟子附愛慕者 1 年）。',
     '調整魔蝕原料混入範圍：改為僅在魔宗領地城採買才會混入，偏魔道家族城不再混入；倉庫、店員、船老大、車把式、保鏢五項資格請託改為不看總資產，審理只需 1 旬，核准後各自獨立冷卻 3 個月。',
+    '商路的委託採買目的地、產地直達線選城與修士帶隊買貨的城市卡上，魔宗的城會標出紫色「魔宗城市」。',
   ]},
   {date:'2026年12月19日',items:[
     '開局畫面的四個行業每次隨機排列；排在第三個的老爹已回練氣、第四個的老爹已回築基。',
@@ -6557,8 +6719,9 @@ function retireOff(n){
 }
 const offAlt=c=>civRole(c,((c&&c.roles)||[]).find(r=>['manager','broker','guest'].includes(r))||'guest');
 function tourTick(log){officialMigrate()}
-const OLD_POS={adm_02:'of_house',adm_03:'of_works',adm_06:'of_inspect',adm_08:'of_guard',adm_09:'of_road',adm_10:'of_viceroy',fin_02:'of_ledger',fin_04:'of_tax',fin_06:'of_treasury',fin_07:'of_vault',fin_09:'of_road',fin_10:'of_viceroy',
-  jud_01:'of_street',jud_04:'of_patrol',jud_05:'of_inspect',jud_08:'of_guard',jud_09:'of_defend',jud_10:'of_viceroy',reg_01:'of_inspect',reg_02:'of_treasury',reg_03:'of_treasury',reg_04:'of_guard',reg_05:'of_vault',reg_06:'of_vault',reg_07:'of_road',reg_08:'of_road',reg_09:'of_viceroy',reg_10:'of_viceroy'};
+const OLD_POS={adm_02:'of_house',adm_03:'of_works',adm_06:'of_inspect',adm_08:'of_guard',adm_09:'of_guard',adm_10:'of_guard',fin_02:'of_ledger',fin_04:'of_tax',fin_06:'of_treasury',fin_07:'of_guard',fin_09:'of_guard',fin_10:'of_guard',
+  jud_01:'of_street',jud_04:'of_patrol',jud_05:'of_inspect',jud_08:'of_guard',jud_09:'of_guard',jud_10:'of_guard',reg_01:'of_inspect',reg_02:'of_treasury',reg_03:'of_treasury',reg_04:'of_guard',reg_05:'of_guard',reg_06:'of_guard',reg_07:'of_guard',reg_08:'of_guard',reg_09:'of_guard',reg_10:'of_guard',
+  of_vault:'of_guard',of_defend:'of_guard',of_road:'of_guard',of_viceroy:'of_guard'};
 function officialMigrate(){
   const all=Object.values(G.world.npcs).filter(n=>n.pos);
   all.forEach(n=>{if(!OFF_POS[n.pos.posId]){const id=OLD_POS[n.pos.posId]||(posPick(n.pos.rank)||{}).id;if(id)n.pos=posOf(id);else n.pos=null}});
@@ -6917,6 +7080,12 @@ function festActive(){
   return !!(f&&f.month===G.month&&f.cycle===G.cycle);
 }
 const festMult=c=>festActive()?(festHot(c)?ODDS.fest.hot:ODDS.fest.all):1;
+const DISASTER_TAG={fire:'fire',famine:'grain',typhoon:'typhoon',plague:'med'};
+function disasterMult(c){
+  const D=G&&G.disaster;if(!D||D.turn!==G.turn||!c)return 1;
+  const tag=DISASTER_TAG[D.type];return tag&&commTag(c,tag)?(ODDS.disasterDemand?ODDS.disasterDemand.mult:1.5):1;
+}
+const demandBoost=c=>festMult(c)*disasterMult(c);
 function initMarket(){
   const city=homeCity();
   const names=new Set(commsOfSys(G.sysKey).map(c=>c.name));riotKeys().forEach(k=>names.add(k));
@@ -6935,7 +7104,7 @@ const invCap=()=>G.wh.n*G.wh.cap;
 function capMult(name){return clamp(10-COMM_MAP[name].decay*200,5,10)}
 function itemCap(name){const m=G.mk[name];return Math.max(5,Math.round((m?m.D:cityD(homeCity(),COMM_MAP[name]))*capMult(name)))}
 const itemRoom=()=>Math.max(0,invCap()-invUsed());
-const demandEff=(c,m,noLux)=>m.D*tideDem(c)*festMult(c)*daimyoMult(c)*sumoMult(c)*wifeMult(c)*(c.sys===G.sysKey?shareFactor():1);
+const demandEff=(c,m,noLux)=>m.D*tideDem(c)*demandBoost(c)*daimyoMult(c)*sumoMult(c)*wifeMult(c)*(c.sys===G.sysKey?shareFactor():1);
 const supplyEff=(c,m)=>m.so;
 function shipCap(name){
   const c=COMM_MAP[name],m=G&&G.mk&&G.mk[name];
@@ -7042,7 +7211,7 @@ function settleSaleQuote(name,qty){
   const m=G.mk[name],tot=m.shipped+qty,p=priceNow(name,tot),mult=empMult();
   return {price:p,tot,mult,revenue:Math.round(qty*p*mult),perUnit:p*mult};
 }
-const buyLimit=name=>{const sh=((G.share&&G.share.me)||0.05)+suspBonus(),made=madeMul(COMM_MAP[name]),base=(G.mk[name].D||0)*tideDem(COMM_MAP[name])*sh*made+supplyLine(name);return kyusaiBonus(name)+Math.max(1,Math.floor(base*buyLimitMult()*(reliefImportOn()?ODDS.relief.importMult:1)*(monoItem(name)?ODDS.f8.monoBuyX:1)))};
+const buyLimit=name=>{const c=COMM_MAP[name],sh=((G.share&&G.share.me)||0.05)+suspBonus(),made=madeMul(c),base=(G.mk[name].D||0)*tideDem(c)*demandBoost(c)*sh*made+supplyLine(name);return kyusaiBonus(name)+Math.max(1,Math.floor(base*buyLimitMult()*(reliefImportOn()?ODDS.relief.importMult:1)*(monoItem(name)?ODDS.f8.monoBuyX:1)))};
 function addStock(name,q,unit){
   if(!(q>0)||!(unit>0))return;G.avgCost=G.avgCost||{};
   const have=G.inv[name]||0,prev=G.avgCost[name]>0?G.avgCost[name]:unit;
@@ -7141,11 +7310,11 @@ function thieves(){
 }
 const regT=k=>{const r=G&&CITY(G.cityId)&&ODDS.regionTrait[CITY(G.cityId).region_id];return (r&&r[k])||1};
 function decayNow(c,month){
-  const kp=(G&&G.wh&&G.wh.keep)||0,K=ODDS.whKeep;
+  const kp=(G&&G.wh&&G.wh.keep)||0,fw=(G&&G.wh&&G.wh.fireWard)||0,K=ODDS.whKeep,FW=ODDS.whFireWard;
   if(kp>=2)return 0;
   if(kp===1)return c.decay*(K?K.mul[1]:0.4)*regT('spoil');
   const S=ODDS.spoil,a=S.amp[c.name]||0,m=month||G.month;
-  return c.decay*(1+a*Math.cos(2*Math.PI*(m-S.peak)/12))*regT('spoil');
+  return c.decay*(1+a*Math.cos(2*Math.PI*(m-S.peak)/12))*regT('spoil')*(FW&&FW.spoilMul[fw]?FW.spoilMul[fw]:1);
 }
 function invUpkeep(log){
   let lost=[];
@@ -7155,9 +7324,14 @@ function invUpkeep(log){
     if(l>0){stockTake(n,l);lost.push(c.short+'×'+l)}
   });
   if(lost.length)G.lastSpoil=UT('spoil',{l:lost.slice(0,3).join(NAMES_SEP)});else G.lastSpoil='';
+  const invTot=Object.values(G.inv).reduce((a,b)=>a+b,0);
+  const kp=(G.wh&&G.wh.keep)||0,fw=(G.wh&&G.wh.fireWard)||0,K=ODDS.whKeep,FW=ODDS.whFireWard;
   let flam=0;Object.keys(G.inv).forEach(n=>{if(COMM_MAP[n].flam)flam+=G.inv[n]});
-  if(flam>0){
-    const F_=ODDS.fire,p0=F_.base*(1+flam/F_.flamDiv)*(season()==='winter'?F_.winter:1)*(1-Math.min(0.4,F_.guardCut*guardCount()))+ENEMY_FIRE*enemyCount(),p=p0*(G.flags.firebreak?0.5:1)*regT('fire')*(hallGuard()?0:1);
+  if(invTot>0&&fw<2&&(flam>0||kp>0)){
+    const F_=ODDS.fire,gd=1-Math.min(0.4,F_.guardCut*guardCount());
+    const km=kp>0&&K&&K.fireMul?K.fireMul[kp]:1,kb=kp>0&&K&&K.fireBase?K.fireBase[kp]:0;
+    const flamP=flam>0?(F_.base*(1+flam/F_.flamDiv)*(season()==='winter'?F_.winter:1)*gd+ENEMY_FIRE*enemyCount())*km:0;
+    const p=(flamP+kb*gd)*(fw===1&&FW&&FW.fireMul?FW.fireMul[1]:1)*(G.flags.firebreak?0.5:1)*regT('fire')*(hallGuard()?0:1);
     if(chance(p)&&!(typeof wsWard==='function'&&wsWard('fire',log))){
       const f=chance(ODDS.fire.heavyP)?ODDS.fire.heavy:ODDS.fire.light;let tot=0;
       let val=0;Object.keys(G.inv).forEach(n=>{const c=COMM_MAP[n];const l=Math.floor(G.inv[n]*(c.flam?f:f*0.4));stockTake(n,l);tot+=l;val+=l*marketQuote(n)});
@@ -7514,20 +7688,17 @@ const BRIBE_RATE=15;
 const FAVORS={
   crown:[
     {k:'licWh',apply:true,lic:'wh',rank:1,pos:['of_house']},
-    {k:'licStaff',apply:true,lic:'staff',rank:1,pos:['of_house']},
+    {k:'licStaff',apply:true,lic:'staff',rank:1,pos:['of_ledger']},
     {k:'licShip',apply:true,lic:'ship',rank:2,pos:['of_works']},
     {k:'licHorse',apply:true,lic:'horse',rank:2,pos:['of_tax']},
-    {k:'licGuard',apply:true,lic:'guard',rank:2,pos:['of_patrol']},
+    {k:'licGuard',apply:true,lic:'guard',rank:1,pos:['of_street']},
     {k:'trade2',apply:true,trade:1,rank:3,pos:['of_treasury']},
-    {k:'trade1',apply:true,trade:0,rank:4,pos:['of_vault']},
+    {k:'trade1',apply:true,trade:0,rank:3,pos:['of_treasury']},
     {k:'smallLoan',rank:1,cd:3,pos:['of_ledger']},
     {k:'loan',rank:2,cd:12,pos:['of_tax']},
     {k:'sellAid',rank:1,cd:3,pos:['of_street']},
     {k:'blind',rank:2,cd:12,pos:['of_patrol']},
-    {k:'lessen',rank:3,cd:12,pos:['of_inspect']},
-    {k:'hush',rank:4,cd:12,pos:['of_guard']},
-    {k:'reconcile',rank:4,cd:3,pos:['of_guard']},
-    {k:'firebreak',apply:true,rank:6,pos:['of_viceroy']}
+    {k:'lessen',rank:3,cd:12,pos:['of_inspect']}
   ]
 };
 FAVORS.crown.forEach(f=>{f.local=true});
@@ -7755,9 +7926,9 @@ const EMP_SUITABLE=[
 const RECRUIT_RANKS=['clerk','shopHand','banto','wsBanto','chief','landBanto','seaBanto','captain','courier','guard'];
 function suitableEmpRanks(cid){
   const c=CH(cid);if(!c)return [];
-  const out=new Set(),roles=c.roles||[];
+  const out=new Set(),roles=c.roles||[],cult=isCult(c);
   EMP_SUITABLE.forEach(([role,ranks])=>{if(roles.includes(role))ranks.forEach(r=>out.add(r))});
-  return RECRUIT_RANKS.filter(r=>out.has(r)&&!(noCrown()&&LAND_RANKS.includes(r)));
+  return RECRUIT_RANKS.filter(r=>out.has(r)&&!(noCrown()&&LAND_RANKS.includes(r))&&!(cult&&(r==='captain'||r==='courier')));
 }
 function candidateHireRanks(cid,ws){ws=ws===undefined?!!(G.recruit&&G.recruit.ws):ws;return suitableEmpRanks(cid).filter(r=>WSRANKS.includes(r)===ws)}
 function talentPool(){
@@ -11609,8 +11780,9 @@ function renderRoutes(){
   if(!anySea()&&!landPermit())h+='<div class="notice tiny">'+UT('rt.needPermit')+'</div>';
   if(G.ships.length){h+='<div class="small bold">'+UT('rt.outTitle')+'</div>'+G.ships.map(s=>'<div class="card"><div class="row"><b class="small">'+UT(s.mode==='land'?'rt.outLand':'rt.outSea',{n:esc(s.captName)})+'</b><span class="tag '+(s.eta<=1?'green':'gray')+'">'+UT('rt.left',{n:s.eta})+'</span></div><div class="tiny muted">'+(s.cult?UT('adp.cv.out',{c:esc(CITY(s.origId).name),g:esc(xName(s.cult.g)),a:s.cult.st}):s.out?UT('rt.outSubOut',{c:esc(CITY(s.origId).name),g:COMM_MAP[s.out.name].short,q:s.out.q,b:fmt(s.budget)}):UT('rt.outSub',{c:esc(CITY(s.origId).name),b:fmt(s.budget),w:NM('crew',s.mode==='land'?'land':'sea')}))+'</div></div>').join('')}
   else h+='<div class="notice">'+UT(noCrown()?'rt.noneOutSea':'rt.noneOut')+'</div>';
-  h+='<hr class="sep"><div class="small bold">'+UT('rt.entrust')+'</div><div style="margin:4px 0">'+(isle?['sea']:['sea','land']).map(m=>'<span class="pill '+(R_.mode===m&&!R_.adept?'on':'')+'" data-act="rMode" data-m="'+m+'">'+UT(m==='sea'?'opt.modeSea':'opt.modeLand')+'</span>').join('')+'<span class="pill '+(R_.adept?'on':'')+'" data-act="rAdept">'+UT('adp.tab')+'</span></div>';
-  if(R_.adept)h+=adeptPanel();
+  h+='<hr class="sep"><div class="small bold">'+UT('rt.entrust')+'</div><div style="margin:4px 0">'+(isle?['sea']:['sea','land']).map(m=>'<span class="pill '+(R_.mode===m&&!R_.adept?'on':'')+'" data-act="rMode" data-m="'+m+'">'+UT(m==='sea'?'opt.modeSea':'opt.modeLand')+'</span>').join('')+'<span class="pill '+((R_.adept==='gather'||R_.adept===true)?'on':'')+'" data-act="rAdept">'+UT('adp.tab')+'</span><span class="pill '+(R_.adept==='buy'?'on':'')+'" data-act="rAdBuy">'+UT('adp.buyTab')+'</span></div>';
+  if(R_.adept==='gather'||R_.adept===true)h+=adeptPanel();
+  else if(R_.adept==='buy')h+=adBuyPanel()+(typeof scCard==='function'?scCard():'');
   else{
   h+=voyCapCard(R_.mode==='land'?'land':'sea');
   h+=ujobCard();
@@ -11619,6 +11791,7 @@ function renderRoutes(){
   h+=voyQueueCard();
   h+=avCard();
   h+=dlCard();
+  if(typeof scCard==='function')h+=scCard();
   if(typeof kbCard==='function')h+=kbCard();
   h+=VOY_NOTE;VOY_NOTE='';
   h+=voyLogCard();
@@ -11665,12 +11838,13 @@ function planOf(name){
   if(shipLocked(name)||!tradeOK(name)){G.plan=G.plan||{};G.plan[name]=0;return 0}
   const have=kakeFree(name);G.plan=G.plan||{};
   if(G.plan[name]===undefined){
-    const memo=ruleNow()!=='hike'&&G.shipMemo&&G.shipMemo[name]!==undefined?G.shipMemo[name]:null;
-    G.plan[name]=Math.min(memo!==null?memo:quotaOf(name),have);
+    const memo=ruleNow()!=='hike'&&G.shipMemo&&G.shipMemo[name]!==undefined?G.shipMemo[name]:null,q=quotaOf(name);
+    G.plan[name]=Math.min(memo!==null?Math.max(memo,q):q,have);
   }
   return clamp(G.plan[name],0,have);
 }
-function supplyLine(name){if(!G.mk[name])return 0;const td=tideDem(COMM_MAP[name]);if(monoItem(name))return Math.max(0,Math.round((G.mk[name].D||0)*td));const sh=((G.share&&G.share.me)||0.05)+suspBonus();return Math.max(0,Math.round((G.mk[name].D||0)*td*sh*supplyCut()*madeMul(COMM_MAP[name])))}
+function supplyLineBase(name){if(!G.mk[name])return 0;const c=COMM_MAP[name],td=tideDem(c);if(monoItem(name))return Math.max(0,Math.round((G.mk[name].D||0)*td));const sh=((G.share&&G.share.me)||0.05)+suspBonus();return Math.max(0,Math.round((G.mk[name].D||0)*td*sh*supplyCut()*madeMul(c)))}
+function supplyLine(name){if(!G.mk[name])return 0;const c=COMM_MAP[name],mul=tideDem(c)*demandBoost(c);if(monoItem(name))return Math.max(0,Math.round((G.mk[name].D||0)*mul));const sh=((G.share&&G.share.me)||0.05)+suspBonus();return Math.max(0,Math.round((G.mk[name].D||0)*mul*sh*supplyCut()*madeMul(c)))}
 function autoShip(log){
   G.sold=G.sold||{};G.plan=G.plan||{};
   const rep={rev:0,ship:[],ret:[],market:[],marketDate:dateStr(),fame:0,publicSpend:Object.assign({},G.publicSpend||{})};
@@ -11688,8 +11862,11 @@ function autoShip(log){
         rep.ret.push({n:c.short,ret,loss});
       }
     }
-    const line=c.luxury||tradeGrace(c.name)?0:quotaOf(c.name);if(line>0)judged++;
-    if(line>0&&shipped<line){short.push(c.short);allMet=false}
+    const line=c.luxury||tradeGrace(c.name)?0:quotaOf(c.name);
+    const b0=c.luxury||tradeGrace(c.name)?0:supplyLineBase(c.name);
+    const baseLine=ruleNow()==='hike'&&!monoItem(c.name)?Math.max(b0>0?1:0,Math.round(b0*ODDS.hall.rule.hike)):b0;
+    if(line>0)judged++;
+    if(line>0&&shipped<line){allMet=false;if(shipped<Math.min(line,baseLine))short.push(c.short)}
   });
   if(short.length){rep.fame=-(1+Math.floor(rnd()*3));rep.short=short}
   else if(allMet&&judged>0)rep.fame=1+Math.floor(rnd()*3);
@@ -11999,19 +12176,35 @@ SHEETS.warehouse=()=>{
 };
 ACT.whUp=()=>{if(G.wh.n>=whMax()){toast(MSG('whUp.max'));return}if(!afford('whUp',G.wh.n)){toast(shortMsg('whUp',G.wh.n));return}spend('whUp',G.wh.n);G.wh.n++;sfx.fanfare();toast(MSG('whUp.1',{invCap:invCap()}));UI.render();refreshSheet()};
 function whKeepCard(){
-  const lv=(G.wh&&G.wh.keep)||0,K=ODDS.whKeep;
-  let h='<div class="card"><div class="row"><b class="small">'+UT('wh.keepT')+'</b><span class="tag '+(lv>=2?'green':lv===1?'purple':'')+'">'+esc(UT('wh.keep.'+lv))+'</span></div>';
-  if(lv>=2)return h+'<div class="tiny muted" style="margin-top:3px">'+UT('wh.keepMax')+'</div></div>';
-  const nx=lv+1,cost=K.cost[lv],needR=K.realm[lv],rOk=(typeof dadIdx==='function'?dadIdx():0)>=needR,can=rOk&&(G.stone||0)>=cost;
-  return h+'<div class="tiny muted" style="margin-top:3px">'+UT('wh.keepD.'+nx)+(!rOk?' '+UT('wh.keepLock.'+nx):'')+'</div>'
-    +'<div style="margin-top:5px"><button class="pixel-btn btn-sm btn-gold" data-act="whKeepUp"'+(can?'':' disabled')+'>'+UT('btn.whKeep'+nx,{a:cost})+'</button></div></div>';
+  const kp=(G.wh&&G.wh.keep)||0,fw=(G.wh&&G.wh.fireWard)||0,K=ODDS.whKeep,FW=ODDS.whFireWard,ri=typeof dadIdx==='function'?dadIdx():0;
+  const tagTxt=kp>0?UT('wh.keep.'+kp):fw>0?UT('wh.fire.'+fw):UT('wh.keep.0');
+  const tagCls=kp>=2||fw>=2?'green':kp===1?'purple':fw===1?'amber':'';
+  let h='<div class="card"><div class="row"><b class="small">'+UT('wh.arrayT')+'</b><span class="tag '+tagCls+'">'+esc(tagTxt)+'</span></div><div class="tiny muted" style="margin-top:3px">'+UT('wh.arrayNote')+'</div>';
+  const row=(kind,lv,other,O)=>{
+    const nx=lv+1,isFire=kind==='fire',act=isFire?'whFireUp':'whKeepUp';
+    if(lv>=2)return '<div class="irow" style="margin-top:5px"><div class="tiny muted">'+UT(isFire?'wh.fireMax':'wh.keepMax')+'</div></div>';
+    const cost=O.cost[lv],rOk=ri>=O.realm[lv],can=rOk&&(G.stone||0)>=cost;
+    const btnKey=other>0?(isFire?'btn.whFireSwap':'btn.whKeepSwap'):(isFire?'btn.whFire'+nx:'btn.whKeep'+nx);
+    return '<div class="irow" style="margin-top:5px"><div class="tiny muted">'+UT((isFire?'wh.fireD.':'wh.keepD.')+nx)+(!rOk?' '+UT('wh.keepLock.'+nx):'')+'</div><div style="margin-top:4px"><button class="pixel-btn btn-sm'+(other>0?'':' btn-gold')+'" data-act="'+act+'"'+(can?'':' disabled')+'>'+UT(btnKey,{a:cost})+'</button></div></div>';
+  };
+  h+=row('keep',kp,fw,K)+row('fire',fw,kp,FW)+'</div>';
+  return h;
 }
 ACT.whKeepUp=()=>{
-  const lv=(G.wh&&G.wh.keep)||0,K=ODDS.whKeep;if(lv>=2)return;
-  if((typeof dadIdx==='function'?dadIdx():0)<K.realm[lv]){toast(UT('wh.keepLock.'+(lv+1)));return}
-  const cost=K.cost[lv];if((G.stone||0)<cost){toast(MSG('wh.keepPoor'));return}
-  addStone(-cost);G.wh.keep=lv+1;
-  pushNews(NEWS('wh.keep'+(lv+1)));sfx.fanfare();toast(MSG('wh.keepOk'+(lv+1)),4200);save();UI.render();refreshSheet();
+  const kp=(G.wh&&G.wh.keep)||0,fw=(G.wh&&G.wh.fireWard)||0,K=ODDS.whKeep;if(kp>=2)return;
+  const nx=kp+1;
+  if((typeof dadIdx==='function'?dadIdx():0)<K.realm[kp]){toast(UT('wh.keepLock.'+nx));return}
+  const cost=K.cost[kp];if((G.stone||0)<cost){toast(MSG('wh.keepPoor'));return}
+  addStone(-cost);G.wh.fireWard=0;G.wh.keep=nx;
+  pushNews(NEWS('wh.keep'+nx));sfx.fanfare();toast(MSG(fw>0?'wh.keepSwap':'wh.keepOk'+nx),4200);save();UI.render();refreshSheet();
+};
+ACT.whFireUp=()=>{
+  const kp=(G.wh&&G.wh.keep)||0,fw=(G.wh&&G.wh.fireWard)||0,FW=ODDS.whFireWard;if(fw>=2)return;
+  const nx=fw+1;
+  if((typeof dadIdx==='function'?dadIdx():0)<FW.realm[fw]){toast(UT('wh.keepLock.'+nx));return}
+  const cost=FW.cost[fw];if((G.stone||0)<cost){toast(MSG('wh.keepPoor'));return}
+  addStone(-cost);G.wh.keep=0;G.wh.fireWard=nx;
+  pushNews(NEWS('wh.fire'+nx));sfx.fanfare();toast(MSG(kp>0?'wh.fireSwap':'wh.fireOk'+nx),4200);save();UI.render();refreshSheet();
 };
 ACT.charity=()=>{
   if(G.charityT===G.turn){toast(MSG('ppl.charity'));return}
@@ -12719,7 +12912,7 @@ function exileTick(log){
   else{const loss=Math.round(Math.max(0,G.silver)*0.02);G.silver-=loss;log.push(NEWS('exileTick.2',{loss:fmt(loss)}))}
   if(G.exile===1)log.push(NEWS('exileTick.3'));
 }
-function bestJudiciaryAff(){return officialsOf(G.cityId).filter(n=>isPos(n,'of_street','of_patrol','of_inspect','of_guard','of_defend')).reduce((a,n)=>Math.max(a,R(n.cid).aff),0)}
+function bestJudiciaryAff(){return officialsOf(G.cityId).filter(n=>isPos(n,'of_street','of_patrol','of_inspect','of_guard')).reduce((a,n)=>Math.max(a,R(n.cid).aff),0)}
 function homeHasNeutral(){
   return typeof domainOf==='function'&&domainOf(G.cityId).some(f=>f&&f.align==='neutral');
 }
@@ -13162,18 +13355,16 @@ function voyagePanel(){
   const caps=idleCaptains(mode);
   if(!caps.length)return '<div class="notice">'+(idleCaptains(mode,true).length?UT('voy.voyagePanel.3',{a:NM('crew',mode)}):UT('voy.voyagePanel.4',{a:NM('crew',mode),b:NM('crew',mode)}))+'</div>';
   if(!caps.some(e=>e.id===R_.capt))R_.capt=caps[0].id;
-  {const k=cultVoyPanel(mode,caps);if(k)return k}
-  const kp=cultPills(caps);
   const dl=destList(mode);
-  if(!dl.length)return kp+'<div class="notice">'+(destList(mode,true).length?UT('voy.noPermitAll'):mode==='land'?UT('voy.voyagePanel.5'):UT('voy.voyagePanel.6'))+'</div>';
+  if(!dl.length)return '<div class="notice">'+(destList(mode,true).length?UT('voy.noPermitAll'):mode==='land'?UT('voy.voyagePanel.5'):UT('voy.voyagePanel.6'))+'</div>';
   if(!dl.some(x=>x.ct.id===R_.dest))R_.dest=dl[0].ct.id;
   const cash=Math.floor(G.silver-voyQTotal());
-  if(cash<100)return kp+UT('voy.voyagePanel.7');
+  if(cash<100)return UT('voy.voyagePanel.7');
   const maxB=Math.max(100,Math.min(5000,cash));
   R_.budget=clamp(Math.round((R_.budget||500)/50)*50,100,maxB);
   const cap=caps.find(e=>e.id===R_.capt);
-  let h=UT('voy.h',{a:NM('crew',mode),b:caps.map(e=>'<span class="pill '+(e.id===R_.capt?'on':'')+'" data-act="vCapt" data-id="'+e.id+'">'+esc(e.name)+' '+ratingStars(e)+'</span>').join('')})+'</div>'+kp;
-  {const row=x=>'<div class="mkt-row '+(x.ct.id===R_.dest?'on':'')+'" data-act="vDest" data-id="'+x.ct.id+'"><div><b class="small">'+esc(x.ct.name)+'</b> <span class="tag green">'+esc(x.ct.region_name)+'</span>'+'<div class="tiny muted">'+UT('voy.voyagePanel.12',{a:x.d,b:Math.round(voyRisk(cap,x.d,mode)*100)})+'%</div></div><div style="text-align:right" class="tiny">'+UT('voy.voyagePanel.13',{a:x.own.length?UT('voy.voyagePanel.10',{a:esc(x.own.slice(0,2).map(n=>COMM_MAP[n].short.slice(0,5)).join(UT('voy.voyagePanel.9'))),b:x.own.length>2?'…':''})+'</b>':UT('voy.voyagePanel.11'),b:x.oth.length});
+  let h=UT('voy.h',{a:NM('crew',mode),b:caps.map(e=>'<span class="pill '+(e.id===R_.capt?'on':'')+'" data-act="vCapt" data-id="'+e.id+'">'+esc(e.name)+' '+ratingStars(e)+'</span>').join('')})+'</div>';
+  {const row=x=>'<div class="mkt-row '+(x.ct.id===R_.dest?'on':'')+'" data-act="vDest" data-id="'+x.ct.id+'"><div><b class="small">'+esc(x.ct.name)+'</b> <span class="tag green">'+esc(x.ct.region_name)+'</span>'+evilCityTag(x.ct.id)+'<div class="tiny muted">'+UT('voy.voyagePanel.12',{a:x.d,b:Math.round(voyRisk(cap,x.d,mode)*100)})+'%</div></div><div style="text-align:right" class="tiny">'+UT('voy.voyagePanel.13',{a:x.own.length?UT('voy.voyagePanel.10',{a:esc(x.own.slice(0,2).map(n=>COMM_MAP[n].short.slice(0,5)).join(UT('voy.voyagePanel.9'))),b:x.own.length>2?'…':''})+'</b>':UT('voy.voyagePanel.11'),b:x.oth.length});
    const g1=dl.filter(x=>x.own.length),g2=dl.filter(x=>!x.own.length);
    if(!R_.oth&&g2.some(x=>x.ct.id===R_.dest)){const f=g1[0];if(f)R_.dest=f.ct.id;else R_.oth=true}
    const a=UT('voy.grp.own',{n:g1.length})+(g1.length?g1.map(row).join(''):UT('voy.grp.ownNone'))
@@ -13418,11 +13609,7 @@ function permitSummary(){
 const REG_FAVORS=FAVORS.crown;
 REG_FAVORS.push(
   {k:'rpass',apply:true,name:UT('reg.REG_FAVORS'),rank:3,once:true,pos:['of_treasury'],desc:UT('reg.REG_FAVORS.2')},
-  {k:'rport',apply:true,name:UT('reg.REG_FAVORS.3'),rank:3,once:true,pos:['of_treasury'],desc:UT('reg.REG_FAVORS.4')},
-  {k:'rcheap',name:UT('reg.REG_FAVORS.7'),rank:4,cd:12,pos:['of_guard'],desc:UT('reg.REG_FAVORS.8')},
-  {k:'rescort',name:UT('reg.REG_FAVORS.9'),rank:4,cd:12,pos:['of_vault'],desc:UT('reg.REG_FAVORS.10')},
-  {k:'rtax',name:UT('reg.REG_FAVORS.11'),rank:4,cd:12,pos:['of_vault'],desc:UT('reg.REG_FAVORS.12')},
-  {k:'rvisit',name:UT('reg.REG_FAVORS.19'),rank:6,cd:12,pos:['of_viceroy'],desc:UT('reg.REG_FAVORS.20')}
+  {k:'rport',apply:true,name:UT('reg.REG_FAVORS.3'),rank:3,once:true,pos:['of_treasury'],desc:UT('reg.REG_FAVORS.4')}
 );
 const regOfNpc=n=>CITY(n.cityId).region_id;
 function regionHeld(key,n){
@@ -13856,9 +14043,9 @@ ACT.arson=el=>{
     UI.render();refreshSheet();
   },1000);
 };
-const SCHEME={frame:{pos:['of_defend'],icon:'⚖️',name:UT('scheme.SCHEME')},suppress:{pos:['of_guard'],icon:'📛',name:UT('scheme.SCHEME.2')}};
-function schemeKind(n){return Object.keys(SCHEME).find(k=>isPos(n,...SCHEME[k].pos))||null}
-function schemeOK(cid){const n=npc(cid),k=schemeKind(n);return !!(k&&n.role==='official'&&n.pos.rank>=SPECIAL_RANK&&alive(cid)&&R(cid).bond&&R(cid).aff>=100&&!isEnemy(cid))}
+const SCHEME={};
+function schemeKind(){return null}
+function schemeOK(){return false}
 function schemeChance(n,k){const s=CH(n.cid).derived_stats,A_=ODDS[k];return clamp(A_.base+s.audacity_courage/A_.courageDiv+s.commerce_skill/A_.commerceDiv-A_.rank*A_.perRank,A_.min,A_.max)}
 const schemeTargets=()=>rivalsHere().filter(n=>alive(n.cid)&&!n.raided);
 function startScheme(cid){
@@ -13896,7 +14083,7 @@ function startScheme(cid){
     UI.render();refreshSheet();
   },1000);
 }
-const tributeOK=cid=>{const n=npc(cid),r=G.rel[cid];return !!(n&&n.role==='official'&&isPos(n,'of_vault')&&alive(cid)&&r&&r.bond&&r.aff>=100&&!isEnemy(cid))};
+const tributeOK=()=>false;
 function tributeStatus(cid){
   const T=G.tribute;if(!T||T.cid!==cid)return '';
   const have=G.inv[T.name]||0,left=Math.max(0,T.due-G.turn);
@@ -14700,7 +14887,7 @@ const GIFT_MAP={};GIFTS.forEach(g=>GIFT_MAP[g.k]=g);
 const FRIEND_AFF=60;
 const BT_HP=[20,50,120,300,750,1800];
 const BT_ROLE_TIER={guest:1,broker:1,manager:2,smuggler:2,xiu:2,disc:2,rival:3};
-function highOffKind(n){return n&&n.pos&&n.pos.rank>=ODDS.highOff.rank?officialKind(n):null}
+function highOffKind(){return null}
 function visitDirectKind(cid){
   const n=npc(cid),a=(G.rel[cid]&&G.rel[cid].aff)||0;if(!n)return null;
   return highOffKind(n)==='clean'&&a>=FRIEND_AFF?'clean':null;
@@ -17526,17 +17713,8 @@ function banditBribeDo(cid){
   setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;logRel(cid,UT('bandit.bribe.log',{a:REQ_AFF.normal}));
   return UT('bandit.bribe.ok.'+G.bandit.type,{a:nameOf(cid),b:REQ_AFF.normal});
 }
-REG_FAVORS.push({k:'rquellSea',bandit:'sea',name:UT('fav.rquellSea'),rank:5,pos:['of_defend'],desc:UT('fav.rquellSea.d')});
-REG_FAVORS.push({k:'rquellLand',bandit:'land',name:UT('fav.rquellLand'),rank:5,pos:['of_defend'],desc:UT('fav.rquellLand.d')});
-const banditFavorOpen=(f,n)=>banditHome(f.bandit)&&CITY(n.cityId).region_id===homeRegion();
-function doBanditFavor(cid,n,r,f){
-  if(!banditFavorOpen(f,n))return {ok:true,status:'held',msg:MSG('bandit.quell.closed')};
-  if(!afford('banditQuell'))return {ok:true,status:'held',msg:shortMsg('banditQuell')};
-  spend('banditQuell');G.bandit.cleared=true;const fm=addFame(ODDS.bandit.quellFame,'major');
-  const t=NEWS('bandit.quelled.'+f.bandit,{n:nameOf(cid)});pushNews(t);
-  const msg=MSG('bandit.quell.ok.'+f.bandit,{f:fm});logRel(cid,MSG('log.relief',{f:f.name,m:msg}));
-  return {ok:true,status:'done',msg};
-}
+const banditFavorOpen=(f,n)=>false;
+function doBanditFavor(cid,n,r,f){return {ok:true,status:'held',msg:MSG('bandit.quell.closed')}}
 'use strict';
 const RONIN=()=>G.ronin||(G.ronin={ids:[],paid:{},official:null,next:0});
 const roninOfficial=cid=>!!(G&&G.ronin&&G.ronin.official===cid&&npc(cid)&&npc(cid).pos);
@@ -17673,6 +17851,7 @@ const reTargets=e=>{
   if(e.rank==='banto'&&slotCap(WSBANTO)>0)L.push(WSBANTO);
   if(e.rank===WSHAND)L=['clerk'];
   if(e.rank===WSBANTO)L=['banto'];
+  if(empCult(e))L=L.filter(rk=>rk!=='captain'&&rk!=='courier');
   return L;
 };
 const reHasShip=e=>!!e.ship||e.rank==='captain';
@@ -17741,8 +17920,8 @@ function enlistRanks(cid){
   return enlistFitRanks(cid).filter(slotFree);
 }
 function enlistFitRanks(cid){
-  const s=(CH(cid)||{}).derived_stats||{},T=ODDS.enlist.stat;
-  return RECRUIT_RANKS.filter(rk=>T[rk]&&Object.entries(T[rk]).every(([k,v])=>(s[k]||0)>=v));
+  const c=CH(cid)||{},s=c.derived_stats||{},T=ODDS.enlist.stat,cult=isCult(c);
+  return RECRUIT_RANKS.filter(rk=>!(cult&&(rk==='captain'||rk==='courier'))&&T[rk]&&Object.entries(T[rk]).every(([k,v])=>(s[k]||0)>=v));
 }
 const ENLIST_ORDER=['chief','banto','wsBanto','landBanto','seaBanto','clerk','shopHand','captain','courier','guard'];
 function enlistBlockHtml(){
@@ -18235,8 +18414,7 @@ SPEND_ARG['spend.consignSea']=SPEND_ARG['spend.consignLand']=a=>COMM_MAP[a]?COMM
 REG_FAVORS.push(
   {k:'rtally',rank:4,cd:12,pos:['of_guard'],local:true,tally:true,avail:()=>!G.tally&&canSea(homeCity())},
   {k:'runload',rank:3,cd:9,pos:['of_treasury'],unload:true,avail:n=>farReg(n)&&!!unloadOffer(n)},
-  {k:'rujob',rank:3,cd:9,pos:['of_treasury'],local:true,ujob:true,avail:n=>!G.ujob&&!!ujobOffer(n)},
-  {k:'rkokusho',rank:4,cd:12,pos:['of_vault'],local:true,kokusho:true,avail:()=>!G.kokusho}
+  {k:'rujob',rank:3,cd:9,pos:['of_treasury'],local:true,ujob:true,avail:n=>!G.ujob&&!!ujobOffer(n)}
 );
 REG_FAVORS.filter(f=>f.tally||f.unload||f.ujob||f.kokusho).forEach(f=>{f.name=UT('fav.'+f.k);f.desc=UT('fav.'+f.k+'.d')});
 const unloadList=()=>G.unloads||(G.unloads=[]);
@@ -18594,17 +18772,8 @@ const seaFearNote=()=>'<div class="notice">'+UT('f8.fearNote',{n:seaFearLeft()})
 REG_FAVORS.push(...[
   {k:'fireAid',rank:1,cd:12,pos:['of_street'],avail:()=>lossOpen('fire')},
   {k:'theftAid',rank:2,cd:12,pos:['of_patrol'],avail:()=>lossOpen('theft')},
-  {k:'cargoAid',rank:2,cd:12,pos:['of_tax'],avail:()=>lossOpen('cargo')},
-  {k:'suspend',rank:5,cd:12,pos:['of_defend'],avail:()=>suspTargets().length>0},
-  {k:'newTown',apply:true,rank:6,pos:['of_viceroy']},{k:'newTown6',apply:true,rank:6,pos:['of_viceroy']},
-  {k:'mono5',rank:6,cd:3,pos:['of_viceroy'],avail:()=>!monoNow()&&tradeComms().length>0},
-  {k:'mono6',rank:6,cd:3,pos:['of_viceroy'],avail:()=>!monoNow()&&tradeComms().length>0}
+  {k:'cargoAid',rank:2,cd:12,pos:['of_tax'],avail:()=>lossOpen('cargo')}
 ].map(f=>favorText(Object.assign(f,{local:true}))));
-REG_FAVORS.push(
-  {k:'rwreck',rank:5,pos:['of_road'],local:true,drop:15,avail:()=>fraudOpen('sea')},
-  {k:'rrobbed',rank:5,pos:['of_road'],local:true,drop:15,avail:()=>fraudOpen('land')}
-);
-REG_FAVORS.filter(f=>f.k==='rwreck'||f.k==='rrobbed').forEach(f=>{f.name=UT('fav.'+f.k);f.desc=UT('fav.'+f.k+'.d')});
 const FAVOR_PICK={};
 {const _chk=regFavorCheck;regFavorCheck=function(f,n){
   const k=f&&f.k;
@@ -18664,12 +18833,6 @@ function monoDo(k,arg){
   return MSG('f8.monoDone',{n:c.short,t:M.turns});
 }
 REG_FAVOR.mono5=(n,arg)=>monoDo('mono5',arg);REG_FAVOR.mono6=(n,arg)=>monoDo('mono6',arg);
-{const _sp=specialList;specialList=function(cid){
-  const out=_sp.apply(this,arguments),n=npc(cid),r=R(cid);
-  if(isPos(n,'of_viceroy')&&localReg(n)&&r.aff>=100&&!r.specialUsed&&kesshoTargets().length>=F8().kesshoMin)
-    out.push({k:'sp_kessho',special:'kessho',name:UT('f8.kessho'),desc:UT('f8.kessho.d',{a:fmt(F8().kesshoStone)})});
-  return out;
-}}
 const kesshoTargets=()=>rivalsHere().filter(n=>alive(n.cid));
 function kesshoPick(cid){
   const L=kesshoTargets().slice().sort((a,b)=>isEnemy(b.cid)-isEnemy(a.cid));
@@ -19589,7 +19752,6 @@ function tripEnc(k){
   if(k==='onsen'&&!E.swap){const S=SSK(),a=O.sansuke.ask[S.step];if(chance(O.sansuke.p)&&G.silver>=a){E.kind='ask';E.amt=a;return E}}
   if(tripEnc2(k,E))return E;
   if(!pillOn()&&chance(O.pill.p)&&G.silver>=pillPrice()){E.kind='pill';E.lv=pillLv();E.amt=pillPrice();return E}
-  if(k==='temple'&&(G.heat||0)>0&&chance(O.bless.p)){E.kind='bless';return E}
   return E;
 }
 var TRIP_ENC=null;
@@ -19605,14 +19767,14 @@ function tripSskCard(worn,E){
   let line=E.swap?TX('trip.ssk.'+E.swap.kind,E.swap):TX('trip.sansuke.'+worn);
   if(E.kind==='repay'){const a=S.owe;G.silver+=a;S.owe=0;return tripCard(img,nm,tag,TX('trip.ssk.back'),UT('trip.ssk.backEff',{a}))}
   if(E.kind==='ask'){TRIP_ENC={kind:'ask',amt:E.amt,step:S.step,img,nm,tag};
-    return encWrap(tripCard(img,nm,tag,TX('trip.ssk.ask.'+S.step),UT('trip.ssk.ask',{a:E.amt}))+encBtns(UT('btn.tripSskPay',{a:E.amt}),UT('btn.tripSskNo')))}
+    return encWrap(tripCard(img,nm,tag,TX('trip.ssk.ask.'+S.step,{a:fmt(E.amt),b:fmt(E.amt*TO().sansuke.back)}),UT('trip.ssk.ask',{a:E.amt}))+encBtns(UT('btn.tripSskPay',{a:E.amt}),UT('btn.tripSskNo')))}
   return tripCard(img,nm,tag,line,'');
 }
 function tripEncCard(E){
   if(E.kind==='tea'){const img=portraitFigure('novice',G.cityId,48);TRIP_ENC={kind:'tea',img};
     return encWrap('<div class="card" style="display:flow-root;margin-bottom:6px">'+img+'<div><b>'+esc(UT('trip.fig.novice'))+'</b> <span class="tag gray">'+esc(UT('trip.figTag.monk'))+'</span></div><div class="small" style="margin:5px 0">'+esc(UT('trip.tea.story'))+'</div></div>'+encBtns(UT('btn.tripTeaYes'),UT('btn.tripTeaNo')))}
   if(E.kind==='pill'){const img=portraitFigure('peddler',G.cityId,48),nm=UT('trip.fig.peddler'),tag=UT('trip.figTag.peddler');TRIP_ENC={kind:'pill',lv:E.lv,amt:E.amt,img,nm,tag};
-    return encWrap(tripCard(img,nm,tag,TX('trip.peddler.'+['pitch','excuse','excuse2'][E.lv]),UT('trip.pill.price',{a:E.amt}))+encBtns(UT('btn.tripPillBuy',{a:E.amt}),UT('btn.tripPillNo')))}
+    return encWrap(tripCard(img,nm,tag,TX('trip.peddler.'+['pitch','excuse','excuse2'][E.lv],{a:fmt(E.amt)}),UT('trip.pill.price',{a:E.amt}))+encBtns(UT('btn.tripPillBuy',{a:E.amt}),UT('btn.tripPillNo')))}
   return '';
 }
 function tripEncResolve(yes,quiet){
@@ -19678,13 +19840,17 @@ function rushOffer(){
   if(q<O.minQty)return null;
   return {name:c.name,q,amt:Math.max(1,Math.round(p*q)),val:Math.round(quoteNow(c.name)*q)};
 }
+function artisanRoll(){
+  if(G.artisan||!tripYearOK('artisan'))return null;
+  const cs=plainComms(),A=ODDS.trip.artisan,amt=Math.round(rint(A.amt[0],A.amt[1])/A.step)*A.step;
+  if(!cs.length||G.silver<amt)return null;
+  tripYearMark('artisan');
+  return {kind:'artisan',amt,name:pick(cs).name};
+}
 function tripEnc2(k,E){
   const O=ODDS.trip;
-  if(k==='temple'){
-    if(!G.artisan&&tripYearOK('artisan')&&chance(O.artisan.p)){
-      const cs=plainComms(),A=O.artisan,amt=Math.round(rint(A.amt[0],A.amt[1])/A.step)*A.step;
-      if(cs.length&&G.silver>=amt){tripYearMark('artisan');E.kind='artisan';E.amt=amt;E.name=pick(cs).name;return E}
-    }
+  if(k==='temple'&&chance(O.artisan.p)){
+    const a=artisanRoll();if(a)return Object.assign(E,a);
   }
   if(k==='onsen'&&!G.rushLot&&!G.rushBust&&tripYearOK('rush')&&chance(O.rush.p)){
     const L=rushOffer();if(L){tripYearMark('rush');E.kind='rush';E.lot=L;return E}
@@ -20191,7 +20357,6 @@ function outIntroCands(n){
   const rid=regOfNpc(n),have=new Set(outFriends().map(c=>npc(c).cityId));
   return CITIES.filter(c=>c.region_id===rid&&c.id!==G.cityId&&!have.has(c.id)).reduce((a,c)=>a.concat(outCands(c.id)),[]);
 }
-REG_FAVORS.push({k:'rintro',name:UT('fav.rintro'),rank:6,cd:12,pos:['of_viceroy'],desc:UT('fav.rintro.d'),avail:n=>outIntroCands(n).length>0});
 REG_FAVOR.rintro=n=>{
   const L=outIntroCands(n);if(!L.length)return UT('of.intro.none');
   const m=pick(L);outMake(m.cid,UT('of.bond.intro'),OF().introAff);logRel(m.cid,UT('of.log.intro',{n:nameOf(n.cid)}));
@@ -20228,7 +20393,7 @@ function outTick(log){
   const c=shuffle(F.filter(x=>R(x).aff>=O.visitAff&&!isEnemy(x))).find(()=>chance(O.comeP));
   if(c&&(G.exile||0)<=0){const r=R(c);setAff(r,clamp(r.aff+O.comeAff,0,100));addStress('ofCome',-O.comeRelief);logRel(c,UT('of.log.come',{g:O.comeAff}));
     put(NEWS('of.come',{c:outCity(c).name,m:nameOf(c)}));queueFaceEvent({type:'ofCome',cid:c,g:O.comeAff})}
-  if(chance(O.chumonP)){const o=chumonRoll();if(o)queueHomeEvent({type:'chumon',cid:o.cid,o})}
+  if(chance(O.chumonP*fameOrderMul())){const o=chumonRoll();if(o)queueHomeEvent({type:'chumon',cid:o.cid,o})}
 }
 NOTE_FILTERS.splice(NOTE_FILTERS.length-1,0,['out',UT('opt.nf_out')]);
 function noteListHtml(list,f){
@@ -20313,11 +20478,10 @@ const portCands=rid=>CITIES.filter(ct=>ct.region_id===rid&&!canSea(ct));
 function kokuCities(rid){const home=homeCity();return CITIES.filter(ct=>ct.region_id===rid&&ct.id!==home.id&&((canSea(home)&&canSea(ct))||canLand(home,ct)))}
 const kokuGoods=rid=>tradeComms().filter(c=>!TIDE_RAW.includes(c.name)&&kokuCities(rid).some(ct=>!cityProds(ct).includes(c.name)));
 REG_FAVORS.push(
-  {k:'rport2',apply:true,rank:5,pos:['of_road'],avail:n=>{const rid=regOfNpc(n);return !works().port[rid]&&!wkCool('port',rid)&&portCands(rid).length>0}},
-  {k:'rroad2',apply:true,rank:5,pos:['of_road'],local:true,avail:n=>{const rid=regOfNpc(n);return rid!=='reg_south'&&!works().road[rid]&&!wkCool('road',rid)}},
-  {k:'rkokusan',apply:true,rank:6,pos:['of_viceroy'],avail:n=>{const rid=regOfNpc(n);return !works().kokusan[rid]&&!wkCool('kokusan',rid)&&kokuGoods(rid).length>0}}
+  {k:'rport2',apply:true,rank:4,pos:['of_guard'],avail:n=>{const rid=regOfNpc(n);return R(n.cid).aff>=60&&!works().port[rid]&&!wkCool('port',rid)&&portCands(rid).length>0}},
+  {k:'rroad2',apply:true,rank:4,pos:['of_guard'],local:true,avail:n=>{const rid=regOfNpc(n);return R(n.cid).aff>=60&&rid!=='reg_south'&&!works().road[rid]&&!wkCool('road',rid)}}
 );
-REG_FAVORS.filter(f=>f.k==='rport2'||f.k==='rroad2'||f.k==='rkokusan').forEach(f=>{f.name=UT('fav.'+f.k);f.desc=UT('fav.'+f.k+'.d')});
+REG_FAVORS.filter(f=>f.k==='rport2'||f.k==='rroad2').forEach(f=>{f.name=UT('fav.'+f.k);f.desc=UT('fav.'+f.k+'.d')});
 FAVOR_PICK.rport2=cid=>{
   const rid=regOfNpc(npc(cid));
   return portraitHtml(cid,56)+'<div class="notice tiny">'+UT('works.portPick',{a:fmt(WK().port.cost)})+'</div>'+portCands(rid).map(ct=>pickRow(cid,'rport2',ct.id,esc(ct.name)+' <span class="tiny muted">'+esc(ct.location_type||'')+'</span>')).join('');
@@ -20381,7 +20545,7 @@ FAVOR_PICK.rkokusan=cid=>{
 const UG=()=>ODDS.urge;
 const urgeOn=()=>!!(G&&G.urge);
 function urgeOfficial(){
-  return holder('of_viceroy');
+  return holder('of_guard');
 }
 const urgeForced=cid=>!!(G&&G.urge&&G.urge.forced&&G.urge.forced.cid===cid&&G.urge.forced.until>=G.turn);
 const riotSys=()=>!!G&&UG().riotSys.includes(G.sysKey);
@@ -20416,7 +20580,7 @@ function urgeTick(log){
   }else{
     if(riotSys())return;
     const n=urgeOfficial();
-    if(!((G.popDown||0)>=UG().streak&&n))return;
+    if(!((G.popDown||0)>=UG().streak&&n&&R(n.cid).aff>=30))return;
     G.urge={cid:n.cid,start:G.turn};
     put(NEWS('urge.start',{n:nameOf(n.cid)}));
   }
@@ -20514,7 +20678,7 @@ function urgeResolve(kind,log,others){
   put(NEWS(others?'urge.popOthers':'urge.popUp',{before:fmt(before),after:fmt(G.cityPopulation),rate:'+'+(O.majority*100).toFixed(1)+'%'}));
 }
 function heikaOfficial(){
-  return holder('of_guard','of_viceroy','of_road','of_defend');
+  return holder('of_guard');
 }
 const heikaOn=()=>!!(G&&((G.kyusai&&G.kyusai.kind==='riot')||(G.urgeCall&&G.urgeCall.kind==='riot')||(G.urgePend&&G.urgePend.kind==='riot')));
 {const _riot=riot;riot=function(log){
@@ -20552,7 +20716,7 @@ function pactTake(name,qty){
   const m=G.mk[name];if(m&&q>0)m.so=(m.so||0)+q;
   return q;
 }
-REG_FAVORS.push(favorText({k:'kyusai',rank:6,pos:['of_viceroy'],local:true,avail:n=>urgeOn()&&!G.kyusai&&!G.urgeCall&&!G.urgePend&&G.urge.cid===n.cid&&!!kyusaiOffer()}));
+REG_FAVORS.push(favorText({k:'kyusai',rank:4,pos:['of_guard'],local:true,avail:n=>urgeOn()&&!G.kyusai&&!G.urgeCall&&!G.urgePend&&G.urge.cid===n.cid&&!!kyusaiOffer()}));
 REG_FAVOR.kyusai=n=>{const O=kyusaiOffer();if(!O||G.kyusai)return MSG('urge.kyusaiNone');kyusaiStart(n.cid,O,'pop',UG().price[urgeTier(n.cid)]);return MSG('urge.kyusaiOk',{a:kyusaiItemsTxt(O),t:UG().turns})};
 function kyusaiDeliver(log){
   urgeCallExpire(log);
@@ -20768,7 +20932,7 @@ function moveDepart(sysKey,takeIds){
 }
 function moveClearCity(){
   G.inv={};G.xinv={};G.contra={};
-  G.lic={wh:0,ship:0,horse:0,guard:0,staff:0};G.licCd={};G.trade=[];G.wh.n=1;G.wh.keep=0;G.flags.firebreak=false;
+  G.lic={wh:0,ship:0,horse:0,guard:0,staff:0};G.licCd={};G.trade=[];G.wh.n=1;G.wh.keep=0;G.wh.fireWard=0;G.flags.firebreak=false;
   G.apps=[];G.heat=0;G.fame=Math.max(0,G.fameFloor||0);
   G.avgCost={};G.plan={};G.pacts={};G.pactCd={};G.pactEase=0;G.sold={};G.rec={r:[],b:[],t:[]};G.arrived=[];
   delete G.mybias;G.mytmp=1;G.share=null;G.shareMem=null;G.shareSlow=null;G.shareEst=false;G.shipOk=null;
@@ -20951,7 +21115,7 @@ function patronTick(log){
   S0.seasons.filter(x=>G.turn>=x.from&&G.turn<=x.to).forEach(S=>{
     if(S.big&&!S.told){S.told=true;const t=NEWS('pt.bigRumor');pushNews(t);log.push(t)}
     shuffle(ptBuyers()).forEach(cid=>{
-      const prob=S.k==='calm'?(P.calmP||0.2):P.p;
+      const prob=(S.k==='calm'?(P.calmP||0.2):P.p)*fameOrderMul();
       if(S.asked[cid]||ptBusy()>=P.max||!chance(prob))return;
       const o=ptOffer(cid,S);if(!o)return;S.asked[cid]=true;queueHomeEvent({type:'patron',cid,o});
     });
@@ -20976,7 +21140,7 @@ ACT.ptTake=()=>{
 };
 'use strict';
 const GV=()=>ODDS.gov;
-const GOV_SMALL=['of_guard','of_vault'];
+const GOV_SMALL=[];
 const govOn=()=>!!(G&&G.sysKey==='iron');
 const govState=()=>G.gov||(G.gov={orders:[],war:{y:G.year,n:0},warT:null});
 const govOrders=()=>govState().orders;
@@ -21051,29 +21215,20 @@ function govTick(log){
   if(!govOn()||moving()){S.warT=null;return}
   if(S.warT!=null){
     S.warT=null;
-    if(S.war.n<P.warPerYear&&chance(P.warP)){
-      const L=shuffle(govOfficials(['of_defend']).filter(cid=>!S.orders.some(o=>o.cid===cid&&o.kind==='govW')));
+    if(S.war.n<P.warPerYear&&chance(P.warP*fameOrderMul())){
+      const L=shuffle(govOfficials(['of_guard']).filter(cid=>!S.orders.some(o=>o.cid===cid&&o.kind==='govW')));
       const o=L.length?govWarOffer(L[0]):null;
       if(o){S.war.n++;queueHomeEvent({type:'govW',cid:o.cid,o})}
     }
-  }
-  if(!govHas('govS')&&chance(P.smallP)){
-    const L=shuffle(govOfficials(GOV_SMALL));
-    for(const cid of L){const o=govSmallOffer(cid);if(o){queueHomeEvent({type:'govS',cid,o});break}}
   }
 }
 {const E=EVENTS.find(e=>e.k==='military');if(E){const _f=E.f;E.f=function(){const t=_f.apply(this,arguments);if(govOn())govState().warT=G.turn;return t}}}
 const govStockTxt=name=>stockRefTxt(name);
 FACE_TITLE.govS='gov.s.t';
 FACE_TITLE.govW='gov.w.t';
-FACE_EXT.govS=(e)=>{
-  const o=e.o;if(!o||govOrders().some(x=>x.kind==='govS')||!tradeOK(o.name)||!govOfficialOK(o.cid,GOV_SMALL))return null;
-  UI.s.govOffer=o;const c=COMM_MAP[o.name],ct=npc(o.cid).pos.posId;
-  return {line:TX(ct==='of_vault'?'gov.finance':'gov.admin',{g:c.short}),effect:UT('gov.s.eff',{g:c.short,q:o.qty,l:o.left,u:fmt1(o.unit),a:fmt(Math.round(o.qty*o.left*o.unit))})+govStockTxt(o.name),
-    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="govTake">'+UT('btn.govTake')+'</button><button class="pixel-btn btn-sm" data-act="faceNext">'+UT('btn.ptPass')+'</button></div>'};
-};
+FACE_EXT.govS=()=>null;
 FACE_EXT.govW=(e)=>{
-  const o=e.o;if(!o||!tradeOK(o.name)||!govOfficialOK(o.cid,['of_defend']))return null;
+  const o=e.o;if(!o||!tradeOK(o.name)||!govOfficialOK(o.cid,['of_guard']))return null;
   UI.s.govOffer=o;const c=COMM_MAP[o.name];
   return {line:TX('gov.war',{g:c.short}),effect:UT('gov.w.eff',{g:c.short,q:o.qty,u:fmt1(o.unit),a:fmt(Math.round(o.qty*o.unit)),t:o.turns})+govStockTxt(o.name),
     buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="govTake">'+UT('btn.govTake')+'</button><button class="pixel-btn btn-sm" data-act="faceNext">'+UT('btn.ptPass')+'</button></div>'};
@@ -21168,11 +21323,10 @@ ACT.help=el=>{
 'use strict';
 const KU=()=>ODDS.kura;
 const kuraState=()=>G.kura||(G.kura={mt:null,dueT:null,offered:false,active:null});
-const kuraEligible=()=>!!(G&&!G.ended&&!(G.exile>0)&&!(typeof moving==='function'&&moving()));
+const kuraEligible=()=>!!(G&&!G.ended&&!(G.exile>0)&&!(typeof moving==='function'&&moving())&&ruleNow()==='plain');
 function kuraOfficial(){
+  const g=holder('of_guard');if(g&&!jailed(g)&&!awayNow(g))return g;
   const L=officialsOf(G.cityId).filter(n=>n.pos&&alive(n.cid)&&!jailed(n)&&!awayNow(n));
-  const top=L.filter(n=>n.pos.rank===6);
-  if(top.length)return pick(top);
   return L.slice().sort((a,b)=>b.pos.rank-a.pos.rank)[0]||null;
 }
 const kuraItemsTxt=(L,withPrice)=>L.map(x=>withPrice?UT('kura.item',{g:COMM_MAP[x.name].short,q:x.qty,u:fmt1(x.unit)}):(COMM_MAP[x.name].short+' × '+x.qty)).join(UT('ppl.pt.2'));
@@ -22060,7 +22214,7 @@ function dlCard(){
     h+='<div class="tiny muted" style="margin-top:4px">'+UT('dl.pickLead')+'</div>';
     h+=L.slice(0,14).map(ct=>{
       const P=dlPermits(ct.region_id),R0=dlRoute(ct),ok=P.every(Boolean);
-      return '<div class="mkt-row '+(ct.id===sel?'on':'')+'" data-act="dlSel" data-id="'+ct.id+'"'+(ok?'':' style="opacity:.6"')+'><div><b class="small">'+esc(ct.name)+'</b> <span class="tag green">'+esc(ct.region_name)+'</span>'+(R0.inland?' <span class="tag gray">'+UT('dl.inland')+'</span>':'')
+      return '<div class="mkt-row '+(ct.id===sel?'on':'')+'" data-act="dlSel" data-id="'+ct.id+'"'+(ok?'':' style="opacity:.6"')+'><div><b class="small">'+esc(ct.name)+'</b> <span class="tag green">'+esc(ct.region_name)+'</span>'+evilCityTag(ct.id)+(R0.inland?' <span class="tag gray">'+UT('dl.inland')+'</span>':'')
         +'<div class="tiny muted">'+dlGoods(ct).map(n=>esc(COMM_MAP[n].short)).join(NAMES_SEP)+'</div></div><div class="tiny" style="text-align:right">'+P.map((x,i)=>(x?'✅':'⬜')+UT('dl.pm.'+i)).join('<br>')+'</div></div>';
     }).join('')||'<div class="notice tiny">'+UT('dl.noCand')+'</div>';
     if(sel){const why=dlBlock(CITY(sel));h+='<div class="small" style="margin-top:6px">'+UT('dl.to',{c:esc(CITY(sel).name)})+(why?' <span style="color:#b3261e">'+esc(why)+'</span>':'')+'</div><button class="pixel-btn'+(why?'':' btn-gold')+'" style="width:100%;margin-top:4px;padding:8px"'+(why?' disabled':'')+' data-act="dlBuild" data-id="'+sel+'">'+UT(D.city?'btn.dlRebuild':'btn.dlBuild',{a:fmt(O.fee)})+'</button>'}
@@ -22097,8 +22251,6 @@ function kbPortCands(){
     .map(ct=>({ct,d:distTurns(a,ct,'sea'),own:cityProds(ct).filter(n=>own.has(n))}))
     .sort((x,y)=>(y.own.length?1:0)-(x.own.length?1:0)||y.own.length-x.own.length||x.d-y.d);
 }
-REG_FAVORS.push({k:'rkanbune',rank:5,local:true,faceOnly:true,cd:KBO().cd,pos:['of_road'],avail:n=>localReg(n)&&kbList().length<KBO().max&&kbPortCands().length>0});
-REG_FAVORS.filter(f=>f.k==='rkanbune').forEach(f=>{f.name=UT('fav.rkanbune');f.desc=UT('fav.rkanbune.d',{n:KBO().turns,a:fmt(KBO().fee)})});
 {const _chk=regFavorCheck;regFavorCheck=function(f,n){
   if(f&&f.k==='rkanbune'){
     if(kbList().length>=KBO().max)return MSG('kb.max');
@@ -22277,7 +22429,7 @@ function wsFlowMul(l){
   const shop=1;
   const fest=festActive()?(festHot(COMM_MAP[l.r])?O.festHot:O.fest):1;
   const stand=G.ws.stand===G.turn?O.stand:1;
-  return pop*ch*shop*fest*stand*O.fameMul[wsFameTier(l)];
+  return pop*ch*shop*fest*stand*O.fameMul[wsFameTier(l)]*fameFlowMul();
 }
 function wsTurn(log){
   if(!wsOn())return;
@@ -23223,7 +23375,7 @@ function jailTick(log){
 {const _w=sevWeights;sevWeights=function(e){const W=_w.apply(this,arguments);if(e&&e.owed)W.poach=0;return W}}
 const JL_CRIME=e=>UT('jl.tag.'+((e.jail&&e.jail.crime)||'smug'));
 const jlLeft=e=>Math.max(0,e.jailUntil-G.turn);
-[{k:'jailMeal',rank:3,pos:['of_inspect'],f:'meal'},{k:'jailCut',rank:4,pos:['of_guard'],f:'cut'},{k:'jailFree',rank:5,pos:['of_defend'],f:'free'}].forEach(x=>{
+[{k:'jailMeal',rank:3,pos:['of_inspect'],f:'meal'}].forEach(x=>{
   const F=JL().fav[x.f];
   REG_FAVORS.push(favorText({k:x.k,rank:x.rank,pos:x.pos,local:true,cd:F.cd,drop:F.drop,avail:()=>jailedLong().some(e=>x.f!=='cut'||!e.jail.cut)}));
   FAVOR_PICK[x.k]=cid=>portraitHtml(cid,56)+'<div class="notice tiny">'+esc(UT('jl.pickNote'))+'</div>'+jailedLong().filter(e=>x.f!=='cut'||!e.jail.cut).map(e=>pickRow(cid,x.k,e.id,esc(UT('jl.pickRow',{n:e.name,c:JL_CRIME(e),t:jlLeft(e)})))).join('');
@@ -23643,6 +23795,7 @@ const SECT_REQ={
   sGuard:{t:2,ok:()=>!(G.flags.sguard>0)},
   sBulk:{t:2,ok:n=>secWant(FAC(n.sp.sid)).length>0&&!secOrdOf(n.sp.sid)},
   sPress:{t:2,ok:()=>suspTargets().length>0},
+  sQuell:{t:2,ok:n=>!foreignReg(n)&&banditHome()},
   sCon:{t:1,d:'sell',home:true,ok:secConOK},
   sExcl:{t:3,ok:secConOK},
   sShelter:{t:3,ok:()=>!(G.flags.shelter>0)}
@@ -23711,6 +23864,7 @@ function sectDo(cid,k,t){
   if(k==='sRecon'){const x=G.rel[t];if(!x||!grudge(t))return no(MSG('sec.gone'));addStone(-c);x.peak=x.aff;delete x.enemyT;delete x.enemyAff;logRel(t,MSG('log.reconcile',{n:nameOf(cid)}));return {ok:true,msg:MSG('favor.reconcile',{n:nameOf(t)})}}
   if(k==='sGuard'){addStone(-c);G.flags.sguard=O.guardTurns;return {ok:true,msg:MSG('sec.guard',{t:O.guardTurns})}}
   if(k==='sPress'){const x=npc(t);if(!x||!suspTargets().includes(x))return no(MSG('f8.suspNone'));addStone(-c);suspApply(x);pushNews(NEWS('sec.pressN',{s:f.name,n:nameOf(t)}));return {ok:true,msg:MSG('sec.press',{n:nameOf(t),t:F8().suspTurns,d:F8().suspAff})}}
+  if(k==='sQuell'){if(!banditHome())return no(MSG('bandit.quell.closed'));const tp=G.bandit.type;addStone(-c);G.bandit.cleared=true;const fm=addFame(ODDS.bandit.quellFame,'major');pushNews(NEWS('sec.quellN',{s:f.name,n:nameOf(cid),k:UT('sec.quell.'+tp)}));return {ok:true,msg:MSG('sec.quell',{s:f.name,k:UT('sec.quell.'+tp),f:fm})}}
   if(k==='sCon'||k==='sExcl'){
     const x=secSell(f).find(y=>y.g===t);if(!x||!secConOK(n))return no(MSG('sec.gone'));
     const {q,c}=secConLot(k,x),e=short(c);if(e)return e;if(invCap()-invUsed()<q)return no(MSG('sec.full'));
@@ -23817,7 +23971,7 @@ function secAutoOrdTick(){
   for(const f of shuffle(S)){
     if(secOrdOf(f.id)||(typeof warBan==='function'&&warBan(f.id)))continue;
     const war=secWar(f),W=war?secWarGrab():secWant(f).filter(x=>canSupply(x.g));if(!W.length)continue;
-    if(!chance(war?O.warP:O.p))continue;
+    if(!chance((war?O.warP:O.p)*fameOrderMul()))continue;
     const who=Object.values(G.world.npcs).find(n=>n.sp&&n.sp.sid===f.id&&alive(n.cid)&&!jailed(n)&&!isEnemy(n.cid)&&(n.sp.t===2||(n.sp.t===1&&secDuty(n,'buy')))&&R(n.cid).aff>=O.aff);
     if(!who)continue;
     const k=who.sp.t>=2?'sBulk':'sSell';
@@ -24380,10 +24534,25 @@ function adeptPay(log){
   else if(!G.adStop){G.adStop=true;say('adp.stop')}
 }
 const adSite=k=>ADP().site[k];
-function adYield(a,j){
-  const [lo,hi]=adSite(j.s).out[j.g],v=a.cid?CH(a.cid).derived_stats.audacity_courage:50;
-  const q=lo+Math.min(hi-lo,Math.floor((hi-lo+1)*Math.pow(rnd(),1.6-1.2*v/100))),x=q*(COMM_MAP[j.g].harvest===season()?ADP().season:1);
-  return Math.floor(x+rnd());
+const adIsFound=a=>!!(a&&a.cid&&realmIdx(CH(a.cid))>=2);
+function adLoot(a,s,hurt){
+  const S=adSite(s);if(!S)return {};
+  const found=adIsFound(a),v=a.cid?CH(a.cid).derived_stats.audacity_courage:50;
+  const rolls=found?(2+(rnd()<clamp(0.15+v/250,0.15,0.55)?1:0)):(1+(rnd()<clamp(0.30+v/250,0.30,0.70)?1:0));
+  const entries=Object.entries(S.out),wi=found?3:2,totW=entries.reduce((acc,[,o])=>acc+(o[wi]||1),0);
+  const bag={};
+  for(let i=0;i<rolls;i++){
+    let r=rnd()*totW,pickE=entries[0];
+    for(const e of entries){r-=(e[1][wi]||1);if(r<=0){pickE=e;break}}
+    const [g,o]=pickE,[lo,hi]=o;
+    const q0=lo+Math.min(hi-lo,Math.floor((hi-lo+1)*Math.pow(rnd(),1.6-1.2*v/100)));
+    const x=q0*(COMM_MAP[g].harvest===season()?ADP().season:1)*(found?(ADP().foundYield||1.2):1);
+    bag[g]=(bag[g]||0)+Math.max(1,Math.floor(x+rnd()));
+  }
+  if(hurt){
+    Object.keys(bag).forEach(g=>{const q=Math.floor(bag[g]/2+rnd());if(q>0)bag[g]=q;else delete bag[g]});
+  }
+  return bag;
 }
 const adFree=()=>invCap()-invUsed();
 const adBlock=a=>a.rest>0?'rest':G.adStop&&!a.temp&&!a.debt?'stop':adFree()<=0?'room':G.stone<ADP().fee+(a.temp?ADP().temp:0)?'stone':'';
@@ -24398,20 +24567,41 @@ function adeptTick(log){
     }
     if(a.rest>0&&--a.rest===0)log.push(NEWS('adp.well',{n:adName(a)}));
     if(a.eta>0&&--a.eta===0){
-      const j=a.cur,hurt=chance(adSite(j.s).risk);let q=adYield(a,j);if(hurt)q=Math.floor(q/2+rnd());
-      const k=Math.min(q,Math.max(0,adFree()));if(k>0){G.xinv=G.xinv||{};G.xinv[j.g]=(G.xinv[j.g]||0)+k}
-      if(hurt){if(!a.temp)a.rest=ADP().rest;put(NEWS(a.temp?'adp.hurtT':'adp.hurt',{n:adName(a),p:UT('adp.site.'+j.s),g:xName(j.g),q:k,t:ADP().rest}))}
-      else got.push(UT('adp.gotRow',{n:adName(a),g:xName(j.g),q:k}));
-      if(k<q)log.push(NEWS('adp.drop',{n:adName(a),q:q-k}));
-      a.cur=null;if(a.temp){adGone(a);return}
+      if(a.buy){
+        const b=a.buy,u=cvUnit(b.g)*(b.k||1),q0=Math.floor(b.st*ST_LIANG/u+1e-9),q=Math.max(0,Math.min(q0,Math.max(0,adFree())));
+        if(q>0){G.xinv=G.xinv||{};G.xinv[b.g]=(G.xinv[b.g]||0)+q}
+        const back=Math.max(0,Math.floor(b.st-q*u/ST_LIANG+1e-9));if(back>0)addStone(back);
+        const ct=CITY(b.dest);
+        put(NEWS('adp.buyBack',{n:adName(a),c:ct?ct.name:'',g:xName(b.g),q,b:back?UT('adp.cv.refund',{a:back}):''}));
+        if(q<q0)log.push(NEWS('adp.drop',{n:adName(a),q:q0-q}));
+        addFame(0.2);a.buy=null;
+      }else{
+        const j=a.cur,S=j&&adSite(j.s);
+        if(!S){a.cur=null;if(a.job&&!adSite(a.job.s))a.job=null;if(a.temp){adGone(a);return}}
+        else{
+          const found=adIsFound(a),hurt=chance(S.risk*(found?(ADP().foundRisk||0.5):1));
+          const bag=adLoot(a,j.s,hurt),kept={};let dropped=0;
+          Object.entries(bag).forEach(([g,q])=>{
+            const k=Math.min(q,Math.max(0,adFree()));
+            if(k>0){G.xinv=G.xinv||{};G.xinv[g]=(G.xinv[g]||0)+k;kept[g]=k}
+            if(k<q)dropped+=q-k;
+          });
+          const itemsTxt=Object.entries(kept).map(([g,q])=>xName(g)+' × '+q).join(NAMES_SEP);
+          if(hurt){if(!a.temp)a.rest=ADP().rest;put(NEWS(a.temp?'adp.hurtT':'adp.hurt',{n:adName(a),p:UT('adp.site.'+j.s),l:itemsTxt||UT('adp.noneGot'),t:ADP().rest}))}
+          else if(itemsTxt)got.push(UT('adp.gotRow',{n:adName(a),p:UT('adp.site.'+j.s),l:itemsTxt}));
+          if(dropped>0)log.push(NEWS('adp.drop',{n:adName(a),q:dropped}));
+          a.cur=null;if(a.temp){adGone(a);return}
+        }
+      }
     }
+    if(a.job&&!adSite(a.job.s)){a.job=null;a.why=''}
     if(a.eta<=0&&a.job&&!adLine(a)){const w=adBlock(a);if(!w)adGo(a);else{if(w!==a.why&&w!=='rest'&&w!=='stop')put(NEWS('adp.wait.'+w,{n:adName(a)}));a.why=w}}
   });
   if(got.length)log.push(NEWS('adp.got',{l:got.join(NAMES_SEP)}));
 }
-{const _s=shipsTick;shipsTick=function(log){const r=_s.apply(this,arguments);adeptPay(log);adeptTick(log);return r}}
-function adeptSend(id,s,g){
-  const no=m=>({ok:false,msg:m}),S=adSite(s);if(!adeptOpen()||!S||!S.out[g])return no(MSG('adp.closed'));
+{const _s=shipsTick;shipsTick=function(log){const r=_s.apply(this,arguments);adeptPay(log);adeptTick(log);scTick(log);return r}}
+function adeptSend(id,s){
+  const no=m=>({ok:false,msg:m}),S=adSite(s);if(!adeptOpen()||!S)return no(MSG('adp.closed'));
   let a=id==='temp'?null:adepts().find(x=>x.id===id);const temp=id==='temp';
   if(temp?adTemp():!a)return no(MSG('adp.tempOut'));
   const t=temp?{temp:true,id:'at'+G.turn,cid:null,since:G.turn,eta:0,rest:0}:a,w=t.eta>0||t.rest>0?'':adBlock(t);
@@ -24420,21 +24610,23 @@ function adeptSend(id,s,g){
   if((G.injured||0)>0||(G.exile||0)>0)return no(MSG('adp.no.me'));
   if(G.adApT!==G.turn){if(apLeft()<=0)return no(MSG('sendVoyage.ap'));G.ap--;G.adApT=G.turn;updateAP()}
   if(temp)adepts().push(t);else{const l=adLine(t);if(l)delete l.ad}
-  t.job={s,g};const v={n:adName(t),p:UT('adp.site.'+s),g:xName(g),t:ADP().trip};
+  t.job={s};const v={n:adName(t),p:UT('adp.site.'+s),t:ADP().trip};
   if(t.eta>0||t.rest>0)return {ok:true,msg:MSG('adp.next',v)};
   adGo(t);return {ok:true,msg:MSG('adp.go',v)};
 }
-ACT.adSend=()=>{const R_=UI.s.route,r=adeptSend(R_.adId,R_.adS,R_.adG);toast(r.msg,3600);if(r.ok){sfx.coin();save()}UI.render()};
+ACT.adSend=()=>{const R_=UI.s.route,r=adeptSend(R_.adId,R_.adS);toast(r.msg,3600);if(r.ok){sfx.coin();save()}UI.render()};
 ACT.adHalt=()=>{const a=adepts().find(x=>x.id===UI.s.route.adId);if(!a||!a.job)return;a.job=null;a.why='';toast(MSG(a.eta>0?'adp.haltOut':'adp.halt',{n:adName(a)}));sfx.tap();save();UI.render()};
-ACT.rAdept=()=>{UI.s.route.adept=true;renderRoutes()};
-ACT.adPick=el=>{UI.s.route.adId=el.dataset.id;const a=adepts().find(x=>x.id===el.dataset.id);if(a&&a.job){UI.s.route.adS=a.job.s;UI.s.route.adG=a.job.g}sfx.tap();renderRoutes()};
-ACT.adSite=el=>{const R_=UI.s.route;R_.adS=el.dataset.k;R_.adG=Object.keys(adSite(R_.adS).out)[0];sfx.tap();renderRoutes()};
-ACT.adGood=el=>{UI.s.route.adG=el.dataset.g;sfx.tap();renderRoutes()};
-ACT.toAdept=()=>{UI.closeSheet&&UI.closeSheet();UI.s.route.adept=true;UI.go('routes')};
+ACT.rAdept=()=>{UI.s.route.adept='gather';renderRoutes()};
+ACT.rAdBuy=()=>{UI.s.route.adept='buy';renderRoutes()};
+ACT.adPick=el=>{UI.s.route.adId=el.dataset.id;const a=adepts().find(x=>x.id===el.dataset.id);if(a&&a.job&&adSite(a.job.s))UI.s.route.adS=a.job.s;sfx.tap();renderRoutes()};
+ACT.adSite=el=>{UI.s.route.adS=el.dataset.k;sfx.tap();renderRoutes()};
+ACT.adGood=()=>{};
+ACT.toAdept=()=>{UI.closeSheet&&UI.closeSheet();UI.s.route.adept='gather';UI.go('routes')};
 const adLine=a=>wsOn()&&!a.temp&&G.ws.lines.find(l=>l.ad===a.id)||null;
 function adState(a){
-  const j=a.eta>0?a.cur:a.job,v=j?{p:UT('adp.site.'+j.s),g:xName(j.g),t:a.eta}:{};
-  if(a.eta>0)return UT('adp.st.out',v)+(a.job?(a.job!==a.cur&&(a.job.s!==a.cur.s||a.job.g!==a.cur.g)?UT('adp.st.then',{g:xName(a.job.g)}):''):a.temp?'':UT('adp.st.last'));
+  if(a.eta>0&&a.buy){const ct=CITY(a.buy.dest);return UT('adp.st.buy',{c:ct?ct.name:'',g:xName(a.buy.g),t:a.eta})}
+  const j=a.eta>0?a.cur:a.job,v=j&&adSite(j.s)?{p:UT('adp.site.'+j.s),t:a.eta}:{};
+  if(a.eta>0&&j&&adSite(j.s))return UT('adp.st.out',v)+(a.job&&adSite(a.job.s)?(a.job.s!==a.cur.s?UT('adp.st.then',{p:UT('adp.site.'+a.job.s)}):''):a.temp?'':UT('adp.st.last'));
   if(a.rest>0)return UT('adp.st.rest',{t:a.rest});
   if(G.adStop&&!a.debt)return UT('adp.st.stop');
   {const l=adLine(a);if(l)return UT('adp.st.line',{p:wsName(l.r)})}
@@ -24455,65 +24647,83 @@ function adeptPanel(){
   const R_=UI.s.route,F=adFixed(),T=adTemp(),O=ADP();
   if(R_.adId!=='temp'&&!F.some(a=>a.id===R_.adId))R_.adId=F.length?(F.find(a=>!a.job&&!adLine(a))||F[0]).id:'temp';
   if(!adSite(R_.adS))R_.adS=({grain:'herb',beast:'wood',jade:'vein',iron:'mine'})[G.sysKey]||'herb';
-  const S=adSite(R_.adS);if(!S.out[R_.adG])R_.adG=Object.keys(S.out)[0];
-  const temp=R_.adId==='temp',a=temp?null:F.find(x=>x.id===R_.adId),pill=(on,act,d,t)=>'<span class="pill '+(on?'on':'')+'" data-act="'+act+'" '+d+'>'+t+'</span>';
+  const S=adSite(R_.adS);
+  const temp=R_.adId==='temp',a=temp?null:F.find(x=>x.id===R_.adId),found=adIsFound(a),pill=(on,act,d,t)=>'<span class="pill '+(on?'on':'')+'" data-act="'+act+'" '+d+'>'+t+'</span>';
   let h='<div class="notice tiny">'+UT('adp.lead',{t:O.trip,a:O.fee})+'</div>'+(G.adStop?'<div class="notice tiny">'+UT('adp.stopNote')+'</div>':'');
   h+='<div class="small bold" style="margin-top:4px">'+UT('adp.who')+'</div><div>'+F.map(x=>pill(a===x,'adPick','data-id="'+x.id+'"',esc(adName(x))+(x.eta>0?' '+UT('rt.left',{n:x.eta}):adLine(x)?' '+UT('adp.onLine'):''))).join('')+pill(temp,'adPick','data-id="temp"',UT('adp.temp')+(T?' '+UT('rt.left',{n:T.eta}):''))+'</div>';
-  h+='<div class="tiny muted" style="margin:3px 0">'+(temp?UT(T?'adp.tempOut':'adp.tempD',{a:O.temp}):UT('adp.brave',{b:adStars(a.cid)})+'·'+adState(a))+'</div>'+(F.length?'':'<div class="tiny muted">'+UT('adp.none')+'</div>');
+  h+='<div class="tiny muted" style="margin:3px 0">'+(temp?UT(T?'adp.tempOut':'adp.tempD',{a:O.temp}):UT('adp.brave',{b:adStars(a.cid)})+'·'+adState(a))+' · '+UT(found?'adp.biasFound':'adp.biasQi')+'</div>'+(F.length?'':'<div class="tiny muted">'+UT('adp.none')+'</div>');
   h+='<div class="small bold" style="margin-top:6px">'+UT('adp.where')+'</div><div>'+Object.keys(O.site).map(k=>pill(k===R_.adS,'adSite','data-k="'+k+'"',UT('adp.site.'+k))).join('')+'</div><div class="tiny muted" style="margin:3px 0">'+UT('adp.siteD.'+R_.adS)+'</div>';
-  h+=Object.entries(S.out).map(([g,[lo,hi]])=>'<div class="mkt-row '+(g===R_.adG?'on':'')+'" data-act="adGood" data-g="'+g+'"><div><b class="small">'+esc(xName(g))+'</b>'+infoBtn(g)+(COMM_MAP[g].harvest===season()?' <span class="tag green">'+UT('adp.inSeason')+'</span>':'')+'<div class="tiny muted">'+UT('cult.price',{a:stTxt(cultPrice(g))})+'·'+UT('adp.have',{n:(G.xinv||{})[g]||0})+'</div></div><span class="small">'+UT('adp.yield',{a:lo,b:hi})+'</span></div>').join('');
-  const same=a&&a.job&&a.job.s===R_.adS&&a.job.g===R_.adG,off=same||temp&&!!T;
+  h+='<div class="card" style="margin-top:4px"><div class="small bold" style="margin-bottom:3px">'+UT('adp.lootT')+'</div>'+Object.entries(S.out).map(([g,o])=>'<div class="irow" style="margin-top:3px"><div class="row"><span>'+goodImg(g)+' <b class="small">'+esc(xName(g))+'</b>'+infoBtn(g)+(COMM_MAP[g].harvest===season()?' <span class="tag green">'+UT('adp.inSeason')+'</span>':'')+(o[3]>o[2]?' <span class="tag purple">'+UT('adp.highTag')+'</span>':'')+'</span><span class="tiny muted">'+UT('adp.have',{n:(G.xinv||{})[g]||0})+'</span></div></div>').join('')+'</div>';
+  const same=a&&a.job&&a.job.s===R_.adS,off=same||temp&&!!T;
   return h+'<div class="row" style="margin-top:6px;gap:6px"><button class="pixel-btn btn-gold" style="flex:1;padding:8px" data-act="adSend"'+(off?' disabled':'')+'>'+(same?UT('btn.adSame'):UT('btn.adSend',{a:O.fee+(temp?O.temp:0)}))+'</button>'+(a&&a.job?'<button class="pixel-btn" data-act="adHalt">'+UT('btn.adHalt')+'</button>':'')+'</div><div class="tiny muted" style="margin-top:4px">'+UT('adp.apNote')+'</div>';
 }
 const CULT_ORI=COMM.filter(c=>c.cult&&c.src==='產地').map(c=>c.name);
-function cultDests(mode){
-  const a=homeCity(),far=x=>x.region_id==='reg_south',ok=ct=>ct.id===a.id||(mode==='sea'?canSea(a)&&seaPermitFor(ct):landPermit()&&!far(a)&&!far(ct));
-  return CITIES.filter(ok).map(ct=>({ct,d:ct.id===a.id?1:distTurns(a,ct,mode)+(mode==='sea'&&!canSea(ct)?1:0),g:CULT_ORI.filter(n=>cityRaw(ct).includes(n)).concat(tideAt(ct.id)===2?TIDE_CULT.filter(n=>!(CULT_ORI.includes(n)&&cityRaw(ct).includes(n))):[])})).filter(x=>x.g.length&&tideAt(x.ct.id)!==1&&!warAt(x.ct.id)).sort((x,y)=>x.d-y.d);
+const REG_ADJ={
+  reg_central:['reg_north','reg_east','reg_west','reg_south'],
+  reg_north:['reg_central','reg_east','reg_west'],
+  reg_east:['reg_central','reg_north'],
+  reg_west:['reg_central','reg_north','reg_south'],
+  reg_south:['reg_central','reg_west']
+};
+function adBuyFee(ct){
+  const f=ADP().cv.fee||[1,2,3],r0=homeRegion(),r1=ct.region_id;
+  if(r0===r1)return f[0];
+  return (REG_ADJ[r0]||[]).includes(r1)?f[1]:f[2];
+}
+function adBuyDests(){
+  return CITIES.map(ct=>({ct,fee:adBuyFee(ct),g:CULT_ORI.filter(n=>cityRaw(ct).includes(n)).concat(tideAt(ct.id)===2?TIDE_CULT.filter(n=>!(CULT_ORI.includes(n)&&cityRaw(ct).includes(n))):[])})).filter(x=>x.g.length&&tideAt(x.ct.id)!==1&&!warAt(x.ct.id)).sort((x,y)=>x.fee-y.fee||distKm(homeCity(),x.ct)-distKm(homeCity(),y.ct));
 }
 const cvStones=()=>voyQ().reduce((a,q)=>a+(q.cult?q.cult.st:0),0);
 const cvUnit=g=>cultPrice(g)*ADP().cv.price;
-function cultPills(caps){
-  const R_=UI.s.route,e=caps.find(x=>x.id===R_.capt);if(!e||!empCult(e))return '';
-  return '<div style="margin:4px 0">'+['plain','cult'].map(k=>'<span class="pill '+((R_.kind==='cult')===(k==='cult')?'on':'')+'" data-act="vKind" data-k="'+k+'">'+UT('adp.cv.'+k)+'</span>').join('')+'</div>';
-}
-ACT.vKind=el=>{UI.s.route.kind=el.dataset.k;sfx.tap();renderRoutes()};
-ACT.cvDest=el=>{UI.s.route.cvD=el.dataset.id;UI.s.route.cvG=el.dataset.g;sfx.tap();renderRoutes()};
-function cultVoyPanel(mode,caps){
-  const R_=UI.s.route,cap=caps.find(x=>x.id===R_.capt);if(R_.kind!=='cult'||!cap||!empCult(cap))return '';
-  let h=UT('voy.h',{a:NM('crew',mode),b:caps.map(e=>'<span class="pill '+(e===cap?'on':'')+'" data-act="vCapt" data-id="'+e.id+'">'+esc(e.name)+' '+ratingStars(e)+'</span>').join('')})+'</div>'+cultPills(caps);
-  const D=cultDests(mode),mine=g=>COMM_MAP[g].line===G.sysKey?0:1,rows=[...new Set(CULT_ORI.concat(TIDE_CULT))].sort((a,b)=>mine(a)-mine(b)).flatMap(g=>D.filter(x=>x.g.includes(g)).slice(0,ADP().cv.near).map(x=>({x,g})));
-  if(!rows.length)return h+'<div class="notice">'+UT('adp.cv.none')+'</div>';
-  if(!rows.some(r=>r.x.ct.id===R_.cvD&&r.g===R_.cvG)){const f=rows[0];R_.cvD=f.x.ct.id;R_.cvG=f.g}
-  h+='<div class="small bold" style="margin-top:4px">'+UT('adp.cv.pick')+'</div>'+rows.map(({x,g})=>'<div class="mkt-row '+(x.ct.id===R_.cvD&&g===R_.cvG?'on':'')+'" data-act="cvDest" data-id="'+x.ct.id+'" data-g="'+g+'"><div><b class="small">'+esc(xName(g))+'</b>'+infoBtn(g)+' <span class="tag green">'+esc(x.ct.name)+'</span>'+(tideCutCult(x.ct.id,g)<1?' <span class="tag amber">'+UT('tide.cheap')+'</span>':'')+(clanRegGood(x.ct.region_id)?' <span class="tag green">'+UT('clan.good')+'</span>':'')+'<div class="tiny muted">'+UT('voy.voyagePanel.12',{a:x.d,b:Math.round(voyRisk(cap,x.d,mode)*100)+'%'})+'·'+UT('adp.have',{n:(G.xinv||{})[g]||0})+'</div></div><span class="small">'+UT('adp.cv.each',{n:Math.max(1,Math.round(ST_LIANG/(cvUnit(g)*cvCut(x.ct.id,g))))})+'</span></div>').join('');
-  const ctD=CITY(R_.cvD),M=Math.min(cvMax(ctD),Math.floor(G.stone-cvStones()));
-  if(M<1)return h+'<div class="notice">'+UT('adp.cv.poor')+'</div>';
-  R_.cvS=clamp(Math.round(R_.cvS||1),1,M);
-  h+='<div class="card"><div class="row"><b class="small">'+UT('adp.cv.money')+'</b><b id="cv-s-v" style="color:#9b2c3a">'+UT('adp.cv.val',{a:R_.cvS,q:cvQty(R_.cvG,R_.cvS,mode,cvCut(R_.cvD,R_.cvG))})+'</b></div>'
-    +stepRow('<input id="slider-cv" type="range" min="1" max="'+M+'" step="1" value="'+R_.cvS+'"'+(M<2?' disabled':'')+'>','slider-cv',R_.cvS<=1,R_.cvS>=M)+'<div class="row tiny muted"><span>1</span><span>'+UT('adp.cv.note')+'</span><span>'+M+'</span></div><div class="tiny muted" style="margin-top:3px">'+(cvMax(ctD)>ADP().cv.max?UT('clan.cvGood',{f:clanRegGood(ctD.region_id).name}):UT('clan.cvHint',{r:REG_NAME(ctD.region_id)}))+'</div></div>';
-  return h+'<div style="text-align:right;margin-top:6px"><button class="pixel-btn btn-gold" data-act="cvAdd">'+UT('btn.vAdd')+'</button></div>';
-}
 const cvCut=(id,g)=>tideCutCult(id,g)*cvMul(CITY(id));
 const cvQty=(g,st,mode,k)=>Math.min(Math.floor(st*ST_LIANG/(cvUnit(g)*(k||1))+1e-9),capOf(null,mode));
-document.addEventListener('input',e=>{if(e.target.id==='slider-cv'){const R_=UI.s.route;R_.cvS=+e.target.value;const b=$('#cv-s-v');if(b)b.textContent=UT('adp.cv.val',{a:R_.cvS,q:cvQty(R_.cvG,R_.cvS,R_.mode,cvCut(R_.cvD,R_.cvG))});stepSync()}});
-ACT.cvAdd=()=>{
-  const R_=UI.s.route,mode=R_.mode,cap=idleCaptains(mode).find(e=>e.id===R_.capt),x=cultDests(mode).find(y=>y.ct.id===R_.cvD&&y.g.includes(R_.cvG));
-  if(!cap||!empCult(cap)){toast(MSG('sendVoyage.2',{mode:NM('crew',mode)}));return}
-  if(!x){toast(MSG('sendVoyage.3'));return}
-  if(G.stone<cvStones()+R_.cvS){toast(UT('adp.cv.poor'));return}
-  voyQ().push({capt:cap.id,mode,dest:x.ct.id,budget:0,cult:{g:R_.cvG,st:R_.cvS,d:x.d}});sfx.tap();toast(MSG('adp.cvAdd',{n:cap.name,c:x.ct.name,g:xName(R_.cvG),a:R_.cvS}));UI.render();
-};
-function sendCult(q){
-  const mode=q.mode,no=m=>({ok:false,msg:m}),cap=idleCaptains(mode,true).find(e=>e.id===q.capt),x=cultDests(mode).find(y=>y.ct.id===q.dest);
-  if(banditBlocks(mode))return no(blockMsg(mode));
-  if(tideDestMsg(q.dest))return no(tideDestMsg(q.dest));
-  if(!cap||!empCult(cap))return no(MSG('sendVoyage.2',{mode:NM('crew',mode)}));
-  if(!x||!x.g.includes(q.cult.g))return no(MSG('sendVoyage.3'));
-  if(G.stone<q.cult.st)return no(UT('adp.cv.poor'));
-  let d=x.d;if(mode==='land'){if(G.flags.horse>0)d--;if(G.flags.road)d--;d=Math.max(1,d)}
-  addStone(-q.cult.st);const st=statsOfEmp(cap);
-  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:q.dest,mode,eta:d,eta0:d,risk:voyRisk(cap,d,mode)*(mode==='sea'&&G.flags.escort>0?ODDS.voyageRisk.escortMul:1),feeMul:1,cost:0,budget:0,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,ca:st.audacity_courage,hallCap:hallCapMul(mode),hallRisk:hallRiskMul(),supplyY:G.year,supplyM:G.month,supplyRank:0,unl:[],stockRes:{},cult:{k:cvCut(q.dest,q.cult.g),g:q.cult.g,st:q.cult.st}});
-  return {ok:true,msg:''};
+const adBuyQty=(g,st,k)=>Math.floor(st*ST_LIANG/(cvUnit(g)*(k||1))+1e-9);
+ACT.adBuyPick=el=>{UI.s.route.abId=el.dataset.id;sfx.tap();renderRoutes()};
+ACT.adBuyDest=el=>{UI.s.route.abD=el.dataset.id;UI.s.route.abG=el.dataset.g;sfx.tap();renderRoutes()};
+function adBuySend(id,destId,g,st){
+  const no=m=>({ok:false,msg:m});
+  if(!adeptOpen())return no(MSG('adp.closed'));
+  if(warHome()||tideSiege())return no(MSG('adp.buyShut'));
+  if((G.injured||0)>0||(G.exile||0)>0)return no(MSG('adp.no.me'));
+  const a=adFixed().find(x=>x.id===id);if(!a)return no(MSG('adp.buyNoMan'));
+  if(a.eta>0)return no(MSG('adp.buyBusy'));
+  if(a.rest>0)return no(MSG('adp.no.rest'));
+  if(G.adStop&&!a.debt)return no(MSG('adp.no.stop'));
+  if(adFree()<=0)return no(MSG('adp.no.room'));
+  const x=adBuyDests().find(y=>y.ct.id===destId&&y.g.includes(g));if(!x)return no(MSG('sendVoyage.3'));
+  const fee=x.fee,amt=clamp(Math.floor(st||1),1,cvMax(x.ct)),tot=fee+amt;
+  if(G.stone<tot)return no(UT('adp.cv.poor'));
+  if(G.adApT!==G.turn){if(apLeft()<=0)return no(MSG('sendVoyage.ap'));G.ap--;G.adApT=G.turn;updateAP()}
+  {const l=adLine(a);if(l)delete l.ad}
+  a.job=null;a.why='';
+  addStone(-tot);
+  a.buy={dest:destId,g,st:amt,fee,k:cvCut(destId,g)};
+  a.eta=ADP().cv.trip||1;
+  return {ok:true,msg:MSG('adp.buyGo',{n:adName(a),c:x.ct.name,g:xName(g),a:amt,f:fee})};
 }
+ACT.adBuySend=()=>{const R_=UI.s.route,r=adBuySend(R_.abId,R_.abD,R_.abG,R_.abS);toast(r.msg,3800);if(r.ok){sfx.coin();save()}UI.render()};
+function adBuyPanel(){
+  if(!adeptOpen())return '<div class="notice">'+UT('adp.locked')+'</div>';
+  const R_=UI.s.route,F=adFixed(),O=ADP(),shut=warHome()||tideSiege();
+  let h='<div class="notice tiny">'+UT('adp.buyLead')+'</div>'+(G.adStop?'<div class="notice tiny">'+UT('adp.stopNote')+'</div>':'')+(shut?'<div class="notice tiny" style="color:#b3261e">'+UT('adp.buyShut')+'</div>':'');
+  if(!F.length)return h+'<div class="notice">'+UT('adp.buyNeed')+'</div>';
+  if(!F.some(x=>x.id===R_.abId))R_.abId=(F.find(x=>!(x.eta>0)&&!(x.rest>0)&&!x.job&&!adLine(x))||F.find(x=>!(x.eta>0)&&!(x.rest>0))||F[0]).id;
+  const a=F.find(x=>x.id===R_.abId),pill=(on,act,d,t)=>'<span class="pill '+(on?'on':'')+'" data-act="'+act+'" '+d+'>'+t+'</span>';
+  h+='<div class="small bold" style="margin-top:4px">'+UT('adp.who')+'</div><div>'+F.map(x=>pill(a===x,'adBuyPick','data-id="'+x.id+'"',esc(adName(x))+(x.eta>0?' '+UT('rt.left',{n:x.eta}):adLine(x)?' '+UT('adp.onLine'):x.job?' '+UT('adp.onGather'):''))).join('')+'</div>';
+  h+='<div class="tiny muted" style="margin:3px 0">'+adState(a)+'</div>';
+  const D=adBuyDests(),mine=g=>COMM_MAP[g].line===G.sysKey?0:1,rows=[...new Set(CULT_ORI.concat(TIDE_CULT))].sort((a,b)=>mine(a)-mine(b)).flatMap(g=>D.filter(x=>x.g.includes(g)).slice(0,O.cv.near).map(x=>({x,g})));
+  if(!rows.length)return h+'<div class="notice">'+UT('adp.cv.none')+'</div>';
+  if(!rows.some(r=>r.x.ct.id===R_.abD&&r.g===R_.abG)){const f=rows[0];R_.abD=f.x.ct.id;R_.abG=f.g}
+  h+='<div class="small bold" style="margin-top:4px">'+UT('adp.cv.pick')+'</div>'+rows.map(({x,g})=>'<div class="mkt-row '+(x.ct.id===R_.abD&&g===R_.abG?'on':'')+'" data-act="adBuyDest" data-id="'+x.ct.id+'" data-g="'+g+'"><div><b class="small">'+esc(xName(g))+'</b>'+infoBtn(g)+' <span class="tag green">'+esc(x.ct.name)+'</span>'+evilCityTag(x.ct.id)+(tideCutCult(x.ct.id,g)<1?' <span class="tag amber">'+UT('tide.cheap')+'</span>':'')+(clanRegGood(x.ct.region_id)?' <span class="tag green">'+UT('clan.good')+'</span>':'')+'<div class="tiny muted">'+UT('adp.buyMeta',{f:x.fee,r:REG_NAME(x.ct.region_id)})+'·'+UT('adp.have',{n:(G.xinv||{})[g]||0})+'</div></div><span class="small">'+UT('adp.cv.each',{n:Math.max(1,Math.round(ST_LIANG/(cvUnit(g)*cvCut(x.ct.id,g))))})+'</span></div>').join('');
+  const ctD=CITY(R_.abD),fee=adBuyFee(ctD),M=Math.min(cvMax(ctD),Math.floor(G.stone-fee));
+  const busy=a.eta>0||a.rest>0||(G.adStop&&!a.debt)||shut;
+  if(M<1)return h+'<div class="notice">'+UT('adp.buyPoor',{f:fee})+'</div>';
+  R_.abS=clamp(Math.round(R_.abS||1),1,M);
+  h+='<div class="card"><div class="row"><b class="small">'+UT('adp.cv.money')+'</b><b id="ab-s-v" style="color:#9b2c3a">'+UT('adp.buyVal',{a:R_.abS,f:fee,q:adBuyQty(R_.abG,R_.abS,cvCut(R_.abD,R_.abG))})+'</b></div>'
+    +stepRow('<input id="slider-ab" type="range" min="1" max="'+M+'" step="1" value="'+R_.abS+'"'+(M<2?' disabled':'')+'>','slider-ab',R_.abS<=1,R_.abS>=M)+'<div class="row tiny muted"><span>1</span><span>'+UT('adp.buyNote')+'</span><span>'+M+'</span></div><div class="tiny muted" style="margin-top:3px">'+(cvMax(ctD)>O.cv.max?UT('clan.cvGood',{f:clanRegGood(ctD.region_id).name}):UT('clan.cvHint',{r:REG_NAME(ctD.region_id)}))+'</div></div>';
+  return h+'<div class="row" style="margin-top:6px"><button class="pixel-btn btn-gold" style="flex:1;padding:8px" data-act="adBuySend"'+(busy?' disabled':'')+'>'+UT('btn.adBuySend',{a:R_.abS+fee})+'</button></div><div class="tiny muted" style="margin-top:4px">'+UT('adp.apNote')+'</div>';
+}
+document.addEventListener('input',e=>{if(e.target.id==='slider-ab'){const R_=UI.s.route;R_.abS=+e.target.value;const b=$('#ab-s-v');if(b)b.textContent=UT('adp.buyVal',{a:R_.abS,f:adBuyFee(CITY(R_.abD)),q:adBuyQty(R_.abG,R_.abS,cvCut(R_.abD,R_.abG))});stepSync()}});
 function resolveCult(s,log){
   const mode=s.mode,g=s.cult.g,robbed=banditRobs(mode),wreck=robbed||chance(s.risk*hallRiskMul()),ck=s.cult.k||1,u=cvUnit(g)*ck;
   const q=Math.max(0,Math.min(cvQty(g,s.cult.st,mode,ck),adFree())),back=Math.max(0,Math.floor(s.cult.st-q*u/ST_LIANG+1e-9)),got=wreck?Math.round(q*0.3):q;
@@ -24525,6 +24735,117 @@ function resolveCult(s,log){
   pushNews(t);log.push(t);sfx.coin();addFame(0.3);
 }
 const cultLogCard=v=>'<div class="card"><div class="small"><b>'+esc(v.date)+'</b>'+(v.wreck?' <b style="color:#b3261e">'+UT(voyMishap(v.mode,v.robbed))+'</b>':'')+'</div><div class="tiny muted">'+UT('voy.log.who',{c:NM('crew',v.mode),n:esc(v.capt),p:esc(v.dest)})+'</div><div class="tiny">'+UT('adp.cv.log',{g:esc(xName(v.cult.g)),q:v.cult.got,a:v.cult.st-v.cult.back})+(v.cult.q>v.cult.got?UT('adp.cv.lost',{q:v.cult.q-v.cult.got}):'')+'</div>'+(v.lines||[]).map(l=>'<div class="tiny">'+esc(l)+'</div>').join('')+'</div>';
+const SCO=()=>ODDS.sectCargo;
+const scRegionWar=()=>CITIES.some(c=>c.region_id===homeRegion()&&warAt(c.id));
+const scUnitLiang=(destId,g)=>cultPrice(g)*SCO().price*originSupplyPrice(originSupplyIndex(destId,g,G.year,G.month));
+function scCalc(destId,g,budget){
+  const u=scUnitLiang(destId,g),q=Math.floor(budget*ST_LIANG/u+1e-9),pay=q>0?Math.min(budget,Math.round(q*u/ST_LIANG*10)/10):0;
+  return {u,q,pay};
+}
+function scDests(){
+  const mine=g=>COMM_MAP[g].line===G.sysKey?0:1;
+  return CULT_ORI.slice().sort((a,b)=>mine(a)-mine(b)).flatMap(g=>CITIES.filter(ct=>cityRaw(ct).includes(g)).sort((a,b)=>distKm(homeCity(),a)-distKm(homeCity(),b)).map(ct=>({ct,g})));
+}
+function scMenu(cid){
+  const O=SCO(),cur=G.sectCargo;
+  let h='<div style="display:flow-root">'+portraitHtml(cid,56)+'<div class="notice tiny">'+esc(UT(cur?'sc.pickChg':'sc.pick',{a:O.setup,t:O.turns}))+'</div></div>';
+  h+=scDests().map(({ct,g})=>{
+    const {q}=scCalc(ct.id,g,cur?cur.budget:3);
+    return '<div class="irow" style="margin-top:4px"><b class="small">'+goodImg(g)+' '+esc(xName(g))+' <span class="tag green">'+esc(ct.name)+'</span>'+evilCityTag(ct.id)+'</b><div class="tiny muted">'+UT('sc.pickSub',{r:REG_NAME(ct.region_id),q})+'</div><button class="pixel-btn btn-sm btn-gold btn-wide" data-act="reqAsk" data-cid="'+cid+'" data-k="sCargo" data-t="'+ct.id+'|'+g+'"'+(G.stone<O.setup?' disabled':'')+'>'+UT('btn.scPick',{a:O.setup})+'</button></div>';
+  }).join('');
+  return h;
+}
+{const _sr=sectReqs;sectReqs=function(cid){
+  const out=_sr.apply(this,arguments),n=npc(cid),O=SCO();
+  if(!n||!n.sp||n.sp.t!==2||foreignReg(n)||R(cid).aff<O.aff)return out;
+  out.push({k:'sCargo',name:UT(G.sectCargo?'fav.sCargoChg':'fav.sCargo'),desc:UT('fav.sCargo.d',{a:O.setup})});
+  return out;
+}}
+{const _ra=ACT.reqAsk;ACT.reqAsk=el=>{
+  const cid=el.dataset.cid,k=el.dataset.k;
+  if(!isSect(cid)||k!=='sCargo')return _ra(el);
+  BT=null;const n=npc(cid),O=SCO();
+  if(!n||!n.sp||n.sp.t!==2||foreignReg(n)||R(cid).aff<O.aff){UI.hideInfo();toast(MSG('sec.gone'));return}
+  if(!el.dataset.t){UI.showInfo(UT('f8.pickTitle',{a:nameOf(cid)}),scMenu(cid));return}
+  const [destId,g]=el.dataset.t.split('|'),ct=CITY(destId);
+  if(!ct||!CULT_ORI.includes(g)||!cityRaw(ct).includes(g)){UI.hideInfo();toast(MSG('sec.gone'));return}
+  if(G.stone<O.setup){toast(MSG('cost.shortStone',{n:UT('fav.sCargo'),a:fmtSt(O.setup)}));return}
+  addStone(-O.setup);
+  const prev=G.sectCargo,b=prev?clamp(prev.budget||3,O.min,O.max):3;
+  G.sectCargo={cid,sid:n.sp.sid,dest:destId,g,budget:b,start:G.turn+1,end:G.turn+O.turns,miss:0,paused:false};
+  const msg=MSG(prev?'sc.chgOk':'sc.setOk',{s:FAC(n.sp.sid).name,c:ct.name,g:xName(g),a:O.setup});
+  logRel(cid,UT('sc.log',{c:ct.name,g:xName(g)}));
+  pushNews(NEWS('sc.open',{s:FAC(n.sp.sid).name,c:ct.name,g:xName(g)}));
+  UI.showInfo(UT('bt.reqAsk.2',{a:nameOf(cid)}),portraitHtml(cid,56)+'<div class="notice" style="margin-top:6px">'+UT('bt.reqAsk.3',{a:esc(msg)}));
+  sfx.coin();save();UI.render();refreshSheet();
+}}
+function scElder(sid,prefCid){
+  const p=prefCid&&npc(prefCid);
+  if(p&&p.sp&&p.sp.sid===sid&&p.sp.t===2&&alive(p.cid)&&!jailed(p))return p;
+  return Object.values(G.world.npcs).find(x=>x.sp&&x.sp.sid===sid&&x.sp.t===2&&alive(x.cid)&&!jailed(x))||null;
+}
+function scTick(log){
+  const S=G&&G.sectCargo;if(!S||G.ended)return;
+  const O=SCO(),put=t=>{pushNews(t);if(log)log.push(t)},ct=CITY(S.dest),f=FAC(S.sid);
+  if(!ct||!f){G.sectCargo=null;return}
+  if(G.turn>S.end){
+    if(!S.renewAsk){
+      const el=scElder(S.sid,S.cid);
+      if(el){S.renewAsk=true;S.cid=el.cid;queueFaceEvent({type:'scRenew',cid:el.cid,turn:G.turn})}
+      else{G.sectCargo=null;put(NEWS('sc.expired',{s:f.name,c:ct.name,g:xName(S.g)}))}
+    }
+    return;
+  }
+  if(G.turn<S.start||S.paused)return;
+  if(scRegionWar()||warAt(S.dest)){put(NEWS('sc.war',{s:f.name,c:ct.name}));return}
+  const budget=clamp(S.budget||O.min,O.min,O.max),{u,q:q0}=scCalc(S.dest,S.g,budget);
+  if(q0<=0)return;
+  const room=Math.max(0,adFree());
+  if(room<=0){put(NEWS('sc.full',{s:f.name,g:xName(S.g)}));return}
+  const q=Math.min(q0,room),pay=Math.min(budget,Math.round(q*u/ST_LIANG*10)/10);
+  if((G.stone||0)<pay){
+    S.miss=(S.miss||0)+1;
+    if(S.miss>=O.miss){G.sectCargo=null;put(NEWS('sc.cut',{s:f.name,c:ct.name,g:xName(S.g)}))}
+    else put(NEWS('sc.miss',{s:f.name,a:fmtSt(pay)}));
+    return;
+  }
+  S.miss=0;addStone(-pay);G.xinv=G.xinv||{};G.xinv[S.g]=(G.xinv[S.g]||0)+q;
+  put(NEWS('sc.got',{s:f.name,c:ct.name,g:xName(S.g),q,a:fmtSt(pay)}));
+}
+FACE_TITLE.scRenew='sc.renewT';
+FACE_EXT.scRenew=e=>{
+  const S=G&&G.sectCargo;if(!S||!S.renewAsk)return null;
+  const f=FAC(S.sid),ct=CITY(S.dest);
+  return {line:UT('sc.renewLine',{c:ct?ct.name:'',g:xName(S.g)}),effect:UT('sc.renewEff',{s:f?f.name:''}),
+    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="scRenew">'+UT('btn.scRenew')+'</button><button class="pixel-btn btn-sm" data-act="scStop">'+UT('btn.scStop')+'</button></div>'};
+};
+ACT.scRenew=()=>{
+  const S=G&&G.sectCargo;if(S){S.end=G.turn+SCO().turns;S.renewAsk=false;S.miss=0;toast(MSG('sc.renewOk'),3600);sfx.coin();save()}
+  UI.hideInfo();UI.render();
+};
+ACT.scStop=()=>{
+  if(G&&G.sectCargo){G.sectCargo=null;toast(MSG('sc.stopOk'),3200);save()}
+  UI.hideInfo();UI.render();
+};
+function scCard(){
+  const S=G&&G.sectCargo;if(!S)return '';
+  const O=SCO(),f=FAC(S.sid),ct=CITY(S.dest),left=Math.max(0,S.end-G.turn+1),b=clamp(S.budget||O.min,O.min,O.max),{q,pay}=scCalc(S.dest,S.g,b),war=scRegionWar()||warAt(S.dest);
+  return '<div class="card"><div class="row"><b class="small">'+UT('sc.cardT')+'</b><span class="tag '+(war?'red':S.paused?'gray':'purple')+'">'+UT(war?'sc.stWar':S.paused?'sc.stPause':'sc.stOn',{n:left})+'</span></div>'
+    +'<div class="tiny muted" style="margin-top:2px">'+UT('sc.cardSub',{s:f?f.name:'',c:ct?ct.name:'',g:xName(S.g)})+evilCityTag(S.dest)+'</div>'
+    +'<div class="row small" style="margin-top:4px"><span>'+UT('sc.budgetL')+'</span><b id="sc-b-v">'+UT('sc.budgetV',{a:b,q,p:fmtSt(pay)})+'</b></div>'
+    +stepRow('<input id="slider-sc" type="range" min="'+O.min+'" max="'+O.max+'" step="1" value="'+b+'" data-chg="scBudget" data-lbl="sc-b-v">','slider-sc',b<=O.min,b>=O.max)
+    +'<div class="row" style="margin-top:5px;gap:6px"><button class="pixel-btn btn-sm" style="flex:1" data-act="scPause">'+UT(S.paused?'btn.scResume':'btn.scPause')+'</button><button class="pixel-btn btn-sm" style="flex:1" data-act="scEnd">'+UT('btn.scEnd')+'</button></div></div>';
+}
+CHG.scBudget=el=>{
+  const S=G&&G.sectCargo;if(!S)return;
+  const O=SCO();S.budget=clamp(Math.floor(+el.value||O.min),O.min,O.max);
+  const {q,pay}=scCalc(S.dest,S.g,S.budget),lb=$('#sc-b-v');
+  if(lb)lb.textContent=UT('sc.budgetV',{a:S.budget,q,p:fmtSt(pay)});
+  stepSync();save();
+};
+ACT.scPause=()=>{const S=G&&G.sectCargo;if(!S)return;S.paused=!S.paused;sfx.tap();save();toast(MSG(S.paused?'sc.paused':'sc.resumed'));renderRoutes()};
+ACT.scEnd=()=>{if(!G||!G.sectCargo)return;G.sectCargo=null;sfx.tap();save();toast(MSG('sc.stopOk'));renderRoutes()};
+{const _m=moveClearCity;moveClearCity=function(){G.sectCargo=null;return _m.apply(this,arguments)}}
 const EYE_RANKS=['clerk','banto','chief','shopHand','wsBanto'];
 const eyeStaff=()=>G.emps.filter(e=>EYE_RANKS.includes(e.rank)&&empCult(e)&&!jailedEmp(e));
 function rawToRare(g){
@@ -24877,7 +25198,7 @@ function oweTick(log){
     if(!a.debt.noFlee&&G.cycle===1&&G.turn-a.since>=3&&a.debt.ask===undefined){
       const out=a.eta>0;
       if(chance((out?O.flee[1]:O.flee[0])*soft)){
-        const g=out&&a.cur?xName(a.cur.g):'';adGone(a);const r=R(a.cid);setAff(r,Math.max(0,r.aff-O.fleeAff));logRel(a.cid,UT('owe.log.flee'));
+        const g=out&&a.cur?(a.cur.g?xName(a.cur.g):UT('adp.site.'+a.cur.s)):'';adGone(a);const r=R(a.cid);setAff(r,Math.max(0,r.aff-O.fleeAff));logRel(a.cid,UT('owe.log.flee'));
         put(NEWS(g?'owe.fleeOut':'owe.flee',{n,g}));return;
       }
     }
@@ -25536,6 +25857,7 @@ function domainOf(cityId){
 }
 const evilOwner=cityId=>{const f=domainOf(cityId)[0];return isEvilSect(f)?f:null};
 const homeEvil=()=>G?evilOwner(G.cityId):null;
+const evilCityTag=id=>evilOwner(id)?' <span class="tag" style="background:#e6d8ee;color:#5a2a72">'+UT('dom.evilCity')+'</span>':'';
 const bmBoss=()=>homeEvil()||FAC(DMO().bm[homeCity().region_id]);
 const domainNames=id=>domainOf(id).map(f=>f.name).join(NAMES_SEP);
 const domainLine=id=>{const L=domainOf(id);return L.length?'<div class="tiny" style="margin-top:3px">'+UT('dom.line')+L.map(f=>factionLink(f.id)).join(' ')+(isEvilSect(L[0])?' <span class="tag" style="background:#e6d8ee;color:#5a2a72">'+UT('dom.evil')+'</span>':'')+'</div>':''};
@@ -25950,6 +26272,19 @@ function arSettle(M,side,amt){
   const l=M.s[1-M.win],pool=ARENA.FUM.concat(l.r===3?['cloud','cloud']:[]);M.fum=chance(O.fum[l.r-1])?pick(pool):'none';M.fin=pick(ARENA.FIN);M.say=rint(0,99);
   M.side=side;M.bet=side===null?0:amt;M.back=0;
   if(M.bet>0){payPublic('spend.arena',M.bet);if(M.win===side){M.back=Math.round(M.bet*O.back[arTier(M,side)]/100);G.silver+=M.back}}
+  if(M.db===undefined){
+    if(M.bet>0&&M.back>0&&chance(O.flyP)){
+      M.fly=true;G.injured=Math.max(G.injured||0,O.flyTurns||2);G.injKind=null;
+      pushNews(NEWS('ar.fly',{n:nameOf(M.s[1-M.win].cid)}));
+    }else if((M.back>0||M.side===null)&&chance(O.meetP)){
+      const wcid=M.s[M.win].cid;
+      if(alive(wcid)&&!isEnemy(wcid)){
+        const r=R(wcid),had=!!r.bond;
+        if(had){setAff(r,clamp(r.aff+(O.meetAff||5),0,100));logRel(wcid,UT('ar.meetLog',{g:O.meetAff||5}));M.meet={cid:wcid,had:true,g:O.meetAff||5}}
+        else{addKnown(wcid);r.met=true;r.seen=true;r.bond={mult:1,label:UT('ar.meetBond')};setAff(r,Math.max(r.aff,15));logRel(wcid,UT('ar.meetLogNew'));M.meet={cid:wcid,had:false,g:15}}
+      }
+    }
+  }
   if(M.db>0)return;
   STRESS_SKIP=true;try{for(let i=0;i<O.ap;i++)spendAP()}finally{STRESS_SKIP=false}
   addStress('arena',-O.relief);
@@ -25969,7 +26304,12 @@ function arCap(M,part){
   if(k==='clash')return arLine(L.clash,M,1);
   return fill(k==='fum'?L.fum[M.fum]:arLine(L.fin[M.fin],M,2));
 }
-const arResult=M=>'<div class="card small" style="margin-top:6px"><b>'+esc(UT('ar.won',{n:nameOf(M.s[M.win].cid)}))+'</b><div style="margin-top:2px">'+(M.side===null?UT('ar.res.watch'):M.back?UT('ar.res.win',{a:fmt(M.back)}):UT('ar.res.lose',{a:fmt(M.bet)}))+'</div><div class="tiny muted" style="margin-top:2px">'+esc(arLine(LINES.arena[M.side===null?'watch':M.back?'win':'lose'],M,3))+'</div>'+(M.db>0?'':'<div class="tiny">'+UT('ar.eff',{a:ARO().relief})+'</div>')+(M.db===2?'<div class="small bold" style="margin-top:3px;color:#9b2c3a">'+esc(UT('db.champ',{n:nameOf(M.s[M.win].cid)}))+'</div>':'')+'</div>'
+const arExtraHtml=M=>{
+  if(M.fly){const loser=nameOf(M.s[1-M.win].cid);return '<div class="card warn small" style="margin-top:6px"><b style="color:#b3261e">'+UT('ar.flyT')+'</b><div style="margin-top:2px">'+esc(TX('arena.fly',{n:loser}))+'</div><div class="tiny" style="color:#b3261e;margin-top:2px">'+UT('ar.flyEff')+'</div></div>'}
+  if(M.meet){const nm=nameOf(M.meet.cid);return '<div class="card small" style="margin-top:6px;display:flow-root">'+portraitHtml(M.meet.cid,44)+'<b>'+UT('ar.meetT',{n:esc(nm)})+'</b><div style="margin-top:2px">'+esc(TX('arena.meet'))+'</div><div class="tiny" style="color:#2a6f3a;margin-top:2px">'+UT(M.meet.had?'ar.meetEffOld':'ar.meetEffNew',{n:esc(nm),g:M.meet.g})+'</div></div>'}
+  return '';
+};
+const arResult=M=>'<div class="card small" style="margin-top:6px"><b>'+esc(UT('ar.won',{n:nameOf(M.s[M.win].cid)}))+'</b><div style="margin-top:2px">'+(M.side===null?UT('ar.res.watch'):M.back?UT('ar.res.win',{a:fmt(M.back)}):UT('ar.res.lose',{a:fmt(M.bet)}))+'</div><div class="tiny muted" style="margin-top:2px">'+esc(arLine(LINES.arena[M.side===null?'watch':M.back?'win':'lose'],M,3))+'</div>'+(M.db>0?'':'<div class="tiny">'+UT('ar.eff',{a:ARO().relief})+'</div>')+(M.db===2?'<div class="small bold" style="margin-top:3px;color:#9b2c3a">'+esc(UT('db.champ',{n:nameOf(M.s[M.win].cid)}))+'</div>':'')+'</div>'+arExtraHtml(M)
   +'<div style="display:flex;gap:6px;margin-top:6px"><button class="pixel-btn btn-sm" style="flex:1" data-act="arenaAgain">'+UT('btn.arAgain')+'</button><button class="pixel-btn btn-sm btn-gold" style="flex:1" data-act="'+(M.db<2?'dbNext':'arenaClose')+'">'+UT(M.db<2?'btn.dbNext':'btn.arClose')+'</button></div>';
 function arShow(M,quick){
   const F=ARENA.fight({a:{d:arKit(M.s[0].cid),r:M.s[0].r-1},b:{d:arKit(M.s[1].cid),r:M.s[1].r-1},win:M.win,fum:M.fum,fin:M.fin,seed:M.seed}),v=F.view;
@@ -26250,7 +26590,15 @@ function ghCell(c,x,o,t,i){
   if(q<1)for(let m=0;m<(k==='junk'?10:22);m++){const a=ghRn(m,5)*6.283,d=22*(1-Math.pow(1-q,2))*(.4+ghRn(m,6)*.6);if(ghRn(m,7)>q*.8)R_(c,18+Math.cos(a)*d,24+Math.sin(a)*d+q*q*9,m%3?1:2,m%3?1:2,k==='junk'?'#a89a86':m%2?col:'#ffffff')}
   else if(k==='big'||k==='rare')for(let m=0;m<3;m++){const f=t/700+m/3,g=Math.floor(f);if(f-g>.5)continue;const X=Math.round(6+ghRn(m,g)*24),Y=Math.round(8+ghRn(m+9,g)*24);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>R_(c,X+a,Y+b,1,1,col));R_(c,X,Y,1,1,'#ffffff')}
 }
-{const _h=UI.hideInfo;UI.hideInfo=function(){if(GH_RUN){cancelAnimationFrame(GH_RUN.raf);GH_RUN=null}return _h.apply(this,arguments)}}
+function ghCheckEnc(){
+  const S=G&&G.ghost;if(!S||S.encDone)return;
+  S.encDone=true;save();
+  if(!chance(GHO().artisanP))return;
+  const E=typeof artisanRoll==='function'?artisanRoll():null;if(!E)return;
+  const prev=INFO_AFTER;
+  INFO_AFTER=()=>{UI.showInfo(UT('gh.artT'),'<div class="notice tiny" style="margin-bottom:6px">'+UT('gh.artLead')+'</div>'+tripEncCard(E));if(prev)INFO_AFTER=prev};
+}
+{const _h=UI.hideInfo;UI.hideInfo=function(){if(GH_RUN){cancelAnimationFrame(GH_RUN.raf);GH_RUN=null;ghCheckEnc()}return _h.apply(this,arguments)}}
 {const _m=moveClearCity;moveClearCity=function(){if(G)G.ghost=null;return _m.apply(this,arguments)}}
 STRESS_WAYS.push('ghost');
 'use strict';
@@ -26260,13 +26608,15 @@ const wallNow=()=>G&&G.wall&&tideHome()>=0&&!G.wall.over?G.wall:null;
 const wallMeet=()=>{const W=wallNow();return W&&W.t===G.turn?W:null};
 const wallSolid=()=>!!(G&&G.wall&&G.wall.lv==='solid');
 const wallSect=()=>domainOf(G.cityId)[0]||sectsOf(homeRegion())[0];
-const wallFee=()=>homeEvil()?WLO().fee.evil:WLO().fee.or;
+const wallFee=()=>((homeEvil()?WLO().fee.evil:WLO().fee.or)*worthMul());
+const wallSectPt=W=>{const t=W&&W.sectTier!==undefined?W.sectTier:worthTier();return (WLO().sectT&&WLO().sectT[t])||WLO().sect};
+const wallMaxAg=()=>WLO().max*worthMul();
 const wallRush=()=>{const W=wallNow();return !!(W&&W.win==='rush'&&tideHome()===0&&G.cycle===3)};
 const wallGuards=()=>G.emps.filter(e=>e.rank==='guard'&&!jailedEmp(e)&&!sevAway(e));
 const wallGuardPt=e=>{const g=WLO().guard;return empCult(e)?g[1]:Math.round(g[0]+(g[1]-g[0])*clamp((guardPower(e)-30)/60,0,1))};
 const wallAgPt=a=>Math.floor((a||0)/WLO().step)*WLO().per;
 const wallMine=W=>wallAgPt(W.ag)+(W.gp||0)+(W.def||0);
-const wallSum=W=>Math.round(W.oth.reduce((a,x)=>a+x[1],0)+wallMine(W)+(W.win==='sect'?WLO().sect:0)-(W.gw?DFO().guard:0)+mendWall());
+const wallSum=W=>Math.round(W.oth.reduce((a,x)=>a+x[1],0)+wallMine(W)+(W.win==='sect'?wallSectPt(W):0)-(W.gw?DFO().guard:0)+mendWall());
 function wallRe(){const W=G.wall;if(W&&W.sc!==undefined){W.sc=wallSum(W);W.lv=wallLv(W.sc)}}
 const wallLv=s=>s>=WLO().solid?'solid':s>=WLO().hold?'hold':'thin';
 function wallNew(log){
@@ -26284,14 +26634,15 @@ function wallVote(me){
 function wallSet(k){
   const W=G.wall;W.ask=false;W.win=k;let x='';
   if(k==='sect'){
-    const f=wallFee(),a=Math.min(f,Math.max(0,Math.floor(G.stone))),b=(f-a)*ST_LIANG;W.sect=wallSect().id;
+    const t=worthTier(),f=wallFee(),a=Math.min(f,Math.max(0,Math.floor(G.stone))),b=(f-a)*ST_LIANG;W.sect=wallSect().id;W.sectTier=t;
     if(a)addStone(-a);if(b)payPublic('spend.wall',b);x=UT('wall.paid',{a:a?UT('wall.st',{a}):'',b:b?UT('wall.ag',{a:fmt(b)}):''});
+    const sa=WLO().sectAff&&WLO().sectAff[t];if(sa>0&&typeof mendThanks==='function')mendThanks(W.sect,sa,false);
   }
   const t=NEWS('wall.win.'+k,{s:wallSect().name})+x;pushNews(t);GM_LOG.push(t);
 }
 function wallGive(ag,gs){
   const W=wallMeet();if(!W||!W.win||W.ok)return false;const O=WLO();
-  ag=clamp(Math.floor((+ag||0)/O.step)*O.step,0,Math.min(O.max,Math.floor(Math.max(0,G.silver)/O.step)*O.step));
+  ag=clamp(Math.floor((+ag||0)/O.step)*O.step,0,Math.min(wallMaxAg(),Math.floor(Math.max(0,G.silver)/O.step)*O.step));
   const L=wallGuards().filter(e=>gs.includes(e.id));W.ok=true;W.ag=ag;W.gs=L.map(e=>e.id);W.gp=L.reduce((a,e)=>a+wallGuardPt(e),0);
   if(ag>0)payPublic('spend.wall',ag);return true;
 }
@@ -26359,22 +26710,22 @@ const wallTalk=(W,n)=>W.oth.slice(0,n).map(([c],i)=>{const L=LINES.wall.talk;ret
 SHEETS.wall=()=>{
   const W=wallMeet(),O=WLO(),t='🔥 '+esc(UT('wall.t',{c:homeCity().name}));
   if(!W||!W.att)return {title:t,html:'<div class="notice tiny">'+UT('wall.none')+'</div>'};
-  const opt=(k,a)=>'<button class="pixel-btn btn-gold" style="width:100%;margin-top:4px" data-act="'+a+'" data-v="'+k+'">'+UT('wall.opt.'+k)+'<div class="tiny">'+UT('wall.optb.'+k,{a:O.sect,f:wallFee()})+'</div></button>';
+  const opt=(k,a)=>'<button class="pixel-btn btn-gold" style="width:100%;margin-top:4px" data-act="'+a+'" data-v="'+k+'">'+UT('wall.opt.'+k)+'<div class="tiny">'+UT('wall.optb.'+k,{a:wallSectPt(W),f:wallFee()})+'</div></button>';
   let h='';
   if(!W.win){
     h+='<div class="notice tiny">'+UT('wall.lead')+'</div>'+wallTalk(W,2)+(W.ask?'<div class="notice tiny">'+UT('rule.tieAsk')+'</div>':'')+WALL_OPT.map(k=>opt(k,W.ask?'wallTie':'wallVote')).join('')
-      +'<div class="tiny muted" style="margin-top:4px">'+UT('wall.note.sect',{s:wallSect().name,a:O.sect,f:wallFee()})+'<br>'+UT('wall.note.rush')+'</div>';
+      +'<div class="tiny muted" style="margin-top:4px">'+UT('wall.note.sect',{s:wallSect().name,a:wallSectPt(W),f:wallFee()})+'<br>'+UT('wall.note.rush')+'</div>';
     return {title:t,html:h};
   }
   h+='<div class="card"><b>'+UT('rule.tally')+'</b>'+WALL_OPT.map(k=>'<div class="row small" style="margin-top:3px"><span>'+UT('wall.opt.'+k)+'</span><b>'+UT('rule.votes',{n:W.cnt[k]})+'</b></div>').join('')+'<div class="small" style="margin-top:4px;border-top:1px solid #bcc3da;padding-top:4px">'+UT('wall.won',{a:'<b>'+UT('wall.opt.'+W.win)+'</b>'})+'</div></div>';
   if(!W.ok){
-    const mx=Math.min(O.max,Math.floor(Math.max(0,G.silver)/O.step)*O.step),v=clamp(UI.s.wallAg||0,0,mx),S=UI.s.wallGs||[],L=wallGuards();UI.s.wallAg=v;
+    const mx=Math.min(wallMaxAg(),Math.floor(Math.max(0,G.silver)/O.step)*O.step),v=clamp(UI.s.wallAg||0,0,mx),S=UI.s.wallGs||[],L=wallGuards();UI.s.wallAg=v;
     h+='<div class="notice tiny">'+UT('wall.lead2')+'</div><div class="card"><div class="small">'+UT('wall.money',{a:'<b id="wall-ag-v">'+v+'</b>'})+'</div>'+(mx>0?stepRow('<input id="wall-ag" type="range" min="0" max="'+mx+'" value="'+v+'" step="'+O.step+'" data-chg="wallAg" data-lbl="wall-ag-v">','wall-ag',v<=0,v>=mx):'')+'<div class="tiny muted">'+UT('wall.money.d',{a:O.step,b:O.per})+'</div></div>'
       +'<div class="card"><div class="small">'+UT('wall.men')+'</div>'+(L.length?L.map(e=>'<div class="row small" style="margin-top:3px"><span>'+esc(e.name)+' <span class="tiny muted">'+UT('wall.pt',{a:wallGuardPt(e)})+'</span></span><span class="pill '+(S.includes(e.id)?'on':'')+'" data-act="wallMan" data-id="'+e.id+'">'+UT(S.includes(e.id)?'wall.on':'wall.off')+'</span></div>').join('')+'<div class="tiny muted" style="margin-top:3px">'+UT('wall.men.d')+'</div>':'<div class="tiny muted">'+UT('wall.noMen')+'</div>')+'</div>'
       +'<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="wallOk">'+UT('btn.wallOk')+'</button>';
   }else{
     const s=wallSum(W),k=wallLv(s);
-    h+='<div class="card"><b>'+UT('wall.sum')+'</b>'+wallBar(s)+'<div class="row small" style="margin-top:6px"><span>'+UT('wall.by.oth')+'</span><b>'+Math.round(W.oth.reduce((a,x)=>a+x[1],0))+'</b></div><div class="row small"><span>'+UT('wall.by.me')+'</span><b>'+wallMine(W)+'</b></div>'+(mendWall()?'<div class="row small"><span>'+UT('wall.by.array')+'</span><b>'+mendWall()+'</b></div>':'')+(W.win==='sect'?'<div class="row small"><span>'+esc(wallSect().name)+'</span><b>'+O.sect+'</b></div>':'')+(W.gw?'<div class="row small"><span>'+UT('fav.stGuard')+'</span><b>-'+DFO().guard+'</b></div>':'')
+    h+='<div class="card"><b>'+UT('wall.sum')+'</b>'+wallBar(s)+'<div class="row small" style="margin-top:6px"><span>'+UT('wall.by.oth')+'</span><b>'+Math.round(W.oth.reduce((a,x)=>a+x[1],0))+'</b></div><div class="row small"><span>'+UT('wall.by.me')+'</span><b>'+wallMine(W)+'</b></div>'+(mendWall()?'<div class="row small"><span>'+UT('wall.by.array')+'</span><b>'+mendWall()+'</b></div>':'')+(W.win==='sect'?'<div class="row small"><span>'+esc(wallSect().name)+'</span><b>'+wallSectPt(W)+'</b></div>':'')+(W.gw?'<div class="row small"><span>'+UT('fav.stGuard')+'</span><b>-'+DFO().guard+'</b></div>':'')
       +'<div class="small" style="margin-top:4px;border-top:1px solid #bcc3da;padding-top:4px">'+UT('wall.say.'+k,{a:s})+'</div></div><button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="wallClose">'+UT('hall.end')+'</button>';
   }
   return {title:t,html:h};
@@ -26596,24 +26947,31 @@ function dbGoods(){
 }
 function dbRival(){const D=G.dabi,L=cityNpcs(G.cityId,'rival');D.by='rival';D.rid=L.length?pick(L).cid:null}
 const DB_OPT=['stall','goods','title'];
+const dbTitleCost=()=>((DBO().titleStone||5)*worthMul());
 function dbPick(k){
   const D=dbOpen(),O=DBO();if(!D||!DB_OPT.includes(k))return '';
-  if(k!=='goods'){const a=O[k];if(G.silver<a)return 'poor';payPublic('spend.dabi',a)}
+  if(k==='title'){
+    const t=worthTier(),a=dbTitleCost();if((G.stone||0)<a)return 'poorStone';
+    addStone(-a);D.opt=k;D.by='me';D.titleTier=t;D.titleCost=a;
+    dbThanks((O.affTitleT&&O.affTitleT[t])||O.aff.title);mendThanks(D.sid,ODDS.mend.title,false);pushNews(NEWS('db.title',{f:G.firm,s:FAC(D.sid).name}));
+    return 'ok';
+  }
+  if(k==='stall'){const a=O.stall;if(G.silver<a)return 'poor';payPublic('spend.dabi',a)}
   else if(!D.gd)return '';
-  D.opt=k;if(k==='title'){D.by='me';dbThanks(O.aff.title);mendThanks(D.sid,ODDS.mend.title,false);pushNews(NEWS('db.title',{f:G.firm,s:FAC(D.sid).name}))}
+  D.opt=k;
   if(k==='goods'){D.gd.filled=0;D.gd.on=true;D.gd.due=G.turn+turnsTo(O.m,O.c);kakeFill(true)}
   return 'ok';
 }
 const turnsTo=(m,c)=>(m-G.month)*3+c-G.cycle;
-ACT.dbPick=el=>{const r=dbPick(el.dataset.v);if(!r)return;if(r==='poor'){toast(UT('trip.no.money'));return}if(el.dataset.v==='goods')sfx.tap();else sfx.coin();save();refreshSheet();UI.render()};
+ACT.dbPick=el=>{const r=dbPick(el.dataset.v);if(!r)return;if(r==='poor'){toast(UT('trip.no.money'));return}if(r==='poorStone'){toast(MSG('mend.poor'));return}if(el.dataset.v==='goods')sfx.tap();else sfx.coin();save();refreshSheet();UI.render()};
 function dbAskHtml(){
   const D=G.dabi,M=meetNow();if(!D||D.y!==G.year||G.month!==DBO().ask||!M||!M.att)return '';
-  const O=DBO(),f=FAC(D.sid),n=dbHost();if(!D.gd)D.gd=dbGoods();
+  const O=DBO(),f=FAC(D.sid),n=dbHost(),t=worthTier();if(!D.gd)D.gd=dbGoods();
   let h='<div class="card" style="display:flow-root;margin-top:6px">'+(n?portraitHtml(n.cid,40):'')+'<b>'+esc(UT('db.ask.t',{s:f.name}))+'</b><div class="small" style="margin-top:3px">'+esc(LINES.dabi.ask[G.year%LINES.dabi.ask.length])+'</div>';
-  if(D.opt)return h+'<div class="tiny bold" style="clear:both;margin-top:4px">'+UT('db.did.'+D.opt,{a:fmt(O[D.opt]||0),g:D.gd?COMM_MAP[D.gd.name].short:'',q:D.gd?D.gd.qty:0})+'</div></div>';
-  const gd=D.gd,btn=(k,ok,v)=>'<button class="pixel-btn btn-gold" style="width:100%;margin-top:4px" data-act="dbPick" data-v="'+k+'"'+(ok?'':' disabled')+'>'+UT('db.opt.'+k)+'<div class="tiny">'+UT('db.optb.'+k,v)+'</div></button><div class="tiny muted" style="margin-top:2px">'+UT('db.optd.'+k,v)+'</div>';
+  if(D.opt)return h+'<div class="tiny bold" style="clear:both;margin-top:4px">'+UT('db.did.'+D.opt,{a:D.opt==='title'?fmtSt(D.titleCost||dbTitleCost()):fmt(O[D.opt]||0),g:D.gd?COMM_MAP[D.gd.name].short:'',q:D.gd?D.gd.qty:0})+'</div></div>';
+  const gd=D.gd,tc=dbTitleCost(),btn=(k,ok,v)=>'<button class="pixel-btn btn-gold" style="width:100%;margin-top:4px" data-act="dbPick" data-v="'+k+'"'+(ok?'':' disabled')+'>'+UT('db.opt.'+k)+'<div class="tiny">'+UT('db.optb.'+k,v)+'</div></button><div class="tiny muted" style="margin-top:2px">'+UT('db.optd.'+k,v)+'</div>';
   return h+'<div class="tiny muted" style="clear:both;margin-top:4px">'+UT('db.ask.d')+'</div>'+btn('stall',G.silver>=O.stall,{a:coinHtml('silver',O.stall)})
-    +(gd?btn('goods',true,{g:COMM_MAP[gd.name].short,q:gd.qty,u:fmt1(gd.unit),a:fmt(Math.round(gd.qty*gd.unit)),b:O.aff.goods}):'')+btn('title',G.silver>=O.title,{a:coinHtml('silver',O.title),f:O.fame,b:O.aff.title})+'</div>';
+    +(gd?btn('goods',true,{g:COMM_MAP[gd.name].short,q:gd.qty,u:fmt1(gd.unit),a:fmt(Math.round(gd.qty*gd.unit)),b:O.aff.goods}):'')+btn('title',(G.stone||0)>=tc,{a:coinHtml('stone',tc),f:(O.fameT&&O.fameT[t])||O.fame,b:(O.affTitleT&&O.affTitleT[t])||O.aff.title})+'</div>';
 }
 {const _g=SHEETS.guild;SHEETS.guild=()=>{const o=_g(),M=meetNow();if(!M||!M.att||M.step!==3)return o;const h=dbAskHtml(),i=o.html.lastIndexOf('<button');if(h&&i>=0)o.html=o.html.slice(0,i)+h+o.html.slice(i);return o}}
 const dbSup=()=>{const D=G&&G.dabi;return D&&D.gd&&D.gd.on&&COMM_MAP[D.gd.name]?D:null};
@@ -26663,7 +27021,7 @@ function dbTick(log){
   const F=dbFighters(D);if(F.length<4){D.t=-2;D.y=0;return}
   D.t=G.turn;D.i=0;D.M=[dbFight(F[0].cid,F[1].cid,0),dbFight(F[2].cid,F[3].cid,1)];
   if(D.gd&&D.gd.on)dbDeliver(D,put);
-  if(D.by==='me')addFame(O.fame,'major');
+  if(D.by==='me')addFame((O.fameT&&O.fameT[D.titleTier||0])||O.fame,'major');
   put(NEWS('db.open',{s:FAC(D.sid).name,c:homeCity().name}));
 }
 {const _t=tideTick;tideTick=function(log){_t.apply(this,arguments);dmyFix();dmyDelay();dbTick(log)}}
@@ -26674,7 +27032,7 @@ function dbGuest(){
 FACE_TITLE.dabiGuest='db.guest.t';
 FACE_EXT.dabiGuest=(e,name)=>({line:TX('dabi.guest',{f:G.firm}),effect:UT('db.guest.eff',{n:name,c:outCity(e.cid).name,a:DBO().guest})});
 {const _s=sumoMult;sumoMult=function(c){return _s.apply(this,arguments)*(dbNow()&&commTag(c,'fest')?DBO().food:1)*(dbParade()?DBO().parade:1)}}
-{const _w=wsBuzzMul;wsBuzzMul=function(l){const D=dbNow();return _w.apply(this,arguments)*(D?(D.opt==='stall'||D.opt==='title'?DBO().flow:1)*(wsKind(l.r)==='cult'?DBO().cult:1):1)*(dbParade()?DBO().parade:1)}}
+{const _w=wsBuzzMul;wsBuzzMul=function(l){const D=dbNow(),O=DBO(),fl=D?(D.opt==='title'?((O.flowTitleT&&O.flowTitleT[D.titleTier||0])||O.flow):D.opt==='stall'?O.flow:1):1;return _w.apply(this,arguments)*(D?fl*(wsKind(l.r)==='cult'?O.cult:1):1)*(dbParade()?O.parade:1)}}
 {const _w=wsBuzzWhy;wsBuzzWhy=function(){const r=_w.apply(this,arguments);if(dbNow())r.push(['dabi',true]);if(dbParade())r.push(['duokui',true]);return r}}
 {const _m=meetHomeHtml;meetHomeHtml=function(){
   const b=(a,t,d,off)=>'<button class="pixel-btn '+(off?'':'btn-gold')+'" style="width:100%;margin-top:6px" data-act="'+a+'"'+(off?' disabled':'')+'>'+t+'<div class="tiny">'+d+'</div></button>',D=dbNow(),s=dmySect();let h='';
@@ -26835,111 +27193,39 @@ function prLetterTake(cid){if(!prNeed(cid))return;const c=prGoods(cid)[0];if(c){
 {const _m=outRowHtml;outRowHtml=function(cid){return _m.apply(this,arguments)+prLetterNote(cid)}}
 function prLetterNote(cid){if(!prNeed(cid))return '';const c=prGoods(cid)[0];return '<div class="tiny muted" style="margin-top:2px">'+(c?UT('pr.letter',{g:xName(c.name)}):UT('pr.letterNone',{g:prWant(cid)}))+'</div>'}
 'use strict';
-const qsShut=()=>tideSiege()||warHome();
-const QSO=()=>ODDS.quest,MDO=()=>ODDS.mend;
-const qsState=()=>G.quest||(G.quest={list:[],k:'',n:0});
-const qsList=()=>qsState().list;
-const qsSay=(k,v)=>pick(LINES.quest[k]).replace(/\{(\w)\}/g,(m,x)=>v&&v[x]!==undefined?v[x]:m);
-function qsFrom(g){
-  const a=homeCity();return ALL_SECTS().filter(f=>f.region_id!==a.region_id&&(f.supply||[]).some(x=>x.g===g)&&tideAt(f.city)!==1&&!warAt(f.city)).map(f=>({f,d:qsDist(CITY(f.city))})).filter(x=>x.d<=QSO().reach).sort((x,y)=>x.d-y.d);
-}
-const qsDist=ct=>Math.min(...['sea','land'].map(m=>distTurns(homeCity(),ct,m)).filter(d=>d>0));
-function qsPick(cid){
-  const c=CH(cid),i=prNeed(cid),ev=isEvilOne(c),here=new Set(sectsOf(homeRegion()).flatMap(f=>(f.supply||[]).map(x=>x.g))),want=chance(QSO().secret)||ev&&chance(.4);
-  const L=COMM.filter(x=>x.cult&&x.sys!==G.sysKey&&!here.has(x.name)&&!qsList().some(o=>o.g===x.name)),ok=(t,dm)=>L.filter(x=>prTier(x)===t&&!!x.demon===dm&&qsFrom(x.name).length);
-  for(const dm of want?[true,false]:[false]){for(let t=Math.min(4,i);t>=(dm?i:2);t--){const P=ok(t,dm);if(P.length){const x=pick(P),q=t===2?clamp(Math.round(QSO().val/goodRef(x.name)),1,QSO().qty):1;
-    return {g:x.name,q,pay:Math.max(1,Math.round(goodRef(x.name)*q/ST_LIANG)),sid:qsFrom(x.name)[0].f.id,sec:dm&&!ev}}}}
-  return null;
-}
-const qsV=o=>({n:nameOf(o.cid),g:xName(o.g),q:o.q,c:FAC(o.sid).name,p:o.pay,a:QSO().gain[clamp(realmIdx(CH(o.cid))-2,0,2)],t:Math.max(0,o.due-G.turn),h:goodHave(o.g)+(o.got?o.q:0)});
-const qsWho=()=>Object.values(G.world.npcs).filter(n=>{const r=G.rel[n.cid];return r&&r.bond&&r.aff>=QSO().min&&prNeed(n.cid)&&alive(n.cid)&&!isEnemy(n.cid)&&!jailed(n)&&!n.hired&&!(n.sp?foreignReg(n)||!!sectLock(n):n.cityId!==G.cityId||hiddenSmuggler(n.cid))&&!qsList().some(o=>o.cid===n.cid)});
-const qsGone=o=>{const n=npc(o.cid);return !n||!alive(o.cid)||isEnemy(o.cid)||jailed(n)};
-function questTick(log){
-  if(!G||G.ended)return;const S=qsState(),put=t=>{pushNews(t);log.push(t)},O=QSO(),k=G.year+season();
-  if(S.k!==k){S.k=k;S.n=0}
-  S.list.forEach(o=>{const w=o.way;if(w&&w.k==='mail'&&G.turn>=w.t){o.got=true;delete o.way;put(NEWS('qs.mail',{n:w.n,g:xName(o.g),q:o.q}))}});
-  S.list=S.list.filter(o=>{
-    if(qsGone(o)){if(o.got)qsGain(o);return false}if(G.turn<=o.due)return true;if(o.got)qsGain(o);
-    if(dsPlead(o.cid,put))return false;
-    const r=R(o.cid);setAff(r,Math.max(0,r.aff-O.fail));logRel(o.cid,UT('qs.log.late',{g:xName(o.g),a:O.fail}));put(NEWS('qs.late',{n:nameOf(o.cid),g:xName(o.g),a:O.fail}));return false;
-  });
-  const L=qsWho(),hot=L.filter(n=>{const r=R(n.cid);return r.qA!==undefined&&r.aff>r.qA});
-  Object.values(G.world.npcs).forEach(n=>{const r=G.rel[n.cid];if(r&&r.bond&&prNeed(n.cid))r.qA=r.aff});
-  if(S.list.length>=O.max||S.n>=O.season||!L.length||moving()||(G.exile||0)>0||qsShut())return;
-  const n=hot.length&&chance(O.p)?pick(hot):chance(O.idle)?pick(L):null;if(!n)return;
-  const o=qsPick(n.cid);if(!o)return;
-  S.n++;queueFaceEvent({type:'quest',cid:n.cid,turn:G.turn,o:Object.assign({id:G.turn+'_'+n.cid,cid:n.cid,due:G.turn+O.turns},o),line:qsSay(o.sec?'sec':isEvilOne(CH(n.cid))?'evil':'ask',{g:xName(o.g),q:o.q,c:FAC(o.sid).name})});
-}
-const qsGain=o=>{G.xinv=G.xinv||{};G.xinv[o.g]=(G.xinv[o.g]||0)+o.q};
+const MDO=()=>ODDS.mend;
+const qsGain=o=>{if(!o||!o.g||!(o.q>0))return;G.xinv=G.xinv||{};G.xinv[o.g]=(G.xinv[o.g]||0)+o.q};
 FACE_TITLE.quest='qs.face';
-FACE_EXT.quest=e=>{
-  const o=e.o;if(!o||qsGone(o)||qsList().some(x=>x.id===o.id))return null;UI.s.qsOffer=o;
-  return {line:e.line,effect:UT('qs.eff',qsV(o))+(o.sec?UT('qs.eff.sec'):''),buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="qsTake">'+UT('btn.qsTake')+'</button><button class="pixel-btn btn-sm" data-act="qsNo">'+UT('btn.qsNo')+'</button></div>'};
-};
-ACT.qsTake=()=>{const o=UI.s.qsOffer;UI.s.qsOffer=null;if(o&&!qsList().some(x=>x.id===o.id)){qsList().push(o);logRel(o.cid,UT('qs.log.take',{g:xName(o.g)}));toast(MSG('qs.take'),3600);sfx.tap();save()}UI.hideInfo();UI.render()};
-ACT.qsNo=()=>{const o=UI.s.qsOffer;UI.s.qsOffer=null;if(o)toast(MSG('qs.no',{n:nameOf(o.cid)}),3200);UI.hideInfo();UI.render()};
-const qsCrew=()=>['sea','land'].flatMap(m=>idleCaptains(m).map(e=>({e,m})))[0]||null;
-const qsFriend=o=>{const L=new Set(qsFrom(o.g).map(x=>x.f.region_id));return outFriends().find(c=>L.has(outCity(c).region_id)&&!isEnemy(c))||null};
-function qsCard(o){
-  const v=qsV(o),w=o.way,src=qsFrom(o.g)[0],b=(a,t,off,gold)=>'<button class="pixel-btn btn-sm'+(gold?' btn-gold':'')+'" style="flex:1" data-act="'+a+'" data-id="'+o.id+'"'+(off?' disabled':'')+'>'+t+'</button>';
-  let h='<div class="irow" style="margin-top:4px"><b class="small">'+goodImg(o.g)+' '+esc(UT('qs.row',v))+'</b><div class="tiny muted">'+esc(UT('qs.sub',v))+'</div>';
-  if(v.h>=o.q)return h+'<div style="margin-top:4px;display:flex">'+b('qsGive',UT('btn.qsGive'),false,1)+'</div></div>';
-  if(w)return h+'<div class="tiny" style="color:#27407a">'+esc(UT(w.k==='ship'?'qs.out':'qs.mail',{t:Math.max(1,w.t-G.turn),n:w.n}))+'</div></div>';
-  const c=qsCrew(),f=qsFriend(o),blk=!src||qsShut();
-  return h+'<div class="tiny muted">'+UT(blk?'qs.block':c?'qs.way':'qs.noCrew',{t:src?src.d:0})+'</div><div style="margin-top:4px;display:flex;gap:4px">'+(c?b('qsSend',UT('btn.qsSend',{k:rankName(c.e.rank),a:o.pay}),blk,1):'')+(f?b('qsMail',UT('btn.qsMail',{a:o.pay}),blk):'')+'</div></div>';
-}
-const questCard=()=>qsList().length?'<div class="card"><b class="small">'+UT('qs.t')+'</b>'+qsList().map(qsCard).join('')+'</div>':'';
-const qsOf=el=>qsList().find(o=>o.id===el.dataset.id);
-const qsDone=()=>{save();UI.render();refreshSheet()};
-ACT.qsSend=el=>{
-  const o=qsOf(el),c=qsCrew(),src=o&&qsFrom(o.g)[0];if(!o||o.way||!c||!src||qsShut())return;
-  if(G.stone<o.pay){toast(MSG('qs.stone'));return}if(!spendAP())return;
-  addStone(-o.pay);o.way={k:'ship',t:G.turn+src.d,n:c.e.name};const st=statsOfEmp(c.e);
-  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:src.f.city,mode:c.m,eta:src.d,eta0:src.d,risk:0,feeMul:1,cost:0,budget:0,start:G.turn,capt:c.e.id,captName:c.e.name,cs:st.commerce_skill,ca:st.audacity_courage,unl:[],stockRes:{},quest:{id:o.id,g:o.g,q:o.q},cult:{k:1,g:o.g,st:o.pay}});
-  toast(MSG('qs.sent',{n:c.e.name,c:CITY(src.f.city).name,t:src.d}),3600);sfx.step();qsDone();
-};
+FACE_EXT.quest=()=>null;
 function qsShip(s,log){
-  const o=qsList().find(x=>x.id===s.quest.id);if(o){o.got=true;delete o.way}else qsGain(s.quest);
-  const t=NEWS('qs.back',{n:s.captName,c:CITY(s.origId).name,g:xName(s.quest.g),q:s.quest.q});pushNews(t);log.push(t);
+  if(s&&s.quest)qsGain(s.quest);
+  const t=NEWS('qs.back',{n:s.captName,c:CITY(s.origId)?CITY(s.origId).name:'',g:s.quest?xName(s.quest.g):'',q:s.quest?s.quest.q:0});pushNews(t);if(log)log.push(t);
 }
-ACT.qsMail=el=>{
-  const o=qsOf(el),f=o&&qsFriend(o);if(!o||o.way||!f||qsShut())return;
-  if(G.stone<o.pay){toast(MSG('qs.stone'));return}if(!spendAP())return;
-  addStone(-o.pay);o.way={k:'mail',t:G.turn+QSO().mail,n:nameOf(f)};logRel(f,UT('qs.log.friend',{g:xName(o.g)}));
-  toast(MSG('qs.mailed',{n:nameOf(f),t:QSO().mail}),3600);sfx.gift();qsDone();
-};
-ACT.qsGive=el=>{
-  const o=qsOf(el);if(!o)return;if(!o.got&&goodHave(o.g)<o.q){toast(MSG('qs.short',{q:o.q}));return}
-  const v=qsV(o),r=R(o.cid);if(!o.got)goodTake(o.g,o.q);addStone(o.pay);setAff(r,r.aff+v.a);r.qA=r.aff;logRel(o.cid,UT('qs.log.done',{g:v.g,a:v.a}));addFame(.3);
-  qsState().list=qsList().filter(x=>x!==o);{const n=npc(o.cid);if(n&&n.sp)dsCome(n.sp.sid,'take',o.g,o.q,n.sp.t===2?o.cid:null)}if(o.sec)pushNews(NEWS('qs.leak',v));
-  sfx.coin();toast(MSG('qs.done',{n:v.n,l:qsSay(o.sec?'secDone':'done'),a:v.a,p:o.pay}),4800);qsDone();
-};
-{const _k=kakeCard;kakeCard=function(){return _k.apply(this,arguments)+questCard()}}
-{const _p=personBlock;personBlock=function(cid){
-  const h=_p.apply(this,arguments),o=G.quest&&qsList().find(x=>x.cid===cid);if(!o)return h;const i=h.lastIndexOf('</div>');return h.slice(0,i)+qsCard(o)+h.slice(i)}}
-{const _d=dealGroups;dealGroups=function(){const L=_d.apply(this,arguments),P=L.find(x=>x[0]==='pact');
-  if(P&&G.quest)qsList().forEach(o=>P[1].push({t:UT('deal2.quest',qsV(o)),s:UT(o.due>G.turn?'deal2.left':'deal2.now',{n:o.due-G.turn})}));return L}}
 const MEND_K=['temple','array'];
 const mendBy=id=>((G&&G.mend&&G.mend.by)||{})[id||(G&&G.cityId)]||[];
-const mendTrip=k=>mendBy().includes(k)?(MDO().trip[k]||0):0;
-const mendWall=()=>mendBy().includes('array')?MDO().wall:0;
+const mendLv=(k,id)=>((((G&&G.mend&&G.mend.lv)||{})[id||(G&&G.cityId)]||{})[k])||0;
+const mendCost=k=>(MDO().cost[k]||0)*worthMul();
+const mendTrip=k=>mendBy().includes(k)?((MDO().tripT&&MDO().tripT[k]&&MDO().tripT[k][mendLv(k)])||MDO().trip[k]||0):0;
+const mendWall=()=>mendBy().includes('array')?((MDO().wallT&&MDO().wallT[mendLv('array')])||MDO().wall):0;
 const mendPlaque=k=>mendBy().includes(k)?'<div class="tiny" style="color:#8a4a12;margin-bottom:6px">'+esc(UT('mend.plaque.'+k,{f:G.firm}))+'</div>':'';
 const mendSect=()=>domainOf(G.cityId)[0]||null;
 const mendOpen=()=>!!mendSect()&&!(G.mend&&G.mend.y===G.year)&&MEND_K.some(k=>!mendBy().includes(k));
 const prHeard=cid=>!!(G&&G.heard&&G.heard[cid]&&!R(cid).bond);
-function mendThanks(sid,a,city){
-  let n=0;Object.values(G.world.npcs).forEach(x=>{
+function mendThanks(sid,a,city,cap){
+  const lim=cap||MDO().cap;let n=0;Object.values(G.world.npcs).forEach(x=>{
     if(!prNeed(x.cid)||!alive(x.cid)||isEnemy(x.cid)||x.hired||!(x.sp?x.sp.sid===sid&&x.sp.t>1:city&&x.cityId===G.cityId&&!hiddenSmuggler(x.cid)))return;
     n++;const r=G.rel[x.cid];if(!(r&&r.bond)){(G.heard=G.heard||{})[x.cid]=1;return}
-    const g=Math.min(a,MDO().cap-r.aff);if(g>0){setAff(r,r.aff+g);logRel(x.cid,UT('mend.log',{a:Math.round(g)}))}
+    const g=Math.min(a,lim-r.aff);if(g>0){setAff(r,r.aff+g);logRel(x.cid,UT('mend.log',{a:Math.round(g)}))}
   });return n;
 }
 function mendDo(k){
-  const f=mendSect(),a=MDO().cost[k];
+  const f=mendSect(),a=mendCost(k),t=worthTier(),O=MDO();
   if(!a||!f||!mendOpen()||mendBy().includes(k))return {ok:false,msg:MSG('sec.gone')};
-  if(G.silver<a)return {ok:false,msg:MSG('mend.poor')};
-  payPublic('spend.mend',a);G.mend=G.mend||{by:{}};G.mend.y=G.year;(G.mend.by[G.cityId]=G.mend.by[G.cityId]||[]).push(k);
-  const n=mendThanks(f.id,MDO().aff,true);addFame(MDO().fame,'mid');if(k==='array')wallRe();
+  if((G.stone||0)<a)return {ok:false,msg:MSG('mend.poor')};
+  addStone(-a);G.mend=G.mend||{by:{}};G.mend.y=G.year;(G.mend.by[G.cityId]=G.mend.by[G.cityId]||[]).push(k);
+  G.mend.lv=G.mend.lv||{};G.mend.lv[G.cityId]=G.mend.lv[G.cityId]||{};G.mend.lv[G.cityId][k]=t;
+  const aff=(O.affT&&O.affT[t])||O.aff,cap=(O.capT&&O.capT[t])||O.cap,fm=(O.fameT&&O.fameT[k]&&O.fameT[k][t])||O.fame;
+  const n=mendThanks(f.id,aff,true,cap);addFame(fm,'mid');if(k==='array')wallRe();
   pushNews(NEWS('mend.'+k,{f:G.firm,s:f.name}));
   return {ok:true,msg:MSG('mend.ok',{k:UT('mend.k.'+k),n})};
 }
@@ -26950,8 +27236,9 @@ ACT.mendDo=el=>{
 {const _sr=sectReqs;sectReqs=function(cid){
   const out=_sr.apply(this,arguments),n=npc(cid),f=mendSect();
   if(!n||!n.sp||!f||n.sp.sid!==f.id||!mendOpen())return out;
-  if(n.sp.t===1&&!mendBy().includes('temple'))out.push({k:'mendLow',name:UT('fav.mendLow'),desc:UT('fav.mendLow.d',{a:fmt(MDO().cost.temple),b:MDO().aff,c:MDO().trip.temple})});
-  if(n.sp.t===2&&!mendBy().includes('array'))out.push({k:'mendHigh',name:UT('fav.mendHigh'),desc:UT('fav.mendHigh.d',{a:fmt(MDO().cost.array),b:MDO().aff,c:MDO().wall})});
+  const t=worthTier(),O=MDO(),aff=(O.affT&&O.affT[t])||O.aff;
+  if(n.sp.t===1&&!mendBy().includes('temple'))out.push({k:'mendLow',name:UT('fav.mendLow'),desc:UT('fav.mendLow.d',{a:mendCost('temple'),b:aff,c:(O.tripT&&O.tripT.temple[t])||O.trip.temple})});
+  if(n.sp.t===2&&!mendBy().includes('array'))out.push({k:'mendHigh',name:UT('fav.mendHigh'),desc:UT('fav.mendHigh.d',{a:mendCost('array'),b:aff,c:(O.wallT&&O.wallT[t])||O.wall})});
   return out;
 }}
 {const _ra=ACT.reqAsk;ACT.reqAsk=el=>{
@@ -26964,7 +27251,6 @@ ACT.mendDo=el=>{
 }}
 FACE_TITLE.mend='mend.face';
 FACE_EXT.mend=()=>null;
-{const _t=tourTick;tourTick=function(log){_t.apply(this,arguments);questTick(log||[])}}
 {const _m=moveClearCity;moveClearCity=function(){G.quest=null;G.heard=null;return _m.apply(this,arguments)}}
 {const _r=prRowHtml;prRowHtml=function(cid){const h=_r.apply(this,arguments);return rares().length&&rareOK(cid)?h+'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="rarePick" data-cid="'+cid+'">'+UT('btn.rarePick')+'</button>':h}}
 'use strict';
@@ -28084,7 +28370,7 @@ const TAO=()=>ODDS.taint;
 [
   {id:'m01',name:'魔蝕米',line:'grain',base:8,unit:'石',
     desc:'沾染魔氣而發黑變紫的異變米穀，凡人不敢入口，卻有魔修高價收去入藥煉蠱。'},
-  {id:'m02',name:'魔蝕獸',line:'beast',base:12,unit:'擔',
+  {id:'m02',name:'魔蝕肉',line:'beast',base:12,unit:'擔',
     desc:'沾了魔煞的異變獸肉與生皮，腥氣濃重且隱隱泛黑，一般肉鋪皮坊避之唯恐不及。'},
   {id:'m03',name:'魔蝕木',line:'jade',base:6,unit:'捆',
     desc:'吸飽陰煞之氣的焦黑竹木，斷口滲出淡淡紫紋，尋常木匠不肯動刀，魔修卻頗為合用。'},
