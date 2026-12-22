@@ -607,6 +607,17 @@ h1,h2,h3,h4,.stat .v,.rp-net,.money,.pixel-btn,.hbtn,.tag,.pill,.badge,.sh-title
 .gh-it{text-align:center;color:#f4ead0;font-size:12px;line-height:1.35;min-width:0;display:flex;flex-direction:column;border:2px solid transparent;padding:2px}.gh-it canvas{width:100%;max-width:108px;margin:0 auto;image-rendering:pixelated}
 .gh-it .w{flex:1;min-height:33px;display:flex;align-items:center;justify-content:center}.gh-it.off{opacity:.45}.gh-it.pick{border-color:#e5a93b}.gh-it .pixel-btn{width:100%;padding:3px 2px}
 
+/* 選人視窗（70_picker.js，JINDAN 筆記第 171 條）：標題與按鈕固定，中間捲動 */
+#pick-bd{position:fixed;inset:0;background:#000c;z-index:62;display:flex;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + var(--bottom-nav-height) + env(safe-area-inset-bottom))}
+#pick-bd.hidden{display:none}
+#pick{background:#fcfcfe;border:3px solid #1c2140;width:100%;max-width:520px;max-height:100%;display:flex;flex-direction:column;animation:popIn .18s ease-out}
+#pick .pk-h{flex:none;padding:8px 10px;font-weight:bold;font-size:17px;color:var(--red);font-family:var(--pixel);background:linear-gradient(180deg,#e3e6f2,#d0d5e8);border-bottom:2px solid #343b63}
+#pick-body{flex:1 1 auto;min-height:0;overflow-y:scroll;overscroll-behavior:contain;padding:8px 8px 4px;font-size:15px;line-height:1.6}
+#pick-body::-webkit-scrollbar{width:10px}
+#pick .pk-f{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px 10px;border-top:2px solid #343b63;background:#e3e6f1}
+.pk-card{display:flow-root;cursor:pointer;margin-bottom:6px}
+.pk-card.on{border-color:var(--red);background:linear-gradient(180deg,#f3f5ff,#e0e6fa);box-shadow:inset 0 0 0 2px var(--red)}
+
 </style>
 </head>
 <body>
@@ -1325,10 +1336,10 @@ ODDS.align={name:'正魔風向計（66_align.js，JINDAN 筆記第 116、141 條
 ODDS.taint={name:'魔蝕原料（67_taint.js，JINDAN 筆記第 141、143 條）：p 在魔宗領地城採買對應民生原料時每件混入機率；sellMul 魔修收購價為正常基準價幾倍（收白銀）；capPerSmug 每位魔修每旬最多收幾單位；map 正常民生原料對應的魔蝕原料代號',
   p:0.10,sellMul:2,capPerSmug:30,
   map:{g01:'m01',g02:'m01',b01:'m02',b02:'m02',j02:'m03',i03:'m03',i02:'m04',i01:'m04'}};
-ODDS.whKeep={name:'倉庫保鮮靈陣（20_sheets.js、11_market.js，JINDAN 筆記第 120、146 條）：兩階靈石花費 cost、各階腐敗倍率 mul、火災機率副作用倍率 fireMul（+20%／+30%）、倉內有貨時每旬陣眼走火底率 fireBase（0.3%／0.5%）、所需老爹境界序號 realm（1 練氣、2 築基）',
-  cost:[8,20],mul:[1,0.4,0],fireMul:[1,1.2,1.3],fireBase:[0,0.003,0.005],realm:[1,2]};
-ODDS.whFireWard={name:'倉庫防火靈陣（20_sheets.js、11_market.js，JINDAN 筆記第 146 條；與保鮮靈陣互斥）：兩階靈石花費 cost、各階火災倍率 fireMul（減半／歸零）、自然損耗副作用倍率 spoilMul（+20%／+30%）、所需老爹境界序號 realm（1 練氣、2 築基）',
-  cost:[8,20],fireMul:[1,0.5,0],spoilMul:[1,1.2,1.3],realm:[1,2]};
+ODDS.whKeep={name:'玄冰靈窖（保鮮；20_sheets.js、11_market.js，JINDAN 筆記第 173 條）：cost 靈石；realm 所需老爹境界序號（1 練氣）；布了之後民生貨完全不腐，副作用是火災機率倍率 fireMul、倉內有貨時每旬走火底率 fireBase',
+  cost:10,realm:1,fireMul:1.3,fireBase:0.005};
+ODDS.whFireWard={name:'鎮火玄壇（防火；與玄冰靈窖只能擇一，JINDAN 筆記第 173 條）：cost 靈石；realm 所需老爹境界序號；布了之後倉庫不失火，副作用是自然損耗倍率 spoilMul',
+  cost:10,realm:1,spoilMul:1.3};
 ODDS.empRisk={name:'好感 100 修士店員付靈石險差（41_adept.js，JINDAN 筆記第 158 條）：aff 好感門檻、darkAud 壞事膽識門檻、darkCd 壞事冷卻旬數；pick 獸潮出城接貨與 escort 賊亂暗護（限保鏢，cost 靈石、hurt [練氣,築基] 掛彩率、rest 休養旬數）；steal 夜潛宗門摸私藏與 raid 夜襲同業（detect 隨累計次數遞增被發現率）',
   aff:100,darkAud:70,darkCd:6,
   pick:{cost:2,hurt:[0.20,0.08],rest:[2,3]},
@@ -1899,7 +1910,7 @@ const LINES={
   }
 };
 LINES.dline={
-  ask:['東家，【{r}】的泊位與路引都拿到了。不如把船隊和車隊搭在一起，在那頭挑一處產地拉條直達線，每旬固定送貨來，省得一趟一趟派人。','【{r}】的海路陸路都打通了，光靠委託採買太可惜。小的想讓船隊和車隊接力，替店裡拉一條產地直達線，東家意下如何？'],
+  ask:['東家，【{r}】那頭的產地，咱們的人如今去得了。不如挑一處拉條直達線，每旬固定送貨來，省得一趟一趟派人。','【{r}】的路已經通了，光靠委託採買太可惜。小的想替店裡拉一條產地直達線，往後貨自己會來，東家只管數銀子——付出去的那種。'],
   renew:['【{c}】那條直達線滿一年了。路都熟了，續下去不用再花打點的錢，要續嗎？','直達線跑滿一年，【{c}】那頭的人問還做不做。東家一句話，小的就去回覆。']
 };
 LINES.hall={
@@ -3608,7 +3619,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.7':'⚖️ 商會',
   'wiki.WIKI_GUIDE.8':'城裡的商號都是總商會的會員。例會在三、六、九、十二月的上旬召開，要親自出席，先開總會，再散開各行聚會。總會是米、獸、玉、鐵四行的商家一起來，一家一票；會長提兩件事，大家選一件：加強海路、加強陸路、打擊盜匪或防火防盜，全城受惠。接著本行關起門來談出貨：穩定供貨，或減量供貨。各行談各行的，只影響自己的貨；靈米行減量，城裡才容易搶糧，別行減量，工房補料也跟著貴。減量供貨時，各家每旬只賣八成，行情上漲，城裡也容易缺貨；你要多賣也行，但多賺的錢三分之二要交給官吏，同業也會翻臉。\n獸潮會牽動全城買氣：本城預警那個月大家搶糧、打兵器，糧行、鐵行生意大好；封城時布、紙這些日用貨沒人買；獸料滿街那個月，獸行的貨賣不動。\n每年三月先改選會長。名望到三階就能出來跟全城市佔最高的一家競選，不限哪一行。本行要一家一家去拉票，別行只要說動行頭。當上會長，名望至少視同四階，每季由你提案、同票由你裁決，還能結識外地的大人；同業糾紛、朝廷攤派也要你來扛。\n市佔看的是你在全城生意裡占多少，行情、工房店頭、訂單、掛賣、代售都算。市佔越大，店頭客人越多，議價越有底氣。城裡人口連月減少時，鎮域總督會派人到例會督促，可以接下官府的「平糶賑售」照數補貨。',
   'wiki.WIKI_GUIDE.9':'🚢 商路與委託採買',
-  'wiki.WIKI_GUIDE.10':'派船老大走海路、車把式走陸路，帶著委託金到外地產地採買，價錢比官價便宜得多。要去的地區得先有泊位許可或關隘通行路引。帶回什麼，由受託人看當地物產與行情決定。產地每月有豐有歉，同一個月出發、去同一城的人太多，後去的人就買得少；空手回來的不算。路上有海難與山賊。商路頁頂端的地圖畫著各地航路，出門在外的人會在上面來回。人丁冊拿到五級可僱車隊管事、六級再僱船隊管事；有了他們，車把式、船老大可以排進自動排程，每旬照設定自動出發，不必親自交代。拿到外地某個地區的泊位許可與關隘通行路引後，大掌櫃會建議把船隊和車隊接起來，在那頭拉一條產地直達線，每旬固定送貨。',
+  'wiki.WIKI_GUIDE.10':'派船老大走海路、車把式走陸路，帶著委託金到外地產地採買，價錢比官價便宜得多。要去的地區得先有泊位許可或關隘通行路引。帶回什麼，由受託人看當地物產與行情決定。產地每月有豐有歉，同一個月出發、去同一城的人太多，後去的人就買得少；空手回來的不算。路上有海難與山賊。商路頁頂端的地圖畫著各地航路，出門在外的人會在上面來回。人丁冊拿到五級可僱車隊管事、六級再僱船隊管事；有了他們，車把式、船老大可以排進自動排程，每旬照設定自動出發，不必親自交代。有了大掌櫃，還能在外地拉一條產地直達線，每旬固定送貨：產地是港口，只要船老大與泊位許可；產地在內陸，另要車把式與通行路引；南溟自由進出，不用許可。',
   'wiki.WIKI_GUIDE.11':'🤝 人脈',
   'wiki.WIKI_GUIDE.12':'官員、同業、修士、名伶，都要一次次登門結識。頭一回拿老爹名帖備禮拜見，他修為越高，越少吃閉門羹。每次見面都是一場攻心：挑一份投其所好的禮，再看對方臉色表示心意。商人見過的錢多，錢給錯了檔次就像白送，得聽出他想要多少才打得動；交情深的商人話好說，一開場就鬆了一半。對方嘴上說的不一定是真話，說謊時偶爾會露出破綻，看出來了，只要別照他說的給，就算說中他的心思。交情到了 60 就是自己人，官員才肯聽你開口請託。請託要用掉人情，承諾過的事要兌現。登門時偶爾會巧遇別的客人，交情深的朋友也會託你引見官員。名聲越響，越見得到大人物；名聲響徹全城以後，要靠大事才能更上一層。魔修和落魄散修不掛招牌，只能在仙坊或路上碰見。每季最後一旬，坊市快報會印出本城的商號榜：家底榜看資產，名望看名聲，同業與行商一起排，各取前十名；歷期商號榜可在筆記的「紀錄」翻看；先擠進榜內，再往榜首爬。另有一些花邊八卦，真真假假；同業、行商見了你，也會拿來說上幾句。把他行貨賣給行商，他轉手賺的錢也會把他往商號榜上推。船老大、車把式到外地採買，有時會替你牽線認識當地的商人；這些外城友人見不到面，平日靠書信往來（每封用一次行動），交情深了也可以去他那裡作客（寄信、作客都在主畫面的「外城出遊」），他也會來訪，或來信訂貨，請你派人整批送去。',
   'wiki.WIKI_GUIDE.13':'👥 店員',
@@ -5063,7 +5074,7 @@ const UI_TXT={
   'btn.kbPause':'暫停',
   'btn.kbResume':'恢復',
   'dl.ask.t':'🚚 大掌櫃的建議',
-  'dl.ask.eff':'在已拿到泊位許可與通行路引的外地挑一處產地，花 {a} 兩打點沿路，船隊和車隊接力拉一條直達線，每旬固定送貨。之後在商路頁上方設定。',
+  'dl.ask.eff':'在外地挑一處去得了的產地，花 {a} 兩打點沿路，拉一條直達線，每旬固定送貨。之後在商路頁設定。',
   'dl.renew.t':'🚚 直達線滿一年',
   'dl.renew.eff':'續約不用再付錢，【{c}】那條線再跑 {n} 旬；不續就停。',
   'btn.dlLook':'去商路頁看看',
@@ -5071,10 +5082,17 @@ const UI_TXT={
   'btn.dlRenew':'續約一年',
   'btn.dlStop':'不續了',
   'dl.title':'🚚 產地直達線',
-  'dl.lead':'大掌櫃替你在外地拉一條直達線：建立費 {a} 兩，佔一名船老大與一名車把式，{n} 旬後開始每旬送一次，約半舟；貨款到貨時照產地價加一成運費付白銀。要有產地所在地區的泊位許可與通行路引。',
+  'dl.lead':'大掌櫃替你在外地拉一條直達線：建立費 {a} 兩，{n} 旬後開始每旬送一次，約半舟；貨款到貨時照產地價加一成運費付白銀。產地是港口，派一名船老大、有泊位許可就行；產地在內陸，另要一名車把式與通行路引。南溟自由進出，不用許可。',
+  'dl.leadS':'大掌櫃替你在外地拉一條直達線：建立費 {a} 兩，{n} 旬後開始每旬送一次，約半舟；貨款到貨時照產地價加一成運費付白銀。挑大陸的港口，派一名船老大、有那裡的泊位許可就行。',
+  'dl.beast':'獸料隨獸潮而來，沒有固定產地可拉線。',
+  'dl.need.chief':'大掌櫃',
+  'dl.need.capt':'船老大',
+  'dl.need.port':'去得了的外地產地',
+  'dl.need.portS':'大陸港口的泊位許可',
   'dl.route':'【{c}】{v}→ 本店，經【{p}】上岸',
   'dl.via':'陸路到【{p}】出海 ',
   'dl.crew':'船老大 {a}·車把式 {b}',
+  'dl.crewSea':'船老大 {a}',
   'dl.tagCrew':'跑直達線',
   'dl.swapLead':'讓誰去替{n}？換下來的人回店裡歇著。',
   'dl.swapCou':'膽識 ',
@@ -5089,12 +5107,14 @@ const UI_TXT={
   'dl.lastLost':'上一趟遇險，{w} 都沒了，沒付錢',
   'dl.lastUnpaid':'上一趟付不出 {a} 兩，貨退回去了',
   'dl.item':'{g} × {q}',
-  'dl.pickLead':'選一處本地區以外的產地（泊位、路引都齊了才能建立）：',
+  'dl.pickLead':'選一處本地區以外的產地（港口只走海路，內陸另要路引和車把式）：',
   'dl.inland':'內陸',
   'dl.pm.0':'泊位',
   'dl.pm.1':'通行',
+  'dl.pm.2':'車把式',
+  'dl.pm.free':'自由進出',
   'dl.noCand':'本地區以外沒有出產本業日常貨的城。',
-  'dl.cancelAsk':'解約後船老大、車把式回到店裡，建立費不退。確定嗎？',
+  'dl.cancelAsk':'解約後跑線的人回到店裡，建立費不退。確定嗎？',
   'btn.dlPick':'挑選產地',
   'btn.dlChange':'換產地',
   'btn.dlHide':'收起',
@@ -5106,6 +5126,7 @@ const UI_TXT={
   'dl.no.chief':'沒有大掌櫃，直達線拉不起來。',
   'dl.no.city':'先挑一處產地',
   'dl.no.permit':'【{r}】的泊位許可或通行路引還沒拿到',
+  'dl.no.permitSea':'【{r}】的泊位許可還沒拿到',
   'dl.no.capt':'沒有空閒的船老大',
   'dl.no.cour':'沒有空閒的車把式',
   'dl.no.silver':'白銀不到 {a} 兩',
@@ -5711,19 +5732,6 @@ Object.assign(UI_TXT,{
   'raid.alTail':'正魔風向 −{d}。'
 });
 Object.assign(UI_TXT,{
-  'wh.keepT':'❄️ 保鮮靈陣',
-  'wh.keep.0':'凡俗木倉（照常腐敗）',
-  'wh.keep.1':'寒玉保鮮陣（腐敗 −60%，不畏盛夏）',
-  'wh.keep.2':'玄冰靈窖（貨物不腐，火災盜賊照舊）',
-  'wh.keepD.1':'於倉底鋪設寒玉保鮮陣：全倉腐敗減六成、不受盛夏高溫加劇。搬家不帶走。',
-  'wh.keepD.2':'升級為玄冰靈窖：全倉貨物不再腐敗（火災、盜賊仍須防範）。搬家不帶走。',
-  'wh.keepLock.1':'需老爹恢復練氣境後才可布設。',
-  'wh.keepLock.2':'需老爹恢復築基境後才可升級。',
-  'wh.keepMax':'已達最高階，倉內貨物不再腐敗。',
-  'btn.whKeep1':'布寒玉陣 {st:a}',
-  'btn.whKeep2':'升玄冰窖 {st:a}'
-});
-Object.assign(UI_TXT,{
   'sec.hdr.loc':'山門設於 {c}',
   'sec.hdr.sell':'提供',
   'sec.hdr.want':'收購',
@@ -5786,9 +5794,9 @@ Object.assign(UI_TXT,{
   'adp.st.buy':'前往「{c}」採買「{g}」（剩 {t} 旬）',
   'adp.buyMeta':'{r}·路費 {f} 靈石·一旬來回',
   'adp.buyPoor':'靈石不足（此處路費即需 {f} 靈石，另須至少 1 靈石貨款）。',
-  'adp.buyVal':'貨款 {a}＋路費 {f} 靈石（約得 {q} 件）',
+  'adp.buyAmt':'{a} 靈石','adp.buyCost':'貨款 {a}＋路費 {f} 靈石','adp.buyGet':'約得 {q} 件',
   'adp.buyNote':'裝不下退還剩餘靈石',
-  'btn.adBuySend':'派去採買（共 {a} 靈石）',
+  'btn.adBuySend':'派去採買',
   'fav.sCargo':'租宗門倉位',
   'fav.sCargoChg':'改租宗門倉位',
   'fav.sCargo.d':'付 {a} 靈石租借宗門轉運倉位一年，隔旬起每旬由產地直送修仙原料（不扣好感）。',
@@ -5815,22 +5823,12 @@ Object.assign(UI_TXT,{
 });
 Object.assign(UI_TXT,{
   'wh.arrayT':'✨ 倉庫靈陣',
-  'wh.arrayNote':'保鮮與防火兩陣互斥，倉庫只能擇一布設；改布另一陣須重付 8 靈石覆蓋，搬家皆不帶走。',
-  'wh.keep.0':'凡俗木倉（無靈陣）',
-  'wh.keep.1':'寒玉保鮮陣（損耗 −60%／火患加重）',
-  'wh.keep.2':'玄冰靈窖（貨物不腐／火患加重）',
-  'wh.keepD.1':'❄️ 寒玉保鮮陣：損耗減六成、不畏盛夏；副作用：火災機率提高且陣眼偶有走火風險。',
-  'wh.keepD.2':'❄️ 玄冰靈窖：全倉貨物不腐；副作用：火災與陣眼走火風險較一階更高。',
-  'wh.keepMax':'❄️ 已布玄冰靈窖（最高階）：全倉不腐，須留意火患。',
-  'wh.fire.1':'避火靈陣（火災減半／損耗加重）',
-  'wh.fire.2':'鎮火玄壇（永不失火／損耗加重）',
-  'wh.fireD.1':'🔥 避火靈陣：火災機率減半；副作用：靈火烘燥，自然損耗略增。',
-  'wh.fireD.2':'🔥 鎮火玄壇：倉庫不再失火；副作用：燥氣較重，自然損耗增加。',
-  'wh.fireMax':'🔥 已布鎮火玄壇（最高階）：永不失火，須留意自然損耗。',
-  'btn.whKeepSwap':'改布寒玉保鮮陣（{a} 靈石）',
-  'btn.whFire1':'布避火靈陣（{a} 靈石）',
-  'btn.whFire2':'升級鎮火玄壇（{a} 靈石）',
-  'btn.whFireSwap':'改布避火靈陣（{a} 靈石）'
+  'wh.arrayNote':'只管民生貨，修仙貨本來就不怕這些。兩種只能選一種，改布另一種要重新付錢，搬家不帶走。',
+  'wh.arrLock':'要老爹恢復練氣才能布。','wh.arrOn':'✅ 已經布好',
+  'wh.arr.none':'沒有靈陣','wh.arr.keep':'玄冰靈窖','wh.arr.fire':'鎮火玄壇',
+  'wh.arrD.keep':'❄️ 玄冰靈窖：民生貨完全不腐。只是火災多一些，偶爾還會自己走火。',
+  'wh.arrD.fire':'🔥 鎮火玄壇：倉庫不再失火。只是燥氣重，貨物壞得快一些。',
+  'btn.whArr.keep':'布玄冰靈窖 {st:a}','btn.whArr.fire':'布鎮火玄壇 {st:a}','btn.whSwap.keep':'改布玄冰靈窖 {st:a}','btn.whSwap.fire':'改布鎮火玄壇 {st:a}'
 });
 Object.assign(UI_TXT,{
   'fav.sQuell':'清剿賊亂',
@@ -5964,6 +5962,16 @@ Object.assign(UI_TXT,{
   'pt2.lateNote':'例會旬（3/6/9/12月上旬）免費簽約，季中加簽須付規費',
   'pt2.feePaid':'（另付規費 {a} 兩）',
   'spend.pactFee':'王朝商約加簽規費'
+});
+Object.assign(UI_TXT,{
+  'pk.ok':'確定','pk.no':'取消','pk.swap':'換人','pk.send':'派人顧著','pk.aff':'好感 {a}','pk.rate':'評價 {s}',
+  'pk.none':'不派人','pk.none.fac':'讓工人自己做，原本顧著的人回店裡。','pk.none.cr':'這條產線先空著。','pk.none.dao':'誰有空誰來。',
+  'pk.t.fac':'派誰去監工','pk.l.fac':'顧著【{g}】的人，這段時間不算店裡人手。','pk.fac':'多做 {a}%，省料 {b}%',
+  'pk.t.cr':'派誰去顧產線','pk.l.cr':'顧著【{g}】。原本在採集的，會放下差事過來。',
+  'pk.t.crew':'派哪位{m}','pk.now':'派去的人：','pk.t.gather':'派誰去採集','pk.t.buy':'派誰去採買',
+  'pk.t.wall':'派誰上城牆','pk.multi':'可以選好幾位。','pk.wall':'{n}，城防 +{a}','pk.wallNone':'一個都沒派','btn.wallPick':'挑保鏢',
+  'pk.t.dao':'邀請誰來論道','pk.dao':'指名邀請：',
+  'pk.t.ass':'對誰下手','pk.l.ass':'{a}、耗 1 行動。按下令就動手，沒有回頭路。','btn.assPick':'挑選對象'
 });
 Object.assign(UI_TXT,{
   'mk.ws.t':'🏭 工房',
@@ -6455,7 +6463,7 @@ const MSG_TXT={
   'dl.built':'直達線打點好了，往【{c}】的人已經出發，{n} 旬後開始送貨。',
   'dl.same':'這一條就是現在跑的線。',
   'dl.renewed':'【{c}】的直達線續了一年。',
-  'dl.stopped':'直達線停了，船老大、車把式回到店裡。'
+  'dl.stopped':'直達線停了，跑線的人回到店裡。'
 };
 Object.assign(MSG_TXT,{
   'ws.noWife':'擴建要有夫人作主。','ws.short':'白銀不夠，開工房要 {a} 兩。',
@@ -6590,8 +6598,6 @@ Object.assign(MSG_TXT,{
   'al.hush':'打點了坊市流言，正魔風向略微拉回中立（目前 {v}·{t}）。'
 });
 Object.assign(MSG_TXT,{
-  'wh.keepOk1':'倉庫布好「寒玉保鮮陣」，腐敗大幅減少。',
-  'wh.keepOk2':'倉庫升級為「玄冰靈窖」，往後貨物不再腐敗！',
   'wh.keepPoor':'靈石不夠。'
 });
 Object.assign(MSG_TXT,{
@@ -6607,10 +6613,8 @@ Object.assign(MSG_TXT,{
   'sc.resumed':'已恢復宗門倉位送貨。'
 });
 Object.assign(MSG_TXT,{
-  'wh.keepSwap':'已改布「寒玉保鮮陣」（原防火陣已覆蓋）。',
-  'wh.fireOk1':'倉庫布好「避火靈陣」，火災機率減半，但損耗略增。',
-  'wh.fireOk2':'倉庫升級為「鎮火玄壇」，從此不再失火！',
-  'wh.fireSwap':'已改布「避火靈陣」（原保鮮陣已覆蓋）。'
+  'wh.arrOk.keep':'「玄冰靈窖」布好了，民生貨從此不腐。','wh.arrOk.fire':'「鎮火玄壇」布好了，倉庫從此不失火。',
+  'wh.arrSwap.keep':'改布「玄冰靈窖」，原本的鎮火玄壇撤了。','wh.arrSwap.fire':'改布「鎮火玄壇」，原本的玄冰靈窖撤了。'
 });
 Object.assign(MSG_TXT,{
   'sec.quell':'{s}出手清剿本地區{k}，商路立刻恢復暢通，知名度 +{f}。'
@@ -7282,10 +7286,6 @@ Object.assign(NEWS_TXT,{
   'smug.holdMeet':'🌑【暗號】聽聞你倉裡囤著一批不尋常的貨，魔修「{n}」夜裡悄悄摸上後門遞了暗號。'
 });
 Object.assign(NEWS_TXT,{
-  'wh.keep1':'❄️【靈倉】貴號倉庫布成「寒玉保鮮陣」，盛夏存貨也不易變質。',
-  'wh.keep2':'❄️【靈窖】貴號倉庫升格「玄冰靈窖」，寒氣鎖鮮，貨物從此不腐！'
-});
-Object.assign(NEWS_TXT,{
   'ta.mix':'☠️【魔蝕】從【{c}】買回的貨裡混進了發黑異變的 {g}，已另置倉中。',
   'ta.mixDl':'☠️【直達線】從【{c}】送來的貨裡混進了發黑異變的 {g}，已另置倉中。'
 });
@@ -7308,8 +7308,8 @@ Object.assign(NEWS_TXT,{
   'sc.expired':'📦【宗門倉位】「{s}」的「{c}」「{g}」倉位期滿結束。'
 });
 Object.assign(NEWS_TXT,{
-  'wh.fire1':'🔥【避火陣】貴號倉庫布成「避火靈陣」，火患大減，唯燥氣令貨損略增。',
-  'wh.fire2':'🔥【鎮火壇】貴號倉庫升格「鎮火玄壇」，從此再無火患之憂！'
+  'wh.arr.keep':'❄️【靈窖】貴號倉庫布成「玄冰靈窖」，寒氣鎖鮮，貨物從此不腐！',
+  'wh.arr.fire':'🔥【鎮火壇】貴號倉庫布成「鎮火玄壇」，從此再無火患之憂！'
 });
 Object.assign(NEWS_TXT,{
   'sec.quellN':'⚔️【清剿賊亂】受貴號所託，「{s}」長老「{n}」率弟子蕩平本地區{k}，商路重開！'
@@ -7356,6 +7356,14 @@ Object.assign(NEWS_TXT,{
   'rw.epiHome':'📜【少主來信】「{n}」來信說拿在貴號學的記帳法整頓了{s}庫房，長老們嚇傻了，特寄來 {g} 答謝！'
 });
 const CHANGELOG=[
+  {date:'2026年12月23日',items:[
+    '產地直達線放寬：產地是港口，只要一名船老大與泊位許可；產地在內陸，才另要車把式與通行路引；南溟自由進出，不用許可，店開在南溟也能拉線。商路頁的直達線卡一直都在，條件沒齊會列出缺什麼。',
+    '選人的方式統一：工坊監工、工房顧產線、採買、採集、守城、論道、行刺都改成按「派人」或「換人」後，開視窗看資訊卡再挑，按確定才生效。',
+    '王朝商約的簽約、退約按鈕改成整行橫放。',
+    '修士採買的花費與件數移到拉桿下面，跟著拉桿即時更新；按鈕不再寫靈石數量。',
+    '倉庫靈陣簡化：只留玄冰靈窖（不腐）與鎮火玄壇（不失火），一次布好各 10 靈石，老爹恢復練氣就能布；先前布了一階的免費升級。',
+    '修正分批交貨視窗的「取消」按了沒反應；匯出的存檔檔名改成《金丹事情》自己的名字，先前匯出的檔案照樣能匯入。',
+  ]},
   {date:'2026年12月22日',items:[
     '取消修士的主動邀約同遊，隨機同行照舊；送稀有物品限築基、金丹與元嬰人物。',
     '鬥法擂台與宗門大比的押注說明會隨金額即時更新，顯示押中後拿回的總額（含本金）。',
@@ -8230,11 +8238,9 @@ function thieves(){
 }
 const regT=k=>{const r=G&&CITY(G.cityId)&&ODDS.regionTrait[CITY(G.cityId).region_id];return (r&&r[k])||1};
 function decayNow(c,month){
-  const kp=(G&&G.wh&&G.wh.keep)||0,fw=(G&&G.wh&&G.wh.fireWard)||0,K=ODDS.whKeep,FW=ODDS.whFireWard;
-  if(kp>=2)return 0;
-  if(kp===1)return c.decay*(K?K.mul[1]:0.4)*regT('spoil');
+  const W=(G&&G.wh)||{};if(W.keep)return 0;
   const S=ODDS.spoil,a=S.amp[c.name]||0,m=month||G.month;
-  return c.decay*(1+a*Math.cos(2*Math.PI*(m-S.peak)/12))*regT('spoil')*(FW&&FW.spoilMul[fw]?FW.spoilMul[fw]:1);
+  return c.decay*(1+a*Math.cos(2*Math.PI*(m-S.peak)/12))*regT('spoil')*(W.fireWard?ODDS.whFireWard.spoilMul:1);
 }
 function invUpkeep(log){
   let lost=[];
@@ -8245,13 +8251,13 @@ function invUpkeep(log){
   });
   if(lost.length)G.lastSpoil=UT('spoil',{l:lost.slice(0,3).join(NAMES_SEP)});else G.lastSpoil='';
   const invTot=Object.values(G.inv).reduce((a,b)=>a+b,0);
-  const kp=(G.wh&&G.wh.keep)||0,fw=(G.wh&&G.wh.fireWard)||0,K=ODDS.whKeep,FW=ODDS.whFireWard;
+  const kp=!!G.wh.keep,K=ODDS.whKeep;
   let flam=0;Object.keys(G.inv).forEach(n=>{if(COMM_MAP[n].flam)flam+=G.inv[n]});
-  if(invTot>0&&fw<2&&(flam>0||kp>0)){
+  if(invTot>0&&!G.wh.fireWard&&(flam>0||kp)){
     const F_=ODDS.fire,gd=1-Math.min(0.4,F_.guardCut*guardCount());
-    const km=kp>0&&K&&K.fireMul?K.fireMul[kp]:1,kb=kp>0&&K&&K.fireBase?K.fireBase[kp]:0;
+    const km=kp?K.fireMul:1,kb=kp?K.fireBase:0;
     const flamP=flam>0?(F_.base*(1+flam/F_.flamDiv)*(season()==='winter'?F_.winter:1)*gd+ENEMY_FIRE*enemyCount())*km:0;
-    const p=(flamP+kb*gd)*(fw===1&&FW&&FW.fireMul?FW.fireMul[1]:1)*(G.flags.firebreak?0.5:1)*regT('fire')*(hallGuard()?0:1);
+    const p=(flamP+kb*gd)*(G.flags.firebreak?0.5:1)*regT('fire')*(hallGuard()?0:1);
     if(chance(p)&&!(typeof wsWard==='function'&&wsWard('fire',log))){
       const f=chance(ODDS.fire.heavyP)?ODDS.fire.heavy:ODDS.fire.light;let tot=0;
       let val=0;Object.keys(G.inv).forEach(n=>{const c=COMM_MAP[n];const l=Math.floor(G.inv[n]*(c.flam?f:f*0.4));stockTake(n,l);tot+=l;val+=l*marketQuote(n)});
@@ -13124,36 +13130,19 @@ SHEETS.warehouse=()=>{
   return {title:UT('ppl.warehouse.9'),html:h};
 };
 ACT.whUp=()=>{if(G.wh.n>=whMax()){toast(MSG('whUp.max'));return}if(!afford('whUp',G.wh.n)){toast(shortMsg('whUp',G.wh.n));return}spend('whUp',G.wh.n);G.wh.n++;sfx.fanfare();toast(MSG('whUp.1',{invCap:invCap()}));UI.render();refreshSheet()};
+const WH_ARR={keep:{o:()=>ODDS.whKeep,k:'keep',x:'fireWard'},fire:{o:()=>ODDS.whFireWard,k:'fireWard',x:'keep'}};
 function whKeepCard(){
-  const kp=(G.wh&&G.wh.keep)||0,fw=(G.wh&&G.wh.fireWard)||0,K=ODDS.whKeep,FW=ODDS.whFireWard,ri=typeof dadIdx==='function'?dadIdx():0;
-  const tagTxt=kp>0?UT('wh.keep.'+kp):fw>0?UT('wh.fire.'+fw):UT('wh.keep.0');
-  const tagCls=kp>=2||fw>=2?'green':kp===1?'purple':fw===1?'amber':'';
-  let h='<div class="card"><div class="row"><b class="small">'+UT('wh.arrayT')+'</b><span class="tag '+tagCls+'">'+esc(tagTxt)+'</span></div><div class="tiny muted" style="margin-top:3px">'+UT('wh.arrayNote')+'</div>';
-  const row=(kind,lv,other,O)=>{
-    const nx=lv+1,isFire=kind==='fire',act=isFire?'whFireUp':'whKeepUp';
-    if(lv>=2)return '<div class="irow" style="margin-top:5px"><div class="tiny muted">'+UT(isFire?'wh.fireMax':'wh.keepMax')+'</div></div>';
-    const cost=O.cost[lv],rOk=ri>=O.realm[lv],can=rOk&&(G.stone||0)>=cost;
-    const btnKey=other>0?(isFire?'btn.whFireSwap':'btn.whKeepSwap'):(isFire?'btn.whFire'+nx:'btn.whKeep'+nx);
-    return '<div class="irow" style="margin-top:5px"><div class="tiny muted">'+UT((isFire?'wh.fireD.':'wh.keepD.')+nx)+(!rOk?' '+UT('wh.keepLock.'+nx):'')+'</div><div style="margin-top:4px"><button class="pixel-btn btn-sm'+(other>0?'':' btn-gold')+'" data-act="'+act+'"'+(can?'':' disabled')+'>'+UT(btnKey,{a:cost})+'</button></div></div>';
-  };
-  h+=row('keep',kp,fw,K)+row('fire',fw,kp,FW)+'</div>';
-  return h;
+  const W=G.wh,on=W.keep?'keep':W.fireWard?'fire':'';
+  return '<div class="card"><div class="row"><b class="small">'+UT('wh.arrayT')+'</b><span class="tag '+(on?'green':'')+'">'+UT('wh.arr.'+(on||'none'))+'</span></div><div class="tiny muted" style="margin-top:3px">'+UT('wh.arrayNote')+(dadIdx()<ODDS.whKeep.realm?' '+UT('wh.arrLock'):'')+'</div>'
+    +Object.keys(WH_ARR).map(t=>{const O=WH_ARR[t].o(),can=dadIdx()>=O.realm&&(G.stone||0)>=O.cost;
+      return '<div class="irow" style="margin-top:5px"><div class="tiny muted">'+UT('wh.arrD.'+t)+'</div>'+(on===t?'<div class="tiny" style="color:#2f6b3a;margin-top:3px">'+UT('wh.arrOn')+'</div>':'<button class="pixel-btn btn-sm btn-wide'+(on?'':' btn-gold')+'" data-act="whArr" data-k="'+t+'"'+(can?'':' disabled')+'>'+UT((on?'btn.whSwap.':'btn.whArr.')+t,{a:O.cost})+'</button>')+'</div>'}).join('')+'</div>';
 }
-ACT.whKeepUp=()=>{
-  const kp=(G.wh&&G.wh.keep)||0,fw=(G.wh&&G.wh.fireWard)||0,K=ODDS.whKeep;if(kp>=2)return;
-  const nx=kp+1;
-  if((typeof dadIdx==='function'?dadIdx():0)<K.realm[kp]){toast(UT('wh.keepLock.'+nx));return}
-  const cost=K.cost[kp];if((G.stone||0)<cost){toast(MSG('wh.keepPoor'));return}
-  addStone(-cost);G.wh.fireWard=0;G.wh.keep=nx;
-  pushNews(NEWS('wh.keep'+nx));sfx.fanfare();toast(MSG(fw>0?'wh.keepSwap':'wh.keepOk'+nx),4200);save();UI.render();refreshSheet();
-};
-ACT.whFireUp=()=>{
-  const kp=(G.wh&&G.wh.keep)||0,fw=(G.wh&&G.wh.fireWard)||0,FW=ODDS.whFireWard;if(fw>=2)return;
-  const nx=fw+1;
-  if((typeof dadIdx==='function'?dadIdx():0)<FW.realm[fw]){toast(UT('wh.keepLock.'+nx));return}
-  const cost=FW.cost[fw];if((G.stone||0)<cost){toast(MSG('wh.keepPoor'));return}
-  addStone(-cost);G.wh.keep=0;G.wh.fireWard=nx;
-  pushNews(NEWS('wh.fire'+nx));sfx.fanfare();toast(MSG(kp>0?'wh.fireSwap':'wh.fireOk'+nx),4200);save();UI.render();refreshSheet();
+ACT.whArr=el=>{
+  const t=el.dataset.k,A=WH_ARR[t];if(!A||G.wh[A.k])return;const O=A.o(),was=!!G.wh[A.x];
+  if(dadIdx()<O.realm){toast(UT('wh.arrLock'));return}
+  if((G.stone||0)<O.cost){toast(MSG('wh.keepPoor'));return}
+  addStone(-O.cost);G.wh[A.x]=0;G.wh[A.k]=1;
+  pushNews(NEWS('wh.arr.'+t));sfx.fanfare();toast(MSG((was?'wh.arrSwap.':'wh.arrOk.')+t),4200);save();UI.render();refreshSheet();
 };
 ACT.charity=()=>{
   if(G.charityT===G.turn){toast(MSG('ppl.charity'));return}
@@ -14320,7 +14309,7 @@ function voyagePanel(){
   const maxB=Math.max(100,Math.min(5000,cash));
   R_.budget=clamp(Math.round((R_.budget||500)/50)*50,100,maxB);
   const cap=caps.find(e=>e.id===R_.capt);
-  let h=UT('voy.h',{a:NM('crew',mode),b:caps.map(e=>'<span class="pill '+(e.id===R_.capt?'on':'')+'" data-act="vCapt" data-id="'+e.id+'">'+esc(e.name)+' '+ratingStars(e)+'</span>').join('')})+'</div>';
+  let h=pkNow(NM('crew',mode)+'：',esc(cap.name)+' '+ratingStars(cap),'vPick','',caps.length>1);
   {const row=x=>'<div class="mkt-row '+(x.ct.id===R_.dest?'on':'')+'" data-act="vDest" data-id="'+x.ct.id+'"><div><b class="small">'+esc(x.ct.name)+'</b> <span class="tag green">'+esc(x.ct.region_name)+'</span>'+evilCityTag(x.ct.id)+'<div class="tiny muted">'+UT('voy.voyagePanel.12',{a:x.d,b:Math.round(voyRisk(cap,x.d,mode)*100)})+'%</div></div><div style="text-align:right" class="tiny">'+UT('voy.voyagePanel.13',{a:x.own.length?UT('voy.voyagePanel.10',{a:esc(x.own.slice(0,2).map(n=>COMM_MAP[n].short.slice(0,5)).join(UT('voy.voyagePanel.9'))),b:x.own.length>2?'…':''})+'</b>':UT('voy.voyagePanel.11'),b:x.oth.length});
    const g1=dl.filter(x=>x.own.length),g2=dl.filter(x=>!x.own.length);
    if(!R_.oth&&g2.some(x=>x.ct.id===R_.dest)){const f=g1[0];if(f)R_.dest=f.ct.id;else R_.oth=true}
@@ -14926,14 +14915,13 @@ function assassinHtml(e){
   const ts=assTargets();
   let h=UT('loyal.h.3',{a:costTxt('assassin')});
   if(!ts.length)return UT('loyal.assassinHtml',{a:h});
-  h+='<div class="row" style="gap:4px;margin-top:3px"><select class="ass-sel" style="flex:1">'+ts.map(n=>'<option value="'+n.cid+'">'+UT('loyal.assassinHtml.4',{a:esc(nameOf(n.cid)),b:isEnemy(n.cid)?UT('loyal.assassinHtml.2'):UT('loyal.assassinHtml.3')})).join('')+'</select>'
-    +'<button class="pixel-btn btn-sm btn-red" data-act="assassinate" data-id="'+e.id+'">'+UT('btn.assassinate')+'</button></div></div>';
+  h+='<button class="pixel-btn btn-sm btn-red btn-wide" data-act="assPick" data-id="'+e.id+'">'+UT('btn.assPick')+'</button></div>';
   return h;
 }
 ACT.assassinate=el=>{
-  const e=G.emps.find(x=>x.id===el.dataset.id),card=el.closest('.card'),sel=card&&card.querySelector('.ass-sel');
-  if(!e||e.rank!=='guard'||empAff(e)<100||!sel)return;
-  const cid=sel.value,n=npc(cid);if(!n||!assTargets().includes(n))return;
+  const e=G.emps.find(x=>x.id===el.dataset.id);
+  if(!e||e.rank!=='guard'||empAff(e)<100)return;
+  const cid=el.dataset.cid,n=npc(cid);if(!n||!assTargets().includes(n))return;
   if((G.exile||0)>0){toast(MSG('assassinate.1'));return}
   if(!afford('assassin')){toast(shortMsg('assassin'));return}
   if(!spendAP())return;
@@ -18274,7 +18262,7 @@ function saveXor(bytes,nonce){
 }
 const saveCheck=(z,nonce)=>{const s=saveEnc(SAVE_SECRET),a=saveHash([s,nonce,z],0x9e3779b9),b=saveHash([z,nonce,s],0x7f4a7c15);return [a>>>24,a>>>16&255,a>>>8&255,a&255,b>>>24,b>>>16&255,b>>>8&255,b&255]};
 async function saveStream(bytes,S){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer())}
-const saveFileName=o=>'tonya_jijou_'+((o.year||0)+1)+'y'+String(o.month||1).padStart(2,'0')+'m'+(o.cycle||1)+'.sav';
+const saveFileName=o=>'jindan_jijou_'+((o.year||0)+1)+'y'+String(o.month||1).padStart(2,'0')+'m'+(o.cycle||1)+'.sav';
 async function exportSave(){
   let o=G;if(o&&!o.ended)save();else o=loadSave();
   if(!o||o.ended){toast(MSG('save.none'));return}
@@ -18444,6 +18432,7 @@ function migrateSave(){
     const sh=c=>((rows.find(r=>r.cid===c)||{}).share||0),top=L.slice().sort((a,b)=>sh(b.cid)-sh(a.cid))[0];
     G.gm=top?{cid:top.cid,other:null,year:G.year}:null;
   }
+  if(G.wh){G.wh.keep=G.wh.keep?1:0;G.wh.fireWard=!G.wh.keep&&G.wh.fireWard?1:0}
   if(G.wh&&G.wh.cap<300)G.wh.cap=300;
   if(!G.rule||G.rule==='calm')G.rule='plain';
   if(G.rules)Object.keys(G.rules).forEach(k=>{if(G.rules[k]==='calm')G.rules[k]='plain'});
@@ -19467,7 +19456,7 @@ function ujobCard(){
   if(!caps.some(e=>e.id===S.capt))S.capt=caps[0].id;
   const maxQ=Math.max(0,Math.min(G.inv[J.name]||0,left,capOf(J.name,J.mode)));
   S.qty=clamp(Math.floor(S.qty||maxQ),0,maxQ);S.budget=clamp(Math.floor((S.budget||0)/50)*50,0,Math.max(0,Math.floor(G.silver-voyQTotal())));
-  h+='<div style="margin-top:4px">'+caps.map(e=>'<span class="pill '+(e.id===S.capt?'on':'')+'" data-act="ujCapt" data-id="'+e.id+'">'+esc(e.name)+'</span>').join('')+'</div>';
+  h+=pkNow(NM('crew',J.mode)+'：',esc(caps.find(e=>e.id===S.capt).name),'ujPick','',caps.length>1);
   const maxB=Math.floor(Math.min(5000,Math.max(0,G.silver-voyQTotal()))/50)*50,bMax=maxB>=100?maxB:0;
   h+='<div class="row small" style="margin-top:4px"><span>'+UT('r4.card.qty',{h:G.inv[J.name]||0,m:maxQ})+'</span><b id="uj-q-v">'+S.qty+'</b></div>';
   h+=stepRow('<input id="uj-q" type="range" min="0" max="'+Math.max(1,maxQ)+'" value="'+S.qty+'" step="1" data-chg="ujQty" data-lbl="uj-q-v"'+(maxQ<1?' disabled':'')+'>','uj-q',maxQ<1||S.qty<=0,maxQ<1||S.qty>=maxQ);
@@ -21134,6 +21123,7 @@ ACT.batchGo=el=>{
   if(msg)toast(msg,4200);
   save();UI.render();refreshSheet();
 };
+ACT.infoClose=()=>{UI.s.batchId=null;sfx.tap();UI.hideInfo()};
 function batchRowHtml(b){
   const avail=Math.floor(b.have()),c=COMM_MAP[b.name],nm=c?c.short:b.name;
   const clickable=c&&c.sys===G.sysKey&&!c.cult?' data-act="focus" data-n="'+esc(b.name)+'"':'';
@@ -21345,7 +21335,7 @@ function chumonCard(){
     if(!caps.length)return h+'<div class="tiny muted" style="margin-top:4px">'+UT('r4.card.noCrew',{m:NM('crew',o.mode)})+'</div></div>';
     if(!caps.some(e=>e.id===S.capt))S.capt=caps[0].id;
     const have=kakeFree(o.name),ok=have>=o.qty;
-    h+='<div style="margin-top:4px">'+caps.map(e=>'<span class="pill '+(e.id===S.capt?'on':'')+'" data-act="cmCapt" data-o="'+o.id+'" data-id="'+e.id+'">'+esc(e.name)+'</span>').join('')+'</div>';
+    h+=pkNow(NM('crew',o.mode)+'：',esc(caps.find(e=>e.id===S.capt).name),'cmPick','data-o="'+o.id+'"',caps.length>1);
     if(!ok)h+='<div class="tiny" style="color:#b3392b;margin-top:4px">'+UT('cm.card.noStock',{g:c.short,q:o.qty,h:have})+'</div>';
     const maxB=Math.floor(Math.min(5000,Math.max(0,G.silver-voyQTotal()))/50)*50,bMax=maxB>=100?maxB:0;
     S.budget=clamp(Math.floor((S.budget||0)/50)*50,0,bMax);if(S.budget>0&&S.budget<100)S.budget=100;
@@ -22963,11 +22953,11 @@ ACT.villaDao=()=>{
     UI.showInfo(UT('dao.result',{a:guests.length}),h);UI.render();sceneSync(true);
   },1000);
 };
+const daoPickList=()=>daoPool().filter(n=>R(n.cid).bond&&R(n.cid).aff<100).sort((a,b)=>realmIdx(CH(b.cid))-realmIdx(CH(a.cid))||R(b.cid).aff-R(a.cid).aff);
 function daoPickHtml(){
-  const L=daoPool().filter(n=>R(n.cid).bond&&R(n.cid).aff<100).sort((a,b)=>realmIdx(CH(b.cid))-realmIdx(CH(a.cid))||R(b.cid).aff-R(a.cid).aff);if(!L.length)return '';
-  return '<div class="row" style="gap:4px;margin-top:3px"><span class="tiny">'+UT('dao.pick')+'</span><select style="flex:1" data-chg="daoPick"><option value="">'+UT('dao.pick.any')+'</option>'+L.map(n=>'<option value="'+n.cid+'"'+(UI.s.daoPick===n.cid?' selected':'')+'>'+esc(UT('dao.pick.o',{n:nameOf(n.cid),r:realmShort(n.cid),a:Math.round(R(n.cid).aff)}))+'</option>').join('')+'</select></div>';
+  const L=daoPickList();if(!L.length)return '';const n=L.find(x=>x.cid===UI.s.daoPick);
+  return pkNow(UT('pk.dao'),n?esc(nameOf(n.cid)):UT('dao.pick.any'),'daoWho','',true);
 }
-CHG.daoPick=el=>{UI.s.daoPick=el.value};
 function daoCardHtml(){
   if(!daoReady())return '';
   const V=G.villa,w=daoWait(),used=V.feastT===G.turn,L=G.daoLog;
@@ -23137,24 +23127,27 @@ const DLO=()=>ODDS.dline;
 const dlS=()=>G.dline||(G.dline={asked:false,city:null});
 const dlOn=()=>!!(G&&G.dline&&G.dline.city);
 const dlChief=()=>(G.emps||[]).find(e=>e.rank==='chief')||null;
-const dlCrewHas=()=>G.emps.some(e=>e.rank==='captain')&&G.emps.some(e=>e.rank==='courier');
-function dlPermits(rid){const P=permitsOf();return [!!(P.sea.all||P.sea[rid]),!!(P.land.all||P.land[rid])]}
-const dlReadyRegion=()=>(REG_LIST.map(r=>r.id).find(rid=>rid!==homeRegion()&&dlPermits(rid).every(Boolean)&&CITIES.some(c=>c.region_id===rid&&dlGoods(c).length)))||null;
-const dlGoods=ct=>cityProds(ct).filter(n=>COMM_MAP[n]&&COMM_MAP[n].sys===G.sysKey&&!COMM_MAP[n].luxury&&tradeOK(n));
+const dlHas=rk=>(G.emps||[]).some(e=>e.rank===rk);
+const dlLand=ct=>!canSea(ct);
+function dlPermits(ct){const P=permitsOf().land,L=[seaPermitFor(ct)];if(dlLand(ct))L.push(!!(P.all||P[ct.region_id]));return L}
+const dlPermitOK=ct=>dlPermits(ct).every(Boolean);
+const dlReady=ct=>dlPermitOK(ct)&&dlHas('captain')&&(!dlLand(ct)||dlHas('courier'));
+const dlReadyRegion=()=>{const c=dlCands().find(dlReady);return c?c.region_id:null};
+const dlGoods=ct=>cityProds(ct).filter(n=>COMM_MAP[n]&&!TIDE_RAW.includes(n)&&COMM_MAP[n].sys===G.sysKey&&!COMM_MAP[n].luxury&&tradeOK(n));
 function dlPortOf(rid,near){const L=CITIES.filter(c=>c.region_id===rid&&canSea(c));if(!L.length)return null;if(near)return L.slice().sort((a,b)=>distKm(a,near)-distKm(b,near))[0];const cap=capitalOf(rid);return L.includes(cap)?cap:L[0]}
 function dlRoute(ct){
   const home=homeCity(),inland=!canSea(ct),from=inland?dlPortOf(ct.region_id,ct):ct,to=canSea(home)?home:dlPortOf(home.region_id,home);
   return {inland,from,to,d:from&&to?distTurns(from,to,'sea'):4};
 }
-const dlCands=()=>CITIES.filter(c=>c.region_id!==homeRegion()&&c.id!==G.cityId&&dlGoods(c).length).sort((a,b)=>dlPermits(b.region_id).filter(Boolean).length-dlPermits(a.region_id).filter(Boolean).length||a.region_id.localeCompare(b.region_id)||dlGoods(b).length-dlGoods(a).length);
+const dlCands=()=>CITIES.filter(c=>c.region_id!==homeRegion()&&c.id!==G.cityId&&dlGoods(c).length).sort((a,b)=>dlReady(b)-dlReady(a)||dlPermitOK(b)-dlPermitOK(a)||a.region_id.localeCompare(b.region_id)||dlGoods(b).length-dlGoods(a).length);
 const dlPick=mode=>idleCaptains(mode).slice().sort((a,b)=>statsOfEmp(b).audacity_courage-statsOfEmp(a).audacity_courage)[0]||null;
 function dlBlock(ct){
   if(!dlChief())return UT('dl.no.chief');
   if(!ct)return UT('dl.no.city');
-  if(!dlPermits(ct.region_id).every(Boolean))return UT('dl.no.permit',{r:REG_NAME(ct.region_id)});
+  if(!dlPermitOK(ct))return UT(dlLand(ct)?'dl.no.permit':'dl.no.permitSea',{r:REG_NAME(ct.region_id)});
   const D=dlS(),keepC=D.city?D.capt:null,keepF=D.city?D.cour:null;
   if(!keepC&&!dlPick('sea'))return UT('dl.no.capt');
-  if(!keepF&&!dlPick('land'))return UT('dl.no.cour');
+  if(dlLand(ct)&&!keepF&&!dlPick('land'))return UT('dl.no.cour');
   if(G.silver<DLO().fee)return UT('dl.no.silver',{a:fmt(DLO().fee)});
   return '';
 }
@@ -23166,8 +23159,8 @@ function dlBuild(cid,prev){
   const ct=CITY(cid),why=dlBlock(ct);if(why)return {ok:false,msg:why};
   const D=dlS(),O=DLO();
   const ok=(id,rk)=>id&&G.emps.some(e=>e.id===id&&e.rank===rk)?id:null;
-  let capt=ok(prev&&prev.capt,'captain'),cour=ok(prev&&prev.cour,'courier');
-  if(!capt)capt=dlPick('sea').id;if(!cour)cour=dlPick('land').id;
+  const land=dlLand(ct);let capt=ok(prev&&prev.capt,'captain'),cour=land?ok(prev&&prev.cour,'courier'):null;
+  if(!capt)capt=dlPick('sea').id;if(land&&!cour)cour=dlPick('land').id;
   payPublic('spend.dline',O.fee);
   Object.assign(D,{city:ct.id,t0:G.turn,start:G.turn+O.wait,until:G.turn+O.wait+O.turns,capt,cour,miss:0,renew:false,last:null,lastT:null,asked:true});
   if(!(D.amt>0)){const e=dlEstimate(ct);D.amt=Math.max(O.amtStep,Math.round((e?e.cost:O.amtStep)/O.amtStep)*O.amtStep)}
@@ -23176,7 +23169,7 @@ function dlBuild(cid,prev){
 }
 const dlAmt=()=>{const D=dlS();return D.amt>0?D.amt:DLO().amtStep};
 function dlItems(ct){
-  const O=DLO(),cour=G.emps.find(e=>e.id===dlS().cour),cs=cour?statsOfEmp(cour).commerce_skill:50;
+  const O=DLO(),who=dlS()[dlLand(ct)?'cour':'capt'],buyer=G.emps.find(e=>e.id===who),cs=buyer?statsOfEmp(buyer).commerce_skill:50;
   return dlGoods(ct).map(n=>{const c=COMM_MAP[n],si=originSupplyIndex(ct.id,n,G.year,G.month),pf=clamp(0.80-0.30*cs/100,0.5,0.95)*originSupplyPrice(si);return {n,c,si,pf,unit:c.base*pf*(1+O.freight)}});
 }
 function dlEstimate(ct){
@@ -23190,7 +23183,7 @@ function dlAmtMax(ct){const O=DLO(),e=ct&&dlEstimate(ct);return Math.max(O.amtSt
 function dlDeliver(log){
   const D=dlS(),O=DLO(),ct=CITY(D.city);if(!ct)return;
   const cap=G.emps.find(e=>e.id===D.capt),cour=G.emps.find(e=>e.id===D.cour),R0=dlRoute(ct);
-  if(!cap||!cour)return;
+  if(!cap||(R0.inland&&!cour))return;
   const goods=dlGoods(ct);
   if(!goods.length){const t=NEWS('dl.noGoods',{c:ct.name});pushNews(t);log.push(t);return}
   const its=dlItems(ct);
@@ -23239,11 +23232,12 @@ function dlTick(log){
   if(!G||G.ended)return;
   const D=dlS();
   if(!D.city){
-    if(!D.asked&&dlChief()&&dlCrewHas()&&dlReadyRegion()){const b=dlChief();if(!jailedEmp(b)&&!empLent(b)){D.asked=true;queueFaceEvent({type:'dlAsk',empId:b.id,turn:G.turn})}}
+    if(!D.asked&&dlChief()&&dlReadyRegion()){const b=dlChief();if(!jailedEmp(b)&&!empLent(b)){D.asked=true;queueFaceEvent({type:'dlAsk',empId:b.id,turn:G.turn})}}
     return;
   }
   if(!dlChief()){dlEnd('chief',log);return}
-  ['capt','cour'].forEach(k=>{
+  const land=dlLand(CITY(D.city));if(!land)D.cour=null;
+  (land?['capt','cour']:['capt']).forEach(k=>{
     const want=k==='capt'?'captain':'courier';if(!D.city)return;
     if(G.emps.some(e=>e.id===D[k]&&e.rank===want&&!jailedEmp(e)))return;
     const p=dlPick(k==='capt'?'sea':'land');if(p)D[k]=p.id;else dlEnd('crew',log,{r:rankName(want)});
@@ -23267,13 +23261,19 @@ ACT.dlRenew=el=>{
   else{dlEnd('stop');toast(MSG('dl.stopped'),3600)}
   save();UI.hideInfo();UI.render();
 };
+function dlNeeds(){
+  const L=[[!!dlChief(),'dl.need.chief'],[dlHas('captain'),'dl.need.capt'],[dlCands().some(c=>dlPermitOK(c)&&(!dlLand(c)||dlHas('courier'))),noCrown()?'dl.need.portS':'dl.need.port']];
+  return L.every(x=>x[0])?'':'<div class="tiny" style="margin-top:3px">'+L.map(([ok,k])=>'<div>'+(ok?'✅ ':'⬜ ')+UT(k)+'</div>').join('')+'</div>';
+}
+const dlCrewLine=()=>{const D=dlS(),nm=id=>{const e=G.emps.find(x=>x.id===id);return esc(e?e.name:'？')};return D.cour?UT('dl.crew',{a:nm(D.capt),b:nm(D.cour)}):UT('dl.crewSea',{a:nm(D.capt)})};
 function dlCard(){
-  if(!G)return '';const D=dlS();if(!D.asked&&!D.city)return '';
+  if(!G)return '';const D=dlS();
+  if(!D.city&&!dlCands().length)return '<div class="card" style="background:#f6efe2"><b class="small">'+UT('dl.title')+'</b><div class="tiny muted" style="margin-top:2px">'+UT(G.sysKey==='beast'?'dl.beast':'dl.noCand')+'</div></div>';
   const O=DLO(),b=dlChief();let h='<div class="card" style="background:#f6efe2"><b class="small">'+UT('dl.title')+'</b>';
   if(D.city){
-    const ct=CITY(D.city),R0=dlRoute(ct),cap=G.emps.find(e=>e.id===D.capt),cour=G.emps.find(e=>e.id===D.cour);
+    const ct=CITY(D.city),R0=dlRoute(ct);
     h+='<div class="small" style="margin-top:3px">'+UT('dl.route',{c:esc(ct.name),p:esc(R0.to?R0.to.name:homeCity().name),v:R0.inland?UT('dl.via',{p:esc(R0.from?R0.from.name:'')}):''})+'</div>';
-    h+='<div class="tiny muted">'+UT('dl.crew',{a:esc(cap?cap.name:'？'),b:esc(cour?cour.name:'？')})+'</div>';
+    h+='<div class="tiny muted">'+dlCrewLine()+'</div>';
     h+='<div class="tiny">'+(G.turn<D.start?UT('dl.wait',{n:D.start-G.turn}):UT('dl.left',{n:Math.max(0,D.until-G.turn)}))+'</div>';
     { const e=dlEstimate(ct),a=dlAmt();
       h+='<div class="row" style="justify-content:flex-start;align-items:center;gap:6px;margin-top:4px"><span class="small">'+UT('dl.amt',{a:fmt(a)})+'</span>'
@@ -23281,8 +23281,8 @@ function dlCard(){
       if(e)h+='<div class="tiny muted">'+UT('dl.est',{g:esc(e.names),q:e.budQ,a:fmt(e.budCost),fq:e.q,fa:fmt(e.cost)})+'</div>';
       if(G.silver<a)h+='<div class="tiny" style="color:#b3261e">'+UT('dl.short',{a:fmt(a)})+'</div>'; }
     if(D.last)h+='<div class="tiny" style="margin-top:2px">'+(D.last.lost?UT('dl.lastLost',{w:esc(D.last.what)}):D.last.unpaid?UT('dl.lastUnpaid',{a:fmt(D.last.cost)}):UT('dl.last',{w:esc(D.last.what),a:fmt(D.last.cost)}))+'</div>';
-  }else h+='<div class="tiny muted" style="margin-top:2px">'+UT('dl.lead',{a:fmt(O.fee),n:O.wait})+'</div>';
-  if(!b){h+='<div class="notice tiny">'+UT('dl.no.chief')+'</div></div>';return h}
+  }else h+='<div class="tiny muted" style="margin-top:2px">'+UT(noCrown()?'dl.leadS':'dl.lead',{a:fmt(O.fee),n:O.wait})+'</div>'+dlNeeds();
+  if(!b)return h+(D.city?'<div class="notice tiny">'+UT('dl.no.chief')+'</div>':'')+'</div>';
   const open=!!UI.s.dlOpen;
   h+='<div class="row" style="justify-content:flex-start;gap:4px;margin-top:4px">'
     +'<button class="pixel-btn btn-sm'+(D.city?'':' btn-gold')+'" data-act="dlToggle">'+UT(open?'btn.dlHide':D.city?'btn.dlChange':'btn.dlPick')+'</button>'
@@ -23292,9 +23292,9 @@ function dlCard(){
     const L=dlCands(),sel=UI.s.dlSel&&L.some(c=>c.id===UI.s.dlSel)?UI.s.dlSel:null;
     h+='<div class="tiny muted" style="margin-top:4px">'+UT('dl.pickLead')+'</div>';
     h+=L.slice(0,14).map(ct=>{
-      const P=dlPermits(ct.region_id),R0=dlRoute(ct),ok=P.every(Boolean);
+      const P=dlPermits(ct),R0=dlRoute(ct),ok=P.every(Boolean),free=NO_CROWN.includes(ct.region_id),need=P.map((x,i)=>[x,'dl.pm.'+i]);if(R0.inland)need.push([!!(D.city&&D.cour)||!!dlPick('land'),'dl.pm.2']);
       return '<div class="mkt-row '+(ct.id===sel?'on':'')+'" data-act="dlSel" data-id="'+ct.id+'"'+(ok?'':' style="opacity:.6"')+'><div><b class="small">'+esc(ct.name)+'</b> <span class="tag green">'+esc(ct.region_name)+'</span>'+evilCityTag(ct.id)+(R0.inland?' <span class="tag gray">'+UT('dl.inland')+'</span>':'')
-        +'<div class="tiny muted">'+dlGoods(ct).map(n=>esc(COMM_MAP[n].short)).join(NAMES_SEP)+'</div></div><div class="tiny" style="text-align:right">'+P.map((x,i)=>(x?'✅':'⬜')+UT('dl.pm.'+i)).join('<br>')+'</div></div>';
+        +'<div class="tiny muted">'+dlGoods(ct).map(n=>esc(COMM_MAP[n].short)).join(NAMES_SEP)+'</div></div><div class="tiny" style="text-align:right">'+(free?'✅'+UT('dl.pm.free'):need.map(([x,k])=>(x?'✅':'⬜')+UT(k)).join('<br>'))+'</div></div>';
     }).join('')||'<div class="notice tiny">'+UT('dl.noCand')+'</div>';
     if(sel){const why=dlBlock(CITY(sel));h+='<div class="small" style="margin-top:6px">'+UT('dl.to',{c:esc(CITY(sel).name)})+(why?' <span style="color:#b3261e">'+esc(why)+'</span>':'')+'</div><button class="pixel-btn'+(why?'':' btn-gold')+'" style="width:100%;margin-top:4px;padding:8px"'+(why?' disabled':'')+' data-act="dlBuild" data-id="'+sel+'">'+UT(D.city?'btn.dlRebuild':'btn.dlBuild',{a:fmt(O.fee)})+'</button>'}
   }
@@ -24661,26 +24661,26 @@ function couStars(e){const v=statsOfEmp(e).audacity_courage+(seeded('cou'+e.id+G
 const dlSwapCands=k=>idleCaptains(k==='capt'?'sea':'land');
 function dlSwapBtns(){
   const D=dlS();if(!D.city)return '';
-  return ['capt','cour'].map(k=>{
+  return (D.cour?['capt','cour']:['capt']).map(k=>{
     if((D.swapT||{})[k]===G.turn||!dlSwapCands(k).length)return '';
     return '<button class="pixel-btn btn-sm" data-act="dlSwapOpen" data-k="'+k+'">'+UT(k==='capt'?'btn.dlSwapC':'btn.dlSwapF')+'</button>';
   }).join(' ');
 }
 {const _d=dlCard;dlCard=function(){
   const h=_d.apply(this,arguments),b=dlSwapBtns();if(!b)return h;
-  const D=dlS(),cap=G.emps.find(e=>e.id===D.capt),cour=G.emps.find(e=>e.id===D.cour),line=UT('dl.crew',{a:esc(cap?cap.name:'？'),b:esc(cour?cour.name:'？')})+'</div>';
+  const line=dlCrewLine()+'</div>';
   const i=h.indexOf(line);return i<0?h:h.slice(0,i+line.length)+'<div class="row" style="justify-content:flex-start;gap:4px;margin-top:3px">'+b+'</div>'+h.slice(i+line.length);
 }}
 ACT.dlSwapOpen=el=>{
   const k=el.dataset.k,D=dlS();if(!D.city)return;
   const cur=G.emps.find(e=>e.id===D[k]),L=dlSwapCands(k);if(!L.length){toast(UT('dl.swapNone'));return}
-  UI.showInfo(UT(k==='capt'?'btn.dlSwapC':'btn.dlSwapF'),'<div class="notice tiny">'+UT('dl.swapLead',{n:esc(cur?cur.name:'？')})+'</div>'+L.map(e=>'<div class="card" style="display:flow-root">'+portraitEmp(e,40)+'<div class="row"><div><b class="small">'+esc(e.name)+'</b><div class="tiny">'+UT('dl.swapCou')+couStars(e)+'</div></div><button class="pixel-btn btn-sm btn-gold" data-act="dlSwap" data-k="'+k+'" data-id="'+e.id+'">'+UT('btn.dlSwapPick')+'</button></div></div>').join(''));
+  pkOpen({title:UT(k==='capt'?'btn.dlSwapC':'btn.dlSwapF'),lead:UT('dl.swapLead',{n:esc(cur?cur.name:'？')}),items:L.map(pkCrew),ok:id=>ACT.dlSwap({dataset:{k,id}})});
 };
 ACT.dlSwap=el=>{
   const k=el.dataset.k,D=dlS();if(!D.city)return;
   const e=dlSwapCands(k).find(x=>x.id===el.dataset.id);if(!e){toast(UT('dl.swapNone'));return}
   const old=G.emps.find(x=>x.id===D[k]);D[k]=e.id;D.swapT=D.swapT||{};D.swapT[k]=G.turn;
-  toast(UT('dl.swapDone',{o:esc(old?old.name:'？'),n:esc(e.name)}),4200);sfx.tap();save();UI.hideInfo();UI.render();refreshSheet();
+  toast(UT('dl.swapDone',{o:esc(old?old.name:'？'),n:esc(e.name)}),4200);sfx.tap();save();UI.render();refreshSheet();
 };
 function smugAskHtml(e){
   if(!e||e.rank!=='captain'||(G.exile||0)>0||!idleCaptains('sea').includes(e))return '';
@@ -25519,12 +25519,12 @@ function pactBox(n,id){
     if(cd>0)return h+'<div class="tiny" style="color:#b3261e">'+UT('pt2.cool',{n:cd})+'</div></div>';
     const fee=pactSignFee(),off=fee>0&&G.silver<fee;
     const lbl=fee>0?UT('btn.pactSignLate',{a:fmt(fee)}):UT('btn.pactSign');
-    return h+'<div class="row" style="margin-top:3px"><span class="tiny">'+UT('pt2.offer',{p:fmt1(u),a:pactMinFor(n),b:pactCap(n)})+'</span><button class="pixel-btn btn-sm btn-gold" data-act="pactSign" data-n="'+esc(n)+'"'+(off?' disabled':'')+'>'+lbl+'</button></div>'+(fee>0?'<div class="tiny muted" style="margin-top:2px">'+UT('pt2.lateNote')+'</div>':'')+'</div>';
+    return h+'<div class="tiny" style="margin-top:3px">'+UT('pt2.offer',{p:fmt1(u),a:pactMinFor(n),b:pactCap(n)})+'</div><button class="pixel-btn btn-sm btn-gold btn-wide" data-act="pactSign" data-n="'+esc(n)+'"'+(off?' disabled':'')+'>'+lbl+'</button>'+(fee>0?'<div class="tiny muted" style="margin-top:5px">'+UT('pt2.lateNote')+'</div>':'')+'</div>';
   }
   const a=pactMin(n),b=pactMax(n),q=pactQty(n);
   h+=stepRow('<input id="'+id+'" type="range" min="'+a+'" max="'+b+'" value="'+q+'" step="1" '+(a>=b?'disabled':'')+'>',id,q<=a,q>=b);
   h+='<div class="tiny">'+UT('mk.trade.unit',{p:fmt1(u),c:'<b id="'+id+'-c">'+UT('mk.liang',{a:fmt(Math.round(u*q))})+'</b>'})+'</div>';
-  return h+'<div class="row" style="margin-top:3px"><span class="tiny muted">'+UT(p.quit?'pt2.quitting':a<p.min?'pt2.eased':'pt2.terms',{a,b})+'</span>'+btn('pactQuit',p.quit?'btn.pactStay':'btn.pactQuit','')+'</div></div>';
+  return h+'<div class="tiny muted" style="margin-top:3px">'+UT(p.quit?'pt2.quitting':a<p.min?'pt2.eased':'pt2.terms',{a,b})+'</div>'+btn('pactQuit',p.quit?'btn.pactStay':'btn.pactQuit','btn-wide')+'</div>';
 }
 function pactSync(n,id){
   const e=$('#'+id+'-q'),c=$('#'+id+'-c'),q=pactQty(n);if(!c)return;
@@ -25755,7 +25755,7 @@ function adeptPanel(){
   const S=adSite(R_.adS);
   const temp=R_.adId==='temp',a=temp?null:F.find(x=>x.id===R_.adId),found=adIsFound(a),pill=(on,act,d,t)=>'<span class="pill '+(on?'on':'')+'" data-act="'+act+'" '+d+'>'+t+'</span>';
   let h='<div class="notice tiny">'+UT('adp.lead',{t:O.trip,a:O.fee})+'</div>'+(G.adStop?'<div class="notice tiny">'+UT('adp.stopNote')+'</div>':'');
-  h+='<div class="small bold" style="margin-top:4px">'+UT('adp.who')+'</div><div>'+F.map(x=>pill(a===x,'adPick','data-id="'+x.id+'"',esc(adName(x))+(x.eta>0?' '+UT('rt.left',{n:x.eta}):adLine(x)?' '+UT('adp.onLine'):''))).join('')+pill(temp,'adPick','data-id="temp"',UT('adp.temp')+(T?' '+UT('rt.left',{n:T.eta}):''))+'</div>';
+  h+=pkNow(UT('pk.now'),temp?UT('adp.temp')+(T?' '+UT('rt.left',{n:T.eta}):''):esc(adName(a)),'adWho','',F.length>0);
   h+='<div class="tiny muted" style="margin:3px 0">'+(temp?UT(T?'adp.tempOut':'adp.tempD',{a:O.temp}):UT('adp.brave',{b:adStars(a.cid)})+'·'+adState(a))+' · '+UT(found?'adp.biasFound':'adp.biasQi')+'</div>'+(F.length?'':'<div class="tiny muted">'+UT('adp.none')+'</div>');
   h+='<div class="small bold" style="margin-top:6px">'+UT('adp.where')+'</div><div>'+Object.keys(O.site).map(k=>pill(k===R_.adS,'adSite','data-k="'+k+'"',UT('adp.site.'+k))).join('')+'</div><div class="tiny muted" style="margin:3px 0">'+UT('adp.siteD.'+R_.adS)+'</div>';
   h+='<div class="card" style="margin-top:4px"><div class="small bold" style="margin-bottom:3px">'+UT('adp.lootT')+'</div>'+Object.entries(S.out).map(([g,o])=>'<div class="irow" style="margin-top:3px"><div class="row"><span>'+goodImg(g)+' <b class="small">'+esc(xName(g))+'</b>'+infoBtn(g)+(COMM_MAP[g].harvest===season()?' <span class="tag green">'+UT('adp.inSeason')+'</span>':'')+(o[3]>o[2]?' <span class="tag purple">'+UT('adp.highTag')+'</span>':'')+'</span><span class="tiny muted">'+UT('adp.have',{n:(G.xinv||{})[g]||0})+'</span></div></div>').join('')+'</div>';
@@ -25807,6 +25807,7 @@ function adBuySend(id,destId,g,st){
   return {ok:true,msg:MSG('adp.buyGo',{n:adName(a),c:x.ct.name,g:xName(g),a:amt,f:fee})};
 }
 ACT.adBuySend=()=>{const R_=UI.s.route,r=adBuySend(R_.abId,R_.abD,R_.abG,R_.abS);toast(r.msg,3800);if(r.ok){sfx.coin();save()}UI.render()};
+const adBuyTxt=()=>{const R_=UI.s.route;return {'ab-s-v':UT('adp.buyAmt',{a:R_.abS}),'ab-s-c':UT('adp.buyCost',{a:R_.abS,f:adBuyFee(CITY(R_.abD))}),'ab-s-q':UT('adp.buyGet',{q:adBuyQty(R_.abG,R_.abS,cvCut(R_.abD,R_.abG))})}};
 function adBuyPanel(){
   if(!adeptOpen())return '<div class="notice">'+UT('adp.locked')+'</div>';
   const R_=UI.s.route,F=adFixed(),O=ADP(),shut=warHome()||tideSiege();
@@ -25814,21 +25815,22 @@ function adBuyPanel(){
   if(!F.length)return h+'<div class="notice">'+UT('adp.buyNeed')+'</div>';
   if(!F.some(x=>x.id===R_.abId))R_.abId=(F.find(x=>!(x.eta>0)&&!(x.rest>0)&&!x.job&&!adLine(x))||F.find(x=>!(x.eta>0)&&!(x.rest>0))||F[0]).id;
   const a=F.find(x=>x.id===R_.abId),pill=(on,act,d,t)=>'<span class="pill '+(on?'on':'')+'" data-act="'+act+'" '+d+'>'+t+'</span>';
-  h+='<div class="small bold" style="margin-top:4px">'+UT('adp.who')+'</div><div>'+F.map(x=>pill(a===x,'adBuyPick','data-id="'+x.id+'"',esc(adName(x))+(x.eta>0?' '+UT('rt.left',{n:x.eta}):adLine(x)?' '+UT('adp.onLine'):x.job?' '+UT('adp.onGather'):''))).join('')+'</div>';
+  h+=pkNow(UT('pk.now'),esc(adName(a)),'adBuyWho','',F.length>1);
   h+='<div class="tiny muted" style="margin:3px 0">'+adState(a)+'</div>';
   const D=adBuyDests(),mine=g=>COMM_MAP[g].line===G.sysKey?0:1,rows=[...new Set(CULT_ORI.concat(TIDE_CULT))].sort((a,b)=>mine(a)-mine(b)).flatMap(g=>D.filter(x=>x.g.includes(g)).slice(0,O.cv.near).map(x=>({x,g})));
   if(!rows.length)return h+'<div class="notice">'+UT('adp.cv.none')+'</div>';
   if(!rows.some(r=>r.x.ct.id===R_.abD&&r.g===R_.abG)){const f=rows[0];R_.abD=f.x.ct.id;R_.abG=f.g}
-  h+='<div class="small bold" style="margin-top:4px">'+UT('adp.cv.pick')+'</div>'+rows.map(({x,g})=>'<div class="mkt-row '+(x.ct.id===R_.abD&&g===R_.abG?'on':'')+'" data-act="adBuyDest" data-id="'+x.ct.id+'" data-g="'+g+'"><div><b class="small">'+esc(xName(g))+'</b>'+infoBtn(g)+' <span class="tag green">'+esc(x.ct.name)+'</span>'+evilCityTag(x.ct.id)+(tideCutCult(x.ct.id,g)<1?' <span class="tag amber">'+UT('tide.cheap')+'</span>':'')+(clanRegGood(x.ct.region_id)?' <span class="tag green">'+UT('clan.good')+'</span>':'')+'<div class="tiny muted">'+UT('adp.buyMeta',{f:x.fee,r:REG_NAME(x.ct.region_id)})+'·'+UT('adp.have',{n:(G.xinv||{})[g]||0})+'</div></div><span class="small">'+UT('adp.cv.each',{n:Math.max(1,Math.round(ST_LIANG/(cvUnit(g)*cvCut(x.ct.id,g))))})+'</span></div>').join('');
+  h+='<div class="small bold" style="margin-top:4px">'+UT('adp.cv.pick')+'</div>'+rows.map(({x,g})=>'<div class="mkt-row '+(x.ct.id===R_.abD&&g===R_.abG?'on':'')+'" data-act="adBuyDest" data-id="'+x.ct.id+'" data-g="'+g+'"><div><b class="small">'+esc(xName(g))+'</b>'+infoBtn(g)+' <span class="tag green">'+esc(x.ct.name)+'</span>'+evilCityTag(x.ct.id)+(tideCutCult(x.ct.id,g)<1?' <span class="tag amber">'+UT('tide.cheap')+'</span>':'')+(clanRegGood(x.ct.region_id)?' <span class="tag green">'+UT('clan.good')+'</span>':'')+'<div class="tiny muted">'+UT('adp.buyMeta',{f:x.fee,r:REG_NAME(x.ct.region_id)})+'·'+UT('adp.have',{n:(G.xinv||{})[g]||0})+'</div></div><span class="small" style="flex:none;white-space:nowrap">'+UT('adp.cv.each',{n:Math.max(1,Math.round(ST_LIANG/(cvUnit(g)*cvCut(x.ct.id,g))))})+'</span></div>').join('');
   const ctD=CITY(R_.abD),fee=adBuyFee(ctD),M=Math.min(cvMax(ctD),Math.floor(G.stone-fee));
   const busy=a.eta>0||a.rest>0||(G.adStop&&!a.debt)||shut;
   if(M<1)return h+'<div class="notice">'+UT('adp.buyPoor',{f:fee})+'</div>';
   R_.abS=clamp(Math.round(R_.abS||1),1,M);
-  h+='<div class="card"><div class="row"><b class="small">'+UT('adp.cv.money')+'</b><b id="ab-s-v" style="color:#9b2c3a">'+UT('adp.buyVal',{a:R_.abS,f:fee,q:adBuyQty(R_.abG,R_.abS,cvCut(R_.abD,R_.abG))})+'</b></div>'
-    +stepRow('<input id="slider-ab" type="range" min="1" max="'+M+'" step="1" value="'+R_.abS+'"'+(M<2?' disabled':'')+'>','slider-ab',R_.abS<=1,R_.abS>=M)+'<div class="row tiny muted"><span>1</span><span>'+UT('adp.buyNote')+'</span><span>'+M+'</span></div><div class="tiny muted" style="margin-top:3px">'+(cvMax(ctD)>O.cv.max?UT('clan.cvGood',{f:clanRegGood(ctD.region_id).name}):UT('clan.cvHint',{r:REG_NAME(ctD.region_id)}))+'</div></div>';
-  return h+'<div class="row" style="margin-top:6px"><button class="pixel-btn btn-gold" style="flex:1;padding:8px" data-act="adBuySend"'+(busy?' disabled':'')+'>'+UT('btn.adBuySend',{a:R_.abS+fee})+'</button></div><div class="tiny muted" style="margin-top:4px">'+UT('adp.apNote')+'</div>';
+  const tx=adBuyTxt();
+  h+='<div class="card"><div class="row"><b class="small">'+UT('adp.cv.money')+'</b><b id="ab-s-v" style="color:#9b2c3a">'+tx['ab-s-v']+'</b></div>'
+    +stepRow('<input id="slider-ab" type="range" min="1" max="'+M+'" step="1" value="'+R_.abS+'"'+(M<2?' disabled':'')+'>','slider-ab',R_.abS<=1,R_.abS>=M)+'<div class="row tiny muted"><span>1</span><span>'+UT('adp.buyNote')+'</span><span>'+M+'</span></div><div class="small bold" style="margin-top:3px;color:#9b2c3a"><div id="ab-s-c">'+tx['ab-s-c']+'</div><div id="ab-s-q">'+tx['ab-s-q']+'</div></div><div class="tiny muted" style="margin-top:3px">'+(cvMax(ctD)>O.cv.max?UT('clan.cvGood',{f:clanRegGood(ctD.region_id).name}):UT('clan.cvHint',{r:REG_NAME(ctD.region_id)}))+'</div></div>';
+  return h+'<div class="row" style="margin-top:6px"><button class="pixel-btn btn-gold" style="flex:1;padding:8px" data-act="adBuySend"'+(busy?' disabled':'')+'>'+UT('btn.adBuySend')+'</button></div><div class="tiny muted" style="margin-top:4px">'+UT('adp.apNote')+'</div>';
 }
-document.addEventListener('input',e=>{if(e.target.id==='slider-ab'){const R_=UI.s.route;R_.abS=+e.target.value;const b=$('#ab-s-v');if(b)b.textContent=UT('adp.buyVal',{a:R_.abS,f:adBuyFee(CITY(R_.abD)),q:adBuyQty(R_.abG,R_.abS,cvCut(R_.abD,R_.abG))});stepSync()}});
+document.addEventListener('input',e=>{if(e.target.id==='slider-ab'){const R_=UI.s.route;R_.abS=+e.target.value;Object.entries(adBuyTxt()).forEach(([k,t])=>{const b=document.getElementById(k);if(b)b.textContent=t});stepSync()}});
 function resolveCult(s,log){
   const mode=s.mode,g=s.cult.g,robbed=banditRobs(mode),wreck=robbed||chance(s.risk*hallRiskMul()),ck=s.cult.k||1,u=cvUnit(g)*ck;
   const q=Math.max(0,Math.min(cvQty(g,s.cult.st,mode,ck),adFree())),back=Math.max(0,Math.floor(s.cult.st-q*u/ST_LIANG+1e-9)),got=wreck?Math.round(q*0.3):q;
@@ -26368,12 +26370,14 @@ function crSetMan(i,id){
   G.ws.lines.forEach(x=>{if(x.ad===id)delete x.ad});l.ad=id;a.job=null;a.why='';
   return {ok:true,msg:MSG(a.eta>0||a.rest>0?'cr.onLater':'cr.on',{n:adName(a),p:wsName(l.r)})};
 }
+const crCands=l=>adFixed().filter(a=>{const o=adLine(a);return !o||o===l});
 function crLineHtml(l,i){
   if(!crWife())return '';
   const k=wsKind(l.r);let h='<div style="margin-top:3px"><button class="pixel-btn btn-sm" data-act="crOpen" data-i="'+i+'">'+UT('btn.crOpen')+'</button>'+(k==='plain'?'':' <span class="tag '+(k==='gag'?'red':'gold')+'">'+UT('cr.kind.'+crGrade(l.r))+'</span>'+(crShop(l.r)?'':' <span class="tiny muted">'+UT('cr.storeOnly')+'</span>'))+'</div>';
   if(k==='plain')return h;
-  const F=adFixed().filter(a=>{const o=adLine(a);return !o||o===l});
-  h+='<div class="tiny" style="margin-top:4px">'+UT('cr.man')+(F.length?F.map(a=>{const on=l.ad===a.id;return '<span class="pill '+(on?'on':'')+'" data-act="crMan" data-i="'+i+'" data-id="'+a.id+'">'+esc(adName(a))+(a.debt?'·'+oweTag(a):'')+(a.eta>0?' '+UT('rt.left',{n:a.eta}):a.rest>0?' '+UT('cr.rest'):'')+'</span>'}).join(''):'<span class="muted">'+UT(adFixed().length?'cr.busy':'cr.noMan')+'</span>')+'</div>';
+  const on=crMan(l);
+  h+='<div class="tiny" style="margin-top:4px">'+(on?UT('ws.whoAd',{n:'<b>'+esc(adName(on))+'</b>'})+(on.debt?'·'+oweTag(on):'')+(on.eta>0?' '+UT('rt.left',{n:on.eta}):on.rest>0?' '+UT('cr.rest'):''):'<span class="muted">'+UT(crCands(l).length?'ws.whoNone':adFixed().length?'cr.busy':'cr.noMan')+'</span>')+'</div>'
+    +(crCands(l).length?'<button class="pixel-btn btn-sm btn-wide" data-act="crPick" data-i="'+i+'">'+UT(on?'pk.swap':'pk.send')+'</button>':'');
   if(k==='cult'&&crShop(l.r)){const M=CRO().keepMax,v=l.keep||0,id='cr-k'+i;
     h+='<div class="tiny" style="margin-top:3px">'+UT('cr.keep',{n:'<b id="'+id+'-v">'+v+'</b>',h:goodHave(l.r)})+'</div>'+stepRow('<input id="'+id+'" type="range" min="0" max="'+M+'" step="1" value="'+v+'" data-chg="crKeep" data-i="'+i+'" data-lbl="'+id+'-v">',id,v<=0,v>=M)}
   return h;
@@ -27979,9 +27983,9 @@ SHEETS.wall=()=>{
   }
   h+='<div class="card"><b>'+UT('rule.tally')+'</b>'+WALL_OPT.map(k=>'<div class="row small" style="margin-top:3px"><span>'+UT('wall.opt.'+k)+'</span><b>'+UT('rule.votes',{n:W.cnt[k]})+'</b></div>').join('')+'<div class="small" style="margin-top:4px;border-top:1px solid #bcc3da;padding-top:4px">'+UT('wall.won',{a:'<b>'+UT('wall.opt.'+W.win)+'</b>'})+'</div></div>';
   if(!W.ok){
-    const mx=Math.min(wallMaxAg(),Math.floor(Math.max(0,G.silver)/O.step)*O.step),v=clamp(UI.s.wallAg||0,0,mx),S=UI.s.wallGs||[],L=wallGuards();UI.s.wallAg=v;
+    const mx=Math.min(wallMaxAg(),Math.floor(Math.max(0,G.silver)/O.step)*O.step),v=clamp(UI.s.wallAg||0,0,mx),S=UI.s.wallGs||[],L=wallGuards(),go=L.filter(e=>S.includes(e.id));UI.s.wallAg=v;
     h+='<div class="notice tiny">'+UT('wall.lead2')+'</div><div class="card"><div class="small">'+UT('wall.money',{a:'<b id="wall-ag-v">'+v+'</b>'})+'</div>'+(mx>0?stepRow('<input id="wall-ag" type="range" min="0" max="'+mx+'" value="'+v+'" step="'+O.step+'" data-chg="wallAg" data-lbl="wall-ag-v">','wall-ag',v<=0,v>=mx):'')+'<div class="tiny muted">'+UT('wall.money.d',{a:O.step,b:O.per})+'</div></div>'
-      +'<div class="card"><div class="small">'+UT('wall.men')+'</div>'+(L.length?L.map(e=>'<div class="row small" style="margin-top:3px"><span>'+esc(e.name)+' <span class="tiny muted">'+UT('wall.pt',{a:wallGuardPt(e)})+'</span></span><span class="pill '+(S.includes(e.id)?'on':'')+'" data-act="wallMan" data-id="'+e.id+'">'+UT(S.includes(e.id)?'wall.on':'wall.off')+'</span></div>').join('')+'<div class="tiny muted" style="margin-top:3px">'+UT('wall.men.d')+'</div>':'<div class="tiny muted">'+UT('wall.noMen')+'</div>')+'</div>'
+      +'<div class="card"><div class="small">'+UT('wall.men')+'</div>'+(L.length?'<div class="small" style="margin-top:3px">'+(go.length?UT('pk.wall',{n:'<b>'+go.map(e=>esc(e.name)).join(NAMES_SEP)+'</b>',a:go.reduce((a,e)=>a+wallGuardPt(e),0)}):'<span class="muted">'+UT('pk.wallNone')+'</span>')+'</div><button class="pixel-btn btn-sm btn-wide" data-act="wallPick">'+UT('btn.wallPick')+'</button>':'<div class="tiny muted">'+UT('wall.noMen')+'</div>')+'</div>'
       +'<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="wallOk">'+UT('btn.wallOk')+'</button>';
   }else{
     const s=wallSum(W),k=wallLv(s);
@@ -28985,6 +28989,7 @@ function facTurn(log){
 }
 {const _t=wsTurn;wsTurn=function(log){try{facTurn(log);wsStart()}catch(e){console.error(e)}return _t.apply(this,arguments)}}
 const facYard=()=>wsOn()?G.ws:{lv:1,type:G.sysKey,halt:false,lines:facBusy().map(r=>({st:G.fac.L[r].made})),last:null};
+const facManCands=l=>{const on=facMan(l);return G.emps.filter(e=>FCO().man[e.rank]&&!jailedEmp(e)&&!sevAway(e)&&(e===on||!facHas(e)))};
 function facLineHtml(r){
   const l=G.fac.L[r],R=wsRec(r),ok=tradeOK(r),id='fac-'+facList().indexOf(r);
   let h='<div class="card"><div class="row"><b>'+goodImg(r)+' '+esc(wsName(r))+'</b><span class="tiny muted">'+UT('fac.stock',{n:goodHave(r)})+'</span></div>'+recHtml(R.m,r,R.y);
@@ -28992,9 +28997,9 @@ function facLineHtml(r){
   h+='<div class="small" style="margin-top:4px">'+UT('fac.w',{n:'<b id="'+id+'-v">'+l.w+'</b>'})+' <span class="tiny muted" id="'+id+'-e">'+facEst(r)+'</span></div>'
     +stepRow('<input id="'+id+'" type="range" min="0" max="'+FCO().max+'" step="1" value="'+l.w+'" data-chg="facW" data-r="'+r+'" data-lbl="'+id+'-v">',id,l.w<=0,l.w>=FCO().max);
   if(l.w>0){
-    const on=facMan(l),E=G.emps.filter(e=>FCO().man[e.rank]&&!jailedEmp(e)&&!sevAway(e)&&(e===on||!facHas(e)));
-    h+='<div class="tiny" style="margin-top:4px">'+UT('fac.man')+(E.length?E.map(e=>'<span class="pill '+(e===on?'on':'')+'" data-act="facMan" data-r="'+r+'" data-id="'+e.id+'">'+esc(e.name)+'·'+rankName(e.rank)+'</span>').join(''):'<span class="muted">'+UT('fac.noMan')+'</span>')+'</div>';
-    if(on){const b=facBonusOf(on);h+='<div class="tiny muted">'+UT(jailedEmp(on)||sevAway(on)?'fac.away':'fac.bonus',{n:esc(on.name),a:Math.round(b.out*100),b:Math.round(b.save*100)})+'</div>'}
+    const on=facMan(l),any=on||facManCands(l).length;
+    if(on){const b=facBonusOf(on);h+='<div class="tiny muted" style="margin-top:4px">'+UT(jailedEmp(on)||sevAway(on)?'fac.away':'fac.bonus',{n:esc(on.name),a:Math.round(b.out*100),b:Math.round(b.save*100)})+'</div>'}
+    h+=any?'<button class="pixel-btn btn-sm btn-wide" data-act="facPick" data-r="'+r+'">'+UT(on?'pk.swap':'pk.send')+'</button>':'<div class="tiny muted" style="margin-top:4px">'+UT('fac.noMan')+'</div>';
   }
   if(l.made>0)h+='<div class="tiny muted" style="margin-top:3px">'+UT('fac.last',{n:l.made,a:fmt(l.raw),b:fmt(l.run)})+'</div>';
   if(l.hold)h+='<div class="tiny" style="margin-top:3px;color:#b3261e">'+UT('fac.hold.'+l.hold+(l.made>0?'1':''),{g:l.need?xName(l.need):''})+'</div>';
@@ -30181,6 +30186,74 @@ function rwTick(log){
   }
 }
 {const _t=tourTick;tourTick=function(log){const r=_t.apply(this,arguments);rwTick(log||[]);return r}}
+let PK=null;
+const pkIsOpen=()=>!!PK;
+function pkEl(){
+  let b=document.getElementById('pick-bd');if(b)return b;
+  b=document.createElement('div');b.id='pick-bd';b.className='hidden';
+  b.innerHTML='<div id="pick" role="dialog" aria-modal="true" aria-labelledby="pick-title"><div class="pk-h" id="pick-title"></div><div id="pick-body"></div><div class="pk-f"><button class="pixel-btn btn-gold" id="pick-ok" data-act="pkOk"></button><button class="pixel-btn" data-act="pkNo">'+UT('pk.no')+'</button></div></div>';
+  document.body.appendChild(b);b.addEventListener('click',e=>{if(e.target===b)pkClose()});
+  return b;
+}
+function pkOpen(o){
+  const b=pkEl(),cur=o.multi?(o.sel||[]).filter(id=>o.items.some(x=>x.id===id)):o.items.some(x=>x.id===o.sel)?o.sel:o.none?'':null;
+  PK=Object.assign({},o,{was:o.multi?cur.slice():cur,cur});
+  $('#pick-title').textContent=o.title;$('#pick-ok').textContent=o.okText||UT('pk.ok');
+  $('#pick-body').innerHTML=(o.lead?'<div class="notice tiny">'+o.lead+'</div>':'')
+    +(o.none?[{id:'',html:'<div><b>'+o.none.t+'</b></div>'+(o.none.d?'<div class="tiny muted">'+o.none.d+'</div>':'')}]:[]).concat(o.items).map(x=>'<div class="card pk-card" data-act="pkSel" data-id="'+esc(x.id)+'">'+x.html+'</div>').join('');
+  b.classList.remove('hidden');$('#pick-body').scrollTop=0;pkMark();
+  const on=$('#pick-body .pk-card.on');if(on)on.scrollIntoView({block:'nearest'});
+}
+function pkMark(){
+  const has=id=>PK.multi?PK.cur.includes(id):PK.cur===id;
+  document.querySelectorAll('#pick-body .pk-card').forEach(c=>{const on=has(c.dataset.id);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
+  $('#pick-ok').disabled=!PK.multi&&PK.cur===null;
+}
+function pkClose(){PK=null;const b=document.getElementById('pick-bd');if(b)b.classList.add('hidden')}
+ACT.pkSel=el=>{
+  if(!PK)return;const id=el.dataset.id;
+  if(PK.multi){const i=PK.cur.indexOf(id);if(i>=0)PK.cur.splice(i,1);else PK.cur.push(id)}else PK.cur=id;
+  sfx.tap();pkMark();
+};
+ACT.pkNo=()=>{sfx.tap();pkClose()};
+ACT.pkOk=()=>{
+  if(!PK||!PK.multi&&PK.cur===null)return;
+  const p=PK,same=p.multi?p.cur.length===p.was.length&&p.cur.every(x=>p.was.includes(x)):p.cur===p.was;
+  pkClose();if(!same)p.ok(p.cur);
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PK){e.stopImmediatePropagation();pkClose()}},true);
+const pkCard=(face,head,lines)=>face+'<div>'+head+'</div>'+lines.filter(Boolean).map(t=>'<div class="tiny">'+t+'</div>').join('');
+const pkEmp=(e,...more)=>({id:e.id,html:pkCard(portraitEmp(e,48),'<b>【'+rankName(e.rank)+'】'+esc(e.name)+'</b>'+(e.cid?realmTag(e.cid):''),['<span class="muted">'+UT('pk.aff',{a:Math.round(empAff(e))})+'</span>·'+UT('pk.rate',{s:ratingStars(e)})].concat(more))});
+const pkCrew=e=>pkEmp(e,UT('dl.swapCou')+couStars(e));
+const pkAdept=a=>({id:a.id,html:pkCard(portraitHtml(a.cid,48),'<b>'+esc(adName(a))+'</b>'+realmTag(a.cid)+(a.debt?' <span class="tag red">'+oweTag(a)+'</span>':''),[UT('adp.brave',{b:adStars(a.cid)}),'<span class="muted">'+adState(a)+'</span>'])});
+const pkNpc=(n,tag)=>({id:n.cid,html:pkCard(portraitHtml(n.cid,48),'<b>'+esc(nameOf(n.cid))+'</b>'+realmTag(n.cid)+(tag||''),['<span class="muted">'+esc(npcRoleLabel(n))+'</span>',UT('pk.aff',{a:Math.round(R(n.cid).aff)})])});
+const pkNow=(label,name,act,data,many)=>'<div class="row small" style="margin:4px 0"><span>'+label+'<b>'+name+'</b></span>'+(many?'<button class="pixel-btn btn-sm" style="flex:none" data-act="'+act+'" '+(data||'')+'>'+UT('pk.swap')+'</button>':'')+'</div>';
+ACT.facPick=el=>{
+  const r=el.dataset.r,l=facOn()&&G.fac.L[r];if(!l)return;
+  const on=facMan(l),L=facManCands(l).map(e=>({e,b:facBonusOf(e)})).sort((a,b)=>b.b.out-a.b.out);
+  pkOpen({title:UT('pk.t.fac'),lead:UT('pk.l.fac',{g:esc(wsName(r))}),sel:on?on.id:'',none:{t:UT('pk.none'),d:UT('pk.none.fac')},
+    items:L.map(({e,b})=>pkEmp(e,UT('pk.fac',{a:Math.round(b.out*100),b:Math.round(b.save*100)}))),
+    ok:id=>ACT.facMan({dataset:{r,id:id||(on?on.id:'')}})});
+};
+ACT.crPick=el=>{
+  const i=+el.dataset.i,l=wsOn()&&G.ws.lines[i];if(!l)return;const on=crMan(l);
+  pkOpen({title:UT('pk.t.cr'),lead:UT('pk.l.cr',{g:esc(wsName(l.r))}),sel:on?on.id:'',none:{t:UT('pk.none'),d:UT('pk.none.cr')},items:crCands(l).map(pkAdept),ok:id=>ACT.crMan({dataset:{i,id}})});
+};
+function pkCaptain(mode,sel,ok){pkOpen({title:UT('pk.t.crew',{m:NM('crew',mode)}),sel,items:idleCaptains(mode).map(pkCrew),ok})}
+ACT.vPick=()=>pkCaptain(UI.s.route.mode,UI.s.route.capt,id=>ACT.vCapt({dataset:{id}}));
+ACT.ujPick=()=>{const J=G.ujob;if(J)pkCaptain(J.mode,(UI.s.uj||{}).capt,id=>ACT.ujCapt({dataset:{id}}))};
+ACT.cmPick=el=>{const o=el.dataset.o,c=chumonList().find(x=>String(x.id)===o);if(c)pkCaptain(c.mode,((UI.s.cm||{})[o]||{}).capt,id=>ACT.cmCapt({dataset:{o,id}}))};
+ACT.adWho=()=>{
+  const T=adTemp();
+  pkOpen({title:UT('pk.t.gather'),sel:UI.s.route.adId,items:adFixed().map(pkAdept).concat([{id:'temp',html:pkCard('','<b>'+UT('adp.temp')+'</b>',['<span class="muted">'+UT(T?'adp.tempOut':'adp.tempD',{a:ADP().temp})+'</span>'])}]),ok:id=>ACT.adPick({dataset:{id}})});
+};
+ACT.adBuyWho=()=>pkOpen({title:UT('pk.t.buy'),sel:UI.s.route.abId,items:adFixed().map(pkAdept),ok:id=>ACT.adBuyPick({dataset:{id}})});
+ACT.wallPick=()=>pkOpen({title:UT('pk.t.wall'),lead:UT('pk.multi')+UT('wall.men.d'),multi:true,okText:UT('pk.ok'),sel:UI.s.wallGs||[],items:wallGuards().map(e=>pkEmp(e,UT('wall.pt',{a:wallGuardPt(e)}))),ok:L=>{UI.s.wallGs=L.slice();refreshSheet()}});
+ACT.daoWho=()=>pkOpen({title:UT('pk.t.dao'),sel:UI.s.daoPick||'',none:{t:UT('dao.pick.any'),d:UT('pk.none.dao')},items:daoPickList().map(n=>pkNpc(n)),ok:id=>{UI.s.daoPick=id;refreshSheet();UI.render()}});
+ACT.assPick=el=>{
+  const id=el.dataset.id;
+  pkOpen({title:UT('pk.t.ass'),lead:UT('pk.l.ass',{a:costTxt('assassin')}),okText:UT('btn.assassinate'),items:assTargets().map(n=>pkNpc(n,' <span class="tag '+(isEnemy(n.cid)?'red':'gray')+'">'+UT(isEnemy(n.cid)?'loyal.assassinHtml.2':'loyal.assassinHtml.3')+'</span>')),ok:cid=>ACT.assassinate({dataset:{id,cid}})});
+};
 'use strict';
 function doTurn(n){
   if(!G||G.ended||FX.busy)return;
