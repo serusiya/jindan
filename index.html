@@ -1160,7 +1160,7 @@ const ODDS={
   ,spoil:{name:'庫存損耗的季節起伏：七月最高、一月最低，中間逐月過渡，一年平均照各貨的損耗率；amp＝起伏幅度（肉與糕點三分之一；糧、藥、酒三成）；沒列的貨四季一樣',peak:7,amp:{b01:1/3,g24:1/3,b22:0.3,g01:0.3,g02:0.3,g04:0.3,g05:0.3,g21:0.3}}
   ,patron:{name:'貴人訂貨（33_orders.js〔patron〕，JINDAN 筆記第 114 條）：好感門檻、同時最多幾張、上門提前幾旬（最近、最遠）、在上門期間每旬每位貴人上門的機率、平時每季小窗口機率、各等級件數、大年倍數與間隔（年）、開價倍數（照接單當下的行情，付靈石）、交齊好感與知名度、失約扣好感、旅商轉手利潤（基準價的幾倍記進身代）',aff:60,max:8,lead:[3,6],p:0.35,calmP:0.20,qty:{4:[1,1],5:[1,2],6:[2,3]},bigMult:2,bigEvery:[3,5],price:[1.4,1.9],doneAff:10,fame:[2,3],failAff:30,resell:0.1}
   ,gov:{name:'官府注文（33_orders.js〔govorder〕，只給礦產；第 147 條：平時小單取消，軍需大單改歸四階鎮守且好感 ≥ 30 主動上門）',aff:30,rank:4,smallP:0.12,smallVal:[2000,5000],smallTurns:[3,4],smallMarkup:1.2,smallGoods:{of_guard:['i21','i02','i01']},smallAff:5,warP:0.5,warPerYear:2,warVal:{4:[8000,15000],5:[15000,25000],6:[25000,40000]},warMin:5,warPrice:{4:[1.6,2.0],5:[2.0,2.4],6:[2.4,2.8]},warFloor:{4:1.2,5:1.5,6:1.8},warCap:12,warTurns:[4,6],warAff:10,warFame:2,failAff:30}
-  ,dline:{name:'產地直達線（35_late_game.js〔dline〕，第三百六十八節）：建立費、為期旬數、建立後幾旬開始送、每旬運量（海運上限的幾成）、運費加成、遇險（委託採買的幾成）、凶作的份量倍數、連幾旬付不出就斷線、每次金額每格幾兩（第四百一十五節）',fee:5000,turns:36,wait:3,load:0.5,freight:0.1,risk:1/3,famine:0.5,failMax:2,amtStep:500}
+  ,dline:{name:'產地直達線（35_late_game.js〔dline〕，第三百六十八節）：建立費、為期旬數、建立後幾旬開始送、每旬運量（海運上限的幾成）、運費加成、遇險（委託採買的幾成）、凶作的份量倍數、連幾旬付不出就斷線、每次金額每格幾兩（第四百一十五節）',fee:5000,turns:36,wait:3,load:0.5,freight:0.1,risk:1/3,famine:0.5,failMax:2,amtStep:100}
   ,kura:{name:'御藏納（33_orders.js〔kura〕，第四百節）：官方物資採買；連交旬數、例會後隨機發布窗口（第幾旬到第幾旬）、每旬件數佔穩定供貨線比例、單價（當旬牌價倍數）、整張合約總價上限',turns:3,winLo:1,winHi:5,mulLo:0.5,mulHi:0.8,priceLo:1.30,priceHi:1.35,maxVal:5000}
   ,kanbune:{name:'御飛舟年寄借（35_late_game.js〔kanbune〕，第三百八十四節）：一年租期費用、租期旬數、最多同時艘數、同一位飛舟奉行冷卻旬數、到期前幾旬提醒、運量（海運上限的幾成）、遇險（一般海運的幾成）、官飛舟固定商才與膽識、預設與最高每趟委託金',fee:4000,turns:36,max:3,cd:12,warnAt:3,capMul:0.7,riskMul:0.5,cs:55,ca:55,defBudget:1000,maxBudget:10000}
   ,dochu:{name:'花魁道中（35_late_game.js〔dochu〕，第三百八十六節、第四百六十六節）：遣手上門的總資產門檻、遊行名伶的最低好感、依名伶身價三檔出資、知名度（大事件）、名伶好感、花街其他名伶好感、減壓、奢侈品風潮延長旬數；好色權貴登門 guest（第四百六十七節）：道中後幾旬內來、最多幾位、第一位在幾旬後、之後每幾旬一位、依官階三檔的安排費、他的好感、初見好感',need:30000,minAff:30,cost:[2000,3500,5000],fame:3,aff:15,affOther:3,relief:10,trendExt:9,guest:{win:9,n:3,first:[1,3],gap:3,cost:{hi:[800,1000],mid:500,lo:300},aff:15,introAff:10}}
@@ -5101,8 +5101,8 @@ const UI_TXT={
   'dl.wait':'還要 {n} 旬開始送貨',
   'dl.left':'一年期還剩 {n} 旬',
   'dl.last':'上一趟：{w}，付了 {a} 兩',
-  'dl.amt':'每次金額：{a} 兩',
-  'dl.est':'照這個金額，下一旬約收 {g} × {q}（約 {a} 兩）；半舟全收約 {fq} 件、{fa} 兩',
+  'dl.amt':'每次金額','dl.amtV':'{a} 兩',
+  'dl.est':'下一旬約收 {g} × {q}（約 {a} 兩）',
   'dl.short':'白銀不到每次金額，到貨時只收付得起的',
   'dl.lastLost':'上一趟遇險，{w} 都沒了，沒付錢',
   'dl.lastUnpaid':'上一趟付不出 {a} 兩，貨退回去了',
@@ -7363,6 +7363,7 @@ const CHANGELOG=[
     '修士採買的花費與件數移到拉桿下面，跟著拉桿即時更新；按鈕不再寫靈石數量。',
     '倉庫靈陣簡化：只留玄冰靈窖（不腐）與鎮火玄壇（不失火），一次布好各 10 靈石，老爹恢復練氣就能布；先前布了一階的免費升級。',
     '修正分批交貨視窗的「取消」按了沒反應；匯出的存檔檔名改成《金丹事情》自己的名字，先前匯出的檔案照樣能匯入。',
+    '產地直達線的每次金額改成拉桿，一格 100 兩，上限跟著這條線一趟能收的貨款走，件數即時更新。',
   ]},
   {date:'2026年12月22日',items:[
     '取消修士的主動邀約同遊，隨機同行照舊；送稀有物品限築基、金丹與元嬰人物。',
@@ -23163,11 +23164,11 @@ function dlBuild(cid,prev){
   if(!capt)capt=dlPick('sea').id;if(land&&!cour)cour=dlPick('land').id;
   payPublic('spend.dline',O.fee);
   Object.assign(D,{city:ct.id,t0:G.turn,start:G.turn+O.wait,until:G.turn+O.wait+O.turns,capt,cour,miss:0,renew:false,last:null,lastT:null,asked:true});
-  if(!(D.amt>0)){const e=dlEstimate(ct);D.amt=Math.max(O.amtStep,Math.round((e?e.cost:O.amtStep)/O.amtStep)*O.amtStep)}
+  if(!(D.amt>0)){const e=dlEstimate(ct);D.amt=Math.max(O.amtStep,Math.ceil((e?e.cost:O.amtStep)/O.amtStep)*O.amtStep)}
   pushNews(NEWS('dl.buildN',{f:moveYago(),c:ct.name}));
   save();return {ok:true,msg:MSG('dl.built',{c:ct.name,n:O.wait})};
 }
-const dlAmt=()=>{const D=dlS();return D.amt>0?D.amt:DLO().amtStep};
+const dlAmt=()=>{const D=dlS();return D.amt>0?D.amt:500};
 function dlItems(ct){
   const O=DLO(),who=dlS()[dlLand(ct)?'cour':'capt'],buyer=G.emps.find(e=>e.id===who),cs=buyer?statsOfEmp(buyer).commerce_skill:50;
   return dlGoods(ct).map(n=>{const c=COMM_MAP[n],si=originSupplyIndex(ct.id,n,G.year,G.month),pf=clamp(0.80-0.30*cs/100,0.5,0.95)*originSupplyPrice(si);return {n,c,si,pf,unit:c.base*pf*(1+O.freight)}});
@@ -23180,6 +23181,8 @@ function dlEstimate(ct){
   return {q,cost:Math.round(cost),budQ,budCost:Math.round(budQ*avg),names:its.map(x=>x.c.short).join(NAMES_SEP)};
 }
 function dlAmtMax(ct){const O=DLO(),e=ct&&dlEstimate(ct);return Math.max(O.amtStep,Math.ceil((e?e.cost*1.5:O.amtStep)/O.amtStep)*O.amtStep)}
+const dlAmtView=ct=>Math.min(dlAmt(),dlAmtMax(ct));
+function dlAmtTxt(ct){const e=dlEstimate(ct),a=dlAmtView(ct);return {'dl-a-v':UT('dl.amtV',{a:fmt(a)}),'dl-a-e':e?UT('dl.est',{g:e.names,q:e.budQ,a:fmt(e.budCost)}):'','dl-a-s':G.silver<a?UT('dl.short',{a:fmt(a)}):''}}
 function dlDeliver(log){
   const D=dlS(),O=DLO(),ct=CITY(D.city);if(!ct)return;
   const cap=G.emps.find(e=>e.id===D.capt),cour=G.emps.find(e=>e.id===D.cour),R0=dlRoute(ct);
@@ -23275,11 +23278,11 @@ function dlCard(){
     h+='<div class="small" style="margin-top:3px">'+UT('dl.route',{c:esc(ct.name),p:esc(R0.to?R0.to.name:homeCity().name),v:R0.inland?UT('dl.via',{p:esc(R0.from?R0.from.name:'')}):''})+'</div>';
     h+='<div class="tiny muted">'+dlCrewLine()+'</div>';
     h+='<div class="tiny">'+(G.turn<D.start?UT('dl.wait',{n:D.start-G.turn}):UT('dl.left',{n:Math.max(0,D.until-G.turn)}))+'</div>';
-    { const e=dlEstimate(ct),a=dlAmt();
-      h+='<div class="row" style="justify-content:flex-start;align-items:center;gap:6px;margin-top:4px"><span class="small">'+UT('dl.amt',{a:fmt(a)})+'</span>'
-        +'<button class="pixel-btn btn-sm" data-act="dlAmt" data-d="-1"'+(a<=O.amtStep?' disabled':'')+'>－</button><button class="pixel-btn btn-sm" data-act="dlAmt" data-d="1"'+(a>=dlAmtMax(ct)?' disabled':'')+'>＋</button></div>';
-      if(e)h+='<div class="tiny muted">'+UT('dl.est',{g:esc(e.names),q:e.budQ,a:fmt(e.budCost),fq:e.q,fa:fmt(e.cost)})+'</div>';
-      if(G.silver<a)h+='<div class="tiny" style="color:#b3261e">'+UT('dl.short',{a:fmt(a)})+'</div>'; }
+    { const a=dlAmtView(ct),mx=dlAmtMax(ct),tx=dlAmtTxt(ct);
+      h+='<div class="row small" style="margin-top:4px"><span>'+UT('dl.amt')+'</span><b id="dl-a-v" style="color:#9b2c3a">'+tx['dl-a-v']+'</b></div>'
+        +stepRow('<input id="slider-dl" type="range" min="'+O.amtStep+'" max="'+mx+'" step="'+O.amtStep+'" value="'+a+'" data-chg="dlAmt"'+(mx<=O.amtStep?' disabled':'')+'>','slider-dl',a<=O.amtStep,a>=mx)
+        +'<div class="row tiny muted"><span>'+fmt(O.amtStep)+'</span><span>'+fmt(mx)+'</span></div>'
+        +'<div class="tiny" id="dl-a-e">'+esc(tx['dl-a-e'])+'</div><div class="tiny" id="dl-a-s" style="color:#b3261e">'+tx['dl-a-s']+'</div>'; }
     if(D.last)h+='<div class="tiny" style="margin-top:2px">'+(D.last.lost?UT('dl.lastLost',{w:esc(D.last.what)}):D.last.unpaid?UT('dl.lastUnpaid',{a:fmt(D.last.cost)}):UT('dl.last',{w:esc(D.last.what),a:fmt(D.last.cost)}))+'</div>';
   }else h+='<div class="tiny muted" style="margin-top:2px">'+UT(noCrown()?'dl.leadS':'dl.lead',{a:fmt(O.fee),n:O.wait})+'</div>'+dlNeeds();
   if(!b)return h+(D.city?'<div class="notice tiny">'+UT('dl.no.chief')+'</div>':'')+'</div>';
@@ -23300,10 +23303,11 @@ function dlCard(){
   }
   return h+'</div>';
 }
-ACT.dlAmt=el=>{
-  const D=dlS(),ct=CITY(D.city);if(!ct)return;
-  const O=DLO(),d=Number(el.dataset.d)||0;D.amt=clamp(dlAmt()+d*O.amtStep,O.amtStep,dlAmtMax(ct));sfx.tap();save();renderRoutes();
-};
+document.addEventListener('input',e=>{
+  if(e.target.id!=='slider-dl')return;const D=dlS(),ct=CITY(D.city);if(!ct)return;
+  D.amt=+e.target.value;Object.entries(dlAmtTxt(ct)).forEach(([k,t])=>{const b=document.getElementById(k);if(b)b.textContent=t});stepSync();
+});
+CHG.dlAmt=()=>save();
 ACT.dlToggle=()=>{UI.s.dlOpen=!UI.s.dlOpen;UI.s.dlCancelArm=false;renderRoutes()};
 ACT.dlSel=el=>{UI.s.dlSel=el.dataset.id;renderRoutes()};
 ACT.dlBuild=el=>{
