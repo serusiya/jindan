@@ -618,6 +618,14 @@ h1,h2,h3,h4,.stat .v,.rp-net,.money,.pixel-btn,.hbtn,.tag,.pill,.badge,.sh-title
 .pk-card{display:flow-root;cursor:pointer;margin-bottom:6px}
 .pk-card.on{border-color:var(--red);background:linear-gradient(180deg,#f3f5ff,#e0e6fa);box-shadow:inset 0 0 0 2px var(--red)}
 
+/* 結局演出（75_final.js） */
+#fin-fx{position:fixed;inset:0;z-index:98;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;background:#06070f}
+#fin-fx.on{display:flex;animation:ffIn .9s ease-out}
+#fin-fx svg{width:100%;max-width:460px;image-rendering:pixelated;border:2px solid #2b3157}
+#fin-fx .fp-t{font-family:var(--serif);font-size:18px;line-height:1.8;color:#eef0ff;max-width:440px;min-height:130px}
+#fin-fx .fp-l{margin-top:8px;font-size:14px;color:#cfc6b4}
+#fin-fx .pixel-btn{min-width:140px;padding:8px 14px}
+
 </style>
 </head>
 <body>
@@ -1090,7 +1098,7 @@ const ODDS={
   kake:{name:'定約掛賣（31_trips.js〔kake〕，JINDAN 筆記第 114、136 條）：解鎖市佔、請託好感、主動上門的好感與機率、每旬標記人數、合約旬數、每張合約佔有效總資產上限（frac，含靈石與存貨）、下限為上限比例（minFrac）、三個方案的數量與價格倍率（最高檔為上限本身）、手付比例、不超過旅商身代的比例、每旬不超過單項庫存上限的比例、大單門檻（台詞用）；貸倒機率、番頭商才每幾點減多少、災情年倍數、旅商不在時的貸倒機率、貸倒扣好感；拖一季的機率（好感 60 時）與旬數；失約扣好感',unlock:0.10,aff:40,selfAff:80,selfP:0.10,marks:[3,5],turns:9,frac:1/4,minFrac:0.5,plans:[{k:'lo',q:1,p:1.05},{k:'mid',q:0.85,p:1.12},{k:'hi',q:0.7,p:1.18}],dep:0.2,worthCap:0.5,capHalf:0.5,bigTotal:5000,bad:0.05,skillPer:20,skillCut:0.01,disasterX:2,goneBad:0.5,badAff:20,late:0.10,lateTurns:9,failAff:30,iron:{frac:1/2,worthCap:0.5}},
   btMerchant:{name:'拜訪商人（24_visit.js〔battle〕，第四百五十三節）：同業大手與其他商人的心防；三檔價錢與猜中時打掉的心防比例；沒猜中白給；台詞暗示準確度',rivalHp:120,hp:50,tier:[0.2,0.4,0.6],hintAcc:0.85,friendAff:80,friendStart:0.5},
   btTell:{name:'拜訪時對方說謊露出破綻（24_visit.js〔battle〕，第四百六十四節）：提示台詞是謊話時，露出破綻的機率；說謊時只要不選他說的那一檔都算猜中',p:0.5},
-  evil:{name:'惡德（31_trips.js〔tripev2〕，JINDAN 筆記第 117、161 條；太上長老只管傷天害理不管正魔）：闕所、暗殺、放火、栽贓、打壓、逼走髮妻、獸潮刻意不幫忙、正魔大戰兩頭賺戰爭財、夜潛宗門摸私藏、夜襲同業、收留正道叛徒；黑市已移出惡德（0）；失手或事敗的倍率',kessho:5,assassin:3,arson:3,frame:2,suppress:2,divorce:3,wallSkip:1,warBoth:3,empSteal:2,empRaid:2,defector:2,blackmarket:0,bmPer:10000,failMul:0.5},
+  evil:{name:'惡德（31_trips.js〔tripev2〕，JINDAN 筆記第 117、161、193 條；太上長老只管傷天害理不管正魔）：闕所、暗殺、放火、栽贓、打壓、逼走髮妻、夜襲同業；黑市已移出惡德（0）；keep 每件滿幾旬就不再追究；失手或事敗的倍率',keep:108,kessho:5,assassin:3,arson:3,frame:2,suppress:2,divorce:3,empRaid:2,blackmarket:0,bmPer:10000,failMul:0.5},
   heat:{name:'風聲來源（只算與官員的往來與勾結）：拜訪官員出過價（visit 一般與清官、visitGreedy 貪官）、寄信給貪官、一般請託開口、賣捌口利、吉原夜宴有役人入席；own＝勾結類請託各有自己的風聲、不另加；none＝不加風聲的請託（壓風聲與正當申報）',visit:0.1,visitGreedy:0.15,favor:0.1,sellAid:0.5,feast:0.5,own:['sellAid','rconsignSea','rconsignLand','rkokusho','suspend','rwreck','rrobbed'],none:['hush','kogi','rvisit','fireAid','cargoAid','theftAid','rbuyRelief']},
   inspect:{name:'官吏查貨（每旬；跟風聲無關，袖之下期間不來。passP 沒有違禁品又公事公辦時出事的機率，其中 seizeP 改為扣走貨值最高的正貨 seizeLo～seizeHi 件，否則罰 fineLo～fineHi 兩；heldHeat 有違禁品時賄賂加的風聲；第四百零九節）',base:0.30,perFame:0.25,min:0.05,max:0.30,passP:0.25,seizeP:0.3,seizeLo:1,seizeHi:2,fineLo:20,fineHi:30,heldHeat:0.5},
   regionRevoke:{name:'風聲≥5 時，巡見使吊銷許可（每旬）',p:0.03,heat:5},
@@ -1138,7 +1146,7 @@ const ODDS={
   ,stall:{name:'去市場擺攤（33_orders.js〔stall〕，第四百一十一節）：現款不超過 cashMax 兩才能擺；扣 ap 點行動；現款收入 pay 範圍；知名度扣 fame',cashMax:2000,ap:3,pay:[200,300],fame:1}
   ,ojob:{name:'替官府跑腿抄寫（33_orders.js〔ojob〕，第四百一十一節）：本城一二階、已認識的官員；工錢範圍、好感增幅、改給貨的機率與件數、知名度到多少永久停止',pay:[40,80],aff:[2,3],goodsP:0.3,goodsQ:[1,3],stopFame:80}
   ,move:{name:'遷居（32_works.js〔move〕）：搬家費、籌備最少與最多幾旬、抵達後幾旬內不能再遷居',fee:2000,prepMin:9,prepMax:18,cool:108}
-  ,komon:{name:'木戶黃門宣判（30_life.js〔komon〕）：開局幾旬後開始判定（每季例會旬，機率％＝惡德值）、現款留幾成、壓力增加、本業貨各留幾旬的量（本城需求 × 市佔 × 旬數）、宣判唸幾件',after:72,cashKeep:0.25,stress:30,keepShare:0.05,keepTurns:2,read:4}
+  ,komon:{name:'木戶黃門宣判（30_life.js〔komon〕）：開局幾旬後開始判定（每季例會旬，機率％＝惡德值）；處罰分兩級（JINDAN 筆記第 193 條）：first 初犯、again 幾旬（again.within）內再犯：罰白銀、靈石、知名度各幾成，壓力，店員與修士的好感；floor 罰完至少留多少白銀、靈石；mul 罰銀倍率（工房碰過面時暫時改掉）；宣判唸幾件',after:72,first:{silver:0.3,stone:0.2,fame:0.2,stress:15},again:{within:108,silver:0.5,stone:0.4,fame:0.5,stress:30,aff:20},floor:{silver:5000,stone:10},mul:1,read:4}
   ,komonRumor:{name:'木戶黃門年度傳聞（30_life.js〔komon〕）：惡德值到 region 傳聞落在本地區、到 near 落在本城附近（離本城最近的 nearN 座城之一）',region:10,near:20,nearN:3}
   ,rivalLot:{name:'同業調貨（25_guild.js〔dealers〕）：每次的數量範圍、金額上限範圍（取兩者較少的那個）',qty:[30,50],cap:[3000,4000]}
   ,shipOrd:{name:'外地飛舟手頭的官飛舟注文（33_orders.js〔shipord〕，第四百二十節）：加價、送達港口這項貨幾旬的需求、最少件數、總值範圍、交齊加好感、失約扣好感',up:0.3,demT:[3,5],min:10,val:[3000,6000],doneAff:5,failAff:15}
@@ -1157,7 +1165,7 @@ const ODDS={
   ,kokusho:{name:'國商助成（28_relations.js〔regfavor4〕）：出資、旬數、每旬回扣、風聲',pay:5000,turns:10,min:430,max:470,heat:0.5}
   ,daimyo:{name:'大名行列過境（29_favors.js〔daimyo〕）：當旬本業貨需求倍率',mult:2}
   ,stress:{name:'壓力（30_life.js〔stress〕）：疲憊／心力交瘁門檻、病倒門檻、病癒後壓力；每用一點行動、拒見、交涉失利、不善言辭、暗殺放火栽贓打壓、供貨不穩、失火、現款為負；自然恢復、每點沒用完的行動、夫人與子女在家、宴會、夜宴、指名、節慶、忘年會、闔家同遊；疲憊以上進出貨拉霸手抖的機率（疲憊、心力交瘁）與偏離幅度（拉霸全長的比例、最少一格）；心力交瘁後幾歲起、每年壽數判定加多少；扣知名度事件對應的壓力',tiers:[40,70],sick:90,after:60,ap:1,refuse:3,lose:2,snub:5,dirty:8,unstable:2,fire:6,debt:3,natural:2,idle:1,family:1,banquet:5,feast:5,nominate:2,fest:5,party:15,famwalk:10,oldAge:45,shakeP:[0.3,0.6],shakeFrac:0.02,oldDeath:0.02,fameKeys:{raid1:5,raid2:8,raid3:10,riot:8,inspect:5,arrest:8,tributeFail:3}}
-  ,trip:{name:'外城出遊（30_life.js〔stress〕）：寺社（行動、減壓、求籤機率——籤只是氣氛）；香油錢上限、每格、每多少兩多減一點壓力、最多多減、捐到多少加知名度、加多少、溫泉（行動、減壓）；寺社、溫泉都是每旬一次；香油錢加知名度算小事，知名度到門檻後不再加',temple:{ap:1,relief:3,omen:0.5},giftMax:300,giftStep:15,giftPer:30,giftReliefMax:2,giftFameAt:300,giftFame:1,onsen:{ap:3,relief:8},compP:0.2,compNo:3,compAff:{temple:5,onsen:10},compRelief:1,batherAff:5,pill:{p:0.08,turns:3,lv:[{price:30,good:0.5},{price:150,good:0.75},{price:300,good:1}]},sansuke:{p:0.15,ask:[150,300,1500],back:2},tea:{gift:3000,hi:[60,75],greed:[15,35],betray:[10,25],aff:60},bless:{p:0.05,heat:1},season:{onsenWinter:2,templeAutumn:1,templeSpringAff:2},sumo:{p:0.10,cost:1500,after:3,mult:2,fame:2},artisan:{p:0.05,amt:[500,1000],step:50,turns:9,val:[150,250],failP:0.2},rush:{p:0.05,qty:[20,40],minQty:5,price:0.4,blackP:0.3,foundP:0.5,within:6,fine:0.5,bribeX:5,heat:0.5},komon:{p:0.03,clean:2,guiltyAt:20,guilty:[5,10]}}
+  ,trip:{tzP:0.6,name:'外城出遊（30_life.js〔stress〕）：tzP 住持與女冠補一句天尊保佑的機率；寺社（行動、減壓、求籤機率——籤只是氣氛）；香油錢上限、每格、每多少兩多減一點壓力、最多多減、捐到多少加知名度、加多少、溫泉（行動、減壓）；寺社、溫泉都是每旬一次；香油錢加知名度算小事，知名度到門檻後不再加',temple:{ap:1,relief:3,omen:0.5},giftMax:300,giftStep:15,giftPer:30,giftReliefMax:2,giftFameAt:300,giftFame:1,onsen:{ap:3,relief:8},compP:0.2,compNo:3,compAff:{temple:5,onsen:10},compRelief:1,batherAff:5,pill:{p:0.08,turns:3,lv:[{price:30,good:0.5},{price:150,good:0.75},{price:300,good:1}]},sansuke:{p:0.15,ask:[150,300,1500],back:2},tea:{gift:3000,hi:[60,75],greed:[15,35],betray:[10,25],aff:60},bless:{p:0.05,heat:1},season:{onsenWinter:2,templeAutumn:1,templeSpringAff:2},sumo:{p:0.10,cost:1500,after:3,mult:2,fame:2},artisan:{p:0.05,amt:[500,1000],step:50,turns:9,val:[150,250],failP:0.2},rush:{p:0.05,qty:[20,40],minQty:5,price:0.4,blackP:0.3,foundP:0.5,within:6,fine:0.5,bribeX:5,heat:0.5},komon:{p:0.03,clean:2,guiltyAt:20,guilty:[5,10]}}
   ,wife:{name:'夫人事件（30_life.js〔wife〕）：壞事每年發生率、成親後幾旬才開始、一生上限；幫夫人添丁加成與當年上限；連續幾次視而不見離家、離家扣知名度；欺負店員被逼退時其他店員好感、視而不見後揩油大膽旬數；爭執站夫人大番頭好感、站大番頭好感；擋下官員好感；捧場倍率與旬數；娘家消息降風聲',badP:0.6,badAfter:18,badMax:3,birthUp:0.12,birthCap:0.3,leaveAfter:2,leaveFame:5,bullyOthers:2,boldTurns:9,quarrelAff:15,chiefUp:5,flameAff:15,fansMult:1.5,fansTurns:2,heatCut:1}
   ,spoil:{name:'庫存損耗的季節起伏：七月最高、一月最低，中間逐月過渡，一年平均照各貨的損耗率；amp＝起伏幅度（肉與糕點三分之一；糧、藥、酒三成）；沒列的貨四季一樣',peak:7,amp:{b01:1/3,g24:1/3,b22:0.3,g01:0.3,g02:0.3,g04:0.3,g05:0.3,g21:0.3}}
   ,patron:{name:'貴人訂貨（33_orders.js〔patron〕，JINDAN 筆記第 114 條）：好感門檻、同時最多幾張、上門提前幾旬（最近、最遠）、在上門期間每旬每位貴人上門的機率、平時每季小窗口機率、各等級件數、大年倍數與間隔（年）、開價倍數（照接單當下的行情，付靈石）、交齊好感與知名度、失約扣好感、旅商轉手利潤（基準價的幾倍記進身代）',aff:60,max:8,lead:[3,6],p:0.35,calmP:0.20,qty:{4:[1,1],5:[1,2],6:[2,3]},bigMult:2,bigEvery:[3,5],price:[1.4,1.9],doneAff:10,fame:[2,3],failAff:30,resell:0.1}
@@ -1175,7 +1183,7 @@ const ODDS={
     turns:3,longTurns:12,base2:['timid','suspicious','strict','protective'],mul:{1:0.8,2:1.2},lv4:0.5,guardW:{1:1,2:1.2},
     incP:0.25,incW:{sickHi:3,sickMid:1,quitLo:2,quitMid:0.5,sev:2},affHi:60,affLo:30,affMid:50,leave:3,
     yabu:{month:7,cycle:1,wageTurns:3,aff:3,noAff:3},tbCap:0.2,
-    news:{shop:['invUpkeep.1','thieves.2','holdTheft.1','holdTheft.2','riot.1','riot.2','seize.1','rush.fineNews','urge.fine','komon.judge','inspection.2','evalCartel.1','evalCartel.2',
+    news:{shop:['invUpkeep.1','thieves.2','holdTheft.1','holdTheft.2','riot.1','riot.2','seize.1','rush.fineNews','urge.fine','komon.judge1','komon.judge2','inspection.2','evalCartel.1','evalCartel.2',
       'kake.fail','kake.fail.banto','cm.fail','so.short','gov.s.fail','gov.w.fail','kura.fail','pt.fail','heika.Fail','urge.kyusaiFail'],
       captain:['bandit.home.sea','smugTick.1','bandit.smugRobbed'],courier:['bandit.home.land'],guard:['rollAmbush.1','rollAmbush.2','rollAmbush.3','ronin.rescue'],ws:['wsex.short']}}
   ,rating:{name:'員工評價星數（20_sheets.js ratingStars，第四百七十四節）：誤差基數（乘父親眼光的差距）、雇進來後誤差縮到幾旬就幾乎準確、最少剩幾成誤差',amp:40,learn:36,floor:0.05}
@@ -1188,7 +1196,7 @@ const ODDS={
   ,escort:{name:'陪同·朋友請你引薦官員（29_favors.js〔escort〕）：機率、冷卻、官員官階上限與好感門檻、朋友與官員好感增減、婉拒與失約扣好感、貪欲門檻、牽連機率與旬數、風聲',p:0.2,cd:12,maxRank:3,offAff:60,friendHi:10,friendLo:5,offHiMin:2,offHiMax:3,offBad:5,offCost:1,decline:10,skip:5,greedy:65,riskP:0.25,riskMin:6,riskMax:18,riskHeat:1}
   ,kinaiProd:{name:'仙畿名產（11_market.js kinaiProdTick，第四百三十九節）：每幾年一次、基準價至少幾兩的民生原料',every:2,minBase:10}
   ,wsStand:{name:'工房幫忙看店（35_late_game.js〔wsstand〕，第四百四十節）：名物至少看店幾次（每條產線各算）；當旬名聲累積倍數；之後幾旬熟客回流、客流倍數；看店當旬災難減損減半的事件；看店事件機率；熟客牽線（買走河岸藏本業貨的比例、需求比例上限、最少件數、牌價倍數）；官員管事（件數範圍、好感）；修士題字（補到名物門檻的比例）；木戶黃門（前往工房或看店時的機率、心虛門檻沿用 trip.komon）；總看店幾次夫人留心門戶一次（第四百四十一節）',need:10,fameMul:2,after:2,afterMul:1.1,calm:['fire','typhoon','plague','riot'],p:0.15,reg:{share:0.3,dCap:0.3,min:5,price:1.15},steward:{q:[15,30],aff:3},poet:0.3,komon:0.05,wardEvery:10}
-  ,komonWs:{name:'木戶黃門在工房碰過面時，宣判的現款留幾成（第四百三十六節）：夫人仍是同一位、那位夫人已不在',same:0.5,gone:0.125}
+  ,komonWs:{name:'木戶黃門在工房碰過面時，罰銀的倍率（第四百三十六節）：夫人仍是同一位、那位夫人已不在',same:0.5,gone:1.5}
   ,wsBad:{name:'工房的壞事（35_late_game.js〔wsbad〕，第四百四十二節）：仿冒（有名物時每旬機率、持續旬數、客流壓到的範圍、之後幾旬回流、回流後多久不再發生、偷看配方被趕走後幾旬不會發生）；查秤（每旬機率、工房番頭好感幾以上過關、照查被罰機率、罰金＝上旬營業額倍數與下限、打點打幾折、打點風聲）；町人之女工房版視而不見時夫人悶悶不樂幾旬、產量倍數；退貨（第四百四十三節：吃食類產線存貨多於幾件加上幾旬的銷量時，每旬機率、有工房番頭時倍數、件數範圍、不理時那樣貨名聲減幾成）',copyP:0.02,copyTurns:[3,9],copyDepth:[0.5,0.75],copyRec:3,copyCool:18,spyBlock:36,scaleP:1/36,scaleAff:60,fineP:0.5,fineRev:1.5,fineMin:50,bribeCut:0.4,bribeHeat:1,gloomTurns:6,gloomMul:0.7,retP:0.04,retBanto:0.5,retStock:20,retTurns:2,retQ:[3,8],retFame:0.08}
   ,smugFree:{name:'闇商人脫手時不壓價的件數與單次收購上限（上限只在入會黑市後才有，闇商人改為小額管道）',per:0.2,max:15,cap:20}
   ,charity:{name:'開倉施粥壓打毀（第三百一十六節）：米鹽價超過打毀門檻時，打毀的連續旬數減幾旬、幾旬一次',riotCut:1,cd:3}
@@ -1287,7 +1295,9 @@ ODDS.oiranStory={name:'名伶的故事（49_domain.js〔oiranstory〕，JINDAN �
 ODDS.arena={name:'鬥法擂台（50_arena.js，JINDAN 筆記第 089、153 條）：ap 行動、relief 減壓；min／max／step 押注（兩；大場上限加倍）；p 左邊贏的機率（看好左邊、五五波、看好右邊）；back 押 100 兩拿回多少（看好、五五波、冷門）；guest 外地宗門弟子來踢館的機率；fum 敗方出糗的機率（練氣、築基、金丹）；flyP 贏錢笑太開心被打飛的機率、flyTurns 療傷旬數（2＝完整躺下一旬）；meetP 贏錢或觀戰結識獲勝修士的機率、meetAff 已認識加好感',
   ap:1,relief:4,min:50,max:500,step:50,p:[0.7,0.5,0.3],back:[130,180,300],guest:0.4,fum:[0.9,0.65,0.5],flyP:0.08,flyTurns:2,meetP:0.08,meetAff:5};
 ODDS.frag={name:'殘件（71_frag.js，JINDAN 筆記第 180 條）：qi／found 練氣、築基採集一趟帶回殘件的機率；need 幾件修成一件、cost 修復費（靈石）；v 完整稀有物品的估價（修成、鬼市、戰場得來的）',qi:0.02,found:0.04,need:3,cost:10,v:[24,48]};
-ODDS.core={name:'衝擊金丹（72_core.js，JINDAN 筆記第 181、183 條）：stone 靈石；heads 幾位掌門、aff 掌門好感門檻（right 正道、evil 魔道）；smug 五種違禁品各幾單位；fame 知名度、cultAff 同陣營認識的修士好感；lost 正道衝成時至少有幾座失地',stone:1000,heads:{right:3,evil:1},aff:{right:60,evil:80},smug:100,fame:10,cultAff:5,lost:3};
+ODDS.imm={name:'主角入道（74_imm.js，JINDAN 筆記第 185 條）：stone 花費的靈石；years 晚幾年衰老',stone:10000,years:20};
+ODDS.fin={left:{dad:0.95,war:0.5},name:'兩個結局（75_final.js，JINDAN 筆記第 187～189、192 條）：pop 魔道要新佔的城共多少人口；left 打下之後還剩幾成人（dad 老爹打的、war 大戰搶的）；need 正道四種供品各幾單位；loot 收復一座城每種繳獲：剛被佔、每多一年加多少、最多幾年；hint 築基期收復失地時傳出怪事的機率；log 帳本留幾筆',pop:1000000,need:1000,loot:{base:60,per:40,yr:6},hint:0.5,log:40};
+ODDS.core={name:'衝擊金丹（72_core.js，JINDAN 筆記第 181、183、185 條）：stone 靈石；heads 幾位掌門護法、aff 護法的好感門檻、rank 境界（3 金丹、4 元嬰；right 正道、evil 魔道）；make 煉製的人要多少好感、cost 煉一次扣多少；price 重寶與魔丹的賣價（靈石）、wind 賣魔丹時風向動多少（第 186 條）；smug 五種違禁品各幾單位；fame 知名度、cultAff 同陣營認識的修士好感；lost 正道衝成時至少有幾座失地',stone:1000,heads:{right:3,evil:1},aff:{right:60,evil:60},rank:{right:4,evil:3},make:100,cost:35,price:1000,wind:-5,smug:100,fame:10,cultAff:5,lost:3};
 ODDS.siege={name:'金丹老爹帶兵攻城（73_siege.js，JINDAN 筆記第 183 條）：from／to 授命的月份、callP 每旬機率、wait 幾旬內決定、turns 打幾旬、midT 第幾旬出狀況；def 城防（照守城宗門大小）、yr 失地每丟一年加多少（最多算 yrMax 年）、top 最大城另加、jit 起伏、fog 沒打探時看到的範圍寬、scout 打探（靈石）；aff 點將好感、max 名額；pow 戰力（老爹、金丹、築基、每種物資滿額、full 滿編）；tiers 物資檔次（靈石）、agent 宗門代辦倍率、miss 缺一種物資打幾折；mid 三種狀況；luck 起伏、great 贏多少算大勝；hurt 受傷機率、rest 休養旬數、menAff 出征的人好感、dadRest 老爹負傷、fameLose；gain 戰利品是投入的幾倍、minVal 最少、yrGain 每丟一年加幾成、greatMul／topMul、goods 其中幾成給貨；fame、ownAff 本陣營宗門好感、neuAff 共管的中立宗門扣好感；inc 每季上繳（一般、最大城）、price 採買價倍率；backEvil 走魔道時正道反攻的機率',
   from:3,to:8,callP:0.2,wait:3,turns:6,midT:3,def:{small:88,mid:102,big:118},yr:4,yrMax:6,top:40,jit:8,fog:30,scout:5,aff:{core:50,found:30},max:{core:3,found:8},pow:{dad:30,core:15,found:5,sup:15,full:160},
   tiers:[50,100],agent:1.3,miss:0.9,mid:{hit:15,ring:8,ringCost:30,cut:25,cutP:0.6,cutBad:10},luck:5,great:25,hurt:{great:0.1,win:0.35,lose:0.7},rest:[3,6],menAff:5,dadRest:6,fameLose:5,
@@ -1312,7 +1322,7 @@ ODDS.present={name:'築基以上的來往（58_present.js，JINDAN 筆記第 097
   gain:[10,15,20],hit:5,cap:30,ask:60,fame:0.3};
 ODDS.quest={name:'商路密託（59_quest.js，JINDAN 筆記第 099 條）：min 開口的好感；p 上一旬剛加過好感的人開口機率、idle 平常的機率；max 同時幾件、season 每季最多幾件新的；turns 期限（旬）、reach 貨源最遠幾旬；val 原料湊到約值多少（兩）、qty 最多幾件；gain 築基、金丹、元嬰的好感；fail 逾期扣好感；secret 託人找魔道貨的機率；mail 外城友人寄到要幾旬',
   min:15,p:0.35,idle:0.03,max:2,season:2,turns:9,reach:6,val:2000,qty:4,gain:[10,12,15],fail:5,secret:0.18,mail:3};
-ODDS.war={name:'正魔大戰（62_war.js，JINDAN 筆記第 101、104、183 條）：every 幾年一場、omen 開打前幾旬有風聲、turns 打幾旬；raid 偷襲、back 反攻時魔宗沒人插手的勝算；step 每 100 靈石加多少勝算、tip 報信、dad 老爹上陣的勝算；tiers 出資檔次（靈石）；hot／cold 熱門、冷門一邊贏了與輸了拿回幾倍；own／opp 支援那一宗、對面中上層的好感；leak 兩邊都賣被識破的機率、leakAff 扣多少；ban 敵對宗門幾旬不做買賣；cap 魔宗一個地區最多幾座城；backP 有失地時反攻的機率；refP 有失地時每旬有人逃來的機率；spy／spyDisc 魔修、弟子與名伶透露消息的好感；tipAff 報信時正道的好感、tipMad 魔修扣多少；rev 報復在幾旬內、revCut 偷走幾成；price 軍需行情；dadP 老爹平安、立功、負傷的機率，dadFame 知名度、dadAff 同陣營好感、dadRest 休養幾旬',
+ODDS.war={small:100000,name:'正魔大戰（62_war.js，JINDAN 筆記第 101、104、183、191 條）：small 結丹之前魔宗只打多少人口以下的城；every 幾年一場、omen 開打前幾旬有風聲、turns 打幾旬；raid 偷襲、back 反攻時魔宗沒人插手的勝算；step 每 100 靈石加多少勝算、tip 報信、dad 老爹上陣的勝算；tiers 出資檔次（靈石）；hot／cold 熱門、冷門一邊贏了與輸了拿回幾倍；own／opp 支援那一宗、對面中上層的好感；leak 兩邊都賣被識破的機率、leakAff 扣多少；ban 敵對宗門幾旬不做買賣；cap 魔宗一個地區最多幾座城；backP 有失地時反攻的機率；refP 有失地時每旬有人逃來的機率；spy／spyDisc 魔修、弟子與名伶透露消息的好感；tipAff 報信時正道的好感、tipMad 魔修扣多少；rev 報復在幾旬內、revCut 偷走幾成；price 軍需行情；dadP 老爹平安、立功、負傷的機率，dadFame 知名度、dadAff 同陣營好感、dadRest 休養幾旬',
   every:1,omen:3,turns:6,raid:0.7,back:0.4,step:0.05,tip:0.15,dad:0.1,tiers:[100,200,300],hot:[1.2,0.3],cold:[1.8,0.5],own:8,opp:10,leak:0.3,leakAff:15,ban:36,cap:5,backP:0.15,refP:0.1,spy:30,spyDisc:60,tipAff:8,tipMad:30,rev:[4,30],revCut:0.15,price:1.35,
   dadP:[0.6,0.15,0.25],dadFame:5,dadAff:5,dadRest:6};
 ODDS.patronage={name:'名伶的常客、女修的口碑（61_fans.js，JINDAN 筆記第 103 條）：tell 說出常客、word 捎句話、table 同桌聽曲的名伶好感；cost／up 捎話時名伶扣、長老加的好感，cap 捎話加到多少為止；price 同桌聽曲（兩）、seat 長老好感；sis 女修口碑的好感門檻、sisP 每旬傳話的機率（每季一次）、sisAff 經人介紹的練氣女修起始好感',
@@ -1769,13 +1779,14 @@ const LINES={
         }
       }
     },
+    tz:{monk:['天尊保佑。','無量天尊，天尊保佑。'],miko:['天尊保佑。','天尊保佑您。']},
     monk:{
       calm:['居士神色清朗，可見近來諸事順遂。','山門常開，居士得閒便來坐坐。','錢財如流水，居士懂得取捨，便是修行。','今日風和，正好聽一聽鐘聲。'],
       worn:['居士眉間的結，比上回又深了。','人非鐵打，莫把自己逼到牆角。','放下一時，不等於捨棄一世。居士且歇一歇。','貧道看居士氣色，該多睡些了。']
     },
     miko:{
-      calm:['請往這邊淨手，再到殿前上香。','今日的籤筒剛換過新籤，居士試試手氣。','願仙尊保佑貴號生意興隆。','上完香別急著走，院裡的靈桃正好看。'],
-      worn:['您看起來好累……要不要先在廊下坐一會兒？','護身靈符裡封了一縷清心香，帶在身上能安神。','仙尊會替您分擔一些的，別一個人扛著。','請慢慢來，山階很長，不用趕。']
+      calm:['請往這邊淨手，再到殿前上香。','今日的籤筒剛換過新籤，居士試試手氣。','天尊保佑貴號生意興隆。','上完香別急著走，院裡的靈桃正好看。'],
+      worn:['您看起來好累……要不要先在廊下坐一會兒？','護身靈符裡封了一縷清心香，帶在身上能安神。','天尊會替您分擔一些的，別一個人扛著。','請慢慢來，山階很長，不用趕。']
     },
     sansuke:{
       calm:['客官，背給您刷一刷，保管通體舒暢。','今兒湯溫正好，泡久一點也不燙。','客官這身子骨結實，刷起來都有勁。','要不要來壺熱茶？泡完湯喝最潤。'],
@@ -1803,8 +1814,8 @@ const LINES={
       quit:['{p}那傢伙？賺了大錢，回鄉享福去囉。小的{q}，往後請客官多關照。','您說{p}？人家發了財，在鄉下蓋了大宅子。小的{q}接他的班。']
     },
     bless:{
-      monk:['貧道替居士誦一段清靜經，願災厄遠離。','願仙尊庇佑，流言自消，居士行事坦蕩。'],
-      miko:['我替您向仙尊祈福，願一切不好的風聲都散去。','請低頭——願仙尊替您擋下閒言閒語。']
+      monk:['貧道替居士誦一段清靜經，願災厄遠離。','願天尊庇佑，流言自消，居士行事坦蕩。'],
+      miko:['我替您向天尊祈福，願一切不好的風聲都散去。','請低頭——願天尊替您擋下閒言閒語。']
     },
     sumo:{
       ask:['居士，本觀想辦一場修士擂台籌修繕費，散修好手都請好了，就缺一位肯出面的大東家。{a} 兩，居士可願成全？','山門的屋瓦漏了三年。觀裡想辦修士擂台募款，擂台、好手都談妥了，只差 {a} 兩開場的本錢。居士意下如何？'],
@@ -1948,9 +1959,11 @@ LINES.komon={
   inro3:'帳房、夥計、學徒全被威壓震得跪了下去，算盤和帳簿撒了一地。你也跟著跪在地上，頭都不敢抬。',
   read:'太上長老慢慢走到你面前，一件一件數落你做過的事：',
   met:{temple:'「那日在仙祠山道上，老夫便看出你氣色不對。」',onsen:'「那日在靈泉湯屋，老夫便看出你氣色不對。」'},
-  verdict:'「你靠這些伎倆發家，這份家業，就由老夫替天收回。從今往後，從頭做起吧！」',
-  after:'太上長老一行走後，坊市司的人隨即進門查抄：',
-  end:'一夕之間，你在城裡的名聲掃地。家人還在，相熟的朋友還在，其餘的，只能從頭來過。',
+  verdict1:'「今天先罰錢，給你留一條路。下回老夫再來，就不是罰錢了。」',
+  verdict2:'「老夫說過的話，你當耳邊風。這回連官府的許可，也一併降等！」',
+  after:'太上長老一行走後，坊市司的人隨即進門點收：',
+  end1:'街坊議論了好幾天。店還在，人也還在，只是你走夜路時，總忍不住回頭看一眼。',
+  end2:'店照樣開門，夥計們說話卻都小聲了。這口氣，得花好一陣子才緩得過來。',
   crime:{
     assassin:['指使保鏢暗殺了「{n}」','指使保鏢行刺「{n}」，沒有得手'],
     arson:['派人放火燒了「{n}」的倉庫','派人到「{n}」的倉庫縱火，沒有得逞'],
@@ -1958,11 +1971,7 @@ LINES.komon={
     suppress:['勾結官府打壓「{n}」','想勾結官府打壓「{n}」，事情敗露'],
     kessho:['請鎮域總督抄了「{n}」的家'],
     divorce:['薄情寡義，屢次坐視髮妻受委屈，將人逼得離家出走'],
-    wallSkip:['獸潮壓境、身家豐厚卻一毛不拔，坐視滿城百姓遭殃'],
-    warBoth:['正魔大戰中兩頭賣軍需大發戰爭財，敗露於天下'],
-    empSteal:['派心腹修士夜潛宗門，盜取「{n}」房中珍寶','派心腹修士夜潛宗門圖謀偷盜「{n}」私藏未遂'],
     empRaid:['派心腹修士夜襲同業「{n}」，暗算其庫房並捲走銀兩','派心腹修士夜襲同業「{n}」圖謀做手腳未遂'],
-    defector:['私下收留正道宗門叛徒，窩藏贓物'],
     blackmarket:['在裡巷黑市暗中交易違禁品，獲利一萬兩']
   }
 };
@@ -2388,8 +2397,10 @@ LINES.runaway={
   }
 };
 LINES.core={
-  made:{right:['三家的火候各有各的脾氣，好在這爐子脾氣最好。','四樣東西吵了三天三夜，總算肯待在同一個盒子裡。'],evil:['煉的時候別往爐裡看。看了的那位，現在還在笑。','這顆丹會自己翻身。盒子記得扣好。']},
-  after:{right:['城外還有幾座城，原本是我們這邊的。……吃完飯再說。','當年害我的人，走的是夜路。這回我走大路，讓他看清楚。'],evil:['當年是他們調的包，今天是他們遞的丹。這世道，有意思。','別這樣看我。路是黑了點，我認得回家的方向。']}
+  made:{right:['掌門的火候跟他的脾氣一樣大，好在這爐子脾氣最好。','四樣東西吵了三天三夜，總算肯待在同一個盒子裡。'],evil:['煉的時候別往爐裡看。看了的那位，現在還在笑。','這顆丹會自己翻身。盒子記得扣好。']},
+  immSee:['把手伸過來。……怪了，你沒有靈根，靈石一靠近你就自己往裡鑽。這叫金錢萬能聖體，書上寫是笑話，沒想到生在我家。','別人修仙靠天分，你這身子靠結帳。老天爺也有開錯門的時候。'],
+  immOk:['一萬塊下去，總算冒了一口氣。這口氣，比城東那棟宅子還貴。','成了。你是我見過最貴的練氣，沒有之一。'],
+  after:{right:['城外還有幾座城，原本是我們這邊的。……吃完飯再說。','當年害我的人，走的是夜路。這回我走大路，讓他看清楚。'],evil:['當年是他們調的包，今天是他們遞的丹。這世道，有意思。','別這樣看我。路是黑了點，我認得回家的方向。'],mid:['正道說我欠他們，魔道也說我欠他們。帳本拿來，我們誰也不欠。','替我護關的不是掌門，是我家孩子的錢。……這話傳出去，比金丹還響。']}
 };
 LINES.siege={
   call:{
@@ -2399,6 +2410,28 @@ LINES.siege={
   go:['為父去去就回。這回是真的，菜留兩碗。','旗子舉高一點，我怕自己人認不出我變年輕了。','走了。店你看著，帳別記錯。'],
   mid:['{c}的守軍比帳面上多。你說，怎麼打？','城裡的人站在牆頭罵我，罵得還挺有文采。接下來怎麼辦？','他們的糧車每三天走一趟小路。我是說，剛好看到。'],
   end:{great:['沒什麼，打了個噴嚏，城門就開了。','我站在城樓上看了一會兒。風景不錯，值得。'],win:['贏了。腰也閃了。','打是打下來了，這件袍子不能穿了。'],lose:['牆太高，我太久沒爬了。明年再去。','別問。先給我一碗熱的。']}
+};
+LINES.fin={
+  spare:['一個都不准傷。……看什麼看，我心軟不行嗎？','城牆可以破，鍋碗不准破，人更不准少。'],
+  askEvil:['老夫不繞彎。重鑄魔神，還差一百萬生靈。你打下的城，住的人都算數。對了，那些叫「魔蝕」的貨，名字是我們取的。難聽吧？難聽才沒人敢留。'],
+  askRight:['且慢！別燒！……這個，先留著。唉，老夫直說了。這是請天尊降臨的供品，「魔蝕」是魔宗取的假名。我們知道得晚，前頭已經燒了三百年，這話怎麼說得出口。'],
+  yes:['放著城不救，就為了養這個？……行，東西我替你們湊。帳，我也替你們一筆一筆記著。'],
+  no:['要供品，先去救人。慢走，門檻高。'],
+  evil:[
+    {scene:'dusk',t:'那一夜沒有風。{n}座城的鐘同時響了一聲，之後再也沒有人去敲。'},
+    {scene:'empty',t:'天亮的時候，城門都開著。桌上的飯還溫著，街上一個人也沒有。'},
+    {scene:'altar',t:'壇上的火往下燒。魔宗的人跪了一地，齊聲喊：「恭迎魔神！」'},
+    {scene:'demon',t:'魔神睜開眼，看也沒看他們，走到老爹面前，低下了頭。老爹打量了一會兒：「來得正好，後院缺個搬貨的。」'},
+    {scene:'demon',t:'宗主急了：「那、那我們呢？」老爹說：「當年我那顆丹，是你們調的包吧。」魔神慢慢轉過頭去。'},
+    {scene:'home',t:'{h}的燈還亮著。你照常開店，只是從那天起，外地再也沒有客人來。'}],
+  right:[
+    {scene:'offer',t:'四千單位的供品堆上高台，米還是黑的，鐵還是冰的。雲開了一道縫，光落了下來。'},
+    {scene:'heaven',t:'天尊降臨。五個地區的魔宗，一夜之間連招牌都沒剩下。'},
+    {scene:'heaven',t:'掌門們搶著上前：「弟子等人苦心籌備多年！」天尊問：「這些供品，是怎麼來的？」全場安靜。'},
+    {scene:'heaven',t:'一位掌門擦著汗：「起初不過是幾座小城……弟子實在難以澄清。」天尊又問：「你們試過開口嗎？」'},
+    {scene:'book',k:'book',t:'老爹遞上一本帳。哪座城、哪一天丟的、誰下令不救，一筆一筆，寫得清清楚楚。'},
+    {scene:'book',k:'self',t:'帳本翻到最後一頁，寫著「本店自售魔修 {q} 單位」。老爹咳了一聲，把那頁折起來。天尊說：「看到了。」'},
+    {scene:'home',t:'掌門們後來都去掃山門，一掃就是一百年。{h}的燈一盞一盞亮起來，老爹搬了張椅子，坐回後院：「總算能安靜吃頓飯了。」'}]
 };
 const UI_TXT={
   'fac.tab':'勢力',
@@ -2675,6 +2708,7 @@ const UI_TXT={
   'ob.pol2':'清流商人',
   'ob.pol3':'八面玲瓏',
   'ob.sum':'「{w}，{m}，世人謂其{p}。享壽 {a} 歲。」',
+  'ob.sumLive':'「{w}，{m}，世人謂其{p}。」',
   'ob.f1':'在世 {a} 載，歷經 {y} 個寒暑',
   'ob.f2':'經手貨殖，淨資產約 {n} 兩',
   'ob.f3':'打點官場，前後花了 {g} 兩',
@@ -3313,7 +3347,7 @@ const UI_TXT={
   'dad.full.mortal':'靈氣滿了，可以衝關。給他一顆療傷丹打通經脈，就能重回練氣。',
   'auc.thisTurn':'這一旬',
   'dad.noPill':'還缺一顆療傷丹。市面上沒有，拍賣會上才有，最近一場：{d}。',
-  'dad.full.found':'靈氣滿了。衝擊金丹的條件列在下面，兩條路，看你把店帶往哪一邊。','dad.full.core':'靈氣滿了。他在院子裡走來走去，燈都不用點。',
+  'dad.full.found':'靈氣滿了。衝擊金丹的條件列在下面，看你把店帶往哪一邊。','dad.full.core':'靈氣滿了。他在院子裡走來走去，燈都不用點。',
   'btn.dadFeed':'餵給老爹','btn.dadPill':'給予療傷丹，衝擊練氣',
   'ws.noWife':'夫人不在，工房停著。','reg.noCrown':'南溟諸島沒有王朝，也沒有官府：店開在這裡，倉地、人手、船隻、護院與商帖都不用申請，船隻進出南溟也不用泊位；相對地，沒有官府可以請託，也沒有商約；走私、黑貨沒人查，暗地裡的勾當也沒人追究。','pos.regional':'管整個地區',
   'loc.mer':'商人','loc.cult':'修士','loc.evil':'魔道','loc.rival':'同行','loc.other':'其他商人','loc.guard':'相識的護院',
@@ -4036,7 +4070,7 @@ const UI_TXT={
   'spend.f8Mono':'專賣帖',
   'spend.f8NewTown':'新坊開闢',
   'spend.move':'搬家費',
-  'spend.komon':'紫霄宗太上長老查抄',
+  'spend.komon':'紫霄宗太上長老罰銀',
   'spend.works':'大工程（外港開闢、開闢道路、特產扶持）',
   'gm.step':'改選',
   'gm.el.cands':'本屆候選人',
@@ -4527,7 +4561,7 @@ const UI_TXT={
   'trip.title':'🧳 出遊',
   'trip.intro':'離開店裡走走，散散心。道觀近、不花錢；靈泉遠一些，要花上三次行動。',
   'trip.temple':'⛩️ 道觀上香',
-  'trip.temple.d':'到城外的古寺上香、求籤，聽聽鐘聲。參拜不花錢，香油錢隨意。每旬一次。',
+  'trip.temple.d':'到城外的古觀給天尊上香、求籤，聽聽鐘聲。參拜不花錢，香油錢隨意。每旬一次。',
   'trip.onsen':'♨️ 靈泉',
   'trip.onsen.d':'到山間的靈泉客棧泡湯住一晚。每旬一次。',
   'trip.meta':'行動 {ap} 點·{c}·壓力 −{r}',
@@ -4599,7 +4633,7 @@ const UI_TXT={
   'btn.tripTeaNo':'讓他留在寺裡',
   'trip.tea.yes':'{n}收拾了小包袱，向住持磕了頭，跟著你下山。',
   'trip.tea.yesEff':'學徒 {n} 入店（自家栽培）',
-  'trip.tea.no':'住持合掌：「那便是他與佛有緣。」小沙彌收了茶具，退回後院。',
+  'trip.tea.no':'住持合掌：「那便是他與天尊有緣。」小沙彌收了茶具，退回後院。',
   'trip.bless.eff':'風聲 −{a}',
   'trip.season.onsenWinter':'外頭下起了雪，坐在熱湯裡賞雪，別有一番滋味。',
   'trip.season.templeAutumn':'山道兩旁的楓葉紅透了，走一趟心曠神怡。',
@@ -4731,14 +4765,15 @@ const UI_TXT={
   'km.more':'「其餘還有 {a} 件，老夫就不一一細數了。」',
   'km.next':'繼續',
   'km.rise':'起身',
-  'km.r.cash':'白銀只剩 {a} 兩',
-  'km.r.cashNeg':'白銀一文不剩，還倒欠 {a} 兩',
-  'km.r.gold':'，靈石全數沒收',
-  'km.r.lic':'官府發的許可、資格全部收回，倉庫只留一棟',
-  'km.r.staff':'店員全數遣散，在途的船隊、車隊一併扣下',
-  'km.r.goods':'倉裡只留少許本業貨，他行貨與違禁品充公',
+  'km.r.cash':'罰銀 {a} 兩',
+  'km.r.cashNo':'店裡現銀不多，白銀免罰',
+  'km.r.stone':'罰靈石 {a} 塊',
+  'km.r.fame':'知名度 -{a}',
+  'km.r.contra':'密庫裡的違禁品充公',
+  'km.r.lic':'官府發的許可各降一階（現有的倉庫與店員不動）',
+  'km.r.aff':'店員與修士好感 -{a}',
   'km.r.gm':'會長之位當場卸下',
-  'bz.g.komonMe':'聽說「{a}」被一位帶著兩名隨從的雲遊老叟當眾揭了底，家產查抄，如今從頭做起。',
+  'bz.g.komonMe':'聽說「{a}」被一位帶著兩名隨從的雲遊老叟當眾揭了底，罰了好大一筆錢。',
   'rush.title':'🚨 官差上門',
   'rush.line':'有人指認，貴號倉裡那批「{g}」是失竊的贓貨。掌櫃的，可有什麼要說的？',
   'rush.eff':'不打點的話：沒收倉裡這批貨，罰銀 {f} 兩。',
@@ -5268,10 +5303,10 @@ Object.assign(UI_TXT,{
   'wss.km.clean':'做得實在。有這樣的老闆娘，這家店錯不了。',
   'wss.km.glance':'……（老人接過貨，多看了你一眼，沒有說話。）',
   'wss.km.guilty':'（對{w}）這手藝難得。……（轉頭看著你）可惜了。',
-  'wss.km.judge.same':'「那日在工房，老夫買了一包{p}，是{w}親手包的。看在夫人的面子上，老夫多留一些錢給你，讓你東山再起。」',
+  'wss.km.judge.same':'「那日在工房，老夫買了一包{p}，是{w}親手包的。看在夫人的面子上，老夫少罰一些。」',
   'wss.km.judge.gone':'「那日替老夫包{p}的{w}呢？你竟然不珍惜她！」',
-  'wss.km.cash.same':'看在夫人面子上，白銀多留了一些',
-  'wss.km.cash.gone':'不珍惜夫人，白銀多罰；工房店頭的成品一併沒收',
+  'wss.km.cash.same':'看在夫人面子上，白銀少罰了一些',
+  'wss.km.cash.gone':'不珍惜夫人，白銀多罰了一些',
   'ws.season.off':'不當令',
   'ws.lastDetail':'<span class="tiny muted">（賣得 {r}，原料 {m}，開銷 {o}）</span>',
   'ws.noLast':'<span class="tiny muted">還沒開張過</span>',
@@ -5731,6 +5766,7 @@ Object.assign(UI_TXT,{
   'tt.dad_found.eff':'請得動築基修士並打造精品，工房可擴建至四級；見得到各宗門掌門，店頂可蓋論道臺；正魔大戰與金丹舊事後半段隨之開啟。',
   'tt.dad_core':'金丹',
   'tt.dad_core.why':'靈氣貫霄、心結盡解，老爹把當年摔掉的金丹撿了回來。',
+  'tt.dad_core_mid':'金丹','tt.dad_core_mid.why':'一爐重寶、一顆魔丹，再加一副靈石養出來的身子，硬把老爹推過了關。','tt.dad_core_mid.eff':'正也往來，魔也往來，帳各算各的。',
   'tt.dad_core.eff':'正魔從此分明，往後的路只往一邊走。'
 });
 Object.assign(UI_TXT,{
@@ -5950,7 +5986,8 @@ Object.assign(UI_TXT,{
   'int.def.bond':'收留之恩',
   'int.def.logTake':'逃離{s}時蒙你收留，甘願效力一年。',
   'int.def.joined':'他已入隊成為一年免費修士債工。',
-  'int.def.eff.right':'「{x}」歸你並可收其為 1 年免費修士債工（增惡德、風向偏魔，且 3 旬後{s}會派人來討）；交出可得 {a} 靈石與{s}好感。',
+  'int.def.eff.right':'「{x}」歸你並可收其為 1 年免費修士債工（風向偏魔，且 3 旬後{s}會派人來討）；交出可得 {a} 靈石與{s}好感。',
+  'int.def.eff.neutral':'「{x}」歸你並可收其為 1 年免費修士債工（3 旬後{s}會派人來討）；交出可得 {a} 靈石與{s}好感。',
   'int.def.eff.evil':'「{x}」歸你並可收其為 1 年免費修士債工（風向偏正、正道好感升，但 3 旬後{s}會派人來討）；交出可得 {a} 靈石與{s}好感（風向偏魔）。',
   'btn.intDefTake':'收留他並收下寶物',
   'btn.intDefHand':'交給原宗門（得 {a} 靈石）',
@@ -6021,23 +6058,32 @@ Object.assign(UI_TXT,{
   'mk.ws.sup':'供應：{n}'
 });
 Object.assign(UI_TXT,{
+  'imm.t':'🪙 踏上仙途','imm.seeT':'🪙 金錢萬能聖體','imm.d':'你沒有靈根，靈石倒是肯進你的身子。花 {a} 靈石，就能勉強入道，成為練氣修士：老得慢，也多活二十年。','imm.d2':'老爹衝擊金丹時，你也能替他護關。',
+  'imm.have':'手上的靈石','btn.immGo':'踏上仙途','imm.askD':'這 {a} 塊靈石會全部化進身子裡，拿不回來。','imm.done':'你已踏上仙途，成了練氣修士。老得慢，也多活二十年。','imm.see':'老爹面板多了「踏上仙途」。','imm.third':'老爹面板的「衝擊金丹」多了一條路。','top.imm':'練氣 {a} 歲',
+  'core.t.mid':'⚖️ 中立','core.lead3':'三條路，看衝關那一刻的正魔風向。衝成了，路才定下來。中立這條不必投靈石。',
+  'core.wind.mid':'正魔風向 {a}～{b}（現在 {v}）','core.imm':'由你親自護關','core.midThing':'護關重寶與魔丹，兩樣都要','core.midHint':'兩樣都在上面的卡片煉。','core.midRow.gem':'護關重寶','core.midRow.pill':'魔丹',
+  'core.ban.mid':'風向一直留在中間，不偏正也不偏魔。正魔兩邊照樣往來，黑市與走私照做。沒有掌門會來請老爹帶兵；只有本城被打時，才會來要軍需。','core.now.mid':'老爹結成金丹，哪一邊也不靠。',
+  'goal.core.mid':'老爹重回金丹，兩邊都不靠。仗讓他們去打，生意我們來做。','goal.imm':'你替老爹護得了關。把護關重寶和魔丹都備齊，風向留在中間，就能走第三條路。',
   'core.t':'🌟 衝擊金丹','core.lead':'兩條路，看衝關那一刻的正魔風向。湊不齊這邊，就往另一邊經營，投過的靈石兩邊都算數。衝成了，路才定下來。',
   'core.t.right':'☀️ 正道','core.t.evil':'🌙 魔道',
   'core.stone':'衝關靈石','core.put':'這次投 {a} 塊','core.putD':'投了就不退，兩條路共用。','btn.coreFeed':'投入靈石',
   'core.wind.right':'正魔風向 {a} 以上（現在 {v}）','core.wind.evil':'正魔風向 {a} 以下（現在 {v}）','core.windOff':'還差 {d}。',
-  'core.head.right':'{n} 位正道或中立掌門，好感 {a} 以上（{b}／{n}）','core.head.evil':'{n} 位魔宗掌門，好感 {a} 以上（{b}／{n}）',
+  'core.head.right':'護法：{n} 位正道或中立的元嬰掌門，好感 {a} 以上（{b}／{n}）','core.head.evil':'護法：{n} 位魔宗掌門，好感 {a} 以上（{b}／{n}）',
   'core.headNext':'下一位最近的是{s}的「{n}」，好感 {a}。','core.headHint.right':'外地的掌門寫信也會回，也收稀有物品。','core.headHint.evil':'掌門難見。本地區沒有魔宗的話，寫信給管黑市的那家。',
   'core.cat.herb':'藥谷類','core.cat.wood':'妖林類','core.cat.vein':'玉脈類','core.cat.mine':'古戰場類','core.lack':'還沒有',
   'core.thing.right':'護關重寶：四類完整的稀有物品各一件','core.thing.evil':'魔丹：五種違禁品各 {n} 單位','core.thingOK.right':'護關重寶煉好了','core.thingOK.evil':'魔丹煉好了',
   'btn.coreMake.right':'請掌門煉護關重寶','btn.coreMake.evil':'交貨煉魔丹','core.makeOk':'就這麼辦',
-  'core.makeD.right':'{l}合力開爐。下面四件用掉就沒了，每一類挑的是最便宜的那件。','core.makeD.evil':'{l}親自開爐。下面這些從密庫出，用掉就沒了。',
-  'core.madeT.right':'護關重寶','core.madeT.evil':'魔丹','core.madeD.right':'收在老爹房裡，走正道衝關時用。','core.madeD.evil':'收在老爹房裡，走魔道衝關時用。',
+  'core.makeD.right':'{l}親自開爐，好感 -{c}。下面四件用掉就沒了，每一類挑的是最便宜的那件。','core.makeD.evil':'{l}親自開爐，好感 -{c}。下面這些從密庫出，用掉就沒了。',
+  'core.madeT.right':'護關重寶','core.madeT.evil':'魔丹','core.madeD.right':'收在老爹房裡。不用來衝關的話，能拿去拍賣會內場寄拍。','core.madeD.evil':'收在老爹房裡。不用來衝關的話，能拿去黑市脫手。',
+  'core.maker.right':'開爐的人：一位正道或中立的元嬰掌門，交情要滿；煉一次好感 -{c}','core.maker.evil':'開爐的人：一位魔宗掌門，交情要滿；煉一次好感 -{c}','core.makerOK':'{s}「{n}」肯幫忙。',
+  'core.forge.t':'🔥 再開一爐','core.forge.right':'護關重寶能拿去拍賣會內場寄拍，值 {a} 靈石。','core.forge.evil':'魔丹能拿去黑市脫手，值 {a} 靈石。',
+  'core.sell.t':'老爹房裡的寶物','core.sell.right':'值 {a} 靈石，拍賣會抽一成。','core.sell.evil':'值 {a} 靈石。正魔風向偏向魔道 {w} 點。','btn.coreSell.right':'寄拍','btn.coreSell.evil':'脫手','core.sell.ask':'賣掉就拿不回來。','core.sell.need':'老爹還沒衝關，賣了就得重煉一件。',
   'btn.coreGo':'衝擊金丹','core.askT':'🌟 衝擊金丹','core.askD':'條件都齊了，一定衝得過去。衝成之後，這條路就定了，不能回頭。','core.askBan':'往後','core.askLoss':'衝成那一刻','core.wait':'再等等',
   'core.ban.right':'風向不會低於 75。不能走私、替人夾帶、進黑市，不跟魔修和魔宗往來，不碰魔道貨，也不能行刺、放火、栽贓、夜襲同業。中立宗門、官府、家族、散修照舊。',
   'core.ban.evil':'風向不會高於 25。正道宗門的人不再見你，不能買賣、接單、簽約、租倉位，也不能出錢護持道場、替正道大比冠名、在大戰裡幫正道。中立宗門、官府、家族、散修照舊。',
   'core.now.right':'老爹結成金丹，走的是正道。','core.now.evil':'老爹結成金丹，走的是魔道。',
   'core.no.right':'老爹走的是正道，這種事做不得。','core.no.evil':'老爹走了魔道，正道的場子進不去。',
-  'core.loss.smug':'違禁品 {q} 單位（在路上的也算）全部燒掉。','core.loss.demon':'魔道貨全部燒掉：{l}。','core.loss.bm':'退出黑市。','core.loss.con':'跟正道宗門的契約、訂單、倉位共 {n} 件作廢，不罰錢。',
+  'core.loss.smug':'違禁品 {q} 單位（在路上的也算）全部燒掉。','core.loss.demon':'魔道貨全部燒掉：{l}。','core.loss.pill':'老爹房裡那顆魔丹也燒掉。','core.loss.bm':'退出黑市。','core.loss.con':'跟正道宗門的契約、訂單、倉位共 {n} 件作廢，不罰錢。',
   'core.lostD':'老爹閉關這段日子，魔宗趁虛打下{l}。','core.log.gem':'開爐替老爹煉護關重寶','core.log.pill':'開爐替老爹煉魔丹','core.log.up':'親自到場，看著老爹結丹'
 });
 Object.assign(UI_TXT,{
@@ -6054,6 +6100,21 @@ Object.assign(UI_TXT,{
   'sie.end.st':'分到 {a} 靈石。','sie.end.rare':'老爹另外帶回一件{x}。','sie.end.held':'{c}成了老爹的地盤：每季上繳 {a} 靈石，採買便宜一成，許可全免。','sie.end.neu':'共管那座城的{l}搬走了，好感 -{a}。','sie.end.hurt':'受傷：{l}。',
   'sie.log.win':'跟老爹打下{c}，好感 +{a}','sie.log.lose':'跟老爹打{c}沒打下來，好感 -{a}','sie.log.neu':'老爹打下共管的城，好感 -{a}',
   'sie.heldTag':'老爹的地盤','sie.heldT':'🚩 老爹的地盤 {n} 座','sie.heldD':'每季一共上繳 {a} 靈石。','sie.heldInc':'每季 {a} 靈石','sie.heldNo':'還沒有。攻下的城會列在這裡，被搶回去就沒了。'
+});
+Object.assign(UI_TXT,{
+  'fin.t.evil':'🌑 重鑄魔神','fin.t.right':'☁️ 請天尊降臨',
+  'fin.askD.evil':'你家老爹打下的城，人幾乎都在；大戰中魔宗自己搶的，人只剩一半。被搶回去就扣掉。滿一百萬，就能開壇。進度在老爹面板。',
+  'fin.askD.right':'城破之後，百姓日夜求天尊救命，心願滲進了米、肉、木、鐵。越苦的城，出得越多。掌門請你暗中湊齊四種，各 {a} 單位。',
+  'btn.finYes':'替他們湊','btn.finNo':'燒了，先救人','btn.finAsk':'回覆掌門','btn.finOk':'知道了',
+  'fin.pop':'新佔的城','fin.popV':'{a}／{b} 人','fin.popD':'原本就歸魔宗的城、你住的城不算。','fin.popNone':'還沒有新佔的城。','fin.popN':'{n} 人','fin.by.dad':'老爹打下','fin.by.war':'大戰後剩一半',
+  'fin.wait':'掌門還等著你回話。四種「魔蝕」貨先留著，沒有燒。','fin.noD':'你回絕了掌門，店裡的「魔蝕」貨照舊燒掉。改變主意的話，隨時能回話。',
+  'fin.rightD':'收復被佔得久的城，魔宗庫房裡的存貨最多；去魔宗城採買，也會混進來一些。','fin.rightEmpty':'沒有城可以收復的時候，就等魔宗再來。',
+  'btn.finGive':'把倉裡的交上去','btn.finGo.evil':'開壇血祭','btn.finGo.right':'開壇請天尊',
+  'fin.goT':'開壇','fin.goD.evil':'{n} 座城、{p} 人，一個也留不下來。這一局會在這裡結束，不能回頭。','fin.goD.right':'供品全部獻上。這一局會在這裡結束，不能回頭。','fin.goBusy':'老爹出門在外或正在養傷，回來才能開壇。',
+  'fin.loot':'從魔宗庫房搬出四種供品，各 {q} 單位，直接送進供庫。','fin.lootFull':'魔宗庫房裡的供品都搬走了，供庫已經放不下。','fin.lootHint':'掌門沒看城裡，先問倉庫在哪，讓人搬走了幾口箱子。',
+  'fin.pickPop':'打下後約 {n} 人','fin.pickLoot':'供品估各 {q}','fin.bookL':'{y} {m}月·{c} 失守','fin.next':'繼續','fin.end':'闔上這一生',
+  'goal.fin.evil':'重鑄魔神要一百萬生靈。每年打下新的城、守住已有的城，湊滿了就在老爹面板開壇。','goal.fin.right':'替掌門暗中湊齊四種供品。收復被佔得久的城，湊滿了就在老爹面板開壇。',
+  'ppl.cause.demon':'魔神降世，認了你家老爹為主。開店第 {a} 年，你 {b} 歲。','ppl.cause.heaven':'天尊降臨，魔宗除名，掌門掃地。開店第 {a} 年，你 {b} 歲。'
 });
 const MSG_TXT={
   'hb.short':'白銀不足，這一檔要 {a} 兩。',
@@ -6431,9 +6492,9 @@ const MSG_TXT={
   'trip.comp.no':'你婉拒了{f}，他有些掃興。好感 −{g}。',
   'trip.fxSubWith.temple':'與{f}同行',
   'trip.fxSubWith.onsen':'與{f}同行',
-  'trip.arrive.temple':'穿過山門牌坊，山道兩旁香煙繚繞。香油箱就在大殿前，要放多少香油錢？',
+  'trip.arrive.temple':'穿過山門牌坊，山道兩旁香煙繚繞，大殿裡供的是天尊。香油箱就在殿前，要放多少香油錢？',
   'trip.arrive.hatsu':'正月初一上香，山門牌坊外就排起了長龍。好不容易擠到香油箱前，要放多少香油錢？',
-  'trip.done.temple':'你在本堂前合掌，香煙裊裊，鐘聲一響，心裡的雜念散了大半。',
+  'trip.done.temple':'你在天尊像前合掌，香煙裊裊，鐘聲一響，心裡的雜念散了大半。',
   'trip.done.onsen':'泡在熱湯裡看著山色，一身的疲憊隨著水氣蒸散。夜裡睡得格外安穩。',
   'wife.help.bully':'你當著全店的面把{n}叫來，他收拾包袱走了。夥計們這幾天說話都小聲了些。',
   'wife.help.quarrel':'你說老闆娘看帳是天經地義。大掌櫃{n}嘴上應了，臉色卻不好看。',
@@ -6699,11 +6760,15 @@ Object.assign(MSG_TXT,{
   'pt2.feeShort':'白銀不足，臨時加簽規費須 {a} 兩。'
 });
 Object.assign(MSG_TXT,{
+  'core.sold':'{g}賣掉了，實拿 {n} 靈石。',
   'core.fed':'投進 {a} 塊靈石，一共 {b}／{c}。'
 });
 Object.assign(MSG_TXT,{
   'sie.no':'老爹回了話：今年身子懶，明年再說。','sie.scout':'探子回來了：{c}的城防是 {d}。','sie.over':'帶不了這麼多人，金丹最多 {a} 位、築基最多 {b} 位。',
   'sie.mid.hit':'全軍壓上去了。城牆比想像中硬，我的頭也是。','sie.mid.ring':'圍著慢慢磨，每天在城外烤肉給他們聞。','sie.mid.cutOk':'糧道斷了，糧車我們拉走了，今晚加菜。','sie.mid.cutNo':'被埋伏了，丟了三車糧，還好醬菜都在。'
+});
+Object.assign(MSG_TXT,{
+  'fin.give':'交了 {q} 單位到供庫。','fin.yes':'答應了掌門。進度在老爹面板。','fin.no':'回絕了掌門，「魔蝕」貨照舊燒掉。'
 });
 const NEWS_TXT={
   "newGame.1":"📜【開業】{name}接掌家業，於【{CITY}】掛起「{firm}」招牌。",
@@ -7126,7 +7191,8 @@ const NEWS_TXT={
   "mv.arrive":"🏠【遷居】{f}舉家從【{o}】遷到【{c}】，路上 {t} 旬。「{n}」早已替你張羅好落腳與入會。",
   "mv.arriveSys":"🏠【遷居】{f}舉家從【{o}】遷到【{c}】，改行開業，路上 {t} 旬。「{n}」早已替你張羅好落腳與入會。",
   "mv.yearRoad":"🎍【過年】這個年在旅途中過了，沒辦忘年會。",
-  "komon.judge":"🔱【替天行道】紫霄宗太上長老微服上門，當眾揭穿{f}的種種惡行。家產查抄，許可收回，店員遣散，名聲掃地，只能從頭做起。",
+  "komon.judge1":"🔱【替天行道】紫霄宗太上長老微服上門，當眾數落{f}的惡行，罰了一筆錢才走。臨走前說，下回就不只是罰錢了。",
+  "komon.judge2":"🔱【替天行道】紫霄宗太上長老二度登門，當眾揭穿{f}的惡行。重罰銀兩靈石，許可降等，滿街都在看。",
   "komon.gmOut":"⚖️【會長】你被紫霄宗太上長老懲戒，會長之位當場卸下。",
   "komon.rumor":"🍵【傳聞】聽說紫霄宗太上長老微服到了【{c}】，當眾揭穿惡德商人「{m}」的勾當，闔城稱快。",
   "komon.rumor.near":"🍵【傳聞】聽說紫霄宗太上長老一行就在本城附近的驛站【{c}】，懲戒了惡德商人「{m}」。有人說，老人家還在這一帶走動。",
@@ -7221,7 +7287,7 @@ const NEWS_CAT={
   market:["db.open","db.parade","kinai.prod","sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck"],
   disaster:["wall.breach","tide.home.1","tide.home.2","wsbad.copy","wsbad.copyEnd","wsbad.scaleOk","wsbad.gloom","ward.fire","ward.theft","ward.damp","ward.wsfire","bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","arson.1"],
   official:["hall.resN","hall.visitN","pt2.q","pt2.qOut","works.roadOk","urge.start","urge.call","urge.take","urge.popUp","heika.call","heika.take","heika.DoneAll","heika.others","urge.kyusaiDoneAll","urge.popOthers","urge.auto","heika.Done","heika.calm","heika.public","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.follow","ronin.followNo","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","inspection.2","inspection.3","officialFall.1","officialFall.2","officialFall.3","officialFall.ask","officialFall.late","officialExtort.expire","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail"],
-  trouble:["owe.late","owe.bad","owe.move","owe.flee","owe.fleeOut","rule.over","rule.overFree","pt2.void","pt2.lost","komon.judge","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","komon.rumor","komon.rumor.near","cm.fail","so.short","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","smugTick.2","smugTick.3","smugTick.4","jl.start","jl.recheckYes","jl.fireConfess","exileTick.1","exileTick.2","exileTick.3","assassinate.1","scheme.frame","scheme.suppress"],
+  trouble:["owe.late","owe.bad","owe.move","owe.flee","owe.fleeOut","rule.over","rule.overFree","pt2.void","pt2.lost","komon.judge1","komon.judge2","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","komon.rumor","komon.rumor.near","cm.fail","so.short","kake.fail","kake.fail.banto","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","smugTick.2","smugTick.3","smugTick.4","jl.start","jl.recheckYes","jl.fireConfess","exileTick.1","exileTick.2","exileTick.3","assassinate.1","scheme.frame","scheme.suppress"],
   family:["wife.left","wife.bullyOut","marry.1","yearTick.2","yearTick.2c","yearTick.3","yearTick.4","yearTick.5","yearTick.6","ransom.1"]
 };
 const NEWS_HIDE=["pt2.got","rush.bust","inspectTick.1","inspectResolve.2","xgoodsTick.1","xgoodsTick.2","fr.lend.news","fr.swap.news"];
@@ -7444,10 +7510,14 @@ Object.assign(NEWS_TXT,{
   'rw.epiHome':'📜【少主來信】「{n}」來信說拿在貴號學的記帳法整頓了{s}庫房，長老們嚇傻了，特寄來 {g} 答謝！'
 });
 Object.assign(NEWS_TXT,{
-  'core.gem':'🔥【開爐】{l}的掌門同坐一爐，煉成一件護關重寶。三位為了誰先添柴，客氣了一個時辰。',
+  'core.gem':'🔥【開爐】{s}「{n}」親自守爐，煉成一件護關重寶。火候全憑感覺，感覺這回總算對了。',
+  'core.sold.right':'🔨【天價】拍賣會落槌：護關重寶 {a} 靈石，抽成 {f}，實拿 {n}。買主說是替他爹買的，全場都懂。',
+  'core.sold.evil':'🌑【黑市】一顆魔丹換了 {a} 靈石。買主一路捧著，誰咳嗽就瞪誰。',
   'core.pill':'🔥【開爐】{s}「{n}」關起門煉成一顆魔丹。煙是綠的，隔壁養的雞全改吃素了。',
   'core.done.right':'🌟【結丹】老爹重回金丹！{l}的掌門親自到場。霞光滿城，屋頂的瓦這次一片都沒掉。',
   'core.done.evil':'🌟【結丹】老爹重回金丹！半座城的燈同時暗了一下，{l}的掌門在門口鼓掌，只有他一個人敢鼓。',
+  'imm.done':'🪙【奇聞】{n}沒有靈根，硬是用一萬塊靈石砸出一口靈氣。測靈的師傅當場把鏡子收起來，說今天不營業。',
+  'core.done.mid':'🌟【結丹】老爹重回金丹！正魔兩邊都派人來問是誰護的關。鋪子只回了一張收據。',
   'core.floor':'🏚️【趁虛】老爹閉關這段日子，魔宗連夜打下{l}。',
   'core.purge':'🔥【燒貨】倉庫裡又冒出見不得光的東西，老爹看見就燒了，順便烤了兩顆地瓜。'
 });
@@ -7457,6 +7527,10 @@ Object.assign(NEWS_TXT,{
   'sie.great.right':'🌟【大勝】老爹率眾攻下{c}！{s}的人跑得太急，連灶上的湯都留著，還是熱的。','sie.great.evil':'🌟【大勝】老爹率眾攻下{c}！{o}連夜搬家，牌匾都忘了拿。',
   'sie.win.right':'🕊️【收復】苦戰六旬，老爹攻下{c}。進城第一件事，是問哪裡有熱水。','sie.win.evil':'🟣【易主】苦戰六旬，老爹攻下{c}。招牌還沒漆黑，先開張了。',
   'sie.lose':'🩹【退兵】{c}沒打下來。老爹說不是輸，是先把路認熟。','sie.fall':'🏚️【失守】{c}又被對面搶了回去，老爹的旗子讓人拿去當桌巾。','sie.inc':'💎【上繳】老爹的地盤 {n} 座城，這一季上繳 {a} 靈石。'
+});
+Object.assign(NEWS_TXT,{
+  'fin.spare':'🌑【軍令】老爹出征前只交代一句：「一個都不准傷。」旁人都說他心軟，只有魔宗掌門點了點頭：「留著有用。」',
+  'fin.hint':'📦【怪事】{c}收復了。掌門沒看百姓，先問倉庫在哪。跟去的弟子搬了一夜箱子，問什麼都說是醬菜。'
 });
 const CHANGELOG=[
   {date:'2026年12月23日',items:[
@@ -7483,6 +7557,17 @@ const CHANGELOG=[
     '老爹重回金丹後，每年三月到八月掌門會來請他帶兵攻城：挑城、點金丹與築基修士、備丹藥、法器和靈石，打六旬。走正道收復失地，走魔道往外打，仙畿、西澤也打得到。',
     '攻下的城成為老爹的地盤：當場分到靈石與修仙貨，之後每季上繳靈石，採買便宜一成，許可全免；被搶回去就沒了。打輸不會有人戰死，老爹也不會跌境。',
     '行情頁的合約可以分單填貨：每張各有「填貨」與「退回」，平準、賑售這類一次要好幾種貨的合成一張；貨不夠分時，先退回再填給別張。原本的按鈕改叫「全部填貨」。',
+    '護關重寶與魔丹的煉法更正：各找一位掌門開爐，交情要滿，煉一次好感 -35；重寶要正道或中立的元嬰掌門。衝關時正道照舊要三位元嬰掌門護法，魔道那位好感 60 就肯來。',
+    '護關重寶能在拍賣會內場寄拍，魔丹能在黑市脫手，各值 1,000 靈石；老爹結丹之後也能再開爐煉來賣。',
+    '老爹結成金丹之後有了終點：走魔道，魔宗掌門會來談重鑄魔神；走正道，元嬰掌門會連夜趕來，攔下一批正要燒掉的貨。湊滿了，由你決定什麼時候開壇，這一局就在那裡落幕。',
+    '正道的老爹不再把「魔蝕」貨直接燒掉，先聽聽掌門怎麼說。魔道帶兵時不再打自己住的城，挑城時看得到人口。',
+    '老爹結丹之前，魔宗專挑人少的小城下手，大城留到最後。',
+    '重鑄魔神的人數改成照實算：大戰搶下的城只剩一半人，老爹親自打的幾乎都在。想要的大城，得自己先動手。',
+    '道觀大殿供的神像換了塊新牌子，住持與女冠說完話，常常會多補一句。',
+    '紫霄宗太上長老不再抄家：第一次罰一部分銀兩、靈石與知名度，三年內再犯才罰得重、許可降一階；店、倉庫、貨物、店員都留著，也會替你留一點本錢。',
+    '收留宗門叛徒、正魔兩邊都賣軍需、夜潛宗門、獸潮沒幫忙，都不再算惡行；其他惡行滿三年也不再追究。收留中立宗門的叛徒，風向不會偏向魔道。',
+    '修正定約掛賣：交貨不足時沒有判失約、帳也算壞的問題。先前算壞的帳，讀檔時會自動清掉。',
+    '聽說靈石多到一個地步，老爹會坐起來多看你兩眼。看出什麼，要到那一天才知道。',
   ]},
   {date:'2026年12月22日',items:[
     '取消修士的主動邀約同遊，隨機同行照舊；送稀有物品限築基、金丹與元嬰人物。',
@@ -9083,7 +9168,7 @@ function yearTick(log){
   staffYearTick(log);
   newProdTick(log);
   const age=myAge();
-  if(age>=ODDS.death.rollAge&&chance(deathChance(age)+stressDeathAdd(age)))endLife('death');
+  if(bodyAge(age)>=ODDS.death.rollAge&&chance(deathChance(age)+stressDeathAdd(bodyAge(age))))endLife('death');
 }
 function netWorth(){
   const sum=o=>Object.entries(o||{}).reduce((s,[n,q])=>s+(COMM_MAP[n]?q*COMM_MAP[n].base:0),0);
@@ -9091,14 +9176,14 @@ function netWorth(){
   return Math.round(G.silver+(G.stone||0)*ST_LIANG+sum(G.inv)+sum(G.xinv)+shop-(G.debts||[]).reduce((s,d)=>s+(d.paid?0:d.amt||0),0));
 }
 const QUOTE_HI=Ls('eulogy.hi'),QUOTE_MID=Ls('eulogy.mid'),QUOTE_LO=Ls('eulogy.lo');
-function obituary(ageAt){
+function obituary(ageAt,live){
   const L=G.life,nw=netWorth();
   const wealth=UT(nw>=60000?'ob.w1':nw>=25000?'ob.w2':nw>=8000?'ob.w3':nw>=0?'ob.w4':'ob.w5');
   const good=L.charity*2+L.pledges*0.3,bad=L.cheats*2+L.scapegoat*0.5;
   const moral=UT(good>bad+3?'ob.good':bad>good+3?'ob.bad':'ob.mixed');
   const pol=UT(L.gold>=60?'ob.pol1':L.gold<=8?'ob.pol2':'ob.pol3');
   const age=ageAt||myAge();
-  const sum=UT('ob.sum',{w:wealth,m:moral,p:pol,a:age});
+  const sum=UT(live?'ob.sumLive':'ob.sum',{w:wealth,m:moral,p:pol,a:age});
   const people=Object.entries(G.rel).filter(([id,r])=>r.aff>=25&&CH(id)&&(alive(id)||CH(id).death_year>=G.year-1)).sort((a,b)=>b[1].aff-a[1].aff).slice(0,5);
   const rd=seeded('ob'+G.turn+G.me.given);
   const quotes=people.map(([id,r])=>{
@@ -9108,17 +9193,18 @@ function obituary(ageAt){
   const facts=[UT('ob.f1',{a:age,y:G.year-0}),UT('ob.f2',{n:fmt(nw)}),UT('ob.f3',{g:L.gold}),UT('ob.f4',{c:L.charity}),UT('ob.f5',{f:L.fires,r:L.riots}),UT('ob.f6',{k:G.family.kids.length})];
   return {wealth,moral,pol,sum,quotes,facts,nw,age};
 }
-const deathChance=a=>Math.max(0,a-ODDS.death.startAge)*ODDS.death.perYear+ODDS.death.base;
+const bodyAge=a=>a-(G&&G.core&&G.core.imm?ODDS.imm.years:0);
+const deathChance=a=>Math.max(0,bodyAge(a)-ODDS.death.startAge)*ODDS.death.perYear+ODDS.death.base;
 function retireDeathAge(){
   let a=myAge();
-  while(a<100){a++;if(a>=ODDS.death.rollAge&&chance(deathChance(a)))break}
+  while(bodyAge(a)<100){a++;if(bodyAge(a)>=ODDS.death.rollAge&&chance(deathChance(a)))break}
   return a;
 }
 function endLife(cause){
   if(G.ended)return;
   delete G.party;
   const age=cause==='retire'?retireDeathAge():myAge();
-  G.ended={cause,year:G.year,age,deathYear:G.year+(age-myAge()),ob:obituary(age)};
+  G.ended={cause,year:G.year,age,deathYear:G.year+(age-myAge()),ob:obituary(age,cause==='demon'||cause==='heaven')};
   clearSave();
   if(typeof UI!=='undefined'&&UI.showLegacy)UI.showLegacy();
 }
@@ -9934,7 +10020,7 @@ function entLook(e){
   let h=2166136261;for(let i=0;i<e.id.length;i++){h^=e.id.charCodeAt(i);h=Math.imul(h,16777619)}
   const v=h>>>0,base={variant:v,skin:['#f1c9a0','#e8bb91','#dca980'][v%3]};
   switch(e.kind){
-    case 'proto':return Object.assign(base,{cloth:'#1e2d4a',cloth2:'#e8dcc4',gold:true,abacus:true,hair:(G&&myAge()>=55)?'#c8c8c8':'#1a1612'});
+    case 'proto':return Object.assign(base,{cloth:'#1e2d4a',cloth2:'#e8dcc4',gold:true,abacus:true,hair:(G&&bodyAge(myAge())>=55)?'#c8c8c8':'#1a1612'});
     case 'guard':return Object.assign(base,{cloth:'#3a3a44',cloth2:'#8a8a98',sword:true,hat:'#1a1612',pants:'#222'});
     case 'wife':{if(e.id==='wife'&&G&&G.family.spouse){const W=wifeLook(G.family.spouse);return Object.assign(base,{cloth:W.cloth,cloth2:W.cloth2,woman:true})}return Object.assign(base,{cloth:'#c46a8a',cloth2:'#e0b030',woman:true})}
     case 'kid':return Object.assign(base,{cloth:e.girl?'#d9678c':'#4f8fc2',cloth2:'#f4ece1',small:true,woman:false,noKnot:true});
@@ -10051,7 +10137,7 @@ function fxSprite(kind,frame){
   c.save();c.translate(0,5);
   const f=frame||0;
   if(kind==='walk'||kind==='time'||kind==='house'){
-    drawPerson(c,8,20,{frame:f,moving:true,cloth:'#1e2d4a',cloth2:'#e8dcc4',gold:true,abacus:true,hair:myAge()>=55?'#c8c8c8':'#1a1612'});
+    drawPerson(c,8,20,{frame:f,moving:true,cloth:'#1e2d4a',cloth2:'#e8dcc4',gold:true,abacus:true,hair:bodyAge(myAge())>=55?'#c8c8c8':'#1a1612'});
     cv.dataset.bob='1';
   }else if(kind==='cart'){
     const wy=f%2?1:0;
@@ -12641,7 +12727,7 @@ function topTagsHtml(gap=true){
 const TITLE_COL={kyo:'#ffe680',red:'#ff6b5e',green:'#5ce68b'};
 function updateTop(){
   $('#d-date').textContent=dateStr();
-  {const tg=topTagsHtml(),who=esc(moveYago())+' '+esc(G.me.name);$('#d-who').innerHTML=(tg?tg+' ':'')+who;$('#d-age').textContent=UT('top.age',{a:myAge()})}
+  {const tg=topTagsHtml(),who=esc(moveYago())+' '+esc(G.me.name);$('#d-who').innerHTML=(tg?tg+' ':'')+who;$('#d-age').textContent=UT(G.core&&G.core.imm?'top.imm':'top.age',{a:myAge()})}
   $('#d-silver').textContent=fmt(G.silver);
   $('#d-silver').style.color=G.silver<0?'#ff7a7a':'#f2cb57';
   {const D=(G.debts||[]).filter(d=>!d.paid),e=$('#d-debt');if(e){if(D.length){const tot=D.reduce((a,d)=>a+d.amt,0),near=Math.max(0,Math.min(...D.map(d=>d.due-G.turn)));e.textContent=UT('top.debt',{a:fmt(tot),w:near?UT('top.debtIn',{n:near}):UT('top.debtNow')});e.title=UT('top.debtTip',{a:fmt(tot),w:near?UT('top.debtTipIn',{n:near}):UT('top.debtNow')});e.style.color=near<=2?'#ff9a7a':'';e.classList.remove('hidden')}else e.classList.add('hidden')}}
@@ -12697,7 +12783,9 @@ function stageGoal(){
     if(!full)return {tag:UT('goal.tag.qi'),text:UT('goal.qiFeed',{a:D.qi,b:O.cap})};
     return {tag:UT('goal.tag.up'),text:UT('goal.qiUp')};
   }
+  if(finGoal())return {tag:UT('goal.tag.core'),text:UT(finGoal())};
   if(corePath())return {tag:UT('goal.tag.core'),text:UT('goal.core.'+corePath())};
+  if(immOn())return {tag:UT('goal.tag.found'),text:UT('goal.imm')};
   if(G.dadStory&&!G.dadStory.end&&G.dadStory.step<5)return {tag:UT('goal.tag.found'),text:UT('goal.foundStory',{a:Math.max(1,G.dadStory.step+1)})};
   return {tag:UT('goal.tag.found'),text:UT('goal.foundEnd')};
 }
@@ -13503,7 +13591,7 @@ ACT.retireGo=()=>{UI.s.sheet=null;endLife('retire')};
 UI.showLegacy=function(){UI.s.sheetLock=true;musicWant('title');UI.openSheet('legacy')};
 SHEETS.legacy=()=>{
   const E=G.ended,ob=E.ob;
-  const cause=E.cause==='retire'?UT('ppl.cause',{a:yearStr(E.year),b:yearStr(E.deathYear),c:ob.age}):E.cause==='death'?UT('ppl.cause.2',{a:yearStr(E.year),b:ob.age}):E.cause==='executed'?UT('ppl.cause.3',{a:yearStr(E.year)}):UT('ppl.cause.4');
+  const cause=E.cause==='retire'?UT('ppl.cause',{a:yearStr(E.year),b:yearStr(E.deathYear),c:ob.age}):E.cause==='death'?UT('ppl.cause.2',{a:yearStr(E.year),b:ob.age}):E.cause==='executed'?UT('ppl.cause.3',{a:yearStr(E.year)}):E.cause==='demon'||E.cause==='heaven'?UT('ppl.cause.'+E.cause,{a:E.year+1,b:ob.age}):UT('ppl.cause.4');
   let h='<div class="card" style="background:#f6f7fc;text-align:center"><div style="font-size:22px">🕯️</div><b style="font-size:17px">'+esc(G.me.name)+'</b><div class="text-brief muted">'+cause+'</div><hr class="sep"><div class="text-emphasis" style="color:#3a2f27">'+esc(ob.sum)+'</div></div>';
   h+=UT('ppl.legacy',{a:ob.facts.map(f=>'<div class="tiny" style="margin-top:2px">• '+esc(f)+'</div>').join('')})+'</div>';
   if(ob.quotes.length)h+=UT('ppl.legacy.3',{a:ob.quotes.map(q=>'<div class="small" style="margin-top:5px"><b>'+UT('ppl.legacy.2',{a:esc(q.name),b:affCls(q.aff)})+'">'+affWord(q.aff)+'</span><br>'+esc(q.txt)+'</div>').join('')})+'</div>';
@@ -16523,7 +16611,7 @@ function partyDraw(){
     R_(c,x-5,y+3,10,3,'#2a1a12');R_(c,x-3,y+2,2,1,'#e8dcc4');R_(c,x+1,y+2,2,1,'#c0392b');
     if(speak){R_(c,x-9,y-30,18,9,'#fffef8');R_(c,x-1,y-21,3,2,'#fffef8');c.fillStyle='#3b2a1e';c.font='8px DotGothic16,monospace';c.textBaseline='top';c.fillText('…',x-4,y-31)}
   };
-  sitAt(160,50,{cloth:'#1e2d4a',cloth2:'#e8dcc4',gold:true,hair:(myAge()>=55)?'#c8c8c8':'#1a1612'},L.who===-1);
+  sitAt(160,50,{cloth:'#1e2d4a',cloth2:'#e8dcc4',gold:true,hair:(bodyAge(myAge())>=55)?'#c8c8c8':'#1a1612'},L.who===-1);
   R_(c,152,53,16,2,'#e5a93b');
   seats.forEach((p,i)=>{const a=P.att[i];sitAt(p[0],p[1],a?a.look:null,a&&L.who===i)});
 }
@@ -18538,6 +18626,11 @@ function migrateSave(){
   if(G.gold!==undefined){G.silver+=Math.max(0,Math.round(G.gold));delete G.gold;delete G.skimPct;delete G.lastSkim;delete G.purseBackT;if(G.stone===undefined)G.stone=ODDS.stone.start;Object.values(G.rel||{}).forEach(r=>{delete r.ransom})}
   if(G.world)ensureGuestTrades(G.cityId);
   G.flags=G.flags||{};
+  (G.kake||[]).forEach(c=>{if(!Number.isFinite(c.done))c.done=Math.max(0,(ODDS.kake.turns-c.left)*c.qty);if(!Number.isFinite(c.gain))c.gain=0});
+  if(G.kakeRecv)G.kakeRecv=G.kakeRecv.filter(r=>Number.isFinite(r.amt));
+  if(!Number.isFinite(G.silver))G.silver=0;
+  if(G.komonShow&&!G.komonShow.lv)delete G.komonShow;
+  evilPrune();
   Object.values((G.world&&G.world.npcs)||{}).forEach(n=>{if(n.hiredBy){n.hired=false;delete n.hiredBy}});
   if(G.intros){delete G.intros;delete G.introId;if(G.recruit&&G.recruit.introId)G.recruit=null;Object.values(G.rel||{}).forEach(r=>{delete r.topKnown;if(r.bond&&r.bond.introId)r.bond.label=UT('bond.dad')})}
   Object.values(G.rel||{}).forEach(r=>{if(r.bond&&r.bond.label==='老爹引薦')r.bond.label=UT('bond.dad')});
@@ -20732,6 +20825,7 @@ function komonPick(){
   return null;
 }
 function komonTick(log){
+  evilPrune();
   komonPlan();
   const K=G.komonR;if(!K||K.done||K.m!==G.month||K.c!==G.cycle)return;
   K.done=true;
@@ -20752,48 +20846,44 @@ function evilLine(x){
   const L=LINES.komon.crime[x.k]||[];
   return UT('km.crime',{d:dateOf(y,m,c),x:String(L[x.h&&L[1]?1:0]||'').replace('{n}',x.c?nameOf(x.c):UT('km.someone'))});
 }
-function houseStrip(keepTurns,keepShare){
-  G.lic={wh:0,ship:0,horse:0,guard:0,staff:0};G.trade=[];G.lessen=0;G.permits={sea:{},land:{}};
-  Object.keys(G.flags||{}).forEach(k=>{if(k!=='info')G.flags[k]=typeof G.flags[k]==='boolean'?false:0});
-  G.mono=null;G.apps=[];
-  G.wh.n=1;G.guards=0;
-  adeptClear();G.emps.forEach(e=>{if(e.cid&&npc(e.cid))npc(e.cid).hired=false});G.emps=[];G.ships=[];G.smug=[];G.contra={};G.xinv={};
-  chumonList().forEach(o=>{if(o.sent){o.sent=false;o.until=G.turn-1}});
-  Object.keys(G.inv||{}).forEach(k=>{
-    const c=COMM_MAP[k],m=G.mk[k];
-    const keep=c&&c.sys===G.sysKey&&!lockedTrade().includes(k)&&m?Math.round((m.D||0)*keepShare*keepTurns):0;
-    G.inv[k]=Math.min(G.inv[k]||0,keep);if(G.inv[k]<=0)delete G.inv[k];
-  });
-}
 function komonJudge(log){
   if(!G||G.ended||!isMeetingDate(G.month,G.cycle)||G.turn<ODDS.komon.after)return;
-  const v=(G.evil&&G.evil.v)||0;if(v<=0||!chance(v/100))return;
+  evilPrune();const v=(G.evil&&G.evil.v)||0;if(v<=0||!chance(v/100))return;
   komonPunish(log);
 }
 function komonPunish(log){
-  const O=ODDS.komon,E=evilOf(),w=x=>(ODDS.evil[x.k]||0)*(x.h?ODDS.evil.failMul:1);
-  const read=E.log.map((x,i)=>({x,i})).sort((a,b)=>w(b.x)-w(a.x)||b.i-a.i).slice(0,O.read).sort((a,b)=>a.i-b.i).map(o=>evilLine(o.x));
-  const S={t:G.turn,read,more:Math.max(0,E.log.length-read.length),met:E.met||null,gm:gmIsMe(),stone:Math.max(0,G.stone||0)};
+  const O=ODDS.komon,E=evilOf(),K=G.komonMe,lv=K&&K.lv&&G.turn-K.t<=O.again.within?2:1,P=lv===2?O.again:O.first,F=O.floor;
+  const read=E.log.map((x,i)=>({x,i})).sort((a,b)=>evilW(b.x)-evilW(a.x)||b.i-a.i).slice(0,O.read).sort((a,b)=>a.i-b.i).map(o=>evilLine(o.x));
+  const cut=(have,rate,keep)=>Math.max(0,Math.min(Math.round(have*rate),Math.floor(have-keep)));
+  const f0=G.fame||0,S={t:G.turn,lv,read,more:Math.max(0,E.log.length-read.length),met:E.met||null,gm:lv===2&&gmIsMe(),contra:contraQty()>0,lic:false};
   if(S.gm){const t=NEWS('komon.gmOut')+gmSucceed('me');pushNews(t);log.push(t)}
-  if(G.silver>0)payPublic('spend.komon',G.silver-Math.floor(G.silver*O.cashKeep));
-  S.cash=G.silver;G.stone=0;
-  G.fame=0;G.fameFloor=0;
-  houseStrip(O.keepTurns,O.keepShare);
-  delete G.mybias;G.shareMem=null;G.shareSlow=null;G.shareEst=false;G.share=marketShares();
-  if(typeof alignSyncHeat==='function')alignSyncHeat();else G.heat=0;
-  addStress('komonJudge',O.stress);
+  S.silver=cut(G.silver,Math.min(0.9,P.silver*O.mul),F.silver);if(S.silver>0)payPublic('spend.komon',S.silver);
+  S.stone=cut(G.stone||0,P.stone,F.stone);if(S.stone>0)addStone(-S.stone);
+  setFame(f0*(1-P.fame));S.fame=Math.round(f0-G.fame);
+  G.contra={};
+  if(lv===2){
+    const L=licOf();if(!noCrown())Object.keys(L).forEach(k=>{if(L[k]>0){L[k]--;S.lic=true}});
+    G.emps.forEach(e=>{e.aff=Math.max(0,empAff(e)-P.aff)});adepts().forEach(a=>{const r=a.cid&&G.rel[a.cid];if(r)setAff(r,Math.max(0,r.aff-P.aff))});S.aff=P.aff;
+  }
+  addStress('komonJudge',P.stress);
   G.evil={v:0,log:[]};
-  G.komonShow=S;G.komonMe={t:G.turn};
-  const t=NEWS('komon.judge',{f:G.firm});pushNews(t);log.push(t);
+  G.komonShow=S;G.komonMe={t:G.turn,lv};
+  const t=NEWS('komon.judge'+lv,{f:G.firm});pushNews(t);log.push(t);
 }
+const kmVerdict=S=>LINES.komon['verdict'+(S.lv||1)];
 function komonStepText(S,i){
-  const L=LINES.komon,p=s=>'<p>'+s+'</p>';
+  const L=LINES.komon,p=s=>'<p>'+s+'</p>',lv=S.lv||1;
   if(i===0)return p(L.come)+p('<b>'+L.come2+'</b>');
   if(i===1)return p(L.inro)+p('<b>'+L.inro2+'</b>')+p(L.inro3);
-  if(i===2)return p(L.read)+S.read.map(x=>p('<b>'+x+'</b>')).join('')+(S.more?p('<b>'+UT('km.more',{a:S.more})+'</b>'):'')+(S.met&&L.met[S.met]?p('<b>'+L.met[S.met]+'</b>'):'')+p('<b>'+L.verdict+'</b>');
-  const B=[(S.cash<0?UT('km.r.cashNeg',{a:fmt(-S.cash)}):UT('km.r.cash',{a:fmt(S.cash)}))+(S.stone||S.gold?UT('km.r.gold'):''),UT('km.r.lic'),UT('km.r.staff'),UT('km.r.goods')];
+  if(i===2)return p(L.read)+S.read.map(x=>p('<b>'+x+'</b>')).join('')+(S.more?p('<b>'+UT('km.more',{a:S.more})+'</b>'):'')+(S.met&&L.met[S.met]?p('<b>'+L.met[S.met]+'</b>'):'')+p('<b>'+kmVerdict(S)+'</b>');
+  const B=[S.silver>0?UT('km.r.cash',{a:fmt(S.silver)}):UT('km.r.cashNo')];
+  if(S.stone>0)B.push(UT('km.r.stone',{a:fmt(S.stone)}));
+  if(S.fame>0)B.push(UT('km.r.fame',{a:S.fame}));
+  if(S.contra)B.push(UT('km.r.contra'));
+  if(S.lic)B.push(UT('km.r.lic'));
+  if(S.aff)B.push(UT('km.r.aff',{a:S.aff}));
   if(S.gm)B.push(UT('km.r.gm'));
-  return p(L.after)+'<div class="km-list">'+B.map(x=>'<div>· '+x+'</div>').join('')+'</div>'+p(L.end);
+  return p(L.after)+'<div class="km-list">'+B.map(x=>'<div>· '+x+'</div>').join('')+'</div>'+p(L['end'+lv]);
 }
 function showKomon(done){
   const S=G.komonShow;if(!S){if(done)done();return}
@@ -20862,6 +20952,7 @@ const encWrap=(inner)=>'<div id="trip-enc">'+inner+'</div>';
 function tripFigCard(fig,worn,E){
   let line=TX('trip.'+fig+'.'+worn),foot='';
   if(E.kind==='bless'){const d=Math.min(TO().bless.heat,G.heat||0);G.heat=Math.max(0,(G.heat||0)-d);line+=TX('trip.bless.'+fig);foot=UT('trip.bless.eff',{a:TO().bless.heat})}
+  if(!line.includes('天尊')&&chance(ODDS.trip.tzP))line+=TX('trip.tz.'+fig);
   return tripCard(portraitFigure(fig,G.cityId,48),UT('trip.fig.'+fig),UT('trip.figTag.'+fig),line,foot);
 }
 function tripSskCard(worn,E){
@@ -20919,8 +21010,12 @@ function tripSeason(k,withF,quiet){
 const evilOf=()=>G.evil||(G.evil={v:0,log:[]});
 function evilAdd(kind,cid,half){
   if(!G||!ODDS.evil[kind])return;
-  const E=evilOf(),x=ODDS.evil[kind]*(half?ODDS.evil.failMul:1);
-  E.v=+(E.v+x).toFixed(2);E.log.push({t:G.turn,k:kind,c:cid||null,h:half?1:0});
+  evilOf().log.push({t:G.turn,k:kind,c:cid||null,h:half?1:0});evilPrune();
+}
+const evilW=x=>(ODDS.evil[x.k]||0)*(x.h?ODDS.evil.failMul:1);
+function evilPrune(){
+  if(!G||!G.evil)return;const E=G.evil;
+  E.log=(E.log||[]).filter(x=>evilW(x)>0&&G.turn-x.t<ODDS.evil.keep);E.v=+E.log.reduce((s,x)=>s+evilW(x),0).toFixed(2);
 }
 const tripYearOK=k=>!(G.tripY&&G.tripY[k]===G.year);
 const tripYearMark=k=>{(G.tripY=G.tripY||{})[k]=G.year};
@@ -21007,7 +21102,7 @@ function rushResolve(bribe,log){
     G.rushBust=null;payPublic('spend.rushBribe',cost);const h=addHeat(R_.heat);logRel(B.cid,UT('rush.log.bribe',{a:cost}));
     return UT('rush.bribed',{n:nameOf(B.cid)})+heatTail(h)}
   G.rushBust=null;
-  const q=stockTake(B.name,Math.min(B.q,G.inv[B.name]||0)).qty,fine=Math.round(B.val*R_.fine);G.silver-=fine;
+  const q=stockTake(B.name,Math.min(B.q,G.inv[B.name]||0)),fine=Math.round(B.val*R_.fine);G.silver-=fine;
   const t=NEWS('rush.fineNews',{g:c?c.short:B.name,q:Math.round(q),f:fmt(fine)});pushNews(t);if(log)log.push(t);
   return t;
 }
@@ -21188,7 +21283,7 @@ function kakeDeliver(log){
   if(!G.kake||!G.kake.length)return;
   kakeSync();
   kakeList().filter(kakeDue).forEach(c=>{
-    const q=stockTake(c.name,Math.min(c.filled||0,G.inv[c.name]||0)).qty;
+    const q=stockTake(c.name,Math.min(c.filled||0,G.inv[c.name]||0));
     c.done+=q;c.filled=0;c.gain=(c.gain||0)+Math.max(0,(marketQuote(c.name)-c.unit)*q);
     if(q<c.qty){kakeFail(c,log);return}
     c.left--;
@@ -22881,7 +22976,7 @@ ACT.rtRefuse=()=>{rtResolve(false);UI.hideInfo()};
 {const _h=UI.hideInfo;UI.hideInfo=function(){if(RT_CUR&&!RT_CUR.done&&document.getElementById('rt-card'))rtResolve(false);return _h.apply(this,arguments)}}
 function titleGain(k){if(!G)return;(G.titleQ=G.titleQ||[]).push(k)}
 {const _g=gmInstall;gmInstall=function(k){const was=typeof gmIsMe==='function'&&gmIsMe();const r=_g.apply(this,arguments);if(k==='me'&&!was)titleGain('gm');return r}}
-const TITLE_KIND={kyo:'kyo',big:'red',gou:'red',gm:'green',dad_qi:'qi',dad_found:'found',dad_core:'core'};
+const TITLE_KIND={kyo:'kyo',big:'red',gou:'red',gm:'green',dad_qi:'qi',dad_found:'found',dad_core:'core',dad_core_mid:'core'};
 Object.assign(TITLE_COL,{qi:'#7ce8d8',found:'#ffd77a',core:'#ffcf5c'});
 var TITLE_ON=false;
 function titlePlay(k,done){
@@ -24059,14 +24154,13 @@ function wsKomonRoll(){
 }catch(e){console.error(e)}return r}}
 {const _o=openedSheet;openedSheet=function(k){_o(k);if(k==='workshop'&&!(G.injured>0))setTimeout(()=>{try{if(G&&!G.ended&&UI.s.sheet&&UI.s.sheet.type==='workshop')wsKomonRoll()}catch(e){console.error(e)}},250)}}
 {const _p=komonPunish;komonPunish=function(log){
-  const M=G.evil&&G.evil.wsMet,sp=G.family.spouse,O=ODDS.komon,keep=O.cashKeep;let ws=null;
-  if(M){ws=sp&&wifeKey(sp)===M.wk?'same':'gone';O.cashKeep=ws==='same'?ODDS.komonWs.same:ODDS.komonWs.gone}
-  let r;try{r=_p.apply(this,arguments)}finally{O.cashKeep=keep}
-  if(ws&&G.komonShow){G.komonShow.ws=ws;G.komonShow.wsR=M.r;G.komonShow.wsW=M.w;
-    if(ws==='gone'&&wsOn())G.ws.lines.forEach(l=>{l.st=0})}
+  const M=G.evil&&G.evil.wsMet,sp=G.family.spouse,O=ODDS.komon,keep=O.mul;let ws=null;
+  if(M){ws=sp&&wifeKey(sp)===M.wk?'same':'gone';O.mul=ws==='same'?ODDS.komonWs.same:ODDS.komonWs.gone}
+  let r;try{r=_p.apply(this,arguments)}finally{O.mul=keep}
+  if(ws&&G.komonShow){G.komonShow.ws=ws;G.komonShow.wsR=M.r;G.komonShow.wsW=M.w}
   return r}}
 {const _t=komonStepText;komonStepText=function(S,i){let h=_t.apply(this,arguments);if(!S||!S.ws)return h;
-  if(i===2){const v='<p><b>'+LINES.komon.verdict+'</b></p>',x='<p><b>'+UT('wss.km.judge.'+S.ws,{p:wsName(S.wsR),w:S.wsW})+'</b></p>';h=h.replace(v,x+v)}
+  if(i===2){const v='<p><b>'+kmVerdict(S)+'</b></p>',x='<p><b>'+UT('wss.km.judge.'+S.ws,{p:wsName(S.wsR),w:S.wsW})+'</b></p>';h=h.replace(v,x+v)}
   if(i===3){const k=h.indexOf('<div class="km-list">');if(k>=0){const j=h.indexOf('</div>',k+21)+6;h=h.slice(0,j)+'<div>· '+UT('wss.km.cash.'+S.ws)+'</div>'+h.slice(j)}}
   return h}}
 const WSBD=()=>ODDS.wsBad;
@@ -25385,6 +25479,7 @@ SHEETS.auction=()=>{
   h+='<div class="card"><b class="small">'+UT('auc.outer')+'</b>'+O.filter(([x])=>!inK(x)).map(([x,i])=>row(x,i)).join('')+'</div>'
     +'<div class="card"><b class="small">'+UT('auc.inner')+'</b>'+(I.length?I.map(([x,i])=>row(x,i)).join(''):'<div class="tiny muted" style="margin-top:3px">'+UT(inner?'auc.innerNext':'auc.locked')+'</div>')+'</div>';
   const Q=aucGoods(M);if(Q.length)h+='<div class="card"><b class="small">'+UT('auc.gsell')+'</b><div class="tiny muted">'+UT('auc.gsell.d',{n:Math.max(0,AUC().goodSell.n-(M.sold||0))})+'</div>'+Q.map(c=>'<div class="row small" style="margin-top:4px"><span>'+goodImg(c.name)+' '+esc(c.short)+' × '+G.xinv[c.name]+'<div class="tiny muted">'+UT('cult.price',{a:stTxt(cultPrice(c.name))})+'</div></span><button class="pixel-btn btn-sm" data-act="goodSell" data-n="'+c.name+'"'+((M.sold||0)>=AUC().goodSell.n?' disabled':'')+'>'+UT('btn.rareSell')+'</button></div>').join('')+'</div>';
+  if(inner)h+=coreSellHtml('right');
   const S=rares();if(inner&&S.length)h+='<div class="card"><b class="small">'+UT('auc.sell')+'</b><div class="tiny muted">'+UT('auc.sell.d')+'</div>'+S.map(x=>'<div class="row small" style="margin-top:4px"><span>'+rareImg(x.k)+' '+esc(rareName(x.k))+'<div class="tiny muted">'+UT('auc.est',{a:x.v})+'</div></span><button class="pixel-btn btn-sm" data-act="rareSell" data-id="'+x.id+'"'+(x.t===G.turn?' disabled':'')+'>'+UT('btn.rareSell')+'</button></div>').join('')+'</div>';
   return {title:UT('auc.t'),html:h};
 };
@@ -26255,7 +26350,6 @@ ACT.erStealDo=el=>{
   addStone(-O.steal.cost);S.stealCd=G.turn+O.darkCd;
   const caught=chance(darkDetectP(e,'steal'));S.steal=(S.steal||0)+1;
   addAlign(O.steal.align);
-  if(typeof evilAdd==='function')evilAdd('empSteal',n.cid,caught);
   const f=FAC(n.sp.sid),who=nameOf(n.cid);
   if(caught){
     const rt=rint(O.steal.rest[0],O.steal.rest[1]);e.leaveUntil=G.turn+rt;e.leaveKind='sick';
@@ -28123,7 +28217,6 @@ function wallEnd(log){
   if(gmIsMe()&&W.lv!=='thin')W.fame+=addFame(O.gmFame,'mid');
   W.fame=Math.round(W.fame*10)/10;
   W.aff=i>=0&&i<3?O.aff:i<0?-O.aff:0;
-  if(i<0&&(G.silver||0)>=2000&&typeof evilAdd==='function')evilAdd('wallSkip',null);
   if(W.aff)W.oth.forEach(([c])=>{const r=G.rel[c];if(r&&r.bond&&alive(c)&&!isEnemy(c)){setAff(r,clamp(r.aff+W.aff,0,100));logRel(c,UT(W.aff>0?'wall.log.up':'wall.log.down',{a:Math.abs(W.aff)}))}});
   W.hurt=[];W.gs.forEach(id=>{const e=G.emps.find(x=>x.id===id);if(e&&!empCult(e)&&chance(O.hurt)){e.leaveUntil=G.turn+rint(O.rest[0],O.rest[1]);e.leaveKind='sick';W.hurt.push(e.name)}});
   const t=NEWS(i===0?'wall.top':'wall.end.'+W.lv,{f:G.firm});pushNews(t);log.push(t);
@@ -28951,9 +29044,15 @@ const warWord=p=>UT('war.w'+(p>=0.75?4:p>=0.58?3:p>=0.42?2:p>=0.25?1:0));
 const warEvil=rid=>sectsOf(rid).find(isEvilSect)||null;
 const warCount=f=>CITIES.filter(c=>{const e=evilOwner(c.id);return e&&e.id===f.id}).length;
 function warRaidable(rid){
+  if(corePath())return warRaidAll(rid).slice(0,4);
+  const P=x=>cityPop(CITY(x.cid));let cut=WRO().small;
+  if(!warLostL().length){const A=REG_LIST.flatMap(r=>warRaidAll(r.id)).map(P).sort((a,b)=>a-b);cut=Math.max(cut,A[Math.min(2,A.length-1)]||0)}
+  return warRaidAll(rid).filter(x=>P(x)<=cut).sort((a,b)=>P(a)-P(b)).slice(0,3);
+}
+function warRaidAll(rid){
   const f=warEvil(rid);if(!f||warCount(f)>=WRO().cap)return [];
   const C=CITIES.filter(c=>c.region_id===rid),base=new Set(sectsOf(rid).map(x=>x.city)),top=C.slice().sort((a,b)=>b.population-a.population)[0],o=ALL_CITIES.find(x=>x.id===f.city);
-  return C.filter(c=>c!==top&&!base.has(c.id)&&!evilOwner(c.id)&&!sieBusy(c.id)&&domainOf(c.id).length&&(warS().n>0||c.id!==G.cityId)).sort((a,b)=>distKm(a,o)-distKm(b,o)).slice(0,4).map(c=>({kind:'raid',cid:c.id,ev:f.id,or:domainOf(c.id)[0].id}));
+  return C.filter(c=>c!==top&&!base.has(c.id)&&!evilOwner(c.id)&&!sieBusy(c.id)&&domainOf(c.id).length&&(warS().n>0||c.id!==G.cityId)).sort((a,b)=>distKm(a,o)-distKm(b,o)).map(c=>({kind:'raid',cid:c.id,ev:f.id,or:domainOf(c.id)[0].id}));
 }
 function warPickTarget(){
   const S=warS(),lost=Object.keys(S.lost).filter(c=>CITIES.some(x=>x.id===c)&&evilOwner(c)&&!sieBusy(c)&&(S.n>0||c!==G.cityId)),R=REG_LIST.map(r=>r.id).map(warRaidable).filter(L=>L.length);
@@ -29109,7 +29208,7 @@ function warEnd(W,log,put){
   if(W.cid===G.cityId&&flip)L.push(UT('war.end.home1',{s:FAC(evWin?W.ev:W.or).name})+UT(evWin?'war.end.evil':'war.end.good'));
   const A=['ev','or'].filter(k=>W.in[k]>0);
   if(!A.length)L.push(UT('war.end.none'));
-  else if(A.length===2&&chance(O.leak)){['ev','or'].forEach(k=>warAffs(W[k],O.leakAff,'war.log.leak'));if(typeof evilAdd==='function')evilAdd('warBoth',null);put(NEWS('war.leak',Object.assign({a:O.leakAff},v)));L.push(UT('war.end.leak'))}
+  else if(A.length===2&&chance(O.leak)){['ev','or'].forEach(k=>warAffs(W[k],O.leakAff,'war.log.leak'));put(NEWS('war.leak',Object.assign({a:O.leakAff},v)));L.push(UT('war.end.leak'))}
   else A.forEach(k=>{
     const win=(k==='ev')===evWin,m=warHot(W)===k?O.hot:O.cold,a=W.in[k],n=FAC(W[k]).name,x=warLoot(k,a*(win?m[0]-1:m[1]));
     if(win)addStone(a);L.push(UT(win?'war.end.win':'war.end.lose',{s:n,a}));
@@ -29958,7 +30057,7 @@ function taintSell(cid,k){
   const rev=taintRev(c,q),r=R(cid);
   G.xinv[c.name]-=q;if(G.xinv[c.name]<=0)delete G.xinv[c.name];
   const box=taintSoldBox();box.m[cid]=(box.m[cid]||0)+q;
-  G.silver+=rev;
+  G.silver+=rev;G.tSold=(G.tSold||0)+q;
   if(typeof alignEvilAcc==='function')alignEvilAcc(rev);
   setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;
   logRel(cid,UT('ta.log',{a:c.short,b:q,c:REQ_AFF.normal}));
@@ -30024,7 +30123,7 @@ FACE_EXT.intDefector=e=>{
   const f=e&&FAC(e.sid);if(!f||!alive(e.cid))return null;
   UI.s.intDef=e;const fl=e.ev?'evil':'right',O=INO().defector;
   const line=TX('intrigue.def.'+fl+(e.fromStrife?'Strife':''),{s:f.name,x:rareName(e.rk)});
-  const eff=UT('int.def.eff.'+fl,{s:f.name,x:rareName(e.rk),a:O.handSt});
+  const eff=UT('int.def.eff.'+(!e.ev&&f.align!=='right'?'neutral':fl),{s:f.name,x:rareName(e.rk),a:O.handSt});
   const b=(a,t,gold)=>'<button class="pixel-btn btn-sm'+(gold?' btn-gold':'')+'" style="width:100%;margin-top:4px" data-act="'+a+'">'+t+'</button>';
   return {line,effect:eff,buttons:b('intDefTake',UT('btn.intDefTake'),1)+b('intDefHand',UT('btn.intDefHand',{a:O.handSt}))+b('intDefKick',UT('btn.intDefKick'))};
 };
@@ -30042,10 +30141,7 @@ ACT.intDefTake=()=>{
   if(e.ev){
     addAlign(O.alignEvil);
     sectsOf(homeRegion()).filter(x=>x.align==='right').forEach(x=>intSectAff(x.id,O.rightBonus,'int.log.up'));
-  }else{
-    addAlign(O.alignRight);
-    if(typeof evilAdd==='function')evilAdd('defector',null);
-  }
+  }else if(f.align==='right')addAlign(O.alignRight);
   S.chase={sid:e.sid,cid:e.cid,due:G.turn+O.chaseTurns,ev:e.ev};
   const t=NEWS('int.def.take',{n:nameOf(e.cid),s:f.name,x:rareName(e.rk),j:joined?UT('int.def.joined'):''});pushNews(t);
   toast(t,4800);sfx.gift();save();UI.hideInfo();UI.render();refreshSheet();
@@ -30554,39 +30650,42 @@ const COR=()=>ODDS.core;
 const coreS=()=>G.core||(G.core={st:0,gem:0,pill:0,path:null,t:null});
 const corePath=()=>(G&&G.core&&G.core.path)||'';
 const CAT_OF=k=>Object.keys(FRAG_LINE).find(c=>ODDS.adeptEye.map[FRAG_LINE[c]].includes(k));
-const coreAlign=v=>{const p=corePath();return p==='right'?Math.max(ALO().good,v):p==='evil'?Math.min(ALO().evil,v):v};
-const coreSide=()=>alignIsGood()?'right':alignIsEvil()?'evil':'';
-const coreHeads=k=>Object.values(G.world.npcs).filter(n=>n.sp&&n.sp.t===3&&alive(n.cid)&&!jailed(n)&&!isEnemy(n.cid)&&realmIdx(CH(n.cid))>=3&&isEvilSect(FAC(n.sp.sid))===(k==='evil')).sort((a,b)=>foundAff(b)-foundAff(a));
+const coreAlign=v=>{const p=corePath();return p==='right'?Math.max(ALO().good,v):p==='evil'?Math.min(ALO().evil,v):p==='mid'?clamp(v,ALO().evil+1,ALO().good-1):v};
+const coreSide=()=>alignIsGood()?'right':alignIsEvil()?'evil':'mid';
+const coreHeads=k=>Object.values(G.world.npcs).filter(n=>n.sp&&n.sp.t===3&&alive(n.cid)&&!jailed(n)&&!isEnemy(n.cid)&&realmIdx(CH(n.cid))>=COR().rank[k]&&isEvilSect(FAC(n.sp.sid))===(k==='evil')).sort((a,b)=>foundAff(b)-foundAff(a));
 const coreHeadOK=k=>coreHeads(k).filter(n=>foundAff(n)>=COR().aff[k]);
 const coreHeadN=k=>COR().heads[k];
+const coreMaker=k=>coreHeads(k).find(n=>Math.round(foundAff(n))>=COR().make)||null;
+const coreMakeCost=n=>{const r=R(n.cid);setAff(r,Math.max(0,r.aff-COR().cost))};
 const coreGemPick=()=>FRAGS.map(c=>rares().filter(x=>CAT_OF(x.k)===c).sort((a,b)=>a.v-b.v)[0]||null);
-const coreGemReady=()=>!coreS().gem&&coreGemPick().every(Boolean)&&coreHeadOK('right').length>=coreHeadN('right');
-const corePillReady=()=>!coreS().pill&&SMUG_ITEMS.every(i=>(contra()[i.k]||0)>=COR().smug)&&coreHeadOK('evil').length>=coreHeadN('evil');
+const coreGemReady=()=>!coreS().gem&&coreGemPick().every(Boolean)&&!!coreMaker('right');
+const corePillReady=()=>!coreS().pill&&SMUG_ITEMS.every(i=>(contra()[i.k]||0)>=COR().smug)&&!!coreMaker('evil');
 function coreMakeGem(){
-  if(!coreGemReady())return null;const P=coreGemPick(),H=coreHeadOK('right').slice(0,coreHeadN('right'));
-  G.rare=rares().filter(x=>!P.includes(x));coreS().gem=1;H.forEach(n=>logRel(n.cid,UT('core.log.gem')));
-  pushNews(NEWS('core.gem',{l:H.map(n=>FAC(n.sp.sid).name).join(NAMES_SEP)}));return H;
+  if(!coreGemReady())return null;const P=coreGemPick(),n=coreMaker('right');
+  G.rare=rares().filter(x=>!P.includes(x));coreS().gem=1;coreMakeCost(n);logRel(n.cid,UT('core.log.gem'));
+  pushNews(NEWS('core.gem',{s:FAC(n.sp.sid).name,n:nameOf(n.cid)}));return n;
 }
 function coreMakePill(){
-  if(!corePillReady())return null;const n=coreHeadOK('evil')[0];
-  SMUG_ITEMS.forEach(i=>{contra()[i.k]-=COR().smug;if(contra()[i.k]<=0)delete contra()[i.k]});coreS().pill=1;logRel(n.cid,UT('core.log.pill'));
+  if(!corePillReady())return null;const n=coreMaker('evil');
+  SMUG_ITEMS.forEach(i=>{contra()[i.k]-=COR().smug;if(contra()[i.k]<=0)delete contra()[i.k]});coreS().pill=1;coreMakeCost(n);logRel(n.cid,UT('core.log.pill'));
   pushNews(NEWS('core.pill',{s:FAC(n.sp.sid).name,n:nameOf(n.cid)}));return n;
 }
 function coreFeed(q){const S=coreS(),a=Math.min(Math.floor(q),COR().stone-S.st,Math.floor(G.stone||0));if(!(a>0))return 0;addStone(-a);S.st+=a;return a}
 const coreThing=k=>k==='evil'?coreS().pill:coreS().gem;
-const coreReady=k=>dadOf().realm==='found'&&!dadAway()&&coreSide()===k&&coreS().st>=COR().stone&&!!coreThing(k)&&coreHeadOK(k).length>=coreHeadN(k);
+const coreReady=k=>k==='mid'?dadOf().realm==='found'&&!dadAway()&&coreSide()==='mid'&&immOn()&&!!coreS().gem&&!!coreS().pill:dadOf().realm==='found'&&!dadAway()&&coreSide()===k&&coreS().st>=COR().stone&&!!coreThing(k)&&coreHeadOK(k).length>=coreHeadN(k);
 function coreLoss(k){
+  if(k==='mid')return [];
   if(k==='right'){
-    const q=contraQty()+smugList().reduce((a,v)=>a+v.qty,0),L=COMM.filter(c=>(c.demon||c.taint)&&(G.xinv||{})[c.name]>0),out=[];
+    const q=contraQty()+smugList().reduce((a,v)=>a+v.qty,0),L=COMM.filter(c=>c.demon&&(G.xinv||{})[c.name]>0),out=[];
     if(q>0)out.push(UT('core.loss.smug',{q}));if(L.length)out.push(UT('core.loss.demon',{l:L.map(c=>xName(c.name)+' × '+Math.floor(G.xinv[c.name])).join(NAMES_SEP)}));
-    if(bmMember())out.push(UT('core.loss.bm'));return out;
+    if(coreS().pill)out.push(UT('core.loss.pill'));if(bmMember())out.push(UT('core.loss.bm'));return out;
   }
   const n=secOrds().filter(o=>pathSect(o.sid,k)).length+secCons().filter(o=>pathSect(o.sid,k)).length+(G.sectCargo&&pathSect(G.sectCargo.sid,k)?1:0);
   return n?[UT('core.loss.con',{n})]:[];
 }
 function corePurge(){
-  let any=contraQty()>0||smugList().length>0;G.contra={};G.smug=[];if(G.tally)G.tally=null;
-  COMM.forEach(c=>{if((c.demon||c.taint)&&(G.xinv||{})[c.name]>0){delete G.xinv[c.name];any=true}});return any;
+  let any=contraQty()>0||smugList().length>0||!!coreS().pill;coreS().pill=0;G.contra={};G.smug=[];if(G.tally)G.tally=null;
+  COMM.forEach(c=>{if((c.demon||c.taint&&finBurn())&&(G.xinv||{})[c.name]>0){delete G.xinv[c.name];any=true}});return any;
 }
 function coreFloor(){
   const S=warS(),L=[];S.log=S.log||[];
@@ -30598,21 +30697,21 @@ function coreFloor(){
 }
 function coreUp(k){
   if(!coreReady(k))return null;
-  const S=coreS(),D=dadOf(),O=COR(),H=coreHeadOK(k).slice(0,coreHeadN(k)),loss=coreLoss(k);
-  S.st=0;S[k==='evil'?'pill':'gem']=0;S.path=k;S.t=G.turn;
+  const S=coreS(),D=dadOf(),O=COR(),H=k==='mid'?[]:coreHeadOK(k).slice(0,coreHeadN(k)),loss=coreLoss(k);
+  S.st=0;if(k!=='evil')S.gem=0;if(k!=='right')S.pill=0;S.path=k;S.t=G.turn;
   D.realm='core';D.qi=0;D.fed=0;D.upT=Object.assign(D.upT||{},{core:G.turn});
   G.align=coreAlign(alignRaw());alignSyncHeat();addFame(O.fame,'major');H.forEach(n=>logRel(n.cid,UT('core.log.up')));
-  Object.keys(G.rel).forEach(c=>{const r=G.rel[c],p=CH(c);if(p&&isCult(p)&&r.bond&&alive(c)&&!isEnemy(c)&&isEvilOne(p)===(k==='evil'))setAff(r,Math.min(100,r.aff+O.cultAff))});
+  Object.keys(G.rel).forEach(c=>{const r=G.rel[c],p=CH(c);if(p&&isCult(p)&&r.bond&&alive(c)&&!isEnemy(c)&&(k==='mid'||isEvilOne(p)===(k==='evil')))setAff(r,Math.min(100,r.aff+O.cultAff))});
   let lost=[];
   if(k==='right'){corePurge();delete G.bm;lost=coreFloor()}
-  else{
+  else if(k==='evil'){
     G.secOrd=secOrds().filter(o=>{if(!pathSect(o.sid))return true;secPart(o);return false});G.secCons=secCons().filter(o=>!pathSect(o.sid));
     if(G.sectCargo&&pathSect(G.sectCargo.sid))G.sectCargo=null;
   }
   pushNews(NEWS('core.done.'+k,{l:H.map(n=>FAC(n.sp.sid).name).join(NAMES_SEP)}));
   return {k,H,loss,lost};
 }
-function pathSect(sid,k){const p=k||corePath(),f=FAC(sid);return !!p&&!!f&&(p==='right'?isEvilSect(f):f.align==='right')}
+function pathSect(sid,k){const p=k||corePath(),f=FAC(sid);return !!p&&p!=='mid'&&!!f&&(p==='right'?isEvilSect(f):f.align==='right')}
 function pathFoe(cid){
   const p=corePath(),n=p&&npc(cid);if(!n||n.hired||G.emps.some(e=>e.cid===cid)||adepts().some(a=>a.cid===cid))return false;
   if(p==='right'&&n.role==='smuggler')return true;
@@ -30631,7 +30730,8 @@ function pathFoe(cid){
   return _q.apply(this,arguments)}}
 const PATH_NO={
   right:{assassinate:1,assPick:1,arson:1,smugGo:1,tallyGo:1,erStealMenu:1,erStealDo:1,erRaidMenu:1,erRaidDo:1,bmTakeOrder:1,bmInviteOk:1},
-  evil:{dbPick:el=>el.dataset.v==='title'&&!!G.dabi&&pathSect(G.dabi.sid),warTip:1}
+  evil:{dbPick:el=>el.dataset.v==='title'&&!!G.dabi&&pathSect(G.dabi.sid),warTip:1},
+  mid:{}
 };
 const pathNo=el=>{const p=corePath(),f=p&&PATH_NO[p][el.dataset.act];return !!f&&(f===1||f(el))};
 ['right','evil'].forEach(p=>Object.keys(PATH_NO[p]).forEach(k=>{const _a=ACT[k];if(!_a)return;
@@ -30639,12 +30739,12 @@ const pathNo=el=>{const p=corePath(),f=p&&PATH_NO[p][el.dataset.act];return !!f&
 ['meet','visit','present','prAsk','letterMeet','letterSend','letterReq','rarePick','rareGive','reqAsk'].forEach(k=>{const _a=ACT[k];if(!_a)return;
   ACT[k]=function(el){if(el&&el.dataset&&pathFoe(el.dataset.cid)){toast(UT('sec.lock.path.'+corePath()),3600);sfx.bad();return}return _a.apply(this,arguments)}});
 function coreGray(){
-  const p=corePath();if(!p)return;
+  const p=corePath();if(!p||p==='mid')return;
   document.querySelectorAll(Object.keys(PATH_NO[p]).map(k=>'[data-act="'+k+'"]').join(',')).forEach(b=>{if(b.tagName!=='BUTTON'||b.dataset.no||!pathNo(b))return;b.dataset.no=1;b.disabled=true;b.classList.remove('btn-gold');b.insertAdjacentHTML('afterend','<div class="tiny muted">'+UT('core.no.'+p)+'</div>')});
 }
 {const _r=refreshSheet;refreshSheet=function(){const r=_r.apply(this,arguments);coreGray();return r}}
 ['openSheet','showInfo','render','go'].forEach(k=>{const _f=UI[k];if(_f)UI[k]=function(){const r=_f.apply(this,arguments);if(G)coreGray();return r}});
-{const _b=bmTabHtml;bmTabHtml=function(){return corePath()==='right'?'<div class="notice tiny">'+UT('core.no.right')+'</div>':_b.apply(this,arguments)}}
+{const _b=bmTabHtml;bmTabHtml=function(){return corePath()==='right'?'<div class="notice tiny">'+UT('core.no.right')+'</div>':(bmLevel()>=1?coreSellHtml('evil'):'')+_b.apply(this,arguments)}}
 function coreTick(log){if(corePath()==='right'&&corePurge()){const t=NEWS('core.purge');pushNews(t);if(log)log.push(t)}}
 {const _t=tourTick;tourTick=function(log){const r=_t.apply(this,arguments);coreTick(log);return r}}
 {const _r=letterRowHtml;letterRowHtml=function(cid){const h=_r.apply(this,arguments);return coreFar(npc(cid))&&rares().length&&rareOK(cid)?h+'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="rarePick" data-cid="'+cid+'">'+UT('btn.rarePick')+'</button>':h}}
@@ -30655,47 +30755,80 @@ function coreHeadHtml(k){
   if(ok.length<need)h+='<div class="tiny muted">'+(nx?UT('core.headNext',{s:esc(FAC(nx.sp.sid).name),n:esc(nameOf(nx.cid)),a:Math.floor(foundAff(nx))}):UT('core.headHint.'+k))+'</div>';
   return coreRow(ok.length>=need,UT('core.head.'+k,{n:need,a:O.aff[k],b:Math.min(ok.length,need)}),h);
 }
-function corePathHtml(k){
-  const S=coreS(),O=COR(),v=alignVal(),lim=k==='evil'?ALO().evil:ALO().good,on=coreSide()===k,off=Math.abs(lim-v),done=!!coreThing(k);
-  let h='<div class="card'+(coreReady(k)?' good':'')+'"><b style="color:'+(k==='evil'?'#7c2246':'#1f6f5b')+'">'+UT('core.t.'+k)+'</b>'
-    +coreRow(on,UT('core.wind.'+k,{a:lim,v}),on?'':'<div class="tiny muted">'+UT('core.windOff',{d:off})+'</div>')+coreHeadHtml(k);
+function coreMakeRow(k){
+  const O=COR(),done=!!coreThing(k),n=coreMaker(k),nx=coreHeads(k).find(x=>foundAff(x)>0);
   const L=k==='evil'?SMUG_ITEMS.map(i=>[smugImg(i.k)+' '+i.name,(contra()[i.k]||0)>=O.smug,Math.min(O.smug,contra()[i.k]||0)+'／'+O.smug])
     :coreGemPick().map((x,i)=>[UT('core.cat.'+FRAGS[i]),!!x,x?rareImg(x.k)+' '+esc(rareName(x.k)):UT('core.lack')]);
-  h+=coreRow(done,UT(done?'core.thingOK.'+k:'core.thing.'+k,{n:O.smug}),done?'':L.map(([t,y,r])=>'<div class="row tiny" style="margin-top:2px"><span>'+t+'</span><span style="color:'+(y?'#1e7e34':'#8a8f9f')+'">'+r+'</span></div>').join('')
+  return coreRow(done,UT(done?'core.thingOK.'+k:'core.thing.'+k,{n:O.smug}),done?'':L.map(([t,y,r])=>'<div class="row tiny" style="margin-top:2px"><span>'+t+'</span><span style="color:'+(y?'#1e7e34':'#8a8f9f')+'">'+r+'</span></div>').join('')
+    +'<div class="tiny" style="margin-top:4px">'+UT('core.maker.'+k,{c:O.cost})+'</div><div class="tiny'+(n?'" style="color:#1e7e34':' muted')+'">'+(n?UT('core.makerOK',{s:esc(FAC(n.sp.sid).name),n:esc(nameOf(n.cid))}):nx?UT('core.headNext',{s:esc(FAC(nx.sp.sid).name),n:esc(nameOf(nx.cid)),a:Math.floor(foundAff(nx))}):UT('core.headHint.'+k))+'</div>'
     +'<button class="pixel-btn" style="width:100%;margin-top:4px" data-act="coreMake" data-k="'+k+'"'+((k==='evil'?corePillReady():coreGemReady())?'':' disabled')+'>'+UT('btn.coreMake.'+k)+'</button>');
+}
+function coreForgeCard(){
+  const p=corePath(),K=p==='mid'?['right','evil']:[p];
+  return '<div class="card" id="core-forge"><b>'+UT('core.forge.t')+'</b>'+K.map(k=>'<div class="tiny muted" style="margin-top:3px">'+UT('core.forge.'+k,{a:fmt(COR().price)})+'</div>').join('')+K.map(coreMakeRow).join('')+'</div>';
+}
+function coreSellHtml(k){
+  if(!G.core||!coreThing(k))return '';const O=COR();
+  return '<div class="card" id="core-sell"><b class="small">'+UT('core.sell.t')+'</b><div class="row small" style="margin-top:4px"><span>'+UT('core.madeT.'+k)+'<div class="tiny muted">'+UT('core.sell.'+k,{a:fmt(O.price),w:-O.wind})+'</div></span><button class="pixel-btn btn-sm btn-gold" data-act="coreSellAsk" data-k="'+k+'">'+UT('btn.coreSell.'+k)+'</button></div></div>';
+}
+const coreSellOK=k=>!!G.core&&!!coreThing(k)&&(k==='evil'?corePath()!=='right'&&bmLevel()>=1:!!(aucNow()&&aucNow().att&&aucInner()));
+function coreSell(k){
+  if(!coreSellOK(k))return 0;const O=COR(),S=coreS(),a=O.price,f=k==='right'?Math.ceil(a*AUC().sell.fee):0,n=a-f,g=UT('core.madeT.'+k);
+  S[k==='evil'?'pill':'gem']=0;addStone(n);pushNews(NEWS('core.sold.'+k,{a:fmt(a),f:fmt(f),n:fmt(n)}));
+  if(k==='evil')addAlign(O.wind);else aucSay(aucNow(),UT('auc.say.sold',{g,a,n}));
+  return n;
+}
+function corePathHtml(k){
+  const S=coreS(),O=COR(),v=alignVal(),lim=k==='evil'?ALO().evil:ALO().good,on=coreSide()===k,off=Math.abs(lim-v);
+  let h='<div class="card'+(coreReady(k)?' good':'')+'"><b style="color:'+(k==='evil'?'#7c2246':'#1f6f5b')+'">'+UT('core.t.'+k)+'</b>'
+    +coreRow(on,UT('core.wind.'+k,{a:lim,v}),on?'':'<div class="tiny muted">'+UT('core.windOff',{d:off})+'</div>')+coreHeadHtml(k);
+  h+=coreMakeRow(k);
   return h+'<button class="pixel-btn btn-gold" style="width:100%;margin-top:8px" data-act="coreAsk" data-k="'+k+'"'+(coreReady(k)?'':' disabled')+'>'+UT('btn.coreGo')+'</button></div>';
+}
+function coreMidHtml(){
+  const S=coreS(),v=alignVal(),on=coreSide()==='mid',a=ALO().evil+1,b=ALO().good-1;
+  return '<div class="card'+(coreReady('mid')?' good':'')+'" id="core-mid"><b style="color:'+coreCol('mid')+'">'+UT('core.t.mid')+'</b>'
+    +coreRow(on,UT('core.wind.mid',{a,b,v}),on?'':'<div class="tiny muted">'+UT('core.windOff',{d:v<a?a-v:v-b})+'</div>')+coreRow(true,UT('core.imm'))
+    +coreRow(S.gem&&S.pill,UT('core.midThing'),['gem','pill'].map(k=>'<div class="row tiny" style="margin-top:2px"><span>'+UT('core.midRow.'+k)+'</span><span style="color:'+(S[k]?'#1e7e34':'#8a8f9f')+'">'+(S[k]?'✔':UT('core.lack'))+'</span></div>').join('')+(S.gem&&S.pill?'':'<div class="tiny muted">'+UT('core.midHint')+'</div>'))
+    +'<button class="pixel-btn btn-gold" style="width:100%;margin-top:8px" data-act="coreAsk" data-k="mid"'+(coreReady('mid')?'':' disabled')+'>'+UT('btn.coreGo')+'</button></div>';
 }
 function coreCard(){
   const S=coreS(),O=COR(),m=Math.min(Math.floor(G.stone||0),O.stone-S.st),q=clamp(UI.s.coreQ||Math.min(100,m),Math.min(1,m),Math.max(0,m)),full=S.st>=O.stone;UI.s.coreQ=q;
-  return '<div class="card"><b>'+UT('core.t')+'</b><div class="tiny muted">'+UT('core.lead')+'</div>'
+  return '<div class="card"><b>'+UT('core.t')+'</b><div class="tiny muted">'+UT(immOn()?'core.lead3':'core.lead')+'</div>'
     +'<div class="row small" style="margin-top:6px"><b>'+UT('core.stone')+'</b><span>'+S.st+'／'+O.stone+'</span></div>'+bar(S.st,O.stone,full?'gold':'')
     +(full?'':'<div class="row small" style="margin-top:4px"><span>'+UT('core.put',{a:'<b id="core-q-v">'+q+'</b>'})+'</span></div>'+stepRow('<input id="core-q" type="range" min="'+Math.min(1,m)+'" max="'+Math.max(1,m)+'" step="1" value="'+q+'" data-chg="coreQ" data-lbl="core-q-v"'+(m<1?' disabled':'')+'>','core-q',m<1||q<=1,m<1||q>=m)
       +'<button class="pixel-btn btn-sm btn-gold" style="width:100%;margin-top:4px" data-act="coreFeed"'+(m<1?' disabled':'')+'>'+UT('btn.coreFeed')+'</button><div class="tiny muted" style="margin-top:2px">'+UT('core.putD')+'</div>')+'</div>'
-    +corePathHtml('right')+corePathHtml('evil');
+    +corePathHtml('right')+corePathHtml('evil')+(immOn()?coreMidHtml():'');
 }
-const coreDoneCard=()=>{const k=corePath();return '<div class="card"><b style="color:'+(k==='evil'?'#7c2246':'#1f6f5b')+'">'+UT('core.t.'+k)+'</b><div class="small" style="margin-top:3px">'+UT('core.now.'+k)+'</div><div class="tiny muted" style="margin-top:4px">'+UT('core.ban.'+k)+'</div></div>'};
-{const _s=SHEETS.father;SHEETS.father=()=>{const r=_s();if(dadOf().realm==='found')r.html+=coreCard();else if(corePath())r.html+=coreDoneCard();return r}}
+const coreCol=k=>k==='evil'?'#7c2246':k==='mid'?'#7a5a14':'#1f6f5b';
+const coreDoneCard=()=>{const k=corePath();return '<div class="card"><b style="color:'+coreCol(k)+'">'+UT('core.t.'+k)+'</b><div class="small" style="margin-top:3px">'+UT('core.now.'+k)+'</div><div class="tiny muted" style="margin-top:4px">'+UT('core.ban.'+k)+'</div></div>'};
+{const _s=SHEETS.father;SHEETS.father=()=>{const r=_s();if(dadOf().realm==='found')r.html+=coreCard();else if(corePath())r.html+=coreDoneCard()+coreForgeCard();return r}}
 CHG.coreQ=el=>{UI.s.coreQ=+el.value};
 ACT.coreFeed=()=>{const a=coreFeed(UI.s.coreQ||0);if(!a)return;UI.s.coreQ=0;sfx.gift();toast(MSG('core.fed',{a,b:coreS().st,c:COR().stone}));save();UI.render();refreshSheet()};
 ACT.coreMake=el=>{
   const k=el.dataset.k;if(!(k==='evil'?corePillReady():coreGemReady()))return;
-  const l=k==='evil'?SMUG_ITEMS.map(i=>smugImg(i.k)+' '+i.name+' × '+COR().smug):coreGemPick().map(x=>rareImg(x.k)+' '+esc(rareName(x.k))),H=coreHeadOK(k).slice(0,coreHeadN(k));
-  UI.showInfo(UT('btn.coreMake.'+k),'<div class="notice tiny">'+UT('core.makeD.'+k,{l:H.map(n=>esc(FAC(n.sp.sid).name+'「'+nameOf(n.cid)+'」')).join(NAMES_SEP)})+'</div>'+l.map(t=>'<div class="small" style="margin-top:3px">'+t+'</div>').join('')+'<button class="pixel-btn btn-gold" style="width:100%;margin-top:8px" data-act="coreMakeOk" data-k="'+k+'">'+UT('core.makeOk')+'</button>');
+  const l=k==='evil'?SMUG_ITEMS.map(i=>smugImg(i.k)+' '+i.name+' × '+COR().smug):coreGemPick().map(x=>rareImg(x.k)+' '+esc(rareName(x.k))),H=[coreMaker(k)];
+  UI.showInfo(UT('btn.coreMake.'+k),'<div class="notice tiny">'+UT('core.makeD.'+k,{l:H.map(n=>esc(FAC(n.sp.sid).name+'「'+nameOf(n.cid)+'」')).join(NAMES_SEP),c:COR().cost})+'</div>'+l.map(t=>'<div class="small" style="margin-top:3px">'+t+'</div>').join('')+'<button class="pixel-btn btn-gold" style="width:100%;margin-top:8px" data-act="coreMakeOk" data-k="'+k+'">'+UT('core.makeOk')+'</button>');
 };
 ACT.coreMakeOk=el=>{
   const k=el.dataset.k,r=k==='evil'?coreMakePill():coreMakeGem();if(!r)return;
   sfx.fanfare();save();UI.hideInfo();UI.showInfo(UT('core.madeT.'+k),'<div class="small">「'+esc(TX('core.made.'+k))+'」</div><div class="notice tiny" style="margin-top:6px">'+UT('core.madeD.'+k)+'</div>'+UT('face.buttons'));UI.render();refreshSheet();
 };
+ACT.coreSellAsk=el=>{
+  const k=el.dataset.k;if(!coreSellOK(k))return;
+  UI.showInfo(UT('core.madeT.'+k),'<div class="small">'+UT('core.sell.'+k,{a:fmt(COR().price),w:-COR().wind})+UT('core.sell.ask')+'</div>'+(corePath()?'':'<div class="card warn small">'+UT('core.sell.need')+'</div>')+'<div class="grid2" style="margin-top:8px"><button class="pixel-btn btn-gold" data-act="coreSellGo" data-k="'+k+'">'+UT('btn.coreSell.'+k)+'</button><button class="pixel-btn" data-act="coreNo">'+UT('core.wait')+'</button></div>');
+};
+ACT.coreSellGo=el=>{const k=el.dataset.k,n=coreSell(k);if(!n)return;sfx.coin();toast(MSG('core.sold',{g:UT('core.madeT.'+k),n:fmt(n)}),4200);save();UI.hideInfo();UI.render();refreshSheet()};
 ACT.coreAsk=el=>{
   const k=el.dataset.k;if(!coreReady(k))return;const L=coreLoss(k);
-  UI.showInfo(UT('core.askT'),'<div class="card"><b style="color:'+(k==='evil'?'#7c2246':'#1f6f5b')+'">'+UT('core.t.'+k)+'</b><div class="small" style="margin-top:3px">'+UT('core.askD')+'</div></div><div class="card warn"><b class="small">'+UT('core.askBan')+'</b><div class="tiny" style="margin-top:3px">'+UT('core.ban.'+k)+'</div></div>'
+  UI.showInfo(UT('core.askT'),'<div class="card"><b style="color:'+coreCol(k)+'">'+UT('core.t.'+k)+'</b><div class="small" style="margin-top:3px">'+UT('core.askD')+'</div></div><div class="card warn"><b class="small">'+UT('core.askBan')+'</b><div class="tiny" style="margin-top:3px">'+UT('core.ban.'+k)+'</div></div>'
     +(L.length?'<div class="card warn"><b class="small">'+UT('core.askLoss')+'</b>'+L.map(t=>'<div class="tiny" style="margin-top:3px">・'+esc(t)+'</div>').join('')+'</div>':'')+'<div class="grid2" style="margin-top:8px"><button class="pixel-btn btn-gold" data-act="coreGo" data-k="'+k+'">'+UT('btn.foundGo')+'</button><button class="pixel-btn" data-act="coreNo">'+UT('core.wait')+'</button></div>');
 };
 ACT.coreNo=()=>{sfx.tap();UI.hideInfo()};
 ACT.coreGo=el=>{
   const r=coreUp(el.dataset.k);if(!r)return;
   save();UI.hideInfo();UI.closeSheet();UI.go('home');
-  foundFx(()=>titlePlay('dad_core',()=>{UI.render();UI.showInfo(UT('core.t.'+r.k),'<div style="display:flow-root">'+portraitDad(56)+'<div class="small">「'+esc(TX('core.after.'+r.k))+'」</div></div><div class="card"><div class="small">'+UT('core.now.'+r.k)+'</div><div class="tiny muted" style="margin-top:4px">'+UT('core.ban.'+r.k)+'</div></div>'+(r.lost.length?'<div class="card warn small">'+UT('core.lostD',{l:r.lost.map(esc).join(NAMES_SEP)})+'</div>':'')+UT('face.buttons'))}),'core');
+  foundFx(()=>titlePlay(r.k==='mid'?'dad_core_mid':'dad_core',()=>{UI.render();UI.showInfo(UT('core.t.'+r.k),'<div style="display:flow-root">'+portraitDad(56)+'<div class="small">「'+esc(TX('core.after.'+r.k))+'」</div></div><div class="card"><div class="small">'+UT('core.now.'+r.k)+'</div><div class="tiny muted" style="margin-top:4px">'+UT('core.ban.'+r.k)+'</div></div>'+(r.lost.length?'<div class="card warn small">'+UT('core.lostD',{l:r.lost.map(esc).join(NAMES_SEP)})+'</div>':'')+UT('face.buttons'))}),'core');
 };
 'use strict';
 const SIO=()=>ODDS.siege;
@@ -30719,7 +30852,7 @@ function sieTargets(){
       const lost=S.lost[c.id],near=sectsOf(c.region_id).filter(f=>!isEvilSect(f)).sort((a,b)=>distKm(CITY(a.city),c)-distKm(CITY(b.city),c))[0];
       return {cid:c.id,ev:evilOwner(c.id).id,or:lost?lost[0]:near.id,kind:lost?'back':'atk'}});
   }
-  const L=CITIES.filter(c=>!evilOwner(c.id)&&!B.has(c.id)&&!busy(c.id)&&domainOf(c.id).some(f=>f.align==='right')).map(c=>({cid:c.id,ev:sieEvil(c.region_id).id,or:domainOf(c.id).find(f=>f.align==='right').id,kind:T.has(c.id)?'top':'atk'}));
+  const L=CITIES.filter(c=>c.id!==G.cityId&&!evilOwner(c.id)&&!B.has(c.id)&&!busy(c.id)&&domainOf(c.id).some(f=>f.align==='right')).map(c=>({cid:c.id,ev:sieEvil(c.region_id).id,or:domainOf(c.id).find(f=>f.align==='right').id,kind:T.has(c.id)?'top':'atk'}));
   const A=L.filter(x=>x.kind!=='top');return A.length?A:L;
 }
 function sieDef(x){
@@ -30792,7 +30925,7 @@ function sieEnd(put){
     const val=Math.round(Math.max(O.minVal,W.val*O.gain)*(1+O.yrGain*x.yr)*(k==='great'?O.greatMul:1)*(x.kind==='top'?O.topMul:1)),g=warLoot(p==='evil'?'ev':'or',Math.round(val*O.goods)),st=Math.round(val*(1-O.goods));
     addStone(st);L.push(UT('sie.end.st',{a:st+g.st}));if(g.L.length)L.push(UT('war.end.loot',{l:g.L.join(NAMES_SEP)}));
     if(k==='great'){const z=pick(RARES).k;rareAdd(z,rint(ODDS.frag.v[0],ODDS.frag.v[1]));L.push(UT('sie.end.rare',{x:rareName(z)}))}
-    addFame(O.fame[k],'major');mendThanks(sid,O.ownAff,false,100);L.push(UT('sie.end.held',{c:v.c,a:sieInc(x.cid)}));
+    addFame(O.fame[k],'major');mendThanks(sid,O.ownAff,false,100);L.push(UT('sie.end.held',{c:v.c,a:sieInc(x.cid)}));if(p==='right')finLoot(x,L);
     put(NEWS('sie.'+k+'.'+p,v));
   }
   if(H.length)L.push(UT('sie.end.hurt',{l:H.join(NAMES_SEP)}));
@@ -30802,7 +30935,7 @@ function sieEnd(put){
 }
 const sieInc=cid=>SIO().inc[sieTops().has(cid)?1:0];
 function sieTick(log){
-  if(!G||G.ended||!corePath())return;const S=sieS(),O=SIO(),put=t=>{pushNews(t);if(log)log.push(t)},p=corePath();
+  if(!G||G.ended||!corePath()||corePath()==='mid')return;const S=sieS(),O=SIO(),put=t=>{pushNews(t);if(log)log.push(t)},p=corePath();
   sieHeldL().forEach(c=>{if(!!evilOwner(c)!==(p==='evil')){delete S.held[c];put(NEWS('sie.fall',{c:CITY(c).name}))}});
   if((G.month-1)%3===0&&G.cycle===1){const L=sieHeldL(),a=L.reduce((s,c)=>s+sieInc(c),0);if(a>0){addStone(a);put(NEWS('sie.inc',{n:L.length,a}))}}
   const W=S.on;
@@ -30843,7 +30976,7 @@ SHEETS.siege=()=>{
   const sup=UI.s.sieSup||(UI.s.sieSup={pill:0,arms:0,stone:0}),M=siePicked(),pw=siePow(M,sup),x=W.opts.find(o=>o.cid===UI.s.sieSel),cost=sieCost(sup),cn=M.filter(m=>m.core).length;
   let h='<div class="notice tiny">'+UT('sie.lead',{n:Math.max(1,W.due-G.turn)})+'</div><div class="card"><b class="small">'+UT('sie.s1')+'</b>'+W.opts.map(o=>{const c=CITY(o.cid),on=o===x;
     return '<div class="card pk-card'+(on?' on':'')+'" style="margin-top:4px" data-act="siePick" data-id="'+o.cid+'"><b>'+esc(c.name)+'</b> <span class="tiny muted">'+esc(REG_NAME(c.region_id))+'</span> <span class="tag '+(o.kind==='back'?'red':o.kind==='top'?'gold':'gray')+'">'+UT('sie.kind.'+(o.kind==='atk'?corePath():o.kind))+'</span>'+(o.cid===G.cityId?' <span class="tag gold">'+UT('war.rec.home')+'</span>':'')
-      +'<div class="tiny muted" style="margin-top:2px">'+esc(UT('sie.guard',{s:FAC(corePath()==='evil'?o.or:o.ev).name}))+'·'+UT(o.seen?'sie.defSeen':'sie.def',{a:o.lo,b:o.hi,d:o.def})+'</div></div>'}).join('')
+      +'<div class="tiny muted" style="margin-top:2px">'+esc(UT('sie.guard',{s:FAC(corePath()==='evil'?o.or:o.ev).name}))+'·'+UT(o.seen?'sie.defSeen':'sie.def',{a:o.lo,b:o.hi,d:o.def})+finPickTxt(o)+'</div></div>'}).join('')
     +(x.seen?'':'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="sieScout"'+(G.stone<O.scout?' disabled':'')+'>'+UT('btn.sieScout',{c:esc(CITY(x.cid).name),a:O.scout})+'</button>')+'</div>';
   h+='<div class="card"><b class="small">'+UT('sie.s2')+'</b><div class="small" style="margin-top:3px">'+UT('sie.men',{a:cn,b:O.max.core,c:M.length-cn,d:O.max.found})+'</div>'+(M.length?'<div class="tiny muted">'+M.map(m=>esc(nameOf(m.cid))).join(NAMES_SEP)+'</div>':'')+'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="sieWho">'+UT('btn.sieWho')+'</button></div>';
   h+='<div class="card"><b class="small">'+UT('sie.s3')+'</b><div class="tiny muted">'+UT('sie.supD')+'</div>'+['pill','arms','stone'].map(k=>'<div class="row small" style="margin-top:5px"><span>'+UT('sie.sup.'+k)+'</span><span>'+[0].concat(O.tiers).map(a=>'<span class="pill '+((sup[k]||0)===a?'on':'')+'" style="margin:0 0 0 3px" data-act="sieSup" data-k="'+k+'" data-a="'+a+'">'+a+'</span>').join('')+'</span></div>'+(sup[k]>0&&k!=='stone'?(B=>'<div class="tiny muted">'+(B.L.length?UT('sie.use',{l:B.L.map(([g,q])=>esc(xName(g))+' × '+q).join(NAMES_SEP)}):'')+(B.st>0?UT('sie.agent',{a:B.st}):'')+'</div>')(sieBuy(k,sup[k])):'')).join('')
@@ -30860,16 +30993,148 @@ ACT.sieWho=()=>{
   const O=SIO(),L=sieMen(),card=x=>{const a=x.ad&&adepts().find(y=>y.id===x.ad),n=npc(x.cid);const p=UT('sie.pt',{a:x.core?O.pow.core:O.pow.found});if(a){const k=pkAdept(a);return {id:x.id,html:k.html+'<div class="tiny">'+p+'</div>'}}const k=pkNpc(n);return {id:x.id,html:k.html+'<div class="tiny">'+p+'</div>'}};
   pkOpen({title:UT('sie.whoT'),lead:UT('pk.multi')+UT('sie.whoD',{a:O.max.core,b:O.max.found,c:O.aff.core,d:O.aff.found})+(L.length?'':'<br><b>'+UT('sie.whoNo')+'</b>'),multi:true,okText:UT('pk.ok'),sel:siePicked().map(x=>x.id),items:L.map(card),ok:S=>{UI.s.sieMen=S;const n=siePicked().length;if(n<S.length){toast(MSG('sie.over',{a:O.max.core,b:O.max.found}),4200);UI.s.sieMen=siePicked().map(x=>x.id)}refreshSheet()}});
 };
-ACT.sieGo=()=>{const r=sieGo();if(r==='gone'||r==='ap')return;if(r==='poor'){toast(UT('sie.poor'));return}sfx.fanfare();toast('「'+pick(LINES.siege.go)+'」',4600);save();UI.closeSheet();UI.render()};
+ACT.sieGo=()=>{const r=sieGo();if(r==='gone'||r==='ap')return;if(r==='poor'){toast(UT('sie.poor'));return}sfx.fanfare();if(corePath()==='evil')finSpare();toast('「'+pick(corePath()==='evil'?LINES.fin.spare:LINES.siege.go)+'」',4600);save();UI.closeSheet();UI.render()};
 {const _m=meetHomeHtml;meetHomeHtml=function(){const W=sieOn();
   return (W&&W.st==='call'?'<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="sieOpen">'+UT('sie.home')+'<div class="tiny">'+UT('sie.homeD',{n:Math.max(1,W.due-G.turn)})+'</div></button>':'')+_m.apply(this,arguments)}}
 function sieCard(){
-  if(!corePath())return '';const W=sieOn(),L=sieHeldL();let h='';
+  if(!corePath()||corePath()==='mid')return '';const W=sieOn(),L=sieHeldL();let h='';
   if(W)h+='<div class="card warn"><b class="small">'+(W.st==='fight'?esc(UT('sie.now',{c:CITY(W.pick.cid).name})):UT('sie.home'))+'</b><div class="tiny muted" style="margin-top:3px">'+(W.st==='fight'?UT('sie.left',{n:Math.max(1,W.te-G.turn),p:W.pow}):UT('sie.homeD',{n:Math.max(1,W.due-G.turn)}))+'</div>'+(W.st==='call'?'<button class="pixel-btn btn-sm btn-gold" style="width:100%;margin-top:4px" data-act="sieOpen">'+UT('btn.sieOpen')+'</button>':'')+'</div>';
   return h+'<div class="card"><b class="small">'+UT('sie.heldT',{n:L.length})+'</b>'+(L.length?'<div class="tiny muted">'+UT('sie.heldD',{a:L.reduce((s,c)=>s+sieInc(c),0)})+'</div>'+L.map(c=>'<div class="row small" style="margin-top:3px"><span>'+esc(CITY(c).name)+' <span class="tiny muted">'+esc(REG_NAME(CITY(c).region_id))+'</span></span><span class="tiny">'+UT('sie.heldInc',{a:sieInc(c)})+'</span></div>').join(''):'<div class="tiny muted" style="margin-top:3px">'+UT('sie.heldNo')+'</div>')+'</div>';
 }
 {const _w=warRecHtml;warRecHtml=function(){return sieCard()+_w.apply(this,arguments)}}
 {const _s=SHEETS.father;SHEETS.father=()=>{const r=_s();r.html+=sieCard();return r}}
+'use strict';
+const immOn=()=>!!(G&&G.core&&G.core.imm);
+function immTick(){
+  if(!G||G.ended||(G.core&&G.core.see)||(G.stone||0)<ODDS.imm.stone)return;
+  coreS().see=1;queueFaceEvent({type:'immSee',turn:G.turn,line:pick(LINES.core.immSee)});
+}
+{const _t=tourTick;tourTick=function(log){const r=_t.apply(this,arguments);immTick();return r}}
+FACE_TITLE.immSee='imm.seeT';
+const immDad=(l,b)=>'<div class="card" style="display:flow-root">'+portraitDad(56)+'<div><b style="font-size:17px">'+UT('dao.dad')+'</b><div class="small" style="margin-top:3px">「'+esc(l)+'」</div></div></div>'+b;
+{const _f=faceEventCard;faceEventCard=function(e){return e&&e.type==='immSee'?immDad(e.line,'<div class="notice small">'+UT('imm.d',{a:fmt(ODDS.imm.stone)})+'</div><div class="tiny muted">'+UT('imm.see')+'</div>'+UT('face.buttons')):_f.apply(this,arguments)}}
+function immCard(){
+  if(!G.core||!G.core.see&&!immOn())return '';
+  if(immOn())return '<div class="card" id="imm-card"><b>'+UT('imm.seeT')+'</b><div class="small" style="margin-top:3px">'+UT('imm.done')+'</div></div>';
+  const a=ODDS.imm.stone,s=Math.floor(G.stone||0);
+  return '<div class="card" id="imm-card"><b>'+UT('imm.t')+'</b><div class="small" style="margin-top:3px">'+UT('imm.d',{a:fmt(a)})+(corePath()?'':UT('imm.d2'))+'</div><div class="row small" style="margin-top:6px"><b>'+UT('imm.have')+'</b><span>'+fmt(s)+'／'+fmt(a)+'</span></div>'+bar(Math.min(s,a),a,s>=a?'gold':'')
+    +'<button class="pixel-btn btn-gold" style="width:100%;margin-top:6px" data-act="immAsk"'+(s>=a?'':' disabled')+'>'+UT('btn.immGo')+'</button></div>';
+}
+{const _s=SHEETS.father;SHEETS.father=()=>{const r=_s();r.html+=immCard();return r}}
+function immGo(){
+  if(immOn()||!(G.core&&G.core.see)||(G.stone||0)<ODDS.imm.stone)return false;
+  addStone(-ODDS.imm.stone);coreS().imm=Math.max(1,G.turn);pushNews(NEWS('imm.done',{n:G.me.name}));return true;
+}
+ACT.immAsk=()=>{
+  if(immOn()||(G.stone||0)<ODDS.imm.stone)return;
+  UI.showInfo(UT('imm.t'),'<div class="card warn small">'+UT('imm.askD',{a:fmt(ODDS.imm.stone)})+'</div><div class="grid2" style="margin-top:8px"><button class="pixel-btn btn-gold" data-act="immGo">'+UT('btn.immGo')+'</button><button class="pixel-btn" data-act="coreNo">'+UT('core.wait')+'</button></div>');
+};
+ACT.immGo=()=>{
+  if(!immGo())return;sfx.fanfare();save();UI.hideInfo();UI.render();refreshSheet();
+  UI.showInfo(UT('imm.t'),immDad(pick(LINES.core.immOk),'<div class="notice small">'+UT('imm.done')+'</div>'+(corePath()?'':'<div class="tiny muted">'+UT('imm.third')+'</div>')+UT('face.buttons')));
+};
+'use strict';
+const FINO=()=>ODDS.fin,FIN_G=['m01','m02','m03','m04'];
+const finS=()=>G.fin||(G.fin={});
+const finBurn=()=>!!(G&&G.fin&&G.fin.st==='no');
+const finYes=()=>corePath()==='right'&&!!G.fin&&G.fin.st==='yes';
+const finGoal=()=>{const p=corePath();return p==='evil'&&G.fin&&G.fin.seen?'goal.fin.evil':finYes()?'goal.fin.right':''};
+const finCities=()=>warLostL().filter(c=>c!==G.cityId);
+const finLeft=(c,dad)=>Math.round(cityPop(CITY(c))*FINO().left[dad?'dad':'war']);
+const finPopOf=c=>finLeft(c,sieHeld(c));
+const finPop=()=>finCities().reduce((s,c)=>s+finPopOf(c),0);
+function finSpare(){const S=finS();if(S.sp)return;S.sp=1;pushNews(NEWS('fin.spare'))}
+const finHave=k=>Math.min(FINO().need,(G.fin&&G.fin.m&&G.fin.m[k])||0);
+function finPut(k,q){const S=finS(),M=S.m||(S.m={}),a=Math.max(0,Math.min(Math.floor(q),FINO().need-(M[k]||0)));M[k]=(M[k]||0)+a;return a}
+function finGive(){let n=0;FIN_G.forEach(k=>{const h=Math.floor((G.xinv||{})[k]||0),a=h>0?finPut(k,h):0;if(a){G.xinv[k]-=a;if(G.xinv[k]<=0)delete G.xinv[k];n+=a}});return n}
+const finLootQ=x=>{const O=FINO().loot;return Math.round(O.base+O.per*Math.min(O.yr,x.kind==='atk'?O.yr:x.yr||0))};
+function finLoot(x,L){
+  if(!finYes()){L.push(UT('fin.lootHint'));return}
+  const q=finLootQ(x),n=FIN_G.reduce((s,k)=>s+finPut(k,q),0);L.push(UT(n?'fin.loot':'fin.lootFull',{q}));
+}
+const finPickTxt=o=>corePath()==='evil'?'·'+UT('fin.pickPop',{n:fmt(finLeft(o.cid,true))}):finYes()?'·'+UT('fin.pickLoot',{q:finLootQ(o)}):'';
+{const _w=warFlip;warFlip=function(W,ev){
+  const r=_w.apply(this,arguments);
+  if(ev){const L=G.lostLog||(G.lostLog=[]);L.push({c:W.cid,y:G.year,m:G.month});if(L.length>FINO().log)L.shift()}
+  else if(!corePath()&&dadFound()&&chance(FINO().hint))pushNews(NEWS('fin.hint',{c:CITY(W.cid).name}));
+  return r}}
+const finHead=k=>{const L=coreHeads(k);return (k==='right'&&L.find(n=>FAC(n.sp.sid).align==='right'))||L[0]||null};
+function finTick(){
+  const p=corePath();if(!G||G.ended||p!=='right'&&p!=='evil'||(G.fin&&G.fin.seen))return;
+  const n=finHead(p);if(!n)return;finS().seen=G.turn;
+  queueFaceEvent({type:p==='evil'?'finEvil':'finRight',cid:n.cid,turn:G.turn,line:pick(p==='evil'?LINES.fin.askEvil:LINES.fin.askRight)});
+}
+{const _t=tourTick;tourTick=function(log){const r=_t.apply(this,arguments);finTick();return r}}
+FACE_TITLE.finEvil='fin.t.evil';FACE_TITLE.finRight='fin.t.right';
+const finBtns=()=>'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="finYes">'+UT('btn.finYes')+'</button><button class="pixel-btn btn-sm" data-act="finNo">'+UT('btn.finNo')+'</button></div>';
+FACE_EXT.finEvil=e=>corePath()==='evil'?{line:e.line,effect:UT('fin.askD.evil'),buttons:'<button class="pixel-btn btn-sm btn-gold" data-act="faceNext">'+UT('btn.finOk')+'</button>'}:null;
+FACE_EXT.finRight=e=>corePath()==='right'?{line:e.line,effect:UT('fin.askD.right',{a:fmt(FINO().need)}),buttons:finBtns()}:null;
+function finAnswer(st){
+  if(corePath()!=='right')return;finS().st=st;if(st==='no')corePurge();
+  save();UI.hideInfo();toast(MSG('fin.'+st),4200);sfx.step();
+  UI.showInfo(UT('fin.t.right'),'<div style="display:flow-root">'+portraitDad(56)+'<div class="small">「'+esc(pick(LINES.fin[st]))+'」</div></div>'+UT('face.buttons'));UI.render();refreshSheet();
+}
+ACT.finYes=()=>finAnswer('yes');ACT.finNo=()=>finAnswer('no');
+ACT.finAsk=()=>{const n=finHead('right');UI.showInfo(UT('fin.t.right'),(n?'<div style="display:flow-root">'+portraitHtml(n.cid,56)+'<b>'+esc(nameOf(n.cid))+'</b><div class="small" style="margin-top:3px">「'+esc(LINES.fin.askRight[0])+'」</div></div>':'')+'<div class="notice small">'+UT('fin.askD.right',{a:fmt(FINO().need)})+'</div>'+finBtns())};
+ACT.finGive=()=>{const n=finGive();if(!n)return;toast(MSG('fin.give',{q:n}),3200);sfx.tap();save();UI.render();refreshSheet()};
+const finFull=()=>corePath()==='evil'?finPop()>=FINO().pop:finYes()&&FIN_G.every(k=>finHave(k)>=FINO().need);
+const finBusy=()=>dadAway()||(G.exile||0)>0;
+const finReady=()=>!G.ended&&!!(G.fin&&G.fin.seen)&&finFull()&&!finBusy();
+function finCard(){
+  const p=corePath(),O=FINO();if(p!=='evil'&&p!=='right'||!G.fin||!G.fin.seen)return '';
+  let h='<div class="card" id="fin-card"><b>'+UT('fin.t.'+p)+'</b>';
+  const go='<button class="pixel-btn btn-gold" style="width:100%;margin-top:8px" data-act="finAskGo"'+(finReady()?'':' disabled')+'>'+UT('btn.finGo.'+p)+'</button>'+(finFull()&&finBusy()?'<div class="tiny muted">'+UT('fin.goBusy')+'</div>':'');
+  if(p==='evil'){
+    const a=finPop(),L=finCities();
+    h+='<div class="row small" style="margin-top:4px"><b>'+UT('fin.pop')+'</b><span>'+UT('fin.popV',{a:fmt(a),b:fmt(O.pop)})+'</span></div>'+bar(Math.min(a,O.pop),O.pop,a>=O.pop?'gold':'')+'<div class="tiny muted">'+UT('fin.popD')+'</div>'
+      +(L.length?L.slice().sort((x,y)=>finPopOf(y)-finPopOf(x)).map(c=>'<div class="row tiny" style="margin-top:2px"><span>'+esc(CITY(c).name)+' <span class="muted">'+UT(sieHeld(c)?'fin.by.dad':'fin.by.war')+'</span></span><span>'+UT('fin.popN',{n:fmt(finPopOf(c))})+'</span></div>').join(''):'<div class="tiny muted">'+UT('fin.popNone')+'</div>')+go;
+  }else if(!finYes())h+='<div class="small" style="margin-top:3px">'+UT(finBurn()?'fin.noD':'fin.wait')+'</div><button class="pixel-btn" style="width:100%;margin-top:6px" data-act="finAsk">'+UT('btn.finAsk')+'</button>';
+  else{
+    const can=FIN_G.some(k=>finHave(k)<O.need&&((G.xinv||{})[k]||0)>=1);
+    h+='<div class="tiny muted" style="margin-top:3px">'+UT('fin.rightD')+(sieHasBack()?'':UT('fin.rightEmpty'))+'</div>'+FIN_G.map(k=>'<div class="row small" style="margin-top:5px"><span>'+goodImg(k)+' '+esc(COMM_MAP[k].short)+'</span><span>'+fmt(finHave(k))+'／'+fmt(O.need)+'</span></div>'+bar(finHave(k),O.need,finHave(k)>=O.need?'gold':'')).join('')
+      +'<button class="pixel-btn" style="width:100%;margin-top:6px" data-act="finGive"'+(can?'':' disabled')+'>'+UT('btn.finGive')+'</button>'+go;
+  }
+  return h+'</div>';
+}
+const sieHasBack=()=>sieTargets().length>0;
+{const _s=SHEETS.father;SHEETS.father=()=>{const r=_s();r.html+=finCard();return r}}
+ACT.finAskGo=()=>{
+  const p=corePath();if(!finReady())return;
+  UI.showInfo(UT('fin.goT'),'<div class="card warn small">'+UT('fin.goD.'+p,{n:finCities().length,p:fmt(finPop())})+'</div><div class="grid2" style="margin-top:8px"><button class="pixel-btn btn-red" data-act="finGo">'+UT('btn.finGo.'+p)+'</button><button class="pixel-btn" data-act="coreNo">'+UT('core.wait')+'</button></div>');
+};
+ACT.finGo=()=>{if(!finReady())return;const p=corePath();sfx.fanfare();UI.hideInfo();UI.closeSheet();finPlay(finPages(p),()=>endLife(p==='evil'?'demon':'heaven'))};
+function finPages(p){
+  const v={n:finCities().length,p:fmt(finPop()),h:CITY(G.cityId).name,q:fmt(G.tSold||0)},fill=t=>t.replace(/\{(\w)\}/g,(m,k)=>v[k]===undefined?m:v[k]);
+  return LINES.fin[p].filter(x=>x.k!=='self'||(G.tSold||0)>0).map(x=>({scene:x.scene,t:fill(x.t),L:x.k==='book'?(G.lostLog||[]).slice(-4).map(o=>UT('fin.bookL',{y:yearStr(o.y),m:o.m,c:CITY(o.c).name})):[]}));
+}
+function finScene(k){
+  const sky={dusk:['#1a1030','#43203c'],empty:['#6f7f96','#b9b2a6'],altar:['#180a18','#5a1626'],demon:['#12081a','#3a1030'],home:['#0d1330','#27325c'],offer:['#2a3050','#6a6480'],heaven:['#5f7fb0','#f2dca0'],book:['#2b2433','#574a3c']}[k],lit=k==='home',R=(x,y,w,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>';
+  let s='';for(let i=0;i<10;i++)s+='<rect x="0" y="'+i*12+'" width="240" height="12" fill="'+sky[0]+'"/><rect x="0" y="'+i*12+'" width="240" height="12" fill="'+sky[1]+'" opacity="'+(i/10).toFixed(1)+'"/>';
+  if(k==='dusk'||k==='altar'||k==='demon')s+='<circle cx="190" cy="28" r="13" fill="#b8323c"/>';
+  if(k==='home')s+='<circle cx="196" cy="24" r="10" fill="#f3ecc8"/>';
+  if(k==='heaven'||k==='offer'){const o=k==='offer'?0.3:0.75;s+='<g fill="#fff3c4" opacity="'+o+'"><path d="M112 0h16l'+(k==='offer'?10:34)+' 120h-'+(k==='offer'?36:84)+'z"/></g>';for(let i=0;i<6;i++)s+=R(8+i*40,8+(i%3)*7,30,5,'#ffffff55')}
+  if(k==='book'){s+=R(60,26,120,78,'#3a2a1c')+R(64,30,54,70,'#efe3c4')+R(122,30,54,70,'#efe3c4');for(let i=0;i<7;i++)s+=R(70,37+i*8,[40,34,42,30,38,41,26][i],2,'#5b4a38')+R(128,37+i*8,[38,42,30,40,34,20,0][i],2,'#5b4a38');return svg(s)}
+  const B=[[0,24,20],[22,20,30],[44,26,18],[72,18,36],[92,30,22],[124,24,30],[150,20,20],[172,28,34],[202,18,22],[222,18,28]],c=k==='empty'?'#4b5566':'#0f1226';
+  B.forEach(([x,w,h],i)=>{const y=120-h;s+=R(x,y,w,h+14,c)+R(x-2,y,w+4,3,c)+R(x+2,y-3,w-4,3,c);for(let j=0;j<2;j++)s+=R(x+4+j*8,y+8,4,5,lit?'#ffd77a':k==='heaven'||k==='offer'?'#ffe9a8':k==='empty'?'#39414f':'#1d2140')});
+  if(k==='altar'||k==='offer'){s+=R(84,108,72,8,'#2a2036')+R(92,100,56,8,'#392b48')+R(100,92,40,8,'#4a3860');if(k==='altar')s+=R(108,72,24,20,'#c8402c')+R(113,64,14,12,'#ee8a3a')+R(117,58,6,9,'#ffd77a');else['#4a3a5c','#6a3444','#3e3340','#50566a'].forEach((f,i)=>{s+=R(103+i*9,82,8,10,f)})}
+  if(k==='demon')s+='<g fill="#08060f">'+R(92,40,56,84,'#08060f')+R(80,62,80,50,'#08060f')+R(100,24,40,24,'#08060f')+R(96,12,6,16,'#08060f')+R(138,12,6,16,'#08060f')+'</g>'+R(108,34,7,4,'#ff5a4a')+R(125,34,7,4,'#ff5a4a')+R(116,112,8,12,'#d8c8a8')+R(117,106,6,6,'#e8c8a0');
+  return svg(s+R(0,134,240,16,k==='empty'?'#333b48':'#080a16'));
+  function svg(b){return '<svg viewBox="0 0 240 150" shape-rendering="crispEdges" aria-hidden="true">'+b+'</svg>'}
+}
+let FIN_PG=null;
+function finPlay(P,done){
+  let el=$('#fin-fx');if(!el){el=document.createElement('div');el.id='fin-fx';document.body.appendChild(el)}
+  FIN_PG={P,i:0,done};finShow();
+}
+function finShow(){
+  const el=$('#fin-fx'),x=FIN_PG.P[FIN_PG.i],last=FIN_PG.i===FIN_PG.P.length-1;
+  el.innerHTML=finScene(x.scene)+'<div class="fp-t">'+esc(x.t)+(x.L.length?'<div class="fp-l">'+x.L.map(esc).join('<br>')+'</div>':'')+'</div><button class="pixel-btn" data-act="finNext">'+UT(last?'fin.end':'fin.next')+'</button>';
+  el.className='';void el.offsetWidth;el.className='on';
+}
+ACT.finNext=()=>{
+  if(!FIN_PG)return;sfx.tap();if(++FIN_PG.i<FIN_PG.P.length)return finShow();
+  const d=FIN_PG.done;FIN_PG=null;$('#fin-fx').className='';d();
+};
 'use strict';
 function doTurn(n){
   if(!G||G.ended||FX.busy)return;
