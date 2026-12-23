@@ -1097,6 +1097,8 @@ const ODDS={
   smugSeize:{name:'走私飛舟入港被扣',perDanger:0.06,perHeat:0.01,blind:0.05,min:0.02,max:0.6},
   confess:{name:'被捕者供出主使',base:0.75,loyalDiv:130,min:0.1,max:0.7},
   crewRisk:{name:'船老大／車把式能力換算遇險倍率',base:1.3,perCourage:0.006,commerceDiv:500,min:0.7,max:1.3},
+  guardSkill:{name:'保鏢守倉算幾個人看膽識（JINDAN 筆記第 179 條）：mid 算一個人的膽識、每差 1 點增減 per、上下限',mid:50,per:0.01,min:0.7,max:1.45},
+  crewAff:{name:'船老大、車把式的好感影響跑商（JINDAN 筆記第 179 條）：hi 以上遇險乘 riskHi、買價乘 price；lo 以下遇險乘 riskLo',hi:80,lo:30,riskHi:0.9,riskLo:1.1,price:0.97},
   voyageRisk:{name:'委託採買每旬遇險率',sea:0.03,land:0.022,guardLand:0.004,min:0.03,max:0.35,escortMul:0.5},
   voyageKind:{name:'委託採買：夾帶他行貨的機率（第三百五十三節；有沒有本業貨都一樣，不再整舟改買他行貨）、夾帶最多用掉委託金與單趟運量的比例',cross:0.2,xShare:0.2,xLoad:0.2},
   originSupply:{name:'每城、每項貨、每月固定的產地供貨指數；豐歉影響產地價與每旬產量',min:0.60,max:1.40,priceSlope:0.30,priceMin:0.85,priceMax:1.15,priceJitter:0.06,production:{staple:1.15,normal:0.85,luxury:0.35},repeat:{staple:0.8,normal:0.6,luxury:0.4}},
@@ -2632,9 +2634,9 @@ const UI_TXT={
   'gev.beast.ask':'一隻小妖獸溜進了倉庫。',
   'btn.gev.brawl.1':'請你出面','btn.gev.brawl.0':'賠錢了事 {ag:b}','btn.gev.spar.1':'去吧','btn.gev.spar.0':'別理他',
   'btn.gev.feud.1':'請人說和 {st:a}','btn.gev.feud.0':'你自己了斷','btn.gev.muse.1':'准假 {st:a}','btn.gev.muse.0':'忘了就忘了','btn.gev.beast.1':'收拾掉','btn.gev.beast.0':'趕走就好',
-  'duty.captain':'指揮運貨的船。海運每艘在途船都需一名船老大；膽力越高，海難越少。',
-  'duty.courier':'駕車走陸路的領隊。陸路每支在途車隊都需一名車把式；膽力越高，山賊越難得手。',
-  'duty.guard':'平時巡守倉庫與商路（降低失火、盜賊、山賊風險，取代舊的護院）；你出門拜訪、出遊遇襲時：膽力高可無傷退敵，本事不足則替你擋下一刀（殉職），沒有保鏢你就會受傷臥床。',
+  'duty.captain':'指揮運貨的船。海運每艘在途船都需一名船老大；膽力越高，海難越少，越會做生意，買得越便宜。跟你交情好，路上更小心，價錢也肯多磨一會。',
+  'duty.courier':'駕車走陸路的領隊。陸路每支在途車隊都需一名車把式；膽力越高，山賊越難得手，越會做生意，買得越便宜。跟你交情好，路上更小心，價錢也肯多磨一會。',
+  'duty.guard':'平時巡守倉庫與商路（降低失火、盜賊、山賊風險，膽力高的一個抵得上一個半）；你出門拜訪、出遊遇襲時：膽力高可無傷退敵，本事不足則替你擋下一刀（殉職），沒有保鏢你就會受傷臥床。',
   'ob.w1':'富甲一方',
   'ob.w2':'殷實富商',
   'ob.w3':'小有家業',
@@ -3133,7 +3135,7 @@ const UI_TXT={
   'ppl.noteCard.3':'<b style="color:#b3261e">⏰ 逾期</b>',
   'rate.why.commerce':'評價看他做生意的本事。',
   'rate.why.charm':'評價看他待人接物、招呼客人的本事。',
-  'rate.why.crew':'評價看他的膽識，懂不懂生意也算一點。',
+  'rate.why.crew':'評價一半看膽識，一半看懂不懂生意。',
   'rate.why.courage':'評價看他的膽識。',
   'rate.acc.new':'剛來不久，多半是老爹的眼光，未必準確；他在店裡待得越久，你看得越準。',
   'rate.acc.old':'在店裡待了一年多，你已經把他看得很清楚。',
@@ -5964,7 +5966,7 @@ Object.assign(UI_TXT,{
   'spend.pactFee':'王朝商約加簽規費'
 });
 Object.assign(UI_TXT,{
-  'pk.ok':'確定','pk.no':'取消','pk.swap':'換人','pk.send':'派人顧著','pk.aff':'好感 {a}','pk.rate':'評價 {s}',
+  'pk.ok':'確定','pk.com':'商才 ','crew.affHi':'跑得用心','crew.affLo':'跑得敷衍','pk.no':'取消','pk.swap':'換人','pk.send':'派人顧著','pk.aff':'好感 {a}','pk.rate':'評價 {s}',
   'pk.none':'不派人','pk.none.fac':'讓工人自己做，原本顧著的人回店裡。','pk.none.cr':'這條產線先空著。','pk.none.dao':'誰有空誰來。',
   'pk.t.fac':'派誰去監工','pk.l.fac':'顧著【{g}】的人，這段時間不算店裡人手。','pk.fac':'多做 {a}%，省料 {b}%',
   'pk.t.cr':'派誰去顧產線','pk.l.cr':'顧著【{g}】。原本在採集的，會放下差事過來。',
@@ -6074,7 +6076,7 @@ const MSG_TXT={
   'owe.stay':'「{n}」把鋪蓋又搬了回來。','owe.let':'「{n}」拱手走了。','owe.free1':'剩下的債就不用還了，真的要放他走？',
   'cr.no':'這樣東西做不了。','cr.same':'這條線正在做這個。','cr.dup':'別條線已經在做{p}了。','cr.wife':'成了親，有人作主，工房才能改做別的。',
   'cr.gagFull':'夫人說，修仙雜貨這樣就夠多了。','cr.fine':'精品要築基修士，老爹還請不動。','cr.done':'這條線改做{p}。','cr.start':'這條線開始做{p}。','cr.clear':'剩下的雜貨便宜清掉，進帳 {a} 兩。','cr.needMan':'還要派一位修士顧著。',
-  'cr.on':'{n}捲起袖子，往{p}那條線坐下。','cr.onLater':'記下了。{n}回來以後就去顧{p}。','cr.off':'這條線暫時沒人顧。',
+  'cr.on':'{n}捲起袖子，往{p}那條線坐下。','cr.onLater':'記下了。{n}回來以後就去顧{p}。','cr.off':'這條線暫時沒人顧。','cr.swap':'{n}閒下來了。','cr.lack':'還缺{g}，補了貨才開得了工。',
   'hireCandidate.st':'已聘「{cid}」為{rank}，薪俸每月 {a} 靈石。',
   'enlist.okSt':'憑老爹的名帖作保，立下請狀：「{n}」入店擔任{r}，薪俸每月 {a} 靈石。',
   'adp.closed':'老爹還沒重回練氣，請不動修士。',
@@ -7364,6 +7366,8 @@ const CHANGELOG=[
     '倉庫靈陣簡化：只留玄冰靈窖（不腐）與鎮火玄壇（不失火），一次布好各 10 靈石，老爹恢復練氣就能布；先前布了一階的免費升級。',
     '修正分批交貨視窗的「取消」按了沒反應；匯出的存檔檔名改成《金丹事情》自己的名字，先前匯出的檔案照樣能匯入。',
     '產地直達線的每次金額改成拉桿，一格 100 兩，上限跟著這條線一趟能收的貨款走，件數即時更新。',
+    '保鏢守倉庫也看膽識，膽大的一個抵得上一個半；船老大與車把式交情好的，路上遇險少、買得便宜，交情差的容易出事；他們的評價改成膽識與商才各看一半。',
+    '修正夫人工房按「就做這個」沒有換商品、空著的產線開不了工的問題；換商品時原本顧著的修士留著，派人後的提示會寫誰閒下來、還缺什麼料。',
   ]},
   {date:'2026年12月22日',items:[
     '取消修士的主動邀約同遊，隨機同行照舊；送稀有物品限築基、金丹與元嬰人物。',
@@ -13257,7 +13261,7 @@ document.addEventListener('input',e=>{if(e.target.id==='notes-q'){UI.s.notesQ=e.
 function rateValue(st,rank){
   if(rank==='shopHand')return st.diplomacy_charm;
   if(rank==='guard')return st.audacity_courage;
-  if(rank==='captain'||rank==='courier')return st.audacity_courage*0.75+st.commerce_skill*0.25;
+  if(rank==='captain'||rank==='courier')return (st.audacity_courage+st.commerce_skill)/2;
   return st.commerce_skill;
 }
 function ratingStars(src,rank){
@@ -13975,7 +13979,8 @@ function guardF(e){
   const C=chiefNow(e);if(!C)return 1;
   return 1-Math.min(0.5,0.2+0.3*statsOfEmp(C.e).commerce_skill/100)*chiefPerf(C);
 }
-const guardCount=()=>empsOf('guard').reduce((a,e)=>a+stGuardW(e),0);
+const guardSkill=e=>{const O=ODDS.guardSkill;return clamp(1+(statsOfEmp(e).audacity_courage-O.mid)*O.per,O.min,O.max)};
+const guardCount=()=>empsOf('guard').reduce((a,e)=>a+stGuardW(e)*guardSkill(e),0);
 const guardHeads=()=>empsOf('guard').length;
 var ERR_ACTIVE=false,ERR_REQ=false;
 const errandLeft=()=>Math.max(0,nEmp('apprentice')-(G.errandUsed||0));
@@ -14149,7 +14154,9 @@ ACT.vQBack=()=>voyQClose();
 const ownNameSet=()=>new Set(ownComms().map(c=>c.name));
 const tradeNameSet=()=>new Set(tradeComms().map(c=>c.name));
 const voyNameSet=()=>new Set(mkComms().map(c=>c.name));
-const voyRisk=(cap,d,mode)=>{const V_=ODDS.voyageRisk;return (G.flags.sguard>0?V_.escortMul:1)*clamp((mode==='sea'?V_.sea:V_.land)*d*crewRiskMult(cap)-(mode==='land'?V_.guardLand*guardCount():0),V_.min,V_.max)};
+const crewAffRisk=e=>{const O=ODDS.crewAff,a=e&&e.rank?empAff(e):50;return a>=O.hi?O.riskHi:a<O.lo?O.riskLo:1};
+const crewAffPrice=e=>e&&e.rank&&empAff(e)>=ODDS.crewAff.hi?ODDS.crewAff.price:1;
+const voyRisk=(cap,d,mode)=>{const V_=ODDS.voyageRisk;return (G.flags.sguard>0?V_.escortMul:1)*crewAffRisk(cap)*clamp((mode==='sea'?V_.sea:V_.land)*d*crewRiskMult(cap)-(mode==='land'?V_.guardLand*guardCount():0),V_.min,V_.max)};
 const voyFee=d=>clamp(0.04+0.01*d,0.06,0.14);
 const omKey=(y,m)=>y+'|'+m;
 const originMon=()=>G.originMon||(G.originMon={});
@@ -14197,7 +14204,7 @@ function sendVoyage(captId,budget,destId,mode,free,batch,auto){
   if(!free)payPublic('spend.voyage|'+dest.id,budget);
   const unl=shipUnl(destId);
   const escOn=!free&&banditHome(mode)&&G.empEscort===G.turn;if(escOn)G.empEscort=null;
-  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:destId,mode,eta:d,eta0:d,escort:escOn,risk:voyRisk(cap,d,mode)*(mode==='sea'&&G.flags.escort>0?ODDS.voyageRisk.escortMul:1),feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:budget,budget,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,ca:st.audacity_courage,hallCap:hallCapMul(mode),hallRisk:hallRiskMul(),supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:false,unl,tide:tideAt(destId)===2,stockRes:originReserveShip(dest,mode,1,false,unl)});
+  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:destId,mode,eta:d,eta0:d,escort:escOn,risk:voyRisk(cap,d,mode)*(mode==='sea'&&G.flags.escort>0?ODDS.voyageRisk.escortMul:1),feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:budget,budget,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,affP:crewAffPrice(cap),ca:st.audacity_courage,hallCap:hallCapMul(mode),hallRisk:hallRiskMul(),supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:false,unl,tide:tideAt(destId)===2,stockRes:originReserveShip(dest,mode,1,false,unl)});
   return {ok:true,msg:MSG('sendVoyage.ok',{crew:NM('crew',mode),name:cap.name,budget:fmt(budget),dest:dest.name,d})};
 }
 function resolveVoyage(s,log){
@@ -14229,7 +14236,7 @@ function resolveVoyage(s,log){
   L.push(s.out?NEWS('r4.out.head',{dest:E.dest,b:budget?UT('r4.out.headBuy'):''})+note:NEWS('kind.1',{dest:E.dest,note}));
   if(s.out)income+=outboundSettle(s,E,log);
   if(kind==='own'&&ownP.length){
-    const its=shuffle(ownP).map(n=>{const c=COMM_MAP[n],si=originSupplyForShip(s,dest,n),pf=clamp(0.54-0.16*cs/100+(rnd()-0.5)*ODDS.originSupply.priceJitter,0.38,0.56)*(s.cheap?0.9:1)*tideCut(s,n)*originSupplyPrice(si);
+    const its=shuffle(ownP).map(n=>{const c=COMM_MAP[n],si=originSupplyForShip(s,dest,n),pf=clamp(0.54-0.16*cs/100+(rnd()-0.5)*ODDS.originSupply.priceJitter,0.38,0.56)*(s.affP||1)*(s.cheap?0.9:1)*tideCut(s,n)*originSupplyPrice(si);
       const src=s.stockRes?(s.stockRes[n]?s.stockRes[n].qty:0):originSupplyCap(n,mode,si,s.supplyRank||1);
       return {n,c,si,pf,unit:c.base*pf,cp:Math.max(1,Math.floor(capOf(n,mode)*(s.capMul||1))),src,room:Infinity,q:0}});
     let money=spend-xMoney,load=xc?1-VK.xLoad:1,wh=Math.max(0,invCap()-invUsed()),act=its.filter(x=>x.room>0&&x.src>0);
@@ -14260,7 +14267,7 @@ function resolveVoyage(s,log){
     }else L.push(s.stockRes&&ownP.every(n=>!(s.stockRes[n]&&s.stockRes[n].qty>0))?NEWS('voy.stockEmpty'):NEWS('kind.3',{short:first.short}));
   }
   if(xc&&(kind==='own'||kind==='cross')){
-    const c=COMM_MAP[pick(othP)],si=originSupplyForShip(s,dest,c.name),pf=clamp(0.40-0.15*cs/100+(rnd()-0.5)*ODDS.originSupply.priceJitter,0.18,0.5)*(s.cheap?0.9:1)*tideCut(s,c.name)*originSupplyPrice(si),unit=c.base*pf;
+    const c=COMM_MAP[pick(othP)],si=originSupplyForShip(s,dest,c.name),pf=clamp(0.40-0.15*cs/100+(rnd()-0.5)*ODDS.originSupply.priceJitter,0.18,0.5)*(s.affP||1)*(s.cheap?0.9:1)*tideCut(s,c.name)*originSupplyPrice(si),unit=c.base*pf;
     const room=Math.max(0,invCap()-invUsed());
     const qM=Math.floor(xMoney/unit),qL=Math.floor(capOf(c.name,mode)*VK.xLoad),qS=s.stockRes?(s.stockRes[c.name]?s.stockRes[c.name].qty:0):originSupplyCap(c.name,mode,si,s.supplyRank||1);
     const q=Math.max(0,Math.min(qM,qL,qS,room)),got=Math.round(q*keep),cost=Math.round(unit*q);refund-=cost;E.lossVal=(E.lossVal||0)+(q-got)*c.base;
@@ -18508,9 +18515,10 @@ function rumorOf(x){
   return (s.greed_index>=STAFF.falseGreed||empAff(x)<STAFF.falseAff)&&chance(STAFF.falseP);
 }
 const hasRumor=e=>e.rumorUntil>G.turn;
+const crewAffTag=e=>{const O=ODDS.crewAff;if(!e||e.rank!=='captain'&&e.rank!=='courier')return '';const a=empAff(e);return a>=O.hi?' <span class="tag green">'+UT('crew.affHi')+'</span>':a<O.lo?' <span class="tag amber">'+UT('crew.affLo')+'</span>':''};
 function staffTags(e){
   const y=Math.floor((G.turn-e.since)/STAFF.year);
-  return (empCult(e)?realmTag(e.cid):'')+(e.jailUntil>G.turn?UT('staff.jailed',{a:e.jailUntil-G.turn}):'')+(e.homegrown?UT('staff.staffTags'):'')+(e.record?UT('staff.staffTags.2'):'')+(e.wronged?UT('staff.staffTags.3'):'')
+  return (empCult(e)?realmTag(e.cid):'')+crewAffTag(e)+(e.jailUntil>G.turn?UT('staff.jailed',{a:e.jailUntil-G.turn}):'')+(e.homegrown?UT('staff.staffTags'):'')+(e.record?UT('staff.staffTags.2'):'')+(e.wronged?UT('staff.staffTags.3'):'')
     +(e.caught?UT('staff.staffTags.4',{a:fmt(e.caught)}):hasRumor(e)?UT('staff.staffTags.5'):'');
 }
 const staffTenure=e=>{const n=G.turn-e.since,y=Math.floor(n/STAFF.year);return y>=1?UT('staff.staffTenure',{a:y}):UT('staff.staffTenure.2',{a:n})};
@@ -19487,7 +19495,7 @@ ACT.ujGo=()=>{
   if(b>0)payPublic('spend.voyage|'+ct.id,b);
   const st=statsOfEmp(cap),risk=voyRisk(cap,d,J.mode)*(J.mode==='sea'&&G.flags.escort>0?ODDS.voyageRisk.escortMul:1);
   const unl=shipUnl(ct.id);
-  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:ct.id,mode:J.mode,eta:d,eta0:d,risk,riskGo:risk,feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:b,budget:b,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,ca:st.audacity_courage,
+  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:ct.id,mode:J.mode,eta:d,eta0:d,risk,riskGo:risk,feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:b,budget:b,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,affP:crewAffPrice(cap),ca:st.audacity_courage,
     hallCap:hallCapMul(J.mode),hallRisk:hallRiskMul(),supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:false,unl,tide:tideAt(ct.id)===2,stockRes:b>0?originReserveShip(ct,J.mode,1,false,unl):null,out:{name:J.name,q,unit,job:J.id}});
   UI.s.uj={};save();
   playFx(J.mode==='sea'?'boat':'cart',MSG('voyage.depart'),ct.name,()=>{toast(MSG('r4.ujGo',{n:cap.name,g:COMM_MAP[J.name].short,q,c:ct.name,d}),4200);UI.render()},1000);
@@ -21366,7 +21374,7 @@ ACT.cmGo=el=>{
   if(b>0)payPublic('spend.voyage|'+ct.id,b);
   const st=statsOfEmp(cap),risk=voyRisk(cap,d,o.mode)*(o.mode==='sea'&&G.flags.escort>0?ODDS.voyageRisk.escortMul:1);
   const unl=shipUnl(ct.id);
-  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:ct.id,mode:o.mode,eta:d,eta0:d,risk,riskGo:risk,feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:b,budget:b,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,ca:st.audacity_courage,
+  G.ships.push({id:G.turn+'_'+Math.floor(rnd()*1e5),entrust:true,origId:ct.id,mode:o.mode,eta:d,eta0:d,risk,riskGo:risk,feeMul:(G.flags.taxfree>0?0.5:1)*(1-Math.min(0.3,0.1*(G.flags.charter||0))),cheap:G.flags.cheap>0,cost:b,budget:b,start:G.turn,capt:cap.id,captName:cap.name,cs:st.commerce_skill,affP:crewAffPrice(cap),ca:st.audacity_courage,
     hallCap:hallCapMul(o.mode),hallRisk:hallRiskMul(),supplyY:G.year,supplyM:G.month,supplyRank:0,rankLate:false,unl,tide:tideAt(ct.id)===2,stockRes:b>0?originReserveShip(ct,o.mode,1,false,unl):null,out:{name:o.name,q:o.qty,unit,chumon:o.id}});
   o.sent=true;delete (UI.s.cm||{})[o.id];save();
   playFx(o.mode==='sea'?'boat':'cart',MSG('voyage.depart'),ct.name,()=>{toast(UT('cm.go',{n:cap.name,g:COMM_MAP[o.name].short,q:o.qty,c:ct.name,d}),4200);UI.render()},1000);
@@ -23171,7 +23179,7 @@ function dlBuild(cid,prev){
 const dlAmt=()=>{const D=dlS();return D.amt>0?D.amt:500};
 function dlItems(ct){
   const O=DLO(),who=dlS()[dlLand(ct)?'cour':'capt'],buyer=G.emps.find(e=>e.id===who),cs=buyer?statsOfEmp(buyer).commerce_skill:50;
-  return dlGoods(ct).map(n=>{const c=COMM_MAP[n],si=originSupplyIndex(ct.id,n,G.year,G.month),pf=clamp(0.80-0.30*cs/100,0.5,0.95)*originSupplyPrice(si);return {n,c,si,pf,unit:c.base*pf*(1+O.freight)}});
+  return dlGoods(ct).map(n=>{const c=COMM_MAP[n],si=originSupplyIndex(ct.id,n,G.year,G.month),pf=clamp(0.80-0.30*cs/100,0.5,0.95)*crewAffPrice(buyer)*originSupplyPrice(si);return {n,c,si,pf,unit:c.base*pf*(1+O.freight)}});
 }
 function dlEstimate(ct){
   const O=DLO(),its=dlItems(ct);if(!its.length)return null;
@@ -24662,6 +24670,7 @@ function smugChosen(){const id=UI.s.smugCapt;if(!id||!G)return null;const e=G.em
 {const _f=ACT.staffOrder;ACT.staffOrder=function(el){const e=(G.emps||[]).find(x=>x.id===el.dataset.id);if(empAway(e)){toast(UT('st.away'));return}return _f.apply(this,arguments)}}
 {const _r=reBtn;reBtn=function(e){return dlCrewOf(e)?'':_r.apply(this,arguments)}}
 function couStars(e){const v=statsOfEmp(e).audacity_courage+(seeded('cou'+e.id+G.turn)()-0.5)*30;const n=clamp(Math.round(v/20),1,5);return '<span class="stars">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</span>'}
+function comStars(e){const v=statsOfEmp(e).commerce_skill+(seeded('com'+e.id+G.turn)()-0.5)*30;const n=clamp(Math.round(v/20),1,5);return '<span class="stars">'+'★'.repeat(n)+'☆'.repeat(5-n)+'</span>'}
 const dlSwapCands=k=>idleCaptains(k==='capt'?'sea':'land');
 function dlSwapBtns(){
   const D=dlS();if(!D.city)return '';
@@ -26365,14 +26374,22 @@ function crChange(i,r,force){
   W.fm=W.fm||{};const f=W.fm[r]||{f:0,n:0};
   Object.assign(l,{r,fame:f.f,standN:f.n,st:0,sold:0,made:0,short:0,cf:0,need:'',hold:'',nb:0,keep:0});delete l.pg;
   if(neu)W.lines.push(l);
-  return {ok:true,msg:MSG(neu?'cr.start':'cr.done',{p:wsName(r)})+(a>0?MSG('cr.clear',{a:fmt(a)}):'')+(k!=='plain'&&!crMan(l)?MSG('cr.needMan'):'')};
+  const lack=crMark(l);
+  return {ok:true,msg:MSG(neu?'cr.start':'cr.done',{p:wsName(r)})+(a>0?MSG('cr.clear',{a:fmt(a)}):'')+(k!=='plain'&&!crMan(l)?MSG('cr.needMan'):'')+(lack?MSG('cr.lack',{g:xName(lack)}):'')};
+}
+function crMark(l){
+  const a=crMan(l),g=crGrade(l.r),lack=l.pg>0?null:wsRec(l.r).m.find(([k,q])=>wsAvail(k)<q);
+  l.hold=!a||a.eta>0||a.rest>0?'man':G.adStop&&!a.debt?'stop':g==='fine'&&!crFine(a)?'realm':'';
+  l.need=!l.hold&&lack?lack[0]:'';
+  return lack?lack[0]:'';
 }
 function crSetMan(i,id){
-  const l=G.ws&&G.ws.lines[i],a=adepts().find(x=>x.id===id&&!x.temp);if(!l||wsKind(l.r)==='plain')return {ok:false,msg:MSG('cr.no')};
-  if(!a){delete l.ad;return {ok:true,msg:MSG('cr.off')}}
-  if(l.ad===id){delete l.ad;return {ok:true,msg:MSG('cr.off')}}
+  const l=G.ws&&G.ws.lines[i],was=l&&crMan(l),a=adepts().find(x=>x.id===id&&!x.temp);if(!l||wsKind(l.r)==='plain')return {ok:false,msg:MSG('cr.no')};
+  if(!a){delete l.ad;crMark(l);return {ok:true,msg:MSG('cr.off')}}
+  if(l.ad===id){delete l.ad;crMark(l);return {ok:true,msg:MSG('cr.off')}}
   G.ws.lines.forEach(x=>{if(x.ad===id)delete x.ad});l.ad=id;a.job=null;a.why='';
-  return {ok:true,msg:MSG(a.eta>0||a.rest>0?'cr.onLater':'cr.on',{n:adName(a),p:wsName(l.r)})};
+  const lack=crMark(l);
+  return {ok:true,msg:MSG(a.eta>0||a.rest>0?'cr.onLater':'cr.on',{n:adName(a),p:wsName(l.r)})+(was?MSG('cr.swap',{n:adName(was)}):'')+(lack?MSG('cr.lack',{g:xName(lack)}):'')};
 }
 const crCands=l=>adFixed().filter(a=>{const o=adLine(a);return !o||o===l});
 function crLineHtml(l,i){
@@ -26381,13 +26398,13 @@ function crLineHtml(l,i){
   if(k==='plain')return h;
   const on=crMan(l);
   h+='<div class="tiny" style="margin-top:4px">'+(on?UT('ws.whoAd',{n:'<b>'+esc(adName(on))+'</b>'})+(on.debt?'·'+oweTag(on):'')+(on.eta>0?' '+UT('rt.left',{n:on.eta}):on.rest>0?' '+UT('cr.rest'):''):'<span class="muted">'+UT(crCands(l).length?'ws.whoNone':adFixed().length?'cr.busy':'cr.noMan')+'</span>')+'</div>'
-    +(crCands(l).length?'<button class="pixel-btn btn-sm btn-wide" data-act="crPick" data-i="'+i+'">'+UT(on?'pk.swap':'pk.send')+'</button>':'');
+    +(crCands(l).length?'<button class="pixel-btn btn-sm btn-wide" data-act="crWho" data-i="'+i+'">'+UT(on?'pk.swap':'pk.send')+'</button>':'');
   if(k==='cult'&&crShop(l.r)){const M=CRO().keepMax,v=l.keep||0,id='cr-k'+i;
     h+='<div class="tiny" style="margin-top:3px">'+UT('cr.keep',{n:'<b id="'+id+'-v">'+v+'</b>',h:goodHave(l.r)})+'</div>'+stepRow('<input id="'+id+'" type="range" min="0" max="'+M+'" step="1" value="'+v+'" data-chg="crKeep" data-i="'+i+'" data-lbl="'+id+'-v">',id,v<=0,v>=M)}
   return h;
 }
 CHG.crKeep=el=>{const l=wsOn()&&G.ws.lines[+el.dataset.i];if(l){l.keep=+el.value;save()}};
-ACT.crMan=el=>{const r=crSetMan(+el.dataset.i,el.dataset.id);toast(r.msg);if(r.ok){sfx.tap();save()}UI.render();refreshSheet()};
+ACT.crMan=el=>{const r=crSetMan(+el.dataset.i,el.dataset.id);toast(r.msg,4200);if(r.ok){sfx.tap();save()}UI.render();refreshSheet()};
 const crRecTxt=r=>recHtml(wsRec(r).m,r,wsRec(r).y,(k,q)=>COMM_MAP[k].cult&&((G.xinv||{})[k]||0)<q);
 function crRow(i,r,opt){
   opt=opt||{};const l=G.ws.lines[i],on=!!l&&l.r===r,dup=G.ws.lines.some(x=>x!==l&&x.r===r),k=wsKind(r),off=on||dup||opt.lock;
@@ -26415,7 +26432,7 @@ function crFreeHtml(){
 }
 ACT.crOpen=el=>{UI.s.crTab='cult';sfx.tap();crShow(+el.dataset.i)};
 ACT.crTab=el=>{UI.s.crTab=el.dataset.k;sfx.tap();crShow(+el.dataset.i)};
-ACT.crPick=el=>{const i=+el.dataset.i,r=crChange(i,el.dataset.r);if(r.ok){const l=G.ws.lines[i];UI.s.wsOpen=l.base+'|'+l.r+'|'+i}toast(r.msg,4200);if(!r.ok){sfx.bad();return}sfx.coin();UI.hideInfo();save();UI.render();refreshSheet()};
+ACT.crPick=el=>{const i=+el.dataset.i,r=crChange(i,el.dataset.r);if(r.ok){const l=G.ws.lines[i];UI.s.wsOpen=l.base+'|'+l.r+'|'+i}toast(r.msg,4200);if(!r.ok){sfx.bad();return}sfx.coin();UI.hideInfo();save();UI.render();refreshSheet();const l=G.ws.lines[i];if(!crMan(l)&&crCands(l).length)ACT.crWho({dataset:{i}})};
 'use strict';
 const OWO=()=>ODDS.owe;
 const oweList=()=>G.owe||(G.owe=[]);
@@ -30228,7 +30245,7 @@ ACT.pkOk=()=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PK){e.stopImmediatePropagation();pkClose()}},true);
 const pkCard=(face,head,lines)=>face+'<div>'+head+'</div>'+lines.filter(Boolean).map(t=>'<div class="tiny">'+t+'</div>').join('');
 const pkEmp=(e,...more)=>({id:e.id,html:pkCard(portraitEmp(e,48),'<b>【'+rankName(e.rank)+'】'+esc(e.name)+'</b>'+(e.cid?realmTag(e.cid):''),['<span class="muted">'+UT('pk.aff',{a:Math.round(empAff(e))})+'</span>·'+UT('pk.rate',{s:ratingStars(e)})].concat(more))});
-const pkCrew=e=>pkEmp(e,UT('dl.swapCou')+couStars(e));
+const pkCrew=e=>pkEmp(e,UT('dl.swapCou')+couStars(e)+'·'+UT('pk.com')+comStars(e)+crewAffTag(e));
 const pkAdept=a=>({id:a.id,html:pkCard(portraitHtml(a.cid,48),'<b>'+esc(adName(a))+'</b>'+realmTag(a.cid)+(a.debt?' <span class="tag red">'+oweTag(a)+'</span>':''),[UT('adp.brave',{b:adStars(a.cid)}),'<span class="muted">'+adState(a)+'</span>'])});
 const pkNpc=(n,tag)=>({id:n.cid,html:pkCard(portraitHtml(n.cid,48),'<b>'+esc(nameOf(n.cid))+'</b>'+realmTag(n.cid)+(tag||''),['<span class="muted">'+esc(npcRoleLabel(n))+'</span>',UT('pk.aff',{a:Math.round(R(n.cid).aff)})])});
 const pkNow=(label,name,act,data,many)=>'<div class="row small" style="margin:4px 0"><span>'+label+'<b>'+name+'</b></span>'+(many?'<button class="pixel-btn btn-sm" style="flex:none" data-act="'+act+'" '+(data||'')+'>'+UT('pk.swap')+'</button>':'')+'</div>';
@@ -30239,7 +30256,7 @@ ACT.facPick=el=>{
     items:L.map(({e,b})=>pkEmp(e,UT('pk.fac',{a:Math.round(b.out*100),b:Math.round(b.save*100)}))),
     ok:id=>ACT.facMan({dataset:{r,id:id||(on?on.id:'')}})});
 };
-ACT.crPick=el=>{
+ACT.crWho=el=>{
   const i=+el.dataset.i,l=wsOn()&&G.ws.lines[i];if(!l)return;const on=crMan(l);
   pkOpen({title:UT('pk.t.cr'),lead:UT('pk.l.cr',{g:esc(wsName(l.r))}),sel:on?on.id:'',none:{t:UT('pk.none'),d:UT('pk.none.cr')},items:crCands(l).map(pkAdept),ok:id=>ACT.crMan({dataset:{i,id}})});
 };
