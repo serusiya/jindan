@@ -71,11 +71,11 @@ main{flex:1;background:var(--panel2);overflow-y:auto;position:relative}
 .scene-wrap{position:relative;border:4px solid #0b0e1d;background:#000;overflow:hidden}
 #scene{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;aspect-ratio:16/9}
 .scene-badges{position:absolute;left:4px;right:4px;top:4px;display:flex;justify-content:space-between;pointer-events:none;gap:4px}
-.scene-store{position:absolute;left:4px;bottom:4px;pointer-events:none}
+.store-line{display:flex;gap:6px;margin-top:6px;cursor:pointer}.store-line .badge{flex:1;min-width:0;padding:4px 7px;box-sizing:border-box}.store-line .badge.full{color:#ff8d8d}
 .badge{background:#15182be6;color:var(--paper);border:2px solid #000;font-size:13px;padding:1px 5px}
 .badge.alert{background:var(--red);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.6}}
-.speech{position:absolute;left:6px;bottom:6px;max-width:78%;background:#f1f2f7ee;color:#15182b;border:2px solid #000;padding:3px 6px;font-size:14px;line-height:1.55;pointer-events:none}
+.speech{position:absolute;left:6px;bottom:6px;max-width:78%;background:#f1f2f7ee;color:#15182b;border:2px solid #000;padding:3px 6px;font-size:14px;line-height:1.55;pointer-events:none}.speech:empty{display:none}
 .loc-title{color:#e6e9f5;font-weight:bold;font-size:14px;margin:8px 2px 4px;display:flex;justify-content:space-between}
 .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .loc{padding:6px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:72px}
@@ -657,9 +657,10 @@ h1,h2,h3,h4,.stat .v,.rp-net,.money,.pixel-btn,.hbtn,.tag,.pill,.badge,.sh-title
       <div class="scene-wrap" id="scene-wrap">
         <canvas id="scene" width="320" height="180"></canvas>
         <div class="scene-badges"><span class="badge" id="badge-season">—</span><span class="badge alert hidden" id="badge-alert"></span></div>
-        <div class="scene-store"><span class="badge" id="badge-store"></span><br><span class="badge" id="badge-arr"></span></div>
         <div class="speech" id="speech"></div>
       </div>
+      <!-- 庫存一行（JINDAN 筆記第 203 條）：點了進倉庫頁 -->
+      <div class="store-line" data-act="go" data-go="warehouse"><span class="badge" id="badge-store"></span><span class="badge" id="badge-arr"></span></div>
       <div id="home-tip" class="notice hidden" style="margin-top:6px"></div>
       <div id="guild-meet"></div>
       <div id="fest-walk"></div>
@@ -729,7 +730,7 @@ const NAMES={
   trait:{loyal:'忠誠',greedy:'貪婪',cunning:'狡黠',vengeful:'復仇',strict:'嚴謹',generous:'豪爽',arrogant:'狂妄',gambler:'嗜賭',kind:'仁慈',stubborn:'固執',timid:'懦弱',suspicious:'猜忌',protective:'護短',taciturn:'寡言',hedonist:'享樂',lecher:'好色'},
   weak:{gambling:'嗜賭成性難以自拔',faith:'執迷長生畏懼壽盡',courtesan:'貪戀美色迷戀名伶',children:'溺愛後輩護短不講理',seafear:'貪生怕死謹慎過頭',pity:'心慈手軟憐憫凡人',henpecked:'懼怕道侶聽信枕邊風',grudge:'心胸狹隘睚眥必報',art:'痴迷功法殘卷玉簡',wine:'好酒貪杯尤愛靈酒',vanity:'貪圖聲名愛好虛榮',antique:'貪戀法寶古寶奇珍'},
   rare:{recipe:'丹方',tripod:'藥鼎',slip:'玉簡',vase:'玉瓶',mirror:'古鏡',seed:'靈種',egg:'靈卵',stele:'殘碑',seal:'法印',core:'妖丹',bone:'獸骨',token:'洞府令',scale:'逆鱗',array:'陣圖',embryo:'劍胎',armor:'戰甲'},
-  role:{rival:'同行大戶',official:'官吏',smuggler:'魔修',guard:'散修護院',guest:'行商',oiran:'名伶',concubine:'側室',xiu:'修士',sect:'宗門中人',disc:'親傳弟子'},
+  role:{rival:'同行大戶',official:'官吏',smuggler:'魔修',guard:'門客',guest:'行商',oiran:'名伶',concubine:'側室',xiu:'修士',sect:'宗門中人',disc:'親傳弟子'},
   gag:{
     xg1:['辟穀丹調味粉','五香、麻辣、椒鹽三種口味。辟穀的人說自己不饞，買得最多的也是他們。'],
     xg2:['逼真吐血丸','裝重傷用。附說明書：請先確認旁邊有人在看。'],
@@ -804,8 +805,8 @@ const fmt1=n=>(Math.round(n*10)/10).toLocaleString('en-US',{minimumFractionDigit
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 let G=null;
-const GAME_VER='0.5';
-const SAVE_VERS=['0.6','0.7',GAME_VER];
+const GAME_VER='0.7';
+const SAVE_VERS=['0.5','0.6',GAME_VER];
 const SAVE_GEN=3;
 const saveOK=o=>!!o&&typeof o==='object'&&saveVerOK(o.ver)&&o.fmt>=SAVE_GEN;
 const saveVerOK=v=>SAVE_VERS.includes(String(v));
@@ -1134,8 +1135,8 @@ const ODDS={
     wed:{payAff:10,payLoyal:1,ignAff:-3},
     poach:{payAff:5},
     frame:{payAff:10,ignAff:-15,jail:6}}
-  ,ronin:{name:'浪人頭（27_staff.js〔ronin〕）：最多結識人數、結識機率（指名、夜宴、遇襲）、結識好感、要錢次數門檻、各階金額（浪人、一～三階）、每升一階機率倍率',maxKnown:3,nominate:0.1,feast:0.15,ambush:0.3,aff:10,times:10,amt:[50,100,200,400],decay:0.75}
-  ,smugMeet:{name:'結識魔修與牽頭魔宗（21_trade.js、29_favors.js，JINDAN 筆記第 118 條）：指名偶遇、設宴混入機率、結識好感；倉有違禁品倍數 contraMul 與每旬聞風找上門 hold；拜訪魔修座上巧遇魔宗下層機率 sectP／好感≥sectAff 時 sectHiP',nominate:0.1,feast:0.15,aff:10,contraMul:3,hold:0.18,sectP:0.35,sectHiP:0.55,sectAff:40}
+  ,ronin:{name:'門客（27_staff.js〔ronin〕）：stone 築基以上一次要的靈石、stone2 當上宗門管事以後；還沒有前程的最多主動結識幾位、結識機率（指名、夜宴、遇襲）、結識好感、要錢次數門檻、各階金額（浪人、一～三階）、每升一階機率倍率',maxKnown:3,nominate:0.1,feast:0.15,ambush:0.3,aff:10,times:10,amt:[50,100,200,400],stone:5,stone2:10,decay:0.75}
+  ,smugMeet:{name:'結識魔修與牽頭魔宗（21_trade.js、36_sects.js，JINDAN 筆記第 118、200 條）：指名偶遇、設宴混入機率、結識好感；倉有違禁品倍數 contraMul 與每旬聞風找上門 hold；請託牽頭魔宗（36_sects.js，第 200 條）：魔修好感門檻 leadAff、結識好感 leadGain',nominate:0.1,feast:0.15,aff:10,contraMul:3,hold:0.18,leadAff:60,leadGain:20}
   ,bandit:{name:'海賊山賊猖獗（27_staff.js〔bandit〕）',turns:3,quellFame:3}
   ,urge:{name:'官府督促與打毀協商（32_works.js〔urge〕）：連續幾季人口減少；御救販售的份量倍數（缺口 × 市佔 × 倍數，各商號分攤）、旬數、失約與交滿的好感、交滿的知名度；推給同業的好感、推託的官員好感；打毀協商：幾旬內第幾次打毀就傳喚、交滿後的打毀冷卻、米問屋、魚屋只有打毀督促；收購價依好感三檔；不理傳喚或失約的罰款（現款比例、最低）',streak:3,mult:1,riotWin:36,riotN:2,riotCool:12,riotSys:['grain','beast'],affHi:60,affMid:30,price:{hi:1.2,mid:1,lo:0.8},fineRate:0.25,fineMin:2000,turns:9,failAff:20,doneAff:10,fame:[3,5],pushAff:40,refuseAff:30}
   ,works:{name:'大工程（32_works.js〔works〕）：外港開闢（飛舟奉行五階）、開闢道路（道中奉行五階，陸運運量倍數）與國產取立（遠國奉行六階）的公款、成功率依次數、失敗冷卻旬數、外港的知名度、國產取立的知名度（大事件；第三百七十八節起不再鎖定下限）',port:{cost:15000,fame:10},road:{cost:15000,fame:10,mult:2},kokusan:{cost:30000,fame:20},p:[0.4,0.7,1],cd:12}
@@ -1715,7 +1716,9 @@ const LINES={
     lo:['「不熟，只知道他的生意做得很大。」','「聽說過這個人，大家都說他……不好說。」']
   },
   ronin:{
-    line:['東家，在下又來叨擾了。打點門路的錢，還差一些……','聽說衙門那邊快有缺了，再打點一次，事情就成了。','散修落魄，不敢多求，只要這一回就好。','在下的劍還在，志氣也還在，只是缺些打點的錢。'],
+    line:['東家，在下又來叨擾了。打點門路的錢，還差一些……','聽說衙門那邊快有缺了，再打點一次，事情就成了。','落魄之人，不敢多求，只要這一回就好。','在下的劍還在，志氣也還在，只是缺些打點的錢。'],
+    lineSect:['宗門那邊說，再打點一次，山門就開了。上回也是這麼說的。','守山門的師兄收了東西，說長老收了東西，長老說……還差一些。','在下夜觀天象，今年必入宗門。去年看錯了，今年不會。','拜師的帖子寫好了，只差夾在裡頭的那一點靈石。'],
+    lineSect2:['長老的位子空著呢。空了二十年了，就差這一點。','我如今也是有差事的人了，出門都有人行禮。可惜長老出門，是別人替他走路。','掌門昨天多看了我一眼。這種事不能等，得趁熱打點。','山上什麼都好，就是往上的臺階特別貴。'],
     lineOfficial:['公事繁忙，抽空來一趟。上頭那位大人，還得再打點打點。','東家的恩情在下記著。再往上走一步，對你我都好。','衙門裡的規矩，你也明白——不打點，誰也升不上去。'],
     visit:['東家來了？有什麼事，直說便是。','自己人不必客套，要辦什麼，在下替你張羅。']
   },
@@ -3187,6 +3190,7 @@ const UI_TXT={
   'ppl.rl.war':'在正魔大戰中突破，修成{r}。',
   'ppl.rl.hurt':'在正魔大戰中受傷，跌為{r}。',
   'ppl.rl.root':'收徒大典上照出靈根，拜入{s}，成為{r}修士。',
+  'ppl.rl.desk':'打點門路，進了{s}當管事。','ppl.rl.seat':'升為{s}的長老。',
   'ppl.rl.join':'在收徒大典上拜入{s}。',
   'ppl.rl.leave':'築基有成，辭別離店，說這份人情會記著。',
   'ppl.cultLife':'（{a}）',
@@ -3325,7 +3329,7 @@ const UI_TXT={
   'dad.full.found':'靈氣滿了。衝擊金丹的條件列在下面，看你把店帶往哪一邊。','dad.full.core':'靈氣滿了。他在院子裡走來走去，燈都不用點。',
   'btn.dadFeed':'餵給老爹','btn.dadPill':'給予療傷丹，衝擊練氣',
   'ws.noWife':'夫人不在，工房停著。','reg.noCrown':'南溟諸島沒有王朝，也沒有官府：店開在這裡，倉地、人手、船隻、護院與商帖都不用申請，船隻進出南溟也不用泊位；相對地，沒有官府可以請託，也沒有商約；走私、黑貨沒人查，暗地裡的勾當也沒人追究。','pos.regional':'管整個地區',
-  'loc.mer':'商人','loc.cult':'修士','loc.evil':'魔道','loc.rival':'同行','loc.other':'其他商人','loc.guard':'相識的護院',
+  'loc.mer':'商人','loc.cult':'修士','loc.evil':'魔道','loc.rival':'同行','loc.other':'其他商人','loc.guard':'門客','role.guard0':'落魄客',
   'btn.tripFlower':'前往仙坊','btn.tripStall':'去擺攤',
   'rep.goodsRows':'<div class="rp-empty">本旬沒有買賣</div>',
   'rep.qty':'出{a}',
@@ -3657,7 +3661,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.9':'🚢 商路與委託採買',
   'wiki.WIKI_GUIDE.10':'派船老大走海路、車把式走陸路，帶著委託金到外地產地採買，價錢比官價便宜得多。要去的地區得先有泊位許可或關隘通行路引。帶回什麼，由受託人看當地物產與行情決定。產地每月有豐有歉，同一個月出發、去同一城的人太多，後去的人就買得少；空手回來的不算。路上有海難與山賊。商路頁頂端的地圖畫著各地航路，出門在外的人會在上面來回。人丁冊拿到五級可僱車隊管事、六級再僱船隊管事；有了他們，車把式、船老大可以排進自動排程，每旬照設定自動出發，不必親自交代。有了大掌櫃，還能在外地拉一條產地直達線，每旬固定送貨：產地是港口，只要船老大與泊位許可；產地在內陸，另要車把式與通行路引；南溟自由進出，不用許可。',
   'wiki.WIKI_GUIDE.11':'🤝 人脈',
-  'wiki.WIKI_GUIDE.12':'官員、同業、修士、名伶，都要一次次登門結識。頭一回拿老爹名帖備禮拜見，他修為越高，越少吃閉門羹。每次見面都是一場攻心：挑一份投其所好的禮，再看對方臉色表示心意。商人見過的錢多，錢給錯了檔次就像白送，得聽出他想要多少才打得動；交情深的商人話好說，一開場就鬆了一半。對方嘴上說的不一定是真話，說謊時偶爾會露出破綻，看出來了，只要別照他說的給，就算說中他的心思。交情到了 60 就是自己人，官員才肯聽你開口請託。請託要用掉人情，承諾過的事要兌現。登門時偶爾會巧遇別的客人，交情深的朋友也會託你引見官員。名聲越響，越見得到大人物；名聲響徹全城以後，要靠大事才能更上一層。魔修和落魄散修不掛招牌，只能在仙坊或路上碰見。每季最後一旬，坊市快報會印出本城的商號榜：家底榜看資產，名望看名聲，同業與行商一起排，各取前十名；歷期商號榜可在筆記的「紀錄」翻看；先擠進榜內，再往榜首爬。另有一些花邊八卦，真真假假；同業、行商見了你，也會拿來說上幾句。把他行貨賣給行商，他轉手賺的錢也會把他往商號榜上推。船老大、車把式到外地採買，有時會替你牽線認識當地的商人；這些外城友人見不到面，平日靠書信往來（每封用一次行動），交情深了也可以去他那裡作客（寄信、作客都在主畫面的「外城出遊」），他也會來訪，或來信訂貨，請你派人整批送去。',
+  'wiki.WIKI_GUIDE.12':'官員、同業、修士、名伶，都要一次次登門結識。頭一回拿老爹名帖備禮拜見，他修為越高，越少吃閉門羹。每次見面都是一場攻心：挑一份投其所好的禮，再看對方臉色表示心意。商人見過的錢多，錢給錯了檔次就像白送，得聽出他想要多少才打得動；交情深的商人話好說，一開場就鬆了一半。對方嘴上說的不一定是真話，說謊時偶爾會露出破綻，看出來了，只要別照他說的給，就算說中他的心思。交情到了 60 就是自己人，官員才肯聽你開口請託。請託要用掉人情，承諾過的事要兌現。登門時偶爾會巧遇別的客人，交情深的朋友也會託你引見官員。名聲越響，越見得到大人物；名聲響徹全城以後，要靠大事才能更上一層。魔修和落魄客不掛招牌，只能在仙坊或路上碰見。每季最後一旬，坊市快報會印出本城的商號榜：家底榜看資產，名望看名聲，同業與行商一起排，各取前十名；歷期商號榜可在筆記的「紀錄」翻看；先擠進榜內，再往榜首爬。另有一些花邊八卦，真真假假；同業、行商見了你，也會拿來說上幾句。把他行貨賣給行商，他轉手賺的錢也會把他往商號榜上推。船老大、車把式到外地採買，有時會替你牽線認識當地的商人；這些外城友人見不到面，平日靠書信往來（每封用一次行動），交情深了也可以去他那裡作客（寄信、作客都在主畫面的「外城出遊」），他也會來訪，或來信訂貨，請你派人整批送去。魔宗不見外人，得拜訪交情夠深的魔修，請他牽頭；每次引見一家，外地的魔宗也行。',
   'wiki.WIKI_GUIDE.13':'👥 店員',
   'wiki.WIKI_GUIDE.14':'學徒替你跑腿；夥計顧店頭，出貨價好一些；掌櫃管採購，商約能多撥到貨；大掌櫃總管全店，還會替你問候人脈。船老大、車把式負責商路，運獸、船隊管事替你排定他們的行程，保鏢守倉庫、護你出門。夥計、掌櫃與船老大、車把式可以互相改派，船老大的船跟著人走。店員會長進，也會動手腳，偶爾還會惹上麻煩；平常待他們好，比事後查帳有用：交情淺時給點零用錢，交情深了要常找來閒聊，閒聊時也會聊起以前的事；真正的心腹，閒聊時才會說出肯替你做的事。每種人手都只能先雇一名，要多雇，得先向官府申請許可；熟識的人才，也可以拿老爹的名帖作保延攬進店。',
   'wiki.WIKI_GUIDE.15':'🏛️ 官府',
@@ -4326,9 +4330,10 @@ const UI_TXT={
   'smug.meet.log.smug':'第一次走私貨運回時，接貨的人留下聯絡的暗號。',
   'smug.meet.log.nominate':'在仙坊隔壁雅間偶然碰上，攀談幾句便熟了。',
   'smug.meet.log.feast':'仙坊夜宴上混進來的客人，席間交換了門路。',
-  'face.title.ronin':'🗡️ 落魄散修來訪',
+  'face.title.ronin':'🗡️ 門客來訪',
   'ronin.ask':'要給他 {a} 兩打點門路嗎？',
   'ronin.askOfficial':'要給他 {a} 兩，再往上打點嗎？',
+  'ronin.askSect':'要給他 {a} 靈石打點山門嗎？','ronin.askSect2':'要給他 {a} 靈石，再往上打點嗎？','ronin.lead':'口裡說著要當官，卻只會找你要錢的人。','ronin.card':'平日找不到人，缺錢時自己會來。','ronin.card.paid':'前後給過 {n} 次。','ronin.log.paidSt':'給了 {a} 靈石打點山門。',
   'btn.roninGive':'給他 {c}',
   'btn.roninNo':'回絕',
   'ronin.label.nominate':'仙坊偶遇',
@@ -4338,7 +4343,7 @@ const UI_TXT={
   'ronin.log.feast':'仙坊夜宴上同席，聊起了出仕的打算。',
   'ronin.log.ambush':'你遇襲時，他路過拔刀相助，從此結識。',
   'ronin.log.paid':'給了 {a} 兩打點門路。',
-  'spend.ronin':'落魄散修打點：{n}',
+  'spend.ronin':'門客打點：{n}',
   'home.evt.lead':'<div class="tiny muted" style="margin-bottom:6px">你回到店裡，帳房說有人在等你……</div>',
   'home.evt.leadShop':'<div class="tiny muted" style="margin-bottom:6px">正忙著，帳房進來說有人求見……</div>',
   'fav.rconsignSea':'官船捎帶',
@@ -5751,7 +5756,7 @@ Object.assign(UI_TXT,{
   'al.lblL':'魔道','al.lblR':'正道'
 });
 Object.assign(UI_TXT,{
-  'sec.lock.evil1':'魔宗山門深鎖，外人無門可入，需先透過城裡魔修牽頭結識。',
+  'sec.lock.evil1':'魔宗山門深鎖，得請交情夠深的魔修牽頭。',
   'sec.lock.evilUp':'得先認識這家魔宗的下層管事，才有門路往長老、掌門拜訪。'
 });
 Object.assign(UI_TXT,{
@@ -6079,6 +6084,12 @@ Object.assign(UI_TXT,{
 Object.assign(UI_TXT,{
   'xlot.t':'🌿 修士急賣','xlot.eff':'{g} × {q}，約行情的一半。儲物陣現有 {h} 件。','xlot.room':'儲物陣只放得下 {n} 件。','xlot.noRoom':'儲物陣滿了，收不下。',
   'xlot.yes':'全收 {q} 件<br>{a}','xlot.half':'收一半 {q} 件<br>{a}','xlot.no':'不用了','xlot.log':'買下他急賣的{g} × {q}，好感 +{d}。'
+});
+Object.assign(UI_TXT,{
+  'sec.lead':'牽頭魔宗','sec.lead.d':'他替你引見一家還沒往來的魔宗。','sec.lead.none':'「眼下沒有哪家好替你引見。」',
+  'sec.lead.okHome':'{a}壓低聲音：「{s}的{n}欠我一回酒錢，我替你說過了。」往後可以上山拜訪他。好感 −{c}',
+  'sec.lead.okFar':'{a}寫了張條子，墨跡自己燒掉了：「{s}的{n}收到了。」往後可以跟他通信。好感 −{c}',
+  'sec.lead.log':'請他牽頭，認識了{s}的人。好感 −{c}','sec.lead.log2':'經{a}牽頭結識，好感 {g}'
 });
 const MSG_TXT={
   'hb.short':'白銀不足，這一檔要 {a} 兩。',
@@ -6488,12 +6499,13 @@ const MSG_TXT={
   'bandit.quell.ok.land':'官兵進山搜剿，山賊潰散，商路恢復暢通。知名度 +{f}。',
   'meet.smuggler':'這種人不會在門口掛招牌，得先有門路才找得到。',
   'smug.meet.nominate':'隔壁雅間傳來陌生的笑聲，你順勢結識了魔修「{n}」。',
+  'ronin.shortSt':'靈石不夠。','ronin.join':'「{n}」竟然真的進了{s}，當上{p}。往後有事，直接找他便是。','ronin.rise':'「{n}」竟然升了{s}的{p}。門口掃地的弟子都改口叫師叔了。','ronin.joinFar':'「{n}」竟然真的進了{s}，當上{p}。山高路遠，往後有事寫信給他。',
   'ronin.short':'白銀不夠。',
   'ronin.thanks':'「{n}」收下錢，鄭重一揖。',
   'ronin.no':'對方嘆了口氣，說改天再來。',
-  'ronin.appoint':'「{n}」終於謀得官職：{p}。往後有事，直接找他便是。',
+  'ronin.appoint':'「{n}」竟然真的當上了{p}。往後有事，直接找他便是。',
   'ronin.promote':'「{n}」升任{p}。',
-  'ronin.meet.nominate':'隔壁雅間有位落魄修士，你順勢結識了落魄散修「{n}」。',
+  'ronin.meet.nominate':'隔壁雅間有位落魄客，你順勢結識了「{n}」。',
   'rfav.notLocal':'這件事只有本地區的官員能辦。',
   'rfav.noGoods':'眼下沒有能買賣的本業貨，這件事辦不成。',
   'rfav.short':'白銀不足，要先付 {a} 兩。',
@@ -7024,11 +7036,14 @@ const NEWS_TXT={
   "bandit.quelled.land":"⚔️【討賊】「{n}」出兵剿滅山賊，商路恢復暢通。",
   "bandit.smugRobbed":"🏴‍☠️【海賊】走私船回港途中遭海賊打劫，「{name2}」損失 {lost} 單位。",
   "smug.meet":"🕯️【門路】接貨的人留下聯絡的暗號：從此認識了魔修「{n}」。",
-  "ronin.rescue":"⚔️【遇襲】途中遭人埋伏，落魄散修「{n}」路過拔刀相助，賊人四散，你毫髮無傷。",
-  "ronin.appoint":"🏯【出仕】落魄散修「{n}」謀得官職，出任{p}；原任「{o}」調往{c}。",
+  "ronin.rescue":"⚔️【遇襲】途中遭人埋伏，落魄客「{n}」路過拔刀相助，賊人四散，你毫髮無傷。",
+  "ronin.appoint":"🏯【出仕】門客「{n}」竟然真的當上了{p}；原任「{o}」調往{c}。",
   "ronin.follow":"🏯【調任】「{n}」隨你的門路調任本城{p}；原任「{o}」調往{c}。",
   "ronin.followNo":"🏯【調任】「{n}」隨你的門路調任本城{p}。",
-  "ronin.followAll":"🗡️【落魄散修】你認識的散修護院也跟著來到本城。",
+  "ronin.followAll":"🗡️【門客】你的門客也跟著來到本城。",
+  "ronin.join":"⛰️【入宗】門客「{n}」竟然真的進了{s}，當上{p}；原本管事的「{o}」回去掃山門。",
+  "ronin.joinNo":"⛰️【入宗】門客「{n}」竟然真的進了{s}，當上{p}。",
+  "ronin.rise":"⛰️【升座】「{n}」竟然升了{s}的{p}。長老會上多擺了一張椅子。",
   "ronin.promote":"🏯【升官】「{n}」升任{p}；原任「{o}」調往{c}。",
   "of.meet":"🤝【牽線】{k}「{e}」在【{c}】替你結識了當地的{role}「{m}」，往後可以書信往來。",
   "of.greet":"順道問候【{c}】的「{m}」，好感 +{g}；看在交情上，這趟的貨也便宜了些。",
@@ -7494,9 +7509,17 @@ Object.assign(NEWS_TXT,{
 Object.assign(NEWS_TXT,{
   'arr.up':'🌀【儲物陣】{f}的老爹在後院又畫了一層儲物陣。鄰居說看見他把一整車貨塞進一只茶壺。','fac.up':'🏺【工坊】工坊擴建完工，每條線坐得下 {n} 個工人。隔壁的狗從此睡不了午覺。'
 });
+Object.assign(NEWS_TXT,{
+  'sec.lead':'🌑【牽頭】經「{a}」引見，認識了{s}的「{n}」。'
+});
 const CHANGELOG=[
   {date:'2026年12月24日',items:[
-    '財務主事的「本境留貨」「留貨承辦」兩項請託取消；已經開始的照樣做完。'
+    '財務主事的「本境留貨」「留貨承辦」兩項請託取消；已經開始的照樣做完。',
+    '認識魔宗改成請託：拜訪好感 60 以上的魔修，請他牽頭，每次引見一家，外地的魔宗也行。不再靠拜訪時碰運氣。',
+    '修士頁的護院改叫門客，也有完整的人物卡。築基的門客改要靈石；給不給隨你。',
+    '宗門長老多出來時的分工：第三位以上都管修復殘件。',
+    '主畫面的倉庫與儲物陣數量移到小動畫下方，快滿時變紅，點了進倉庫頁。',
+    '版本升為 0.7，原本的存檔可以接著玩。'
   ]},
   {date:'2026年12月23日',items:[
     '產地直達線放寬：產地是港口，只要一名船老大與泊位許可；產地在內陸，才另要車把式與通行路引；南溟自由進出，不用許可，店開在南溟也能拉線。商路頁的直達線卡一直都在，條件沒齊會列出缺什麼。',
@@ -7782,7 +7805,7 @@ const HOME_ROLES=[['oiran',8,20],['rival',[4,5],28],['guest',0,22],['guard',2]];
 const GTRADES=['rice','food','wood','silk'];
 const GTRADE_SYS={rice:['grain'],food:['beast'],wood:['iron'],silk:['jade']};
 function guestTrade(n){if(!n||n.role!=='guest')return null;if(!GTRADE_SYS[n.gtr])n.gtr=pick(GTRADES);return n.gtr}
-function npcRoleLabel(n){if(!n)return '';if(n.sp)return FAC(n.sp.sid).name+'·'+sectTitle(n)+(n.sp.t===1?UT('sec.duty.'+n.sp.d):'');if(n.role==='guest')return UT('role.guestTrade',{a:NM('gtrade',guestTrade(n))});if(n.role==='xiu')return realmShort(n.cid)+ROLE_LABEL.xiu;if(n.role==='disc')return dsLabel(n);return ROLE_LABEL[n.role]||''}
+function npcRoleLabel(n){if(!n)return '';if(n.sp)return FAC(n.sp.sid).name+'·'+sectTitle(n)+(n.sp.t===1?UT('sec.duty.'+n.sp.d):'');if(n.role==='guest')return UT('role.guestTrade',{a:NM('gtrade',guestTrade(n))});if(n.role==='xiu')return realmShort(n.cid)+ROLE_LABEL.xiu;if(n.role==='disc')return dsLabel(n);if(n.role==='guard')return (realmIdx(CH(n.cid))>0?realmShort(n.cid):'')+(factionKnown(n.cid)?ROLE_LABEL.guard:UT('role.guard0'));return ROLE_LABEL[n.role]||''}
 function ensureGuestTrades(cityId){
   if(!G||!G.world)return;
   const known=new Set(G.known||[]),L=Object.values(G.world.npcs).filter(n=>n.cityId===cityId&&n.role==='guest'&&!n.hired&&alive(n.cid));
@@ -12726,7 +12749,8 @@ function setTicker(){
 function renderHome(){
   const city=homeCity();
   $('#badge-season').textContent=UT('home.season',{i:SEASON_ICON[season()],s:seasonName(season()),c:CYCLE_NAMES[G.cycle-1]});
-  {const st=$('#badge-store');if(st)st.textContent=UT('scene.store',{u:Math.round(invUsed()),c:invCap()});const ar=$('#badge-arr');if(ar)ar.textContent=UT('scene.arr',{u:Math.round(arrUsed()),c:arrCap()})}
+  {const put=(id,k,u,c)=>{const el=$(id);el.textContent=UT(k,{u:fmt(Math.round(u)),c:fmt(c)});el.classList.toggle('full',c>0&&u>=c*0.95)};
+   put('#badge-store','scene.store',invUsed(),invCap());put('#badge-arr','scene.arr',arrUsed(),arrCap())}
   const al=$('#badge-alert');
   let a='';if(warHome())a=UT('home.war',{n:warLeft()});else if(tideHome()>=0)a=UT('home.tide.'+tideHome(),{n:tideLeft()});else if(disasterNow())a=UT('home.dis.'+G.disaster.type);else if(banditHome())a=UT('home.bandit.'+G.bandit.type);else if(dbNow())a=UT('home.dabi');else if(dbParade())a=UT('home.duokui');else if(sumoActive())a=UT('home.sumo');else if(dmySect())a=UT('home.dmy',{s:FAC(dmySect()).name});else if(G.festival)a='🏮 '+G.festival;else if((G.staple.idx||1)>2.2)a=UT('home.riot');else if(Object.values(G.mk).some(m=>m.ev>1.5))a=UT('home.market');
   al.textContent=a;al.classList.toggle('hidden',!a);
@@ -13171,7 +13195,7 @@ function personBlock(cid,ctx){
     if(r.verified)h+=UT('ppl.personBlock.9',{a:esc(weakName(c.weakness))})+'</b></div>';
     else h+=UT('ppl.personBlock.10');
     if(gm){h+=gmCanvassRow(cid);return h+'</div>'}
-    h+=foreignReg(n)?letterRowHtml(cid):prNeed(cid)?prRowHtml(cid):visitRowHtml(cid);
+    h+=n.role==='guard'?roninRowHtml(cid):foreignReg(n)?letterRowHtml(cid):prNeed(cid)?prRowHtml(cid):visitRowHtml(cid);
     h+=promiseLines(cid)+tributeStatus(cid);
   }
   return h+'</div>';
@@ -13197,7 +13221,7 @@ function cardGag(cid){
   UI.showInfo(esc(nameOf(cid)),'<div style="display:flow-root">'+portraitHtml(cid,56)+'<div class="small">'+esc(TX('cardGag',{f:G.me.name.slice(0,1)}))+'</div></div>');
 }
 ACT.visit=el=>{
-  if(roninOfficial(el.dataset.cid)&&el.dataset.err!=='1'){roninVisit(el.dataset.cid);return}
+  if((roninOfficial(el.dataset.cid)||roninMid(el.dataset.cid)&&!sectLock(npc(el.dataset.cid))&&!foreignReg(npc(el.dataset.cid)))&&el.dataset.err!=='1'){roninVisit(el.dataset.cid);return}
   if(isEnemy(el.dataset.cid)){toast(MSG('visit.1'));return}
   if(snubbed(el.dataset.cid)){toast(MSG('visit.snub'));return}
   const cid=el.dataset.cid,card=el.closest('.card'),sel=card&&card.querySelector('.gift-sel');
@@ -13289,9 +13313,7 @@ SHEETS.residences=()=>{
     if(!all.length)h+=UT('ppl.residences.2');
   }else if(tab==='evil')h+=maTabHtml();
   else{
-    h+=xiuTabHtml();
-    const G_=cityNpcs(G.cityId,'guard').filter(n=>factionKnown(n.cid)&&!n.hired);
-    if(G_.length)h+=groupHead(UT('loc.guard'))+'<div>'+G_.map(n=>factionPersonLink(n.cid,'')).join(' ')+'</div>';
+    h+=xiuTabHtml()+roninListHtml();
   }
   return {title:UT('ppl.residences'),html:h};
 };
@@ -18566,7 +18588,7 @@ function migrateSave(){
   sectSync();
   facMigrate();
   (G.emps||[]).forEach(e=>{if(e.rank==='chief'&&e.fleeAt!==undefined&&chiefRoot(e))delete e.fleeAt});
-  if(G.ronin&&(G.ronin.ids||[]).some(c=>npc(c)&&npc(c).cityId!==G.cityId)&&typeof roninFollow==='function')roninFollow(t=>pushNews(t));
+  if(G.ronin&&(G.ronin.ids||[]).some(c=>npc(c)&&!roninMid(c)&&npc(c).cityId!==G.cityId)&&typeof roninFollow==='function')roninFollow(t=>pushNews(t));
   G.fameFloor=0;
   if(G.helpOff&&(G.fame||0)<ODDS.help.stopFame&&!G.helpOff2)G.helpOff=false;
   G.helpOff2=true;
@@ -18839,8 +18861,10 @@ function doBanditFavor(cid,n,r,f){return {ok:true,status:'held',msg:MSG('bandit.
 'use strict';
 const RONIN=()=>G.ronin||(G.ronin={ids:[],paid:{},official:null,next:0});
 const roninOfficial=cid=>!!(G&&G.ronin&&G.ronin.official===cid&&npc(cid)&&npc(cid).pos);
+const roninMid=cid=>{const n=npc(cid);return !!(n&&n.sp&&n.sp.x)};
+const roninWait=()=>RONIN().ids.filter(c=>npc(c)&&alive(c)&&!roninOfficial(c)&&!roninMid(c));
 function meetRonin(how){
-  const R_=RONIN();if(R_.ids.length>=ODDS.ronin.maxKnown)return null;
+  const R_=RONIN();if(roninWait().length>=ODDS.ronin.maxKnown)return null;
   let L=cityNpcs(G.cityId,'guard').filter(n=>!R_.ids.includes(n.cid)&&!(G.rel[n.cid]&&G.rel[n.cid].bond)&&!n.hired&&!G.emps.some(e=>e.cid===n.cid)).map(n=>n.cid);
   if(!L.length){
     const far=everyone().filter(n=>n.role==='guard'&&n.cityId!==G.cityId&&sideFit(CH(n.cid),G.cityId)&&alive(n.cid)&&!(G.rel[n.cid]&&G.rel[n.cid].bond)&&!n.hired&&!G.emps.some(e=>e.cid===n.cid));
@@ -18856,28 +18880,53 @@ function meetRonin(how){
   setAff(r,clamp(r.aff+ODDS.ronin.aff,0,100));logRel(cid,UT('ronin.log.'+how));
   return cid;
 }
+const roninStone=cid=>realmIdx(CH(cid))>=2;
+function roninDesk(f){
+  const L=['sell','buy'].map(d=>({d,o:Object.values(G.world.npcs).find(n=>n.sp&&n.sp.sid===f.id&&n.sp.t===1&&n.sp.d===d&&alive(n.cid))||null})).filter(x=>!(x.o&&x.o.sp.x));
+  const a=x=>x.o?((G.rel[x.o.cid]&&G.rel[x.o.cid].bond)?1+(G.rel[x.o.cid].aff||0):0):-1;
+  return L.sort((x,y)=>a(x)-a(y))[0]||null;
+}
+function roninSect(cid){
+  const own=sectOf(CH(cid)),ok=f=>f&&!pathSect(f.id)&&!!roninDesk(f);if(own&&ok(FAC(own)))return FAC(own);
+  const L=ALL_SECTS().filter(f=>ok(f)&&(!isEvilSect(f)||homeEvil())),N=L.filter(f=>!Object.values(G.world.npcs).some(n=>n.sp&&n.sp.x&&n.sp.sid===f.id));
+  return pick(N.length?N:L)||null;
+}
+function roninJoin(cid){
+  const f=roninSect(cid),n=npc(cid),r=R(cid);if(!f)return null;
+  const {d,o}=roninDesk(f);if(o){delete o.sp;o.role=offAlt(CH(o.cid))}
+  realmSet(cid,{sect:f.id,spos:'執事'},'desk');n.sp={sid:f.id,t:1,d,x:1};n.role='sect';n.pos=null;n.cityId=f.city;
+  r.lockAff=true;setAff(r,100);addKnown(cid);RONIN().paid[cid]=0;
+  return {f,o};
+}
+function roninRise(cid){
+  const n=npc(cid),f=FAC(n.sp.sid);
+  realmSet(cid,{sect:f.id,spos:'長老'},'seat');n.sp={sid:f.id,t:2,d:'mid',x:1};
+  RONIN().ids=RONIN().ids.filter(c=>c!==cid);delete RONIN().paid[cid];sectSync();return f;
+}
 function roninTick(log){
   const R_=RONIN(),O=ODDS.ronin;R_.ask=null;
-  R_.ids=R_.ids.filter(c=>npc(c)&&alive(c));if(!R_.ids.length)return;
+  R_.ids=R_.ids.filter(c=>npc(c)&&alive(c)&&!npc(c).hired&&(npc(c).role==='guard'||roninOfficial(c)||roninMid(c)));
+  cityNpcs(G.cityId,'guard').forEach(n=>{if(!n.hired&&factionKnown(n.cid)&&!isEnemy(n.cid)&&!R_.ids.includes(n.cid)){R_.ids.push(n.cid);R_.paid[n.cid]=R_.paid[n.cid]||0}});
+  if(!R_.ids.length)return;
   let cid=null,amt=0;
-  if(R_.ids.some(c=>npc(c).cityId!==G.cityId))return;
+  if(R_.ids.some(c=>!roninMid(c)&&npc(c).cityId!==G.cityId))return;
   const off=R_.official&&roninOfficial(R_.official)?R_.official:null,rk=off?npc(off).pos.rank:0;
-  const L=R_.ids.filter(c=>!(c===off&&rk>=4));
-  if(L.length&&chance(inspectChance()*Math.pow(O.decay,rk))){cid=L[R_.next%L.length];R_.next=(R_.next+1)%L.length;amt=cid===off?O.amt[rk]:O.amt[0]}
+  const L=R_.ids.filter(c=>!pathFoe(c)&&(c===off?rk<4:roninMid(c)?npc(c).sp.t===1:roninStone(c)||!off&&!noCrown()));
+  if(L.length&&chance(inspectChance())){const c=L[R_.next%L.length];R_.next=(R_.next+1)%L.length;if(c!==off||chance(Math.pow(O.decay,rk))){cid=c;amt=c===off?O.amt[rk]:roninMid(c)?O.stone2:roninStone(c)?O.stone:O.amt[0]}}
   if(!cid)return;
-  R_.ask={cid,amt,turn:G.turn};queueHomeEvent({type:'ronin',cid});
+  R_.ask={cid,amt,st:cid!==off&&roninStone(cid)?1:0,turn:G.turn};queueHomeEvent({type:'ronin',cid});
 }
 function roninCard(e){
   const A=RONIN().ask;if(!A||A.cid!==e.cid||A.turn!==e.turn)return null;
-  const off=roninOfficial(A.cid),k=off?'ronin.askOfficial':'ronin.ask';
-  return {line:TX(off?'ronin.lineOfficial':'ronin.line'),effect:UT(k,{a:fmt(A.amt)}),
-    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="roninGive" '+(G.silver<A.amt?'disabled':'')+'>'+UT('btn.roninGive',{c:coinHtml('silver',A.amt)})+'</button><button class="pixel-btn btn-sm" data-act="roninNo">'+UT('btn.roninNo')+'</button></div>'};
+  const off=roninOfficial(A.cid),k=A.st?roninMid(A.cid)?'ronin.askSect2':'ronin.askSect':off?'ronin.askOfficial':'ronin.ask';
+  return {line:TX(A.st?roninMid(A.cid)?'ronin.lineSect2':'ronin.lineSect':off?'ronin.lineOfficial':'ronin.line'),effect:UT(k,{a:fmt(A.amt)}),
+    buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="roninGive" '+((A.st?G.stone||0:G.silver)<A.amt?'disabled':'')+'>'+UT('btn.roninGive',{c:coinHtml(A.st?'stone':'silver',A.amt)})+'</button><button class="pixel-btn btn-sm" data-act="roninNo">'+UT('btn.roninNo')+'</button></div>'};
 }
 function roninFollow(put){
   const R_=G.ronin;if(!R_)return;R_.ask=null;
   R_.ids=R_.ids.filter(c=>npc(c)&&alive(c));if(!R_.ids.length)return;
   let other=false;
-  R_.ids.forEach(c=>{const n=npc(c);if(n.cityId===G.cityId)return;
+  R_.ids.forEach(c=>{const n=npc(c);if(n.cityId===G.cityId||roninMid(c))return;
     if(roninOfficial(c)){const from=CITY(n.cityId).name,s=roninSeat(c,n.pos.posId);put(s.old?NEWS('ronin.follow',{n:nameOf(c),p:s.title,o:nameOf(s.old),c:s.far}):NEWS('ronin.followNo',{n:nameOf(c),p:s.title}));logRel(c,MSG('log.transferIn',{c:from,p:s.title}))}
     else{n.cityId=G.cityId;other=true}});
   if(other)put(NEWS('ronin.followAll'));
@@ -18893,12 +18942,17 @@ function roninSeat(cid,posId){
 }
 ACT.roninGive=()=>{
   const R_=RONIN(),A=R_.ask;if(!A){UI.hideInfo();return}
-  if(G.silver<A.amt){toast(MSG('ronin.short'));return}
-  payPublic('spend.ronin|'+A.cid,A.amt);R_.ask=null;
+  if((A.st?G.stone||0:G.silver)<A.amt){toast(MSG(A.st?'ronin.shortSt':'ronin.short'));return}
+  if(A.st)addStone(-A.amt);else payPublic('spend.ronin|'+A.cid,A.amt);
+  R_.ask=null;
   const cid=A.cid,O=ODDS.ronin;R_.paid[cid]=(R_.paid[cid]||0)+1;
   let msg=MSG('ronin.thanks',{n:nameOf(cid)}),news=null;
   if(R_.paid[cid]>=O.times){
-    if(!R_.official){
+    if(roninMid(cid)){
+      if(npc(cid).sp.t===1){const f=roninRise(cid),v={n:nameOf(cid),s:f.name,p:sectTitle(npc(cid))};news=NEWS('ronin.rise',v);msg=MSG('ronin.rise',v)}
+    }else if(!roninOfficial(cid)&&roninStone(cid)){
+      const J=roninJoin(cid);if(J){const v={n:nameOf(cid),s:J.f.name,p:sectTitle(npc(cid)),o:J.o?nameOf(J.o.cid):''};news=NEWS(J.o?'ronin.join':'ronin.joinNo',v);msg=MSG(foreignReg(npc(cid))?'ronin.joinFar':'ronin.join',v)}
+    }else if(!roninOfficial(R_.official)){
       const s=roninSeat(cid,posPick(1).id);R_.official=cid;R_.paid[cid]=0;
       news=NEWS('ronin.appoint',{n:nameOf(cid),p:s.title,o:s.old?nameOf(s.old):'',c:s.far});msg=MSG('ronin.appoint',{n:nameOf(cid),p:s.title});
     }else if(roninOfficial(cid)&&npc(cid).pos.rank<4){
@@ -18906,14 +18960,22 @@ ACT.roninGive=()=>{
       news=NEWS('ronin.promote',{n:nameOf(cid),p:s.title,o:s.old?nameOf(s.old):'',c:s.far});msg=MSG('ronin.promote',{n:nameOf(cid),p:s.title});
     }
   }
-  logRel(cid,UT('ronin.log.paid',{a:fmt(A.amt)}));
+  logRel(cid,UT(A.st?'ronin.log.paidSt':'ronin.log.paid',{a:fmt(A.amt)}));
   if(news){pushNews(news);addKnown(cid)}
   sfx.coin();UI.hideInfo();toast(msg,4600);UI.render();
 };
 ACT.roninNo=()=>{const R_=RONIN();R_.ask=null;UI.hideInfo();toast(MSG('ronin.no'),3200)};
 function roninRescue(){
-  if(RONIN().ids.length>=ODDS.ronin.maxKnown||!chance(ODDS.ronin.ambush))return null;
+  if(roninWait().length>=ODDS.ronin.maxKnown||!chance(ODDS.ronin.ambush))return null;
   return meetRonin('ambush');
+}
+function roninRowHtml(cid){
+  const k=RONIN().paid[cid]||0;
+  return '<div class="tiny muted" style="margin-top:4px">'+(k>0?UT('ronin.card.paid',{n:k}):'')+UT('ronin.card')+'</div>';
+}
+function roninListHtml(){
+  const L=cityNpcs(G.cityId,'guard').filter(n=>factionKnown(n.cid)&&!n.hired&&alive(n.cid)).sort((a,b)=>listCmp(a.cid,b.cid));
+  return L.length?'<div id="ronin-list" style="border-top:2px solid #7d86a8;margin-top:12px;padding-top:2px">'+groupHead(UT('loc.guard'))+'<div class="tiny muted" style="text-align:center;margin-bottom:4px">'+UT('ronin.lead')+'</div>'+L.map(n=>personBlock(n.cid,'res')).join('')+'</div>':'';
 }
 function roninVisit(cid){
   outVisit(cid,()=>{if(!spendVisitAP())return;
@@ -19673,19 +19735,6 @@ function chanceMeetPool(host){
 }
 function chanceMeetRoll(host){
   const C=ODDS.chanceMeet,hn=npc(host);
-  if(hn&&hn.role==='smuggler'&&G.chanceMeetT!==G.turn){
-    const SM=ODDS.smugMeet,p=(R(host).aff>=(SM.sectAff||40))?SM.sectHiP:SM.sectP;
-    const evL=Object.values(G.world.npcs).filter(n=>n.sp&&n.sp.t===1&&alive(n.cid)&&!jailed(n)&&!isEnemy(n.cid)&&!(G.rel[n.cid]&&G.rel[n.cid].bond)&&typeof isEvilSect==='function'&&isEvilSect(FAC(n.sp.sid))&&FAC(n.sp.sid).region_id===homeCity().region_id);
-    if(evL.length&&chance(p)){
-      const n=pick(evL),cid=n.cid,r=R(cid);G.chanceMeetT=G.turn;
-      const g=Math.max(0,Math.min(rint(C.gainMin,C.gainMax),100-r.aff));
-      setAff(r,clamp(r.aff+g,0,100));r.met=true;r.seen=true;addKnown(cid);
-      r.bond={mult:0.6,label:UT('cm.bond',{a:nameOf(host)})};
-      logRel(cid,UT('cm.log.new',{a:nameOf(host),g}));logRel(host,UT('cm.log.host',{a:nameOf(cid)}));
-      const line=TX('chanceMeet.new.merchant',{n:FAC(n.sp.sid).name+'·'+nameOf(cid)});
-      return sideCard(cid,line,UT('cm.gain',{n:nameOf(cid),g}));
-    }
-  }
   if(G.chanceMeetT===G.turn||!chance(C.p))return '';
   const L=chanceMeetPool(host);if(!L.length)return '';
   const off=!!(hn&&hn.pos),same=L.filter(n=>!!n.pos===off);
@@ -24921,7 +24970,7 @@ function sectSync(){
   const N=G.world.npcs,all=Object.values(N).filter(n=>n.sp);
   all.forEach(n=>{if(!alive(n.cid)){delete n.sp;return}if(sectOf(CH(n.cid))!==n.sp.sid||n.hired){delete n.sp;if(n.role==='sect')n.role=offAlt(CH(n.cid))}else n.role='sect'});
   ALL_SECTS().forEach(f=>{
-    const mine=all.filter(n=>n.sp&&n.sp.sid===f.id);
+    const mine=all.filter(n=>n.sp&&n.sp.sid===f.id&&!(n.sp.x&&n.sp.t===2));
     seatsOfSect(f).sort((a,b)=>b[0]-a[0]).forEach(([t,d])=>{
       const i=mine.findIndex(n=>n.sp.t===t&&n.sp.d===d);if(i>=0){mine.splice(i,1);return}
       const head=N[f.leader],ok=c=>offstageOK(c)||(c.id===f.leader&&head&&!head.pos&&!head.hired&&!head.sp&&alive(c.id));
@@ -24941,7 +24990,7 @@ function secHasEvilLow(sid){
 const coreFar=n=>!!(n&&n.sp&&n.sp.t===3&&dadFound()&&foreignReg(n));
 const coreBoss=sid=>dadFound()&&!sectsOf(homeRegion()).some(isEvilSect)&&ODDS.domain.bm[homeRegion()]===sid;
 function sectLock(n){
-  if(!n||!n.sp)return '';
+  if(!n||!n.sp||n.sp.x)return '';
   if(foreignReg(n)&&n.sp.t>1&&!coreFar(n))return 'far';
   const f=FAC(n.sp.sid);
   if(f&&typeof isEvilSect==='function'&&isEvilSect(f)){
@@ -24951,6 +25000,25 @@ function sectLock(n){
   }
   return dadIdx()>=n.sp.t-1?'':'dad'+(n.sp.t-1);
 }
+function evilLeads(){
+  if(!G||!G.world||homeEvil()||corePath()==='right')return [];
+  return ALL_SECTS().filter(f=>isEvilSect(f)&&!secHasEvilLow(f.id)).map(f=>({f,L:Object.values(G.world.npcs).filter(n=>n.sp&&n.sp.sid===f.id&&n.sp.t===1&&alive(n.cid)&&!jailed(n)&&!isEnemy(n.cid))})).filter(x=>x.L.length);
+}
+function evilLeadDo(cid){
+  const A=evilLeads(),r=R(cid),O=ODDS.smugMeet;if(!A.length||r.aff<O.leadAff||!dealReady(cid))return UT('sec.lead.none');
+  const H=A.filter(x=>x.f.region_id===homeRegion()),{f,L}=pick(H.length?H:A),n=pick(L),t=R(n.cid);
+  addKnown(n.cid);t.met=true;t.seen=true;t.bond={mult:0.6,label:UT('cm.bond',{a:nameOf(cid)})};setAff(t,clamp(Math.max(t.aff||0,O.leadGain),0,100));
+  setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;
+  logRel(cid,UT('sec.lead.log',{s:f.name,c:REQ_AFF.normal}));logRel(n.cid,UT('sec.lead.log2',{a:nameOf(cid),g:O.leadGain}));
+  pushNews(NEWS('sec.lead',{a:nameOf(cid),s:f.name,n:nameOf(n.cid)}));
+  return UT(f.region_id===homeRegion()?'sec.lead.okHome':'sec.lead.okFar',{a:nameOf(cid),s:f.name,n:nameOf(n.cid),c:REQ_AFF.normal});
+}
+{const _d=dealerReqs;dealerReqs=function(cid){
+  const L=_d.apply(this,arguments),n=npc(cid);
+  if(n&&n.role==='smuggler'&&dealReady(cid)&&R(cid).aff>=ODDS.smugMeet.leadAff&&evilLeads().length)return [{k:'sec_lead',name:UT('sec.lead'),desc:UT('sec.lead.d')}].concat(L);
+  return L;
+}}
+{const _do=dealerDo;dealerDo=function(cid,k){return k==='sec_lead'?evilLeadDo(cid):_do.apply(this,arguments)}}
 const sectLockTxt=n=>{const k=sectLock(n);return k?UT('sec.lock.'+k):''};
 {const _m=meetCheck;meetCheck=function(cid){const t=sectLockTxt(npc(cid));return t||_m.apply(this,arguments)}}
 {const _c=cardLocked;cardLocked=function(cid){return !!sectLock(npc(cid))||_c.apply(this,arguments)}}
@@ -28582,7 +28650,7 @@ function xiuMigrate(){
 'use strict';
 const PRO=()=>ODDS.present;
 function prNeed(cid){
-  const n=npc(cid);if(!n||n.pos||['oiran','official','concubine','guard'].includes(n.role)||G.emps.some(e=>e.cid===cid))return 0;
+  const n=npc(cid);if(!n||n.pos||n.sp&&n.sp.x||['oiran','official','concubine','guard'].includes(n.role)||G.emps.some(e=>e.cid===cid))return 0;
   const i=realmIdx(CH(cid));return i>=2?Math.min(4,i):0;
 }
 const prTier=c=>!c||!c.cult?0:c.cls==='精品'?4:/半成品|原料/.test(c.cls)?2:3;
@@ -28753,7 +28821,7 @@ function dsFind(sid){
 {const _s=sectSync;sectSync=function(){
   if(G&&G.disc&&G.disc.g.length)G.disc.g.slice().forEach(c=>{
     const n=npc(c),sid=n&&sectOf(CH(c)),f=sid&&FAC(sid);if(!n||!alive(c)||n.sp||n.hired||!f||realmIdx(CH(c))<2)return;
-    if(Object.values(G.world.npcs).filter(x=>x.sp&&x.sp.sid===sid&&x.sp.t===2&&alive(x.cid)&&!x.hired&&sectOf(CH(x.cid))===sid).length>=SEC().mid[f.size])return;
+    if(Object.values(G.world.npcs).filter(x=>x.sp&&x.sp.sid===sid&&x.sp.t===2&&!x.sp.x&&alive(x.cid)&&!x.hired&&sectOf(CH(x.cid))===sid).length>=SEC().mid[f.size])return;
     n.sp={sid,t:2,d:'mid'};n.role='sect';n.cityId=f.city;realmSet(c,{sect:sid,spos:'長老'},'join');G.disc.g=G.disc.g.filter(x=>x!==c);if(dsMet(c))pushNews(NEWS('ds.seat',{n:nameOf(c)}));
   });
   return _s.apply(this,arguments)}}
@@ -30495,13 +30563,14 @@ const MID_DUTY=['fly','teach','mend'];
 const midsOf=sid=>Object.values(G.world.npcs).filter(n=>n.sp&&n.sp.sid===sid&&n.sp.t===2&&alive(n.cid));
 const isCore=n=>realmIdx(CH(n.cid))===3;
 function midFix(f){
-  const L=midsOf(f.id),S=MID_DUTY.slice(0,SEC().mid[f.size]),H={};
+  const L=midsOf(f.id),S=MID_DUTY.slice(0,Math.max(SEC().mid[f.size],L.length)),H={};
   L.forEach(n=>{const m=n.sp.m;if(S.includes(m)&&!H[m])H[m]=n;else delete n.sp.m});
   if(S.includes('teach')&&!(H.teach&&isCore(H.teach))){
-    const c=L.find(n=>isCore(n)&&!n.sp.m)||L.find(isCore)||(H.teach?null:L.find(n=>!n.sp.m)||L[0]);
+    const c=L.find(n=>isCore(n)&&!n.sp.m)||L.find(isCore)||(H.teach?null:L.find(n=>realmIdx(CH(n.cid))>3)||L.find(n=>!n.sp.m)||L[0]);
     if(c){const o=H.teach,was=c.sp.m;if(was)delete H[was];if(o){delete o.sp.m;if(was){o.sp.m=was;H[was]=o}}c.sp.m='teach';H.teach=c}
   }
   S.filter(m=>!H[m]).forEach(m=>{const n=L.find(x=>!x.sp.m);if(n){n.sp.m=m;H[m]=n}});
+  if(L.length>MID_DUTY.length)L.filter(n=>!n.sp.m).forEach(n=>{n.sp.m='mend'});
 }
 function midSync(){if(G&&G.world)ALL_SECTS().forEach(midFix)}
 {const _s=sectSync;sectSync=function(){const r=_s.apply(this,arguments);midSync();return r}}
