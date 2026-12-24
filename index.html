@@ -1081,7 +1081,7 @@ const ODDS={
   newProd:{name:'每年一月上旬，隨機城市新增一項本業貨產地',p:0.10},
   regionTrait:{name:'地區特色（本店所在地區；第三百一十四節）：北境倉庫損耗與失火減半、東海道陸運運量 1.4 倍、西道海運運量 1.4 倍；仙畿只有人口只增不減（JINDAN 筆記第 129 條）',reg_north:{spoil:0.5,fire:0.5},reg_east:{land:1.4},reg_west:{sea:1.4},reg_central:{noShrink:true}},
   skim:{name:'員工私吞（每旬；其餘倍率見 27_staff.js〔staffcare〕 的 STAFF）',greed:0.6,betray:0.5,loyal:0.7,cap:0.6},
-  flee:{name:'番頭／大番頭捲款潛逃',p:0.004},
+  flee:{name:'番頭／大番頭捲款潛逃（calm 大番頭捲款後，新上任的幾旬內不會捲款，JINDAN 筆記第 204 條）',p:0.004,calm:36},
   auditDetect:{name:'查帳查出私吞',base:0.5,commerceDiv:200,max:0.95},
   marry:{name:'成親（38_marry.js，第 059、142 條）：成親加的知名度、娶宗姓女加的知名度、娶外門女弟子時她宗門每個人的好感；dowryTurns 首次成親分批送嫁妝原料總旬數（3 個月＝9 旬）；dowryDebt 三種夫人附帶的不逃跑債工（kind、工期月數）',fame:3,clanFame:15,sectAff:20,
     dowryTurns:9,dowryDebt:{loose:{kind:'dad',months:3},clan:{kind:'bro',months:6},sect:{kind:'simp',months:12}}},
@@ -7519,7 +7519,8 @@ const CHANGELOG=[
     '修士頁的護院改叫門客，也有完整的人物卡。築基的門客改要靈石；給不給隨你。',
     '宗門長老多出來時的分工：第三位以上都管修復殘件。',
     '主畫面的倉庫與儲物陣數量移到小動畫下方，快滿時變紅，點了進倉庫頁。',
-    '版本升為 0.7，原本的存檔可以接著玩。'
+    '版本升為 0.7，原本的存檔可以接著玩。',
+    '大掌櫃捲款潛逃後，新上任的大掌櫃一年內不會再捲款。'
   ]},
   {date:'2026年12月23日',items:[
     '產地直達線放寬：產地是港口，只要一名船老大與泊位許可；產地在內陸，才另要車把式與通行路引；南溟自由進出，不用許可，店開在南溟也能拉線。商路頁的直達線卡一直都在，條件沒齊會列出缺什麼。',
@@ -9034,11 +9035,12 @@ function empTick(log){
       e.skim+=amt;G.silver-=amt;
     }
     if(e.kakeIn)e.kakeIn=0;
-    if(!e.kidId&&(e.rank==='chief'||e.rank==='banto'||TBANTO.includes(e.rank))&&((e.fleeAt!==undefined&&G.turn>=e.fleeAt)||s.betrayal_risk>=75&&s.integrity_loyalty<=40&&chance(ODDS.flee.p*fleeMul(e)))){
+    if(!e.kidId&&(e.rank==='chief'||e.rank==='banto'||TBANTO.includes(e.rank))&&!chiefCalm(e)&&((e.fleeAt!==undefined&&G.turn>=e.fleeAt)||s.betrayal_risk>=75&&s.integrity_loyalty<=40&&chance(ODDS.flee.p*fleeMul(e)))){
       const take=Math.round(Math.max(0,G.silver)*0.3);G.silver-=take;rm.push(e);
       const t=NEWS('empTick.1',{rank:rankName(e.rank),name:e.name,take:fmt(take)});pushNews(t);log.push(t);sfx.bad();
     }
   });
+  if(rm.some(e=>e.rank==='chief'))G.chiefFled=1;
   if(rm.length){G.emps=G.emps.filter(e=>!rm.includes(e));rm.forEach(e=>{if(e.cid&&npc(e.cid))npc(e.cid).hired=false;if(e.cid)setAff(R(e.cid),0)})}
 }
 function fireEmp(id){
@@ -14208,9 +14210,14 @@ function chiefTick(log){
   if(x<C.visitP)chiefVisit(log);
   else if(x<C.visitP+C.windfallP)chiefWindfall(log);
 }
+function chiefCalm(e){
+  if(e.rank!=='chief')return false;
+  if(G.chiefFled){delete G.chiefFled;e.calmTo=G.turn+ODDS.flee.calm;delete e.fleeAt}
+  return G.turn<(e.calmTo||0);
+}
 function chiefUneasy(log){
   const b=empsOf('chief')[0];
-  if(!b||b.fleeAt!==undefined||chiefRoot(b)||!((b.wind||0)>Math.max(0,G.silver)))return;
+  if(!b||chiefCalm(b)||b.fleeAt!==undefined||chiefRoot(b)||!((b.wind||0)>Math.max(0,G.silver)))return;
   b.fleeAt=G.turn+1;
   const t=NEWS('chief.uneasy',{name:b.name});pushNews(t);log.push(t);
 }
