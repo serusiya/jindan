@@ -77,6 +77,7 @@ main{flex:1;background:var(--panel2);overflow-y:auto;position:relative}
 @keyframes pulse{50%{opacity:.6}}
 .speech{position:absolute;left:6px;bottom:6px;max-width:78%;background:#f1f2f7ee;color:#15182b;border:2px solid #000;padding:3px 6px;font-size:14px;line-height:1.55;pointer-events:none}.speech:empty{display:none}
 .loc-title{color:#e6e9f5;font-weight:bold;font-size:14px;margin:8px 2px 4px;display:flex;justify-content:space-between}
+#loc-city,#loc-dom{white-space:nowrap}#loc-city .wa-ic{background:#d9c39b;border-radius:3px}#loc-dom b,#loc-city b{cursor:pointer;padding:4px 0}.dom-right{color:#f2cf63}.dom-neutral{color:#7cc4ff}.dom-evil{color:#c792ff}.dom-dot{color:#a3abca}
 .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .loc{padding:6px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:72px}
 .loc:active{background:#fff7ed}
@@ -664,7 +665,7 @@ h1,h2,h3,h4,.stat .v,.rp-net,.money,.pixel-btn,.hbtn,.tag,.pill,.badge,.sh-title
       <div id="home-tip" class="notice hidden" style="margin-top:6px"></div>
       <div id="guild-meet"></div>
       <div id="fest-walk"></div>
-      <div class="loc-title"><span data-t="body.goOut">🚪 出門前往</span><span class="muted" id="loc-city" style="color:#a3abca"></span></div>
+      <div class="loc-title"><span id="loc-city"></span><span id="loc-dom"></span></div>
       <div class="loc-grid">
         <div class="pixel-box loc" data-go="yamen"><h4 data-t="body.yamen"></h4><p data-t="body.yamenDesc"></p><div class="tiny muted" id="n-off"></div></div>
         <div class="pixel-box loc" data-act="sectOpen"><h4 data-t="body.sect"></h4><p data-t="body.sectDesc"></p></div>
@@ -2848,7 +2849,7 @@ const UI_TXT={
   'home.season':'{i} {s}季·{c}',
   'home.riot':'⚠️ 主食高漲·搶糧風險',
   'home.market':'📈 行情異動',
-  'home.city':'所在：{c}',
+  'home.city':'🏯 所在：{c}',
   'home.nOff':'官吏 {n} 名',
   'home.nFlower':'名伶 今旬 {a}／{b} 位在席',
   'home.nRes':'可造訪 {n} 家',
@@ -3683,7 +3684,7 @@ const UI_TXT={
   'wiki.g.big':'🏯 做大以後',
   'wiki.g.big.b':'市佔看的是全城所有的生意，單做本業很難做大；工房、訂單、代售都做起來，才撐得起門面。名望到三階可以競選總商會會長。不想纏鬥，也可以搬家。',
   'wiki.g.move':'🧳 遷居與地區',
-  'wiki.g.move.b':'外城友人交情到了極點，可以約他替你在那裡安排落腳，搬家時可以順便轉行。倉裡的貨與本城的許可都帶不走，搬到新城三年後才能再搬。每個地區各有地利，搬過去就跟著換。\n仙畿是仙朝都城，人只會越聚越多。南溟諸島沒有官府，也沒有商約，本業貨要自己去產地採買或自己做；走私、黑貨沒人查，暗地裡的勾當也沒人追究。代價是獸潮特別頻繁：每座城兩年要鬧三四次。',
+  'wiki.g.move.b':'主畫面中間寫著你在哪座城，右邊是管這座城的宗門：黃色是正道，藍色是中立，紫色是魔宗。點城名看城志，點宗門看介紹。\n外城友人交情到了極點，可以約他替你在那裡安排落腳，搬家時可以順便轉行。搬過去以後，他就是你在當地的熟人，想請他來店裡，到私宅延攬。倉裡的貨與本城的許可都帶不走，搬到新城三年後才能再搬。每個地區各有地利，搬過去就跟著換。\n仙畿是仙朝都城，人只會越聚越多。南溟諸島沒有官府，也沒有商約，本業貨要自己去產地採買或自己做；走私、黑貨沒人查，暗地裡的勾當也沒人追究。代價是獸潮特別頻繁：每座城兩年要鬧三四次。',
   'wiki.WIKI_GUIDE.23':'🌸 仙坊與名流',
   'wiki.WIKI_GUIDE.24':'「合歡宗」仙坊是人脈的重地：名伶是紅顏知己，也是消息來源；包場夜宴更能廣結官商。往來要有分寸，否則風評與家庭都會受影響；一旬裡指名太多位，身子也會吃不消。',
   'wiki.WIKI_GUIDE.25':'🏯 人生終章',
@@ -4158,7 +4159,6 @@ const UI_TXT={
   'body.stoneTip':'兌換靈石',
   'body.fame':'知名度',
   'body.ticker':'坊市快報',
-  'body.goOut':'🚪 出門前往',
   'body.yamen':'🏛️ 凡人王朝',
   'body.yamenDesc':'五個地區的官府',
   'body.flower':'🌸 「合歡宗」仙坊',
@@ -4719,8 +4719,7 @@ const UI_TXT={
   'mv.cf.reset':'到了新城：知名度、風聲歸零，倉地、人手等資格與商帖重新申請，市佔從新人起步；各地官府的海陸許可照樣有效。稀有物品帶在身上',
   'mv.fx':'舉家遷居',
   'mv.arrive.t':'🏠 抵達【{c}】',
-  'mv.bond':'生死之交',
-  'mv.log.arrive':'替你在這裡張羅落腳，從此是生死之交',
+  'mv.log.arrive':'替你在這裡張羅落腳',
   'km.crime':'「{d}，你{x}。」',
   'km.someone':'某人',
   'km.more':'「其餘還有 {a} 件，老夫就不一一細數了。」',
@@ -7620,6 +7619,8 @@ const CHANGELOG=[
     '靈玉行的產品漲價：民生用品與修仙半成品貴兩成，修仙成品與精品貴四成，原料不變。加工費提高，外出採買的路費一律 1 靈石。',
     '魔宗每季會派人來找靈玉行加工，不認識也來，工錢多，還附帶魔道殘簡。接多了，風聲會慢慢走向魔道；婉拒沒有壞處。',
     '供貨約同一樣料可以跟幾位修士訂；靈玉行的配料改成三旬送一件。',
+    '主畫面看得到統治本城的宗門：正道黃色、中立藍色、魔宗紫色，城名與宗門都能點開看介紹。',
+    '替你在新城張羅落腳的友人，搬過去後就是好感 100 的熟人，不再是生死之交，好感會照常升降；想請他來店裡，到私宅延攬。外地友人最高到練氣。',
     '說明書重新整理，多了「修士與原料」「走私與魔道」兩篇。',
     '版本升為 0.8。',
     '這次改動很大，請開新局玩。'
@@ -8213,7 +8214,7 @@ function realmDown(c,log){
   if(knew||head){const t=NEWS(r==='mortal'?'realm.lost':'realm.down',{n:c.name,r:NM('realm',r)});pushNews(t);log.push(t)}
 }
 function realmPick(i,near){
-  const tied=c=>{const n=npc(c.id);return !!n&&(n.role==='rival'||kakeWith(c.id)||(G.owe||[]).some(o=>o.cid===c.id)||!!(G.gm&&G.gm.cid===c.id))};
+  const tied=c=>{const n=npc(c.id);return !!n&&(n.role==='rival'||isOutFriend(c.id)||kakeWith(c.id)||(G.owe||[]).some(o=>o.cid===c.id)||!!(G.gm&&G.gm.cid===c.id))};
   const L=CHARS.filter(c=>realmIdx(c)===i&&realmFree(c)&&!(i===1&&tied(c)));if(!L.length)return null;
   if(near){
     const a=L.filter(c=>realmKnown(c.id)||(npc(c.id)&&npc(c.id).cityId===G.cityId));if(a.length)return pick(a);
@@ -8263,7 +8264,7 @@ function warRealm(sects,log){
     if(a.length){const c=pick(a);used.add(c.id);realmDown(c,log)}
   }
   for(let k=rint(A.warUp[0],A.warUp[1]);k>0;k--){
-    const top=chance(A.warNascent),a=L([1,2,3]).filter(c=>top?realmIdx(c)===3:realmIdx(c)<3);
+    const top=chance(A.warNascent),a=L([1,2,3]).filter(c=>(top?realmIdx(c)===3:realmIdx(c)<3)&&!(realmIdx(c)===1&&isOutFriend(c.id)));
     if(a.length){const c=pick(a);used.add(c.id);realmUp(c,'war',log)}
   }
 }
@@ -12875,7 +12876,7 @@ function renderHome(){
   const al=$('#badge-alert');
   let a='';if(warHome())a=UT('home.war',{n:warLeft()});else if(tideHome()>=0)a=UT('home.tide.'+tideHome(),{n:tideLeft()});else if(disasterNow())a=UT('home.dis.'+G.disaster.type);else if(banditHome())a=UT('home.bandit.'+G.bandit.type);else if(dbNow())a=UT('home.dabi');else if(dbParade())a=UT('home.duokui');else if(sumoActive())a=UT('home.sumo');else if(dmySect())a=UT('home.dmy',{s:FAC(dmySect()).name});else if(G.festival)a='🏮 '+G.festival;else if((G.staple.idx||1)>2.2)a=UT('home.riot');else if(Object.values(G.mk).some(m=>m.ev>1.5))a=UT('home.market');
   al.textContent=a;al.classList.toggle('hidden',!a);
-  $('#loc-city').textContent=UT('home.city',{c:city.name});
+  $('#loc-city').innerHTML=UT('home.city',{c:'<b data-act="cityIntro">'+esc(city.name)+'</b>'});$('#loc-dom').innerHTML=domHomeHtml();
   $('#home-next-ap').textContent=UT('body.nextAp',{a:apLeft(),m:apMaxNow()})+(kakeGaps().length?UT('body.kakeGap'):'');
   {const fw=$('#fest-walk');if(fw)fw.innerHTML=festWalkHtml()}
   {const gm=$('#guild-meet');if(gm)gm.innerHTML=meetHomeHtml()}
@@ -13491,6 +13492,7 @@ SHEETS.city=()=>{
   return {title:UT('ppl.city.5',{a:c.name}),html:h};
 };
 ACT.cityInfo=()=>UI.openSheet('city');
+ACT.cityIntro=()=>{if(!G)return;const s=SHEETS.city();UI.pushInfo(homeCity().name,s.html)};
 SHEETS.menu=()=>{
   let h=audioSettingsHtml()+'<button class="pixel-btn" style="width:100%;margin-bottom:6px" data-act="exportSave">'+UT('btn.exportSave')+'</button><div class="tiny muted" style="margin:-2px 0 8px">'+esc(UT('txt.exportNote'))+'</div><button class="pixel-btn btn-red" style="width:100%" data-act="newLife">'+UT('btn.newLife')+'</button>';
   h+=UT('ppl.menu');
@@ -22223,7 +22225,8 @@ function moveDepart(sysKey,takeIds){
   G.cityPopulation=parseInt(dest.population,10)||0;
   G.side=1;moveTopUp(dest.id);maFill(maWant());ensureGuestTrades(dest.id);
   if(typeof roninFollow==='function')roninFollow(put);officialMigrate();officialsOf(G.cityId).forEach(n=>addKnown(n.cid));
-  {const r=R(friend);r.lockAff=true;setAff(r,100);r.out=false;r.met=true;r.seen=true;r.bond=Object.assign({},r.bond||{mult:1},{label:UT('mv.bond')});addKnown(friend);logRel(friend,UT('mv.log.arrive'))}
+  {const r=R(friend);setAff(r,100);r.out=false;r.met=true;r.seen=true;if(!r.bond)r.bond={mult:1,label:UT('of.bond.friend')};
+  addKnown(friend);logRel(friend,UT('mv.log.arrive'))}
   G.mk={};initMarket();shipLockInit();
   G.share=marketShares();
   turnoverInit();
@@ -27121,7 +27124,7 @@ function clanWrong(fid,why){
 function clanGift(f){
   const foes=Object.values(FAC_MAP).filter(x=>!x.isSect&&x.kind==='cult'&&x.id!==f.id&&((x.foe||[]).includes(f.id)||(f.foe||[]).includes(x.id))&&!clanFeud(x.id)&&!(G.clanGot||{})[x.id]);
   for(const x of shuffle(foes)){
-    const L=everyone().filter(n=>CH(n.cid)&&CH(n.cid).fam===x.id&&(OF_ROLES.includes(n.role)||n.role==='xiu')&&n.cityId&&n.cityId!==G.cityId&&alive(n.cid)&&!n.hired&&!jailed(n)&&!(G.rel[n.cid]&&G.rel[n.cid].bond));
+    const L=everyone().filter(n=>CH(n.cid)&&CH(n.cid).fam===x.id&&(OF_ROLES.includes(n.role)||n.role==='xiu')&&n.cityId&&n.cityId!==G.cityId&&alive(n.cid)&&!n.hired&&!jailed(n)&&realmIdx(CH(n.cid))<=1&&!(G.rel[n.cid]&&G.rel[n.cid].bond));
     if(!L.length)continue;
     const m=pick(L);(G.clanGot=G.clanGot||{})[x.id]=G.turn;outMake(m.cid,UT('clan.bond'),CLO().giftAff);addStone(CLO().gift);
     logRel(m.cid,UT('clan.log.gift',{f:f.name}));queueFaceEvent({type:'clanGift',cid:m.cid,fid:x.id,foe:f.id,turn:G.turn});return;
@@ -27287,6 +27290,11 @@ const homeEvil=()=>G?evilOwner(G.cityId):null;
 const evilCityTag=id=>evilOwner(id)?' <span class="tag" style="background:#e6d8ee;color:#5a2a72">'+UT('dom.evilCity')+'</span>':'';
 const bmBoss=()=>homeEvil()||FAC(DMO().bm[homeCity().region_id]);
 const domainNames=id=>domainOf(id).map(f=>f.name).join(NAMES_SEP);
+const DOM_ORD=['right','neutral','evil'];
+function domHomeHtml(){
+  const L=domainOf(G.cityId).slice().sort((a,b)=>DOM_ORD.indexOf(a.align)-DOM_ORD.indexOf(b.align)),n=L.reduce((a,f)=>a+f.name.length,0);
+  return L.length?'<span'+(n>10?' style="font-size:12px"':'')+'>'+L.map(f=>'<b class="dom-'+f.align+'" data-act="facOpen" data-id="'+f.id+'">'+esc(f.name)+'</b>').join('<span class="dom-dot">・</span>')+'</span>':'';
+}
 const domainLine=id=>{const L=domainOf(id);return L.length?'<div class="tiny" style="margin-top:3px">'+UT('dom.line')+L.map(f=>factionLink(f.id)).join(' ')+(isEvilSect(L[0])?' <span class="tag" style="background:#e6d8ee;color:#5a2a72">'+UT('dom.evil')+'</span>':'')+warLostTag(id)+darkTag(id)+'</div>':darkTag(id)};
 const domainNews=()=>{const e=homeEvil();pushNews(NEWS(e?'dom.startEvil':'dom.start',{c:homeCity().name,s:domainNames(G.cityId)}))};
 {const _n=newGame;newGame=function(){const r=_n.apply(this,arguments);domainNews();return r}}
@@ -28546,6 +28554,7 @@ ACT.xiuHire=el=>{
   const cid=el.dataset.cid,n=npc(cid);if(!n||n.role!=='xiu'||n.cityId!==G.cityId||xiuNo(cid))return;
   G.adCand=(G.adCand||[]).filter(x=>x!==cid).concat(cid);const r=adeptHire(cid);toast(r.msg,4200);if(r.ok)sfx.coin();else sfx.bad();save();UI.render();refreshSheet();
 };
+{const _m=migrateSave;migrateSave=function(){const r=_m.apply(this,arguments);if(G)Object.values(G.rel||{}).forEach(x=>{if(x.lockAff&&x.bond&&x.bond.label==='生死之交'){delete x.lockAff;x.bond.label=UT('of.bond.friend')}});return r}}
 function xiuTabHtml(){
   xiuEnsure();
   const L=xiuAll().sort((a,b)=>listCmp(a.cid,b.cid));
