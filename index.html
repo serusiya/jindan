@@ -1037,7 +1037,7 @@ const ODDS={
   realm:{name:'境界（10_world.js〔realmrank〕）：境界順序；各境界壽元（凡人不算，照年齡）；壽元四檔的門檻（年紀占壽元的比例）；官階優先挑的境界，照順序（一二階先凡人再練氣、三階以上先練氣再凡人；升上築基的年底辭官）',order:['mortal','qi','found','core','nascent'],life:{qi:120,found:250,core:500,nascent:1000},lifeCut:[0.5,0.75,0.9],rank:{1:[0,1],2:[0,1],3:[1,0],4:[1,0],5:[1,0],6:[1,0]}},
   stone:{name:'靈石與坊市錢莊（20_sheets.js〔bank〕，JINDAN 筆記第 030 條）：開局靈石；行情上下限（兩）、每旬最多漲跌；賣出折數（扣掉後低買高賣沒有賺頭）',start:5,rate:[950,1050],step:30,sell:0.9},
   dad:{name:'父親的靈氣（20_sheets.js〔father〕，JINDAN 筆記第 033、133 條）：靈氣上限（1 塊靈石補 1 點，各階段相同）；regen 每旬自行吐納回氣（只有凡人；練氣以後要餵靈石，第 241 條）；各境界每旬最多餵幾塊；cost 做事消耗的靈氣（debt 看欠債的人是練氣還是築基，ward 布陣、wardUp 每年充能，find 找修士，heal 療傷；第 233 條）；wall 上城牆各境界 [加多少城防, 耗多少靈氣]；heal 療傷加的好感；intro 引薦（不耗靈氣）：依境界的拒見機率、面子倍數（初見好感）、看人眼光（評價誤差）；start 各行業開局時老爹的境界；found 衝擊築基：護法金丹的好感門檻、知名度、認識的修士好感；talk 主畫面的話：有事時說那件事的機率、幾句內不重複、成親幾旬內算新婚、白銀少於多少算缺錢',start:{grain:'mortal',beast:'mortal',jade:'qi',iron:'found'},startSlot:['mortal','mortal','qi','found'],talk:{when:0.35,keep:8,wed:6,poor:800},cap:100,regen:1,feed:{mortal:5,qi:10,found:15,core:20},cost:{debt:[3,3,6],dao:3,clan:10,find:3,ward:5,wardUp:2,arr:5,heal:5},wall:{qi:[10,5],found:[20,8],core:[30,10]},heal:3,found:{aff:80,fame:5,cultAff:3},intro:{mortal:{refuse:0.15,w:1,eye:0.9},qi:{refuse:0.06,w:1.5,eye:1.2},found:{refuse:0,w:2,eye:1.4},core:{refuse:0,w:2.5,eye:1.6}}},
-  rare:{name:'稀有物品（37_auction.js〔rare〕）：送人的好感——合軟肋、不合軟肋',hit:25,miss:8},
+  rare:{name:'稀有物品（37_auction.js〔rare〕）：送人的好感——合軟肋、不合軟肋',hit:30,miss:15},
   auction:{name:'每季小拍（37_auction.js〔auction〕）：月份與旬、對手人數；各類拍品的估價（整數靈石）、起價占估價比例、每次加價、對手底價範圍（占估價）；修仙貨幾批、稀有物品件數；寄拍落槌範圍（占估價）與抽成；rare.keep 買來的完整品寄拍時估價最多算多少（第 252 條）',months:[1,4,7,10],cycle:2,rivals:3,
     pill:{v:[10,19],start:0.5,step:1,cap:[1,1]},good:{v:[3,9],n:[2,3],start:0.5,step:1,cap:[0.75,1.05]},rare:{v:[250,250],p:0.5,start:0.8,step:5,cap:[0.9,1.18],keep:200},frag:{v:[20,30],n:[1,2],start:0.5,step:1,cap:[0.85,1.05]},sell:{lo:0.75,hi:1.05,fee:0.1},goodSell:{lo:0.8,hi:1,n:3}},
   recruit:{name:'物色人才：每旬最多幾次、每次幾位人選',max:3,n:3},
@@ -1354,8 +1354,8 @@ ODDS.dabi={name:'宗門大比（56_dabi.js，JINDAN 筆記第 095、154 條）�
   ask:9,m:10,c:3,stall:500,title:5000,titleStone:5,affTitleT:[15,20,26,32],fameT:[3,5,7,10],flowTitleT:[2.0,2.3,2.6,3.0],goods:2000,up:0.2,dem:2.5,aff:{goods:8,title:15,fail:10},fame:3,guest:40,flow:2,cult:1.5,food:1.5,parade:1.5};
 ODDS.xiu={name:'本城修士、出遊遇見清官（57_xiu.js，JINDAN 筆記第 096 條）：n 修士頁人數（開局少～多，之後每季補到少的那個數）、hi 築基以上最多幾位、core 其中金丹最多幾位、age 年紀；wsGain 工房題字好感；meetP 出遊碰到卡住的清官、築基以上修士的機率、meetAff 好感（到 60 為止）',
   n:[11,16],hi:5,core:1,age:[18,80],wsGain:5,meetP:0.6,meetAff:5};
-ODDS.present={name:'築基以上的來往（58_present.js，JINDAN 筆記第 097 條）：gain 送禮好感（剛好達標、高一級、高兩級）、hit 小禮投其所好、cap 送禮只到多少、ask 登門請託的好感、fame 知名度',
-  gain:[10,15,20],hit:5,cap:30,ask:60,fame:0.3};
+ODDS.present={name:'築基以上的來往（58_present.js，JINDAN 筆記第 097 條）：gain 送禮好感（剛好達標、高一級、高兩級）、hit 小禮投其所好、cap 送禮只到多少（capF 築基，過了 cap 每次只加 slow，第 254 條）、ask 登門請託的好感、fame 知名度',
+  gain:[10,15,20],hit:5,cap:30,capF:60,slow:5,ask:60,fame:0.3};
 ODDS.quest={name:'商路密託（59_quest.js，JINDAN 筆記第 099 條）：min 開口的好感；p 上一旬剛加過好感的人開口機率、idle 平常的機率；max 同時幾件、season 每季最多幾件新的；turns 期限（旬）、reach 貨源最遠幾旬；val 原料湊到約值多少（兩）、qty 最多幾件；gain 築基、金丹、元嬰的好感；fail 逾期扣好感；secret 託人找魔道貨的機率；mail 外城友人寄到要幾旬',
   min:15,p:0.35,idle:0.03,max:2,season:2,turns:9,reach:6,val:2000,qty:4,gain:[10,12,15],fail:5,secret:0.18,mail:3};
 ODDS.war={small:100000,name:'正魔大戰（62_war.js，JINDAN 筆記第 101、104、183、191 條）：small 結丹之前魔宗只打多少人口以下的城；every 幾年一場、omen 開打前幾旬有風聲、turns 打幾旬；raid 偷襲、back 反攻時魔宗沒人插手的勝算；step 每 100 靈石加多少勝算、tip 報信、dad 老爹上陣的勝算；tiers 出資檔次（靈石）；hot／cold 熱門、冷門一邊贏了與輸了拿回幾倍；own／opp 支援那一宗、對面中上層的好感；leak 兩邊都賣被識破的機率、leakAff 扣多少；ban 敵對宗門幾旬不做買賣；cap 魔宗一個地區最多幾座城；backP 有失地時反攻的機率；refP 有失地時每旬有人逃來的機率；spy／spyDisc 魔修、弟子與名伶透露消息的好感；tipAff 報信時正道的好感、tipMad 魔修扣多少；rev 報復在幾旬內、revCut 偷走幾成；price 軍需行情；dadP 老爹平安、立功、負傷的機率，dadFame 知名度、dadAff 同陣營好感、dadRest 休養幾旬',
@@ -5669,7 +5669,7 @@ Object.assign(UI_TXT,{
   'pr.h':'🎁 帶禮登門','pr.h2':'🍵 來往','pr.lead':'{r}看不上銀兩。至少要送{g}，禮越好，好感越多。','pr.none':'倉庫裡沒有拿得出手的。至少要有{g}。',
   'pr.sel':'正禮','pr.mini':'小禮','pr.opt':'{g} × {q}（好感 +{a}）','pr.used':'這一旬送過了。',
   'pr.meet':'尚未結識。{r}看不上銀兩，初次登門至少要帶{g}。',
-  'pr.full':'一般禮物已不再增加交情。可以送稀有物品、請上論道臺，或在出遊時巧遇。',
+  'pr.full':'一般禮物已不再增加交情。可以送稀有物品、請上論道臺，或在出遊時巧遇。','pr.fullF':'交情到這裡，一般禮物已經加不動了。','pr.leadS':'交情熟了，送什麼都只加一點點。至少要送{g}。',
   'pr.ask.none':'眼下沒有能請託的事。','pr.ask.say':'「{n}」沒等你開口，就先把茶倒好了。',
   'pr.log':'送上 {g}，好感 +{a}','pr.log.meet':'初次登門，送上 {g}','pr.log.ask':'登門請託',
   'pr.letter':'隨信附上 {g}。','pr.letterNone':'隨信要附一份{g}，倉庫裡沒有。',
@@ -7757,6 +7757,10 @@ Object.assign(NEWS_TXT,{
   'bd.post':'🧭【招人】{s}的防務長老「{n}」要帶隊探寶，想找貴號搭個伴。','bd.go':'🧭【探寶】{n}跟著{s}的隊伍出發，去{p}。','bd.got':'🧩【探寶】{n}跟{s}從{p}回來，分到{x}一片。','bd.back':'🧭【探寶】{n}跟{s}從{p}回來，沒分到殘件。'
 });
 const CHANGELOG=[
+  {date:'2026年12月27日',items:[
+    '送人稀有物品，好感加得比以前多。送對的加最多，還會看出軟肋；送不對的，對方也會記著這份情。',
+    '稀有物品只送金丹以上的人。築基的人送修仙原料就好，好感可以一路送到開口請託，過了三十以後加得慢一些。'
+  ]},
   {date:'2026年12月26日',items:[
     '《少爺／小姐別躲了》改由名冊上的年輕店員擔綱，學徒不再是大宗門的兒女。被帶回山門的人會真的成為那個宗門的弟子。',
     '老爹做事開始耗靈氣：介紹修士、布倉庫靈陣、擴儲物陣都算；鎮壓賴帳的修士，對方是築基就更費力。',
@@ -25692,7 +25696,7 @@ function rareCard(){
   const L=rares();
   return '<div class="card"><b class="small">'+UT('rare.t')+'</b>'+(L.length?L.map(x=>'<div class="irow" style="margin-top:4px">'+rareHead(x.k)+rareSub(x.k)+'<div class="tiny">'+esc(UT('rare.for',{a:UT('rare.g.'+RARE_MAP[x.k].g)}))+'</div></div>').join(''):'<div class="tiny muted" style="margin-top:3px">'+UT('rare.none')+'</div>')+'</div>';
 }
-function rareOK(cid){const n=npc(cid);return !!n&&['found','core','nascent'].includes(realmOf(CH(cid)))&&!!R(cid).bond&&!isEnemy(cid)&&!cardLocked(cid)&&!((n.pos||n.sp)&&foreignReg(n)&&!coreFar(n))&&highOffKind(n)!=='clean'}
+function rareOK(cid){const n=npc(cid);return !!n&&['core','nascent'].includes(realmOf(CH(cid)))&&!!R(cid).bond&&!isEnemy(cid)&&!cardLocked(cid)&&!((n.pos||n.sp)&&foreignReg(n)&&!coreFar(n))&&highOffKind(n)!=='clean'}
 {const _v=visitRowHtml;visitRowHtml=function(cid){
   const h=_v.apply(this,arguments);return rares().length&&rareOK(cid)?h+'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="rarePick" data-cid="'+cid+'">'+UT('btn.rarePick')+'</button>':h}}
 ACT.rarePick=el=>{
@@ -28882,7 +28886,9 @@ function prGoods(cid){
   const need=prNeed(cid),ev=isEvilOne(CH(cid));if(!need)return [];
   return COMM.filter(c=>prTier(c)>=need&&(!c.demon||ev)&&goodHave(c.name)>=1).sort((a,b)=>prTier(a)-prTier(b)||goodRef(a.name)-goodRef(b.name));
 }
-const prGain=(cid,c)=>PRO().gain[clamp(prTier(c)-prNeed(cid),0,2)];
+const prCap=cid=>prNeed(cid)===2?PRO().capF:PRO().cap;
+const prSlow=cid=>prNeed(cid)===2&&R(cid).aff>=PRO().cap;
+const prGain=(cid,c)=>prSlow(cid)?PRO().slow:PRO().gain[clamp(prTier(c)-prNeed(cid),0,2)];
 const prUsed=cid=>R(cid).prT===G.turn;
 const prSay=k=>pick(LINES.present[k]);
 function prSelHtml(cid,L){
@@ -28896,32 +28902,32 @@ function prMeetHtml(cid){
 }
 function prRowHtml(cid){
   const r=R(cid),n=npc(cid),v={r:realmShort(cid),g:prWant(cid)},btn=(act,t,off,gold)=>'<button class="pixel-btn btn-sm'+(gold?' btn-gold':'')+'" style="flex:1" data-act="'+act+'" data-cid="'+cid+'"'+(off?' disabled':'')+'>'+t+'</button>';
-  let h='<div class="small bold" style="margin-top:5px">'+UT(r.aff<PRO().cap?'pr.h':'pr.h2')+'</div>';
-  if(r.aff<PRO().cap){
+  let h='<div class="small bold" style="margin-top:5px">'+UT(r.aff<prCap(cid)?'pr.h':'pr.h2')+'</div>';
+  if(r.aff<prCap(cid)){
     const L=prGoods(cid),used=prUsed(cid);
-    h+='<div class="tiny muted" style="margin-top:2px">'+UT('pr.lead',v)+'</div>';
+    h+='<div class="tiny muted" style="margin-top:2px">'+UT(prSlow(cid)?'pr.leadS':'pr.lead',v)+'</div>';
     if(L.length)h+=prSelHtml(cid,L)+'<div class="row" style="gap:4px;margin-top:2px"><span class="tiny">'+UT('pr.mini')+'</span><select class="gift-sel" style="flex:1">'+giftOptions(cid)+'</select></div>';
     else h+='<div class="tiny" style="color:#b3392b;margin-top:2px">'+UT('pr.none',v)+'</div>';
     return h+'<div style="margin-top:4px;display:flex;gap:4px">'+btn('present',UT('btn.pr'),used||!L.length,1)+'</div>';
   }
   const can=r.aff>=PRO().ask&&(n.sp||n.role==='smuggler'||n.role==='xiu'&&reqList(cid).length>0),any=can&&reqList(cid).length>0;
-  h+='<div class="tiny muted" style="margin-top:2px">'+UT('pr.full')+(can&&!any?UT('pr.ask.none'):'')+'</div>';
+  h+='<div class="tiny muted" style="margin-top:2px">'+UT(prNeed(cid)===2?'pr.fullF':'pr.full')+(can&&!any?UT('pr.ask.none'):'')+'</div>';
   return h+(can?'<div style="margin-top:4px;display:flex;gap:4px">'+btn('prAsk',UT('btn.prAsk'),!any,1)+'</div>':'');
 }
 function prPicked(el,cid){const card=el&&el.closest&&el.closest('.card'),s=card&&card.querySelector('.pr-good'),L=prGoods(cid);return L.find(c=>s&&c.name===s.value)||L[0]||null}
 ACT.present=el=>{
   const cid=el.dataset.cid,r=R(cid),card=el.closest('.card'),m=card&&card.querySelector('.gift-sel'),g=GIFT_MAP[m?m.value:GIFTS[0].k];
   if(!prNeed(cid)||isEnemy(cid)||!r.bond)return;
-  if(r.aff>=PRO().cap){toast(MSG('pr.full'));return}if(prUsed(cid)){toast(MSG('pr.used'));return}
+  if(r.aff>=prCap(cid)){toast(MSG('pr.full'));return}if(prUsed(cid)){toast(MSG('pr.used'));return}
   const c=prPicked(el,cid);if(!c){toast(MSG('pr.none'));return}
   outVisit(cid,()=>{
     if(goodHave(c.name)<1||!spendVisitAP())return;
     ERR_ACTIVE=false;r.prT=G.turn;goodTake(c.name,1);
     visitFx({cid,outcome:'ok',kind:'gift',prop:g.prop,propName:xName(c.name)},()=>{
       const up=clamp(prTier(c)-prNeed(cid),0,2),hit=g.weak.includes(CH(cid).weakness);if(hit)r.verified=true;
-      const a=Math.max(0,Math.round(Math.min(prGain(cid,c)+(hit?PRO().hit:0),PRO().cap-r.aff)));
+      const a=Math.max(0,Math.round(prSlow(cid)?Math.min(prGain(cid,c),prCap(cid)-r.aff):Math.min(prGain(cid,c)+(hit?PRO().hit:0),PRO().cap-r.aff)));
       setAff(r,r.aff+a);r.lastOk=true;addFame(PRO().fame);logRel(cid,UT('pr.log',{g:xName(c.name),a}));sfx.gift();
-      const say1=prSay(['exact','up','top'][up])+(r.aff>=PRO().cap?prSay('full'):hit?prSay('hit'):''),side=chanceMeetRoll(cid);
+      const say1=prSay(['exact','up','top'][up])+(r.aff>=prCap(cid)?prSay('full'):hit?prSay('hit'):''),side=chanceMeetRoll(cid);
       UI.render();refreshSheet();
       UI.showInfo(UT('bt.battleShow',{a:nameOf(cid)}),side+'<div style="display:flow-root">'+portraitHtml(cid,56,{blush:up||hit?1:0})+'<div class="small">「'+esc(say1)+'」</div><div class="tiny" style="margin-top:4px;color:#9b2c3a">'+goodImg(c.name)+' '+esc(xName(c.name))+' × 1　'+UT('cmeet.eff',{g:a})+'</div></div><button class="pixel-btn btn-sm" data-act="reqDone" style="margin-top:6px">'+UT('cm.ok')+'</button>');
       save();
