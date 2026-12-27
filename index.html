@@ -929,7 +929,7 @@ function fameGain(f,x,tier){
   return mid?(T-f)+(f+x-T)*F.midCut:T-f;
 }
 function addFame(x,tier){if(!G)return 0;const f=G.fame||0;setFame(f+fameGain(f,x,tier));return Math.round((G.fame-f)*10)/10}
-function addHeat(x,severe){if(!G||!(x>0))return 0;if(!severe&&(G.flags&&G.flags.calm>0))return 0;G.heat=(G.heat||0)+x;return x}
+function addHeat(x,severe){return 0}
 const fameCut=()=>clamp((G.fame||0)/ODDS.fame.cap*0.30,0,0.30);
 const fameOrderMul=()=>1+clamp((G.fame||0)/ODDS.fame.cap,0,1)*(ODDS.fame.orderMax||0.30);
 const fameFlowMul=()=>1+clamp((G.fame||0)/ODDS.fame.cap,0,1)*(ODDS.fame.flowMax||0.50);
@@ -1054,7 +1054,7 @@ const ODDS={
     gs:{init:[1,5],min:0.2,max:30,fame:0.6,fameDrift:4,dealFame:[1,2],
       trip:[{k:'big',w:12,r:[0.2,0.4]},{k:'good',w:36,r:[0.05,0.15]},{k:'flat',w:26,r:[-0.03,0.03]},{k:'loss',w:19,r:[-0.15,-0.05]},{k:'rob',w:7,r:[-0.4,-0.2]}]},
     chase:{k:0.1,cap:0.15},gap:[0.9,0.6],gossip:[3,4],falseP:0.3,keep:4,heatGossip:3,flowerGossip:600,topicTurns:9,sayP:0.3},
-  f8:{name:'0.8 先行請託（29_favors.js〔favor8〕）',fearTurns:3,fraud:{sea:[3500,4500],land:[2500,3500]},fraudRest:3,fraudHeat:1.5,suspCost:3000,suspTurns:3,suspAff:30,suspHeat:1,mono:{mono5:{cost:5000,turns:3},mono6:{cost:10000,turns:9}},monoBuyX:2,kesshoStone:8,kesshoMin:3,newTown:{cost:6000,p:[0.4,0.7,1],pop:0.08,cd:12,cost6:10000,pop6:0.16,fame6:20},lossRate:0.5,lossCap:800,theftBack:[0.2,0.3]},
+  f8:{name:'0.8 先行請託（29_favors.js〔favor8〕）',fearTurns:3,suspCost:3000,suspTurns:3,suspAff:30,suspHeat:1,mono:{mono5:{cost:5000,turns:3},mono6:{cost:10000,turns:9}},monoBuyX:2,kesshoStone:8,kesshoMin:3,newTown:{cost:6000,p:[0.4,0.7,1],pop:0.08,cd:12,cost6:10000,pop6:0.16,fame6:20},lossRate:0.5,lossCap:800,theftBack:[0.2,0.3]},
   gm:{name:'總商會會長（25_guild.js〔gm〕）',fameWin:5,famePerTurn:0.1,rivalAff:3,voteAff:5,bribeVar:0.1,canvassX:3,canvassComp:[0.5,1,1.5,2],canvassShare:2,headP:0.8,evP:0.5,arbFav:10,arbHurt:20,arbAff:5,arbCost:[500,1500],levy:[3000,8000],levyFame:5,levyAff:40},
   sick:{name:'病倒（29_favors.js〔sick〕）',flower:{nom:3,turns:2},stress:{turns:3}},
   staple:{name:'必需品的需求：每千人每旬幾件、件數下限',demand:0.75,min:20},
@@ -1105,7 +1105,6 @@ const ODDS={
   encounter:{name:'路遇求助的人',p:0.10,known:0.5},
   enemyFire:{name:'每位仇人增加的失火機率',p:0.02},
   enemyThief:{name:'每位仇人增加的盜賊機率',p:0.02},
-  calm:{name:'巡見使口添：一般風聲不增加的旬數（重罪照加）',turns:9},
   out:{name:'外城友人（31_trips.js〔outfriend〕）：幾旬沒往來就淡忘、幾旬起標久未聯絡；牽線機率與起始好感、順道問候好感；寄信的送信費、好感增量、最多加到；作客與來訪的好感門檻；來訪機率、好感、減壓；作客的好感、減壓、經友人引見的機率、每旬路費、沒有大番頭時每旬短少的現款比例；注文的好感門檻、每旬出現機率、加價範圍（好感門檻～100）、幾旬內要出發、交齊加好感、失約扣好感；遠國奉行引薦的起始好感；注文數量（第四百一十六節）：對方城市這項貨幾旬的需求、最少幾件、依友人身分的總金額上限（好感越高最多再加幾成）',meetP:0.25,meetAff:20,greetAff:5,letterFee:50,letterGain:[4,8],letterCap:60,visitAff:60,comeP:0.03,comeAff:3,comeRelief:5,tripAff:10,tripRelief:10,tripMeetP:0.3,tripCost:60,awayLoss:0.02,chumonAff:40,chumonP:0.10,chumonUp:[0.1,0.3],chumonTurns:6,chumonDemT:[2,4],chumonMin:10,chumonCapV:{guest:3000,rival:5000,broker:6000,manager:8000},chumonCapAff:0.5,chumonDone:5,chumonFail:20,introAff:40,forget:72,forgetWarn:54},
   kake:{name:'定約掛賣（31_trips.js〔kake〕，JINDAN 筆記第 114、136 條）：解鎖市佔、請託好感、主動上門的好感與機率、每旬標記人數（行商總數的 lo～hi，最少 min 位）、合約旬數、每張合約佔有效總資產上限（frac，含靈石與存貨）、下限為上限比例（minFrac）、三個方案的數量與價格倍率（最高檔為上限本身）、手付比例、不超過旅商身代的比例、每旬不超過單項庫存上限的比例、大單門檻（台詞用）；貸倒機率、番頭商才每幾點減多少、災情年倍數、旅商不在時的貸倒機率、貸倒扣好感；拖一季的機率（好感 60 時）與旬數；失約扣好感',unlock:0.10,aff:40,selfAff:80,selfP:0.10,marks:{lo:0.25,hi:0.4,min:3},turns:9,frac:1/4,minFrac:0.5,plans:[{k:'lo',q:1,p:1.05},{k:'mid',q:0.85,p:1.12},{k:'hi',q:0.7,p:1.18}],dep:0.2,worthCap:0.5,capHalf:0.5,bigTotal:5000,bad:0.05,skillPer:20,skillCut:0.01,disasterX:2,goneBad:0.5,badAff:20,late:0.10,lateTurns:9,failAff:30,iron:{frac:1/2,worthCap:0.5},jade:{selfAff:0,selfP:0.08,marks:{lo:0.55,hi:0.7,min:5},want:{line:6,stock:3,has:5}}},
   btMerchant:{name:'拜訪商人（24_visit.js〔battle〕，第四百五十三節）：同業大手與其他商人的心防；三檔價錢與猜中時打掉的心防比例；沒猜中白給；台詞暗示準確度',rivalHp:120,hp:50,tier:[0.2,0.4,0.6],hintAcc:0.85,friendAff:80,friendStart:0.5},
@@ -1113,7 +1112,6 @@ const ODDS={
   evil:{name:'惡德（31_trips.js〔tripev2〕，JINDAN 筆記第 117、161、193 條；太上長老只管傷天害理不管正魔）：闕所、暗殺、放火、栽贓、打壓、逼走髮妻、夜襲同業；黑市已移出惡德（0）；keep 每件滿幾旬就不再追究；失手或事敗的倍率',keep:108,kessho:5,assassin:3,arson:3,frame:2,suppress:2,divorce:3,empRaid:2,blackmarket:0,bmPer:10000,failMul:0.5},
   heat:{name:'風聲來源（只算與官員的往來與勾結）：拜訪官員出過價（visit 一般與清官、visitGreedy 貪官）、寄信給貪官、一般請託開口、賣捌口利、吉原夜宴有役人入席；own＝勾結類請託各有自己的風聲、不另加；none＝不加風聲的請託（壓風聲與正當申報）',visit:0.1,visitGreedy:0.15,favor:0.1,feast:0.5,own:['rconsignSea','rconsignLand','rkokusho','suspend','rwreck','rrobbed'],none:['hush','kogi','rvisit','fireAid','cargoAid','theftAid','rbuyRelief']},
   inspect:{name:'官吏查貨（每旬；跟風聲無關，袖之下期間不來。passP 沒有違禁品又公事公辦時出事的機率，其中 seizeP 改為扣走貨值最高的正貨 seizeLo～seizeHi 件，否則罰 fineLo～fineHi 兩；第四百零九節）',base:0.30,perFame:0.25,min:0.05,max:0.30,passP:0.25,seizeP:0.3,seizeLo:1,seizeHi:2,fineLo:20,fineHi:30},
-  regionRevoke:{name:'風聲≥5 時，巡見使吊銷許可（每旬）',p:0.03,heat:5},
   smugSeize:{name:'走私飛舟入港被扣',perDanger:0.06,perHeat:0.01,blind:0.05,min:0.02,max:0.6},
   confess:{name:'被捕者供出主使',base:0.75,loyalDiv:130,min:0.1,max:0.7},
   crewRisk:{name:'船老大／車把式能力換算遇險倍率',base:1.3,perCourage:0.006,commerceDiv:500,min:0.7,max:1.3},
@@ -1129,7 +1127,7 @@ const ODDS={
   smugglerArrest:{name:'闇商人落網（每旬，近期替你脫手者）',from:3,perHeat:0.02,max:0.12,window:36,jail:36},
   chatMix:{name:'點人聊天聊到店員流言的比例（其餘為閒聊）',staff:0.3},
   fame:{name:'知名度：上限、階級門檻；gate 以上小事件不加、中事件三分之一、大事件一律照原值；orderMax 滿知名度訂單機率加成（+30%）；flowMax 滿知名度夫人工房人潮加成（+50%，第 148 條）',gate:125,midCut:1/3,cap:200,tiers:[30,80,150],orderMax:0.30,flowMax:0.50},
-  fameLoss:{name:'醜聞扣知名度',kakeFail:1,patronFail:2,govFail:2,govWarFail:5,kuraFail:2,staffEv:1,scapegoat:3,stall:1,urgeRefuse:3,kyusaiFail:2,riot:8,raid1:2,raid2:6,raid3:12,region:3,arrest:6,flowerPer200:0.5,raidRival:2,disown:2,tributeFail:1,gmLevy:5},
+  fameLoss:{name:'醜聞扣知名度',kakeFail:1,patronFail:2,govFail:2,govWarFail:5,kuraFail:2,staffEv:1,scapegoat:3,stall:1,urgeRefuse:3,kyusaiFail:2,riot:8,raid1:2,raid2:6,raid3:12,arrest:6,flowerPer200:0.5,raidRival:2,disown:2,tributeFail:1,gmLevy:5},
   assassin:{name:'暗殺成功率',base:0.45,courageDiv:250,commerceDiv:400,perRank:0.06,min:0.12,max:0.85},
   assInvestigate:{name:'命案後官府追查',base:0.12,perHeat:0.03,perRank:0.04,min:0.15,max:0.6},
   arson:{name:'放火成功率',base:0.45,courageDiv:250,commerceDiv:400,rank:3,perRank:0.06,min:0.12,max:0.85,minCourage:70},
@@ -1151,7 +1149,7 @@ const ODDS={
   ,bandit:{name:'海賊山賊猖獗（27_staff.js〔bandit〕）',turns:3,quellFame:3}
   ,urge:{name:'官府督促與打毀協商（32_works.js〔urge〕）：連續幾季人口減少；御救販售的份量倍數（缺口 × 市佔 × 倍數，各商號分攤）、旬數、失約與交滿的好感、交滿的知名度；推給同業的好感、推託的官員好感；打毀協商：幾旬內第幾次打毀就傳喚、交滿後的打毀冷卻、米問屋、魚屋只有打毀督促；收購價依好感三檔；不理傳喚或失約的罰款（現款比例、最低）',streak:3,mult:1,riotWin:36,riotN:2,riotCool:12,riotSys:['grain','beast'],affHi:60,affMid:30,price:{hi:1.2,mid:1,lo:0.8},fineRate:0.25,fineMin:2000,turns:9,failAff:20,doneAff:10,fame:[3,5],pushAff:40,refuseAff:30}
   ,works:{name:'大工程（32_works.js〔works〕）：外港開闢（飛舟奉行五階）、開闢道路（道中奉行五階，陸運運量倍數）與國產取立（遠國奉行六階）的公款、成功率依次數、失敗冷卻旬數、外港的知名度、國產取立的知名度（大事件；第三百七十八節起不再鎖定下限）',port:{cost:15000,fame:10},road:{cost:15000,fame:10,mult:2},kokusan:{cost:30000,fame:20},p:[0.4,0.7,1],cd:12}
-  ,extortReport:{name:'告發索賄的官員（12_people.js 的 reportExtort）：風聲減幾點；撤職下獄的機率（一到四階、五六階）',heat:2,fall:0.2,fallHi:0.1}
+  ,extortReport:{name:'告發索賄的官員（12_people.js 的 reportExtort）：撤職下獄的機率（一到四階、五六階）',fall:0.2,fallHi:0.1}
   ,startEven:{name:'隨機開局時先平均抽地區、再抽城的行業（其餘行業照城數抽；第二百八十一節）',sys:['beast']}
   ,help:{name:'去店裡幫忙（33_orders.js〔help〕）：工錢範圍（依對方在本城同業與旅商裡的身代排位）、旅商與同業的好感增幅、知名度到多少永久停止（第四百一十一節）',pay:[40,80],affGuest:[3,5],affRival:[2,4],stopFame:80}
   ,stall:{name:'去市場擺攤（33_orders.js〔stall〕，第四百一十一節）：現款不超過 cashMax 兩才能擺；扣 ap 點行動；現款收入 pay 範圍；知名度扣 fame',cashMax:2000,ap:3,pay:[200,300],fame:1}
@@ -1697,10 +1695,6 @@ const LINES={
   },
   favor:{
     outOfRank:'對方搖頭：「這不歸我管。」',
-    hush4:'衙門裡幾份密報被悄悄撤下，城裡關於你的流言少了一些，風聲減輕。',
-    hush5:'一紙條諭下去，街頭巷尾再沒人敢亂嚼舌根，風聲大減。',
-    hush6:'中央特使一句話，舊帳新帳一筆勾消，風聲幾乎平息。',
-    calm:'鎮域總督答應替你美言：九旬之內，城裡的小風小浪不會傳到上面去（重罪不在此列）。',
     refuse:['對方臉色一沉：「此事休要再提。」','對方把茶盞重重一放：「你我還沒熟到能談這種事。」','對方冷冷打斷：「恕難從命，請回吧。」','對方連文書也不肯碰：「不必說了。」'],
     hold:['對方沒有接話，只把茶慢慢飲完：「容我再想想。」','對方把文書壓在案角：「此事牽連不少，日後再議吧。」','對方含糊應了一聲：「我先留著看看，眼下不好答覆。」','對方沉吟片刻：「話我聽見了，只是現在還不能說準。」'],
     holdLog:['「容我再想想。」','「此事日後再議。」','「眼下還不好答覆。」'],
@@ -1833,10 +1827,6 @@ const LINES={
       },
       flee:['您問前頭那位{p}？唉，人去樓空啦，連鋪蓋都捲走了。小的是他表弟{q}，往後請客官多照顧。','{p}那傢伙？前些日子半夜走了，欠了一屁股債。小的{q}，他表弟，客官放心，小的老實。'],
       quit:['{p}那傢伙？賺了大錢，回鄉享福去囉。小的{q}，往後請客官多關照。','您說{p}？人家發了財，在鄉下蓋了大宅子。小的{q}接他的班。']
-    },
-    bless:{
-      monk:['貧道替居士誦一段清靜經，願災厄遠離。','願天尊庇佑，流言自消，居士行事坦蕩。'],
-      miko:['我替您向天尊祈福，願一切不好的風聲都散去。','請低頭——願天尊替您擋下閒言閒語。']
     },
     sumo:{
       ask:['居士，本觀想辦一場修士擂台籌修繕費，散修好手都請好了，就缺一位肯出面的大東家。{a} 兩，居士可願成全？','山門的屋瓦漏了三年。觀裡想辦修士擂台募款，擂台、好手都談妥了，只差 {a} 兩開場的本錢。居士意下如何？'],
@@ -2030,7 +2020,6 @@ LINES.staffChat={
     'wifeQuarrel.help':['「那回跟夫人起了爭執，東家站在夫人那邊……小的明白。」'],
     'wifeQuarrel.ign':['「那回跟夫人爭執，東家信得過小的，小的記在心上。」'],
     hurt:['「上回借去朋友那邊差點回不來，身上的傷到下雨天還會疼。」'],
-    fraud:['「上回那齣『落難』的戲，小的演得可還像樣？」'],
     wreck:['「那趟遇上風浪，貨沒了，人總算回來了。東家沒怪小的。」','「那回在路上遇險，小的到現在還會夢見。」'],
     tea:['「當年道長讓小的跟東家走，小的到今天都記得那三盞靈茶。」'],
     kid:['「小的打小在店裡長大，這裡就是小的的家。」']
@@ -2725,8 +2714,6 @@ const UI_TXT={
   'fav.jailFree.d':'把關在牢裡的店員放出來。',
   'fav.lessen':'減罪手令',
   'fav.lessen.d':'下一次被官府定罪時，刑罰減輕一等。最多持有一張。',
-  'fav.hush':'壓下流言',
-  'fav.hush.d':'把城裡的密報與流言壓下來，風聲減輕；官階越高，壓得越乾淨。',
   'fav.reconcile':'官面說和',
   'fav.reconcile.d':'從仇人裡挑一人，由他出面說和，從此不再記恨；交情不變。',
   'adp.t':'🧙 修士',
@@ -3239,7 +3226,7 @@ const UI_TXT={
   'ppl.h.7':'<b style="color:#b3261e">很緊</b>',
   'ppl.h.8':'<b style="color:#c18a00">偏緊</b>',
   'ppl.h.9':'平靜',
-  'ppl.h.10':'{a}<div class="notice tiny">倉庫、人手、船隻、車隊與買賣，都要官府核發許可。第一次拜謁官員，拿老爹名帖備禮拜見；送禮要投其所好，有事相求也得看彼此交情與對方態度。<br>官場風聲：{b}',
+  'ppl.h.10':'{a}<div class="notice tiny">倉庫、人手、船隻、車隊與買賣，都要官府核發許可。第一次拜謁官員，拿老爹名帖備禮拜見；送禮要投其所好，有事相求也得看彼此交情與對方態度。<br>正魔風向：{b}',
   'ppl.yamen.2':'全部',
   'ppl.residences':'👥 本地人物',
   'ppl.residences.2':'<div class="notice">城中暫無可訪之人。</div>',
@@ -3355,7 +3342,7 @@ const UI_TXT={
   'ppl.renderEstate':'<div class="grid2 small" style="margin:6px 0 0;text-align:center"><div class="card" style="margin:0">本業<br><b>{a}</b></div><div class="card" data-act="cityInfo" style="margin:0;cursor:pointer">駐節<br><b>【{b}】</b></div></div>',
   'ppl.renderEstate.2':'很緊',
   'ppl.renderEstate.3':'偏緊',
-  'ppl.renderEstate.4':'<div class="grid3 small" style="margin:6px 0;text-align:center"><div class="card" style="margin:0">淨資產<br><b>{a} 兩</b></div><div class="card" style="margin:0">每旬開銷<br><b>{b} 兩</b></div><div class="card" style="margin:0">官場風聲<br><b>{c}',
+  'ppl.renderEstate.4':'<div class="grid3 small" style="margin:6px 0;text-align:center"><div class="card" style="margin:0">淨資產<br><b>{a} 兩</b></div><div class="card" style="margin:0">每旬開銷<br><b>{b} 兩</b></div><div class="card" style="margin:0">正魔風向<br><b>{c}',
   'ppl.estateDad':'<b class="small">🤝 老爹的名帖</b><div class="tiny muted">拜官、結交、僱人，遞上他的名帖就好開口。修為恢復得越多，名帖越有分量。</div>',
   'ppl.renderEstate.14':'<hr class="sep"><div><b class="small">👥 商號夥計（學徒 ➔ 夥計 ➔ 掌櫃 ➔ 大掌櫃；另有保鏢；船老大、車把式見碼頭貨棧）</b></div>',
   'ppl.apprenticeBtn':'<button class="pixel-btn btn-sm" data-act="apprentice">{a}</button>',
@@ -3519,11 +3506,7 @@ const UI_TXT={
   'smug.who.sea':'這趟由{n}出海，去有港口的暗貨城。','smug.who.land':'這趟由{n}押車，去沒有港口的暗貨城。',
   'smug.whoTally':'這趟由{n}持外海舟符出海；他好感還沒滿，不肯走私。',
   'smug.smuggleButton.2':'<div class="card" style="background:#1f1a30;color:#dfe3ef;border-color:#5b4a70"><div class="row"><div><b>🏴‍☠️ 走私</b><div class="tiny" style="color:#b9a8d0">在途 {a} 艘·密庫 {b} 單位{c}',
-  'smug.lv':'無',
-  'smug.lv.2':'低',
-  'smug.lv.3':'中',
-  'smug.lv.4':'高',
-  'smug.h':'<div class="grid3 small" style="text-align:center;margin-bottom:6px"><div class="card" style="margin:0">靈石<br><b style="color:#1f7a6b">{a}</b></div><div class="card" style="margin:0">空閒{k}<br><b>{b}</b></div><div class="card" style="margin:0">官場風聲<br><b style="color:{c}',
+  'smug.h':'<div class="grid3 small" style="text-align:center;margin-bottom:6px"><div class="card" style="margin:0">靈石<br><b style="color:#1f7a6b">{a}</b></div><div class="card" style="margin:0">空閒{k}<br><b>{b}</b></div><div class="card" style="margin:0">正魔風向<br><b style="color:{c}',
   'smug.smuggle':'<div class="tiny muted" style="margin-bottom:6px">有些城檯面下藏著暗貨。用靈石去買禁品（行動 -1），回來進密庫，再請魔修脫手，收入是靈石。違禁品歸宗門管：正道城被查到會沒收、罰錢，那個宗門還會記仇；有中立宗門的城只罰錢；魔宗的城與南溟沒人管。</div>',
   'smug.smuggle.2.sea':'<div class="card"><b class="small">⛵ 去哪座城</b>','smug.smuggle.2.land':'<div class="card"><b class="small">🐎 去哪座城</b>',
   'smug.smuggle.6':'<div class="row small" style="margin-top:4px"><span>數量（最多 {a}）</span><b id="smug-q-v">{q}</b></div>',
@@ -3534,7 +3517,7 @@ const UI_TXT={
   'smug.smuggle.11':'<div class="small bold" style="margin-top:6px">🔒 密庫（{a} / {b}）</div>',
   'smug.smuggle.12':'<div class="notice tiny">密庫是空的。</div>',
   'smug.smuggle.13':'{a} {b} × {c}</b><span class="tiny muted">本旬{d}·{e} 兩／單位</span></div></div>',
-  'smug.smuggle.14':'<div class="tiny muted">拜訪交情 60 以上的魔修，打勝後可請他脫手，一次一項，可以全賣或少賣（少賣的量不壓價，交情越深收得越多），收入是靈石。風聲偏緊時，替你脫過手的魔修可能落網供出你。</div>',
+  'smug.smuggle.14':'<div class="tiny muted">拜訪交情 60 以上的魔修，打勝後可請他脫手，一次一項，可以全賣或少賣（少賣的量不壓價，交情越深收得越多），收入是靈石。風向偏魔道時，正道城會抓替你脫過手的魔修，他可能供出你。</div>',
   'smug.smuggle.15':'🏴‍☠️ 走私',
   'duty2.errandBtn':'<button class="pixel-btn btn-sm" style="flex:1" disabled title="交情已深，要你親自登門">須親自登門</button>',
   'duty2.errandBtn.2':'（{a}）',
@@ -3639,8 +3622,6 @@ const UI_TXT={
   'reg.REG_FAVORS.16':'船隻可前往任何地區。',
   'reg.REG_FAVORS.17':'地區通商特許狀',
   'reg.REG_FAVORS.18':'本地區海陸許可一併發給，採買雜費永久再省一成。',
-  'reg.REG_FAVORS.19':'總督美言',
-  'reg.REG_FAVORS.20':'鎮域總督替你說好話：九旬內風聲不再增加（重罪除外）。',
   'reg.REG_FAVOR.rcheap':'巡城統領點頭：十二旬內出發的採買，買價低一成。',
   'reg.REG_FAVOR.rescort':'官船答應護送：十二旬內出發的海運，遇險率減半。',
   'reg.REG_FAVOR.rtax':'府庫發下雜費減免狀：十二旬內出發的採買，雜費減半。',
@@ -3683,7 +3664,7 @@ const UI_TXT={
   'flower.feast.3':'{a}</span> <span class="tag green">好感 +{b}</span><div class="small" style="margin-top:3px">「{c}」</div></div>',
   'flower.feast.4':'🏮 花金夜宴·{a} 位賓客',
   'flower.h.2':'<div class="notice tiny">「合歡宗」不是宗門，是坊主掛著好看的招牌。來這裡喝杯酒、聽名伶說說話，店裡的事先放一邊。家業大了，每年三月坊主會來請你出資四月的名伶遊街。<b>在仙坊花的錢每累計 600 兩，知名度 -0.5</b>（目前累計 {a}／{b}）。</div>',
-  'flower.flower':'<div class="card"><b>🏮 包場花金夜宴</b><div class="tiny muted">{a}，不耗行動點數，每旬一次。席間 1～3 位官吏或商人與你結識，好感 +3～5；席間有官吏時，風聲稍緊。</div><div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="pixel-btn btn-gold btn-sm" data-act="feast" {b}',
+  'flower.flower':'<div class="card"><b>🏮 包場花金夜宴</b><div class="tiny muted">{a}，不耗行動點數，每旬一次。席間 1～3 位官吏或商人與你結識，好感 +3～5。</div><div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="pixel-btn btn-gold btn-sm" data-act="feast" {b}',
   'flower.flower.2':'<div class="tiny muted">今夜無名伶出席。</div>',
   'flower.flower.3':'<div class="small bold" style="margin:4px 0">🌸 今旬在席名伶（{a}／本城 {b} 位）</div>{c}',
   'flower.flower.4':'🌸 「合歡宗」仙坊·名樓雅閣',
@@ -3766,7 +3747,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.17':'🏮 節慶',
   'wiki.WIKI_GUIDE.18':'每座城一年有一次節慶，那一旬全城買氣大旺，還能出門逛祭典：可能撿到好東西、巧遇貴人，也可能遇上扒手。每年也有一旬外域大宗巡行過境，事先沒有消息；那一旬本業的貨特別好賣，出門也不怕歹人，來訪宗門的人也能當面拜見，不必寄信。入秋還有宗門大比：九月例會上招商，十月下旬開打，下一旬魁首巡街。',
   'wiki.WIKI_GUIDE.19':'⚠️ 風險與事件',
-  'wiki.WIKI_GUIDE.20':'民生貨放倉庫，修仙貨、修仙雜貨、魔道貨放老爹後院的儲物陣，兩邊各算各的。儲物陣要請老爹擴，付靈石，也耗他的靈氣，能擴幾層看他的修為；搬家時跟著他走。倉庫會失火、遭竊、受潮；老爹練氣以後能布靈陣防腐或防火，每年要替它充能一次，沒充就停了。主食比平常貴一截、又一連好幾旬，市民會鬧「搶糧」；官差偶爾上門查正貨；違禁品歸宗門管，看「走私與魔道」。走私出過事，船老大們會好幾旬不敢出海。同行也會造謠、栽贓、縱火，你也可以反擊。每年某個地區會鬧海賊或山賊，輪到本地區時，船隊車隊出不了門。米鹽連著幾旬居高不下，街頭會先傳出騷動的風聲，這時開倉施粥能稍稍壓下怨氣。跟官員走得太近、勾結的事做多了，風聲傳出去，鎮域總督就會找上門；壞事做多了，傳說中的紫霄宗太上長老也會找上門來替天行道。',
+  'wiki.WIKI_GUIDE.20':'民生貨放倉庫，修仙貨、修仙雜貨、魔道貨放老爹後院的儲物陣，兩邊各算各的。儲物陣要請老爹擴，付靈石，也耗他的靈氣，能擴幾層看他的修為；搬家時跟著他走。倉庫會失火、遭竊、受潮；老爹練氣以後能布靈陣防腐或防火，每年要替它充能一次，沒充就停了。主食比平常貴一截、又一連好幾旬，市民會鬧「搶糧」；官差偶爾上門查正貨；違禁品歸宗門管，看「走私與魔道」。走私出過事，船老大們會好幾旬不敢出海。同行也會造謠、栽贓、縱火，你也可以反擊。每年某個地區會鬧海賊或山賊，輪到本地區時，船隊車隊出不了門。米鹽連著幾旬居高不下，街頭會先傳出騷動的風聲，這時開倉施粥能稍稍壓下怨氣。壞事做多了，傳說中的紫霄宗太上長老也會找上門來替天行道。',
   'wiki.WIKI_GUIDE.21':'💎 修仙貨',
   'wiki.WIKI_GUIDE.22':'靈米、丹藥、靈符、飛劍這些是賣給修士的，行情頁上沒有。價錢只跟著季節和事件走，一律收付靈石。跟宗門管出貨的人買，或上每季小拍去搶；原料也可以叫自家修士去弄。倉裡有貨，可以交宗門的收購單、接貴人的節禮訂單，也能拿到小拍上寄賣。跟宗門請託賣貨，同一家同一樣貨，半年內賣第二次八折，第三次六四折，要多找幾家；宗門自己上門的單不壓價。宗門平時上門收購會看正魔風向，打仗時不收原料。\n老爹還是凡人時，貴人不會上門訂貨，宗門也只收民生貨、不簽固定契約；等他恢復練氣才開始。',
   'wiki.g.stress':'😮‍💨 身心與出遊',
@@ -3870,8 +3851,8 @@ const UI_TXT={
   'face.faceEventCard.3':'白銀增加 {a} 兩。',
   'face.faceEventCard.4':'近來替商家辦事不容易。三旬之內送來 {a} 兩，我自然記得你的心意。',
   'face.fall.line':'這回替你挨了上頭的罵，還在查著呢。總得有點表示：三旬之內送 {a} 兩來壓壓驚。',
-  'face.fall.effect':'已記下承諾；到期前可在人物筆記中交付。三旬內沒送，他對你的交情會大打折扣。也可以告發他：不必給錢、官場風聲 −2，但從此結仇。',
-  'face.faceEventCard.5':'已記下承諾；到期前可在人物筆記中交付。也可以告發他：不必給錢、官場風聲 −2，但從此結仇。',
+  'face.fall.effect':'已記下承諾；到期前可在人物筆記中交付。三旬內沒送，他對你的交情會大打折扣。也可以告發他：不必給錢，但從此結仇。',
+  'face.faceEventCard.5':'已記下承諾；到期前可在人物筆記中交付。也可以告發他：不必給錢，但從此結仇。',
   'btn.extortOk':'照辦（之後再送）',
   'btn.reportExtort':'告發',
   'extort.log.report':'你告發他索賄，從此結下深仇。',
@@ -4075,7 +4056,7 @@ const UI_TXT={
   'bz.g.feud':'「{a}」和「{b}」近來不和，在會所碰了面也不打招呼。',
   'bz.g.close':'「{a}」和「{b}」走得很近，常一起喝茶。',
   'bz.g.cands':'明年改選會長，呼聲最高的是「{a}」和「{b}」。',
-  'bz.g.meHeat':'聽說「{a}」跟坊市司走得很近，常有人看見他出入。',
+  'bz.g.meHeat':'聽說「{a}」跟魔道的人走得很近，常有人看見他們出入。',
   'bz.g.meFlower':'「{a}」這一季在仙坊一擲千金。',
   'bz.g.gBig':'聽說「{a}」這趟行商大賺一筆，一回城就請客喝酒。',
   'bz.g.gRob':'「{a}」這趟在路上遇了劫，貨丟了大半。',
@@ -4106,10 +4087,6 @@ const UI_TXT={
   'works.kokuPick':'挑一樣要在【{r}】扶植的貨（受理時付 {a} 兩；哪一座城由官府決定）：',
   'fav.newTown6':'新坊開闢（大）',
   'fav.newTown6.d':'付 10,000 兩申請大規模開闢新坊，審理後若獲准，本城人口大增，你的名聲也大大提升。頭一回未必成，再三申請必成。',
-  'fav.rwreck':'沉船撫恤',
-  'fav.rwreck.d':'叫一位閒著的船上人手假裝落水，當場領撫恤銀；他得避三旬風頭。一年一次，風聲大增。',
-  'fav.rrobbed':'遭劫撫恤',
-  'fav.rrobbed.d':'叫一位閒著的車隊人手假裝遇劫，當場領撫恤銀；他得避三旬風頭。一年一次，風聲大增。',
   'f8.fearNote':'船老大們心有餘悸，還要 {n} 旬才肯出海。',
   'f8.pick':'選定',
   'f8.pickTitle':'請託·{a}',
@@ -4270,8 +4247,6 @@ const UI_TXT={
   'wife.good.recover':'帳上有一筆說不清的錢，妾身已經悄悄要回來了。是誰拿的，就別問了。',
   'wife.good.recover.eff':'追回 {a} 兩，計入下一期旬報。店裡沒人察覺。',
   'wife.good.recover.none':'夫人翻了幾天帳，說帳目清楚，沒什麼好追的。',
-  'wife.good.heat':'回娘家時聽說，坊市司近來對你沒什麼意見，妾身也替你說了幾句好話。',
-  'wife.good.heat.eff':'風聲 -{a}。',
   'wife.bad.bully':'{k}{n}仗著資歷，當著夥計的面使喚妾身，說散修家的庶女也配當老闆娘……',
   'wife.bad.bully.ask':'替夫人出頭，{n}就待不下去了；不管，他只會更囂張。',
   'wife.bad.quarrel':'大掌櫃{n}說妾身不懂規矩，插手店裡的帳。妾身在娘家看了十幾年的帳，哪裡不懂？請老爺評評理。',
@@ -4451,7 +4426,7 @@ const UI_TXT={
   'fav.rhonjin.n':'迎仙驛供奉：{g} × {q}',
   'fav.rhonjin.dd':'連續三旬，每旬從庫存送去，照本旬牌價加兩成付錢；送不足就算失約。',
   'fav.rtally':'外海舟符',
-  'fav.rtally.d':'官府要替地區進口必需品，向你借船出國採買。拿到一張舟符，用掉為止都有效：任何空閒的船都能派去走一趟，風聲不增加，入港不會被扣。只有本地區的官員能辦。',
+  'fav.rtally.d':'官府要替地區進口必需品，向你借船出國採買。拿到一張舟符，用掉為止都有效：任何空閒的船都能派去走一趟，入港不會被扣。只有本地區的官員能辦。',
   'fav.rkokusho':'官商扶助',
   'fav.rkokusho.d':'名義上出資 5,000 兩扶助地區商業；之後十旬，府庫的人每旬會送來一份「節禮」。官員去職就斷了。全國同時只能有一筆。只有本地區的官員能辦。',
   'r4.card.title':'🏯 留貨承辦',
@@ -4470,11 +4445,11 @@ const UI_TXT={
   'r4.out.headBuy':'，回程順便採買',
   'r4.log.fail':'留貨承辦交不齊，失約。好感 −{d}',
   'r4.tally.title':'📜 外海舟符：借給官方出差',
-  'r4.tally.note':'照上面選的地點與貨物，派一位空閒的船老大跑一趟；靈石照付，風聲不增加，入港不會被扣。持符的船回來就用掉。',
+  'r4.tally.note':'照上面選的地點與貨物，派一位空閒的船老大跑一趟；靈石照付，入港不會被扣。持符的船回來就用掉。',
   'r4.tally.cost':'需 {a} 靈石·船老大 {n}',
   'r4.tally.nobody':'沒有空閒的人',
   'r4.tally.out':'📜 持符的船還在海上，回來之前不能再派。',
-  'r4.tally.note2':'📜 外海舟符：借給官方出差，靈石照付，風聲不增加，入港不會被扣。持符的船回來就用掉。',
+  'r4.tally.note2':'📜 外海舟符：借給官方出差，靈石照付，入港不會被扣。持符的船回來就用掉。',
   'btn.tallyGo':'持舟符出海',
   'rt.outSubOut':'送 {g} × {q} 到【{c}】交差·回程委託金 {b} 兩',
   'spend.kokusho':'官商扶助',
@@ -4686,7 +4661,6 @@ const UI_TXT={
   'trip.tea.yes':'{n}收拾了小包袱，向住持磕了頭，跟著你下山。',
   'trip.tea.yesEff':'學徒 {n} 入店（自家栽培）',
   'trip.tea.no':'住持合掌：「那便是他與天尊有緣。」小沙彌收了茶具，退回後院。',
-  'trip.bless.eff':'風聲 −{a}',
   'trip.season.onsenWinter':'外頭下起了雪，坐在熱湯裡賞雪，別有一番滋味。',
   'trip.season.templeAutumn':'山道兩旁的楓葉紅透了，走一趟心曠神怡。',
   'trip.season.templeSpring':'寺裡的櫻花開了，境內擺了花下茶會。',
@@ -4807,7 +4781,7 @@ const UI_TXT={
   'mv.cf.take':'隨行：{a}；留下 {b} 人',
   'mv.cf.goods':'倉裡還有 {n} 件貨，全部放棄',
   'mv.cf.gm':'會長之位卸下',
-  'mv.cf.reset':'到了新城：知名度、風聲歸零，倉地、人手等資格與商帖重新申請，市佔從新人起步；各地官府的海陸許可照樣有效。稀有物品帶在身上',
+  'mv.cf.reset':'到了新城：知名度歸零，正魔風向往中立靠攏，倉地、人手等資格與商帖重新申請，市佔從新人起步；各地官府的海陸許可照樣有效。稀有物品帶在身上',
   'mv.fx':'舉家遷居',
   'mv.arrive.t':'🏠 抵達【{c}】',
   'mv.log.arrive':'替你在這裡張羅落腳',
@@ -5470,7 +5444,7 @@ Object.assign(UI_TXT,{
   'bm.t2.desc':'匿名買家求購拆散的私貨，也有人要整件的修仙貨。私貨從密庫出，修仙貨從倉庫出，照單一次交清；交一張要一點行動，貨款是靈石。做得越多，留下的惡行也越多。',
   'bm.t3.title':'🎯 三層·魔道貨（匿名訂單）',
   'bm.t3.lock':'須黑市往來滿 {v} 兩開啟。',
-  'bm.t3.desc':'匿名買家高價求購燙手的私貨與整件的魔道貨，照單一次交清，交一張要一點行動，貨款是靈石；利潤豐厚而風聲亦重，做得越多，留下的惡行也越多。',
+  'bm.t3.desc':'匿名買家高價求購燙手的私貨與整件的魔道貨，照單一次交清，交一張要一點行動，貨款是靈石；利潤豐厚，風向也會往魔道走，做得越多，留下的惡行也越多。',
   'bm.goldTag':'（貨款折成靈石）',
   'bm.hot':'✨ 節慶／災情加成中',
   'bm.contra.none':'密庫中沒有這一層收購的違禁品。',
@@ -5844,7 +5818,7 @@ Object.assign(UI_TXT,{
   'clan.smug.t':'📦 暗中夾帶',
   'clan.smug.eff':'{f}在貨底夾帶「{g} × {q}」，轉交可得 {st:a}＋好感 +{aff}。',
   'clan.smug.safe':'（此地或獸潮期間查緝極鬆，幾乎無風險。）',
-  'clan.smug.risk':'（正道城平時有少許走漏風聲的風險。）',
+  'clan.smug.risk':'（正魔風向往魔道走 {a} 點。）',
   'btn.clanSmugOk':'轉交領 {st:a}',
   'btn.clanSmugSteal':'私吞這批貨',
   'btn.clanSmugNo':'退回不沾黑貨'
@@ -6211,7 +6185,7 @@ Object.assign(UI_TXT,{
   'src.refNeed':'煉一件要用','src.refCan':'這一爐能煉 {n} 件','src.refLack':'凡材不夠煉一件','src.refFound':'要築基修士才煉得動',
   'src.refRow':'{n}煉成{l}','src.buyRow':'{n}從「{c}」買回{l}','src.buyMeta':'{t} 旬來回·路費 {f} 靈石',
   'src.hk.town':'一般城','src.hk.sect':'宗門根據城','src.hk.evil':'魔宗城','src.home':'本城','src.huntLeft':'還圍 {n} 旬','src.trip':'{t} 旬',
-  'src.hkD.town':'練氣就能去。','src.hkD.sect':'妖獸兇得多，要一位築基，或湊滿三位。去幫過忙，那個宗門會記得。','src.hkD.evil':'最容易受傷，要一位築基，或湊滿三位。偶爾撿得到魔道原料，撿了風聲不好聽。','src.hkD.isle':'南溟另有靈蜂毒蟲。',
+  'src.hkD.town':'練氣就能去。','src.hkD.sect':'妖獸兇得多，要一位築基，或湊滿三位。去幫過忙，那個宗門會記得。','src.hkD.evil':'最容易受傷，要一位築基，或湊滿三位。偶爾撿得到魔道原料，撿了名聲不好聽。','src.hkD.isle':'南溟另有靈蜂毒蟲。',
   'src.huntNone':'眼下沒有哪座城被圍，去了也沒有妖獸可打。','src.huntSoon':'快被圍住的：{c}',
   'src.team':'隊伍：','src.teamNo':'還沒挑人','src.teamL':'最多三位。閒著的、顧工房的都能去，顧工房的會先放下產線。',
   'src.teamD.0':'挑一到三位。','src.teamD.1':'一個人去，容易受傷。','src.teamD.2':'兩個人有照應，受傷少些。','src.teamD.3':'三個人最穩，收穫也最多。',
@@ -6247,7 +6221,7 @@ Object.assign(UI_TXT,{
   'core.loss.maL':'學會的魔道配方全部燒掉。','core.loss.ma':'聘來的魔修{n}當場離開。'
 });
 Object.assign(UI_TXT,{
-  'wiki.g.src':'🧙 修士與原料','wiki.g.src.b':'老爹重回練氣以後，私宅可以請他找修士，每找一次耗一些靈氣；本城交情夠的修士也能直接聘。\n神識：能管幾位看老爹的修為，練氣 6 位、築基 13 位、金丹 18 位。超過的要燒靈石補靈氣，每多一位每月 1 靈石；再多到 12、24、30 位就是極限。債工與來投靠的也算。\n聘期：一年一聘，每月付靈石。期滿時好感 60 以上會自己留下，不到就告辭，一年內請不回來。做事久了會心冷，受傷更是；給零用錢最有用，人在外頭也收得到，交情深了找他閒聊。受了傷，可以請老爹運功療傷，馬上能做事，他也記著這份情。\n找原料：到「工房·原料取得」派。靈米行去靈草谷、果芝林採集，看季節、修為與運氣；神獸行組隊去正被獸潮圍住的城，人越多越安全，宗門與魔宗的城另有好東西；鐵器行把凡材提純，不會受傷，偶爾煉壞；靈玉行去產地採買，路遠的一次多帶些本金。採集、提純、採買會一直做，直到你叫停；打獸潮要一趟一趟派。\n仙鋪：本城有些修士開了鋪子，掛著 🏮，各做一行，賣原料、半成品與成品，築基店主偶爾有精品。每月換一次貨，數量有限，付靈石；認識了就能買，一旬第一次上門花 1 行動。用不到的別行修仙貨，也能照行情五折賣給做那一行的仙鋪；同行的不收，正在簽供貨約的那樣也不收。\n同行：跟你做同一行的仙鋪會搶生意。有時搶先賣一批給宗門，那家宗門再收你同樣的貨就要壓價；有時把店頭的價錢砍下來，拉走你工房的客人。交情再好也照搶，生意就是這樣。換一樣貨、換一家宗門、價錢調低一檔，或者忍過這一陣。\n供貨約：工房要用的別行料，找做那一行的仙鋪訂，好感 60 以上，從店主的請託裡談。約越長越便宜，送到才付靈石；要得多，就多找幾位訂同一樣，最多五張。跟通好的修仙家族族人訂，再便宜兩成。連續三次付不出，約就作廢。\n加工單與大比：只有靈玉行有。宗門送料來請你加工，一季一兩張，排上一條產線就做，做好自動交件；誤期要賠料錢，也傷交情。年初會透露十月宗門大比要什麼，平常慢慢存，十月交，交齊另外有賞。\n魔宗的單：風聲沒偏到正道時，魔宗每季也會託人來找靈玉行，不認識也來。工錢多、還塞魔道殘簡，只是做久了，風聲會往魔道走。不想接就婉拒，他們不記仇。',
+  'wiki.g.src':'🧙 修士與原料','wiki.g.src.b':'老爹重回練氣以後，私宅可以請他找修士，每找一次耗一些靈氣；本城交情夠的修士也能直接聘。\n神識：能管幾位看老爹的修為，練氣 6 位、築基 13 位、金丹 18 位。超過的要燒靈石補靈氣，每多一位每月 1 靈石；再多到 12、24、30 位就是極限。債工與來投靠的也算。\n聘期：一年一聘，每月付靈石。期滿時好感 60 以上會自己留下，不到就告辭，一年內請不回來。做事久了會心冷，受傷更是；給零用錢最有用，人在外頭也收得到，交情深了找他閒聊。受了傷，可以請老爹運功療傷，馬上能做事，他也記著這份情。\n找原料：到「工房·原料取得」派。靈米行去靈草谷、果芝林採集，看季節、修為與運氣；神獸行組隊去正被獸潮圍住的城，人越多越安全，宗門與魔宗的城另有好東西；鐵器行把凡材提純，不會受傷，偶爾煉壞；靈玉行去產地採買，路遠的一次多帶些本金。採集、提純、採買會一直做，直到你叫停；打獸潮要一趟一趟派。\n仙鋪：本城有些修士開了鋪子，掛著 🏮，各做一行，賣原料、半成品與成品，築基店主偶爾有精品。每月換一次貨，數量有限，付靈石；認識了就能買，一旬第一次上門花 1 行動。用不到的別行修仙貨，也能照行情五折賣給做那一行的仙鋪；同行的不收，正在簽供貨約的那樣也不收。\n同行：跟你做同一行的仙鋪會搶生意。有時搶先賣一批給宗門，那家宗門再收你同樣的貨就要壓價；有時把店頭的價錢砍下來，拉走你工房的客人。交情再好也照搶，生意就是這樣。換一樣貨、換一家宗門、價錢調低一檔，或者忍過這一陣。\n供貨約：工房要用的別行料，找做那一行的仙鋪訂，好感 60 以上，從店主的請託裡談。約越長越便宜，送到才付靈石；要得多，就多找幾位訂同一樣，最多五張。跟通好的修仙家族族人訂，再便宜兩成。連續三次付不出，約就作廢。\n加工單與大比：只有靈玉行有。宗門送料來請你加工，一季一兩張，排上一條產線就做，做好自動交件；誤期要賠料錢，也傷交情。年初會透露十月宗門大比要什麼，平常慢慢存，十月交，交齊另外有賞。\n魔宗的單：風向沒偏到正道時，魔宗每季也會託人來找靈玉行，不認識也來。工錢多、還塞魔道殘簡，只是做久了，風向會往魔道走。不想接就婉拒，他們不記仇。',
   'wiki.g.dark':'🌑 走私與魔道','wiki.g.dark.b':'認識魔修：看老爹的修為。老爹還是凡人，只有練氣的魔修肯跟你往來；恢復練氣，築基的才會露面；重回築基，才見得到金丹的。\n暗貨城：有些城檯面下藏著禁品。先得知道是哪幾座：交情還行的魔修打聽得到，好感滿格的船老大、車把式各知道幾座，自家船車跑多了也會撞見。有港口的派船，沒港口的派車隊，回程還會順手帶回魔道原料。\n夾帶：船隊、車隊去過偏魔道家族的城，回來時貨底可能多一包，託你轉交城裡的魔修。\n誰來管：違禁品與魔修歸管這座城的宗門，不歸官府。密庫有貨，執事三不五時就上門。正道城不收賄，查到就沒收、罰錢、扣那個宗門的好感，最重一季不跟你做買賣；貨賣掉了，剛跟魔修做過買賣也可能被警告。有中立宗門的城只罰貨值兩成，貨還是你的。跟執事、長老交情夠，或老爹築基，都會罰得輕；掌門給的庇護期間不上門。\n走私的船老大、車把式在正道城被抓，會關在宗門一年：執事收你送的飯，長老能減刑，掌門能放人。放火、暗殺被抓的，還是關在官府大牢。\n黑市：正道城沒有；有中立宗門的城由中立宗門管，魔宗的城由魔宗管。太久沒買賣會被除名，之後會有人來收封口費，收滿三次兩清。\n風向：75 以上，魔宗不跟你往來；25 以下，正道宗門不跟你往來。中立宗門、魔修、一般修士與黑市不受影響，已經接下的訂單照做。\n做魔道貨：正魔風向偏到魔道，手上又有魔道原料時，認識的魔修會上門教。哪一行都能做，只是要從魔修的請託裡聘一位來顧線，成品還要築基。三旬出一批，不上店頭。純正道的城不能開工；有中立宗門的城常有人來罰錢；魔宗的城沒人管。\n賣給誰：平常風頭緊，要等節慶、災情或獸潮圍城，宗門顧不過來時才有人收。魔修每人每旬只收兩件，黑市也收；會做以後，魔宗會託魔修來下單，誤期的話半年不理你。\n老爹走正道結丹，這些全部作廢。'
 });
 Object.assign(UI_TXT,{
@@ -6471,8 +6445,6 @@ const MSG_TXT={
   'f8.short':'白銀不足 {a} 兩。',
   'f8.shortStone':'靈石不足，要 {a} 塊。',
   'f8.noCrew':'沒有閒著的{m}。',
-  'f8.fraud.sea':'「{e}」裝作落水，官府撥下撫恤銀 {a} 兩。他得避風頭 {t} 旬。',
-  'f8.fraud.land':'「{e}」裝作遇劫，官府撥下撫恤銀 {a} 兩。他得避風頭 {t} 旬。',
   'f8.suspNone':'這家已經不能暫扣了。',
   'f8.suspDone':'守備使當場暫扣「{n}」的行帖 {t} 旬，他的份額轉到你手上；他心知肚明（好感 −{d}）。',
   'f8.monoNone':'這項貨不能專賣。',
@@ -6618,8 +6590,8 @@ const MSG_TXT={
   'urge.kyusaiOk':'接下平糶賑售：下旬起每旬交出 {a}，共 {t} 旬，官府照當旬牌價付白銀。',
   'works.noPick':'得先挑好要辦的對象。',
   'extort.report.none':'這筆索賄已經了結了。',
-  'extort.report.fallMsg':'你告發「{n}」索賄，查有實據，他撤職下獄。官場風聲 −{h}；他從此恨你入骨。',
-  'extort.report.stayMsg':'你告發「{n}」索賄，查無實據，他照常理事。官場風聲 −{h}；他從此恨你入骨。',
+  'extort.report.fallMsg':'你告發「{n}」索賄，查有實據，他撤職下獄。他從此恨你入骨。',
+  'extort.report.stayMsg':'你告發「{n}」索賄，查無實據，他照常理事。他從此恨你入骨。',
   'promise.extort':'「{n}」胃口漸大，暗示三旬內需進獻白銀 {a} 兩',
   'log.extort':'暗示需再進獻白銀 {a} 兩，限三旬內。',
   'meet.gone':'此人已不在此地',
@@ -6636,7 +6608,6 @@ const MSG_TXT={
   'log.reconcile':'經{n}出面說和，不再記恨。',
   'log.favor':'請託「{f}」：{m}好感 -{d}。',
   'favor.affTail':'（好感 -{d}）',
-  'favor.heatTail':'（風聲 +{h}）',
   'log.transferOut':'奉官府調令離開本城，調往{c}。',
   'log.transferIn':'自{c}調來本城，接掌{p}。',
   'log.moveOut':'離開本城宅邸，遷往{c}。',
@@ -6891,13 +6862,11 @@ Object.assign(MSG_TXT,{
 });
 Object.assign(MSG_TXT,{
   'clan.smugOk':'轉交完畢，收下 {a} 靈石運費（好感 +{aff}）。',
-  'clan.smugHeat':'轉交完畢收下 {a} 靈石，不過城門口好像有人多看了幾眼（風聲 +{h}）。',
   'clan.smugSteal':'你把「{g} × {q}」私吞進密庫，{f}立刻翻臉與你全族交惡！',
   'clan.smugNo':'你原封不動退回黑貨，{f}的管事冷哼一聲走了。'
 });
 Object.assign(MSG_TXT,{
-  'al.shift':'正魔風向移向{d}（目前 {v}·{t}）。',
-  'al.hush':'打點了坊市流言，正魔風向略微拉回中立（目前 {v}·{t}）。'
+  'al.shift':'正魔風向移向{d}（目前 {v}·{t}）。'
 });
 Object.assign(MSG_TXT,{
   'wh.keepPoor':'靈石不夠。'
@@ -7114,8 +7083,6 @@ const NEWS_TXT={
   "gm.levy.news":"📜【總商會】朝廷向商會攤派捐銀 {a} 兩。",
   "gm.levy.auto":"📜【總商會】官派捐銀遲遲沒有安排，朝廷催繳，只好由會長自己出了 {a} 兩。",
   "f8.fear":"⛵ 船老大們心有餘悸，{n} 旬內不肯出海。",
-  "f8.fraud.sea":"⛵【破舟】船老大「{e}」遇海難落水，官府撥下撫恤銀 {a} 兩。",
-  "f8.fraud.land":"🐎【盜難】車把式「{e}」路上遇劫，官府撥下撫恤銀 {a} 兩。",
   "f8.susp":"⚖️【停業】官府查辦城中商行，勒令「{n}」暫扣行帖、停業整頓一月。",
   "f8.suspEnd":"⚖️【復業】「{n}」的行帖發還，重新開張。",
   "f8.mono":"📜【專賣】「{n}」本城專賣帖發下，{t} 旬內只有一家能賣。",
@@ -7210,7 +7177,6 @@ const NEWS_TXT={
   "regionHeld.1":"取得【{REG_NAME}】的關隘通行路引，車隊可在此地區通行。",
   "regionHeld.2":"取得【{REG_NAME}】的泊位許可，船隻可靠泊此地區各港。",
   "regionHeld.3":"鎮域總督簽發通商特許：【{REG_NAME}】海陸許可齊備，採買雜費永久再少一成。",
-  "regionTick.1":"🕵️【官府查察】鎮域總督風聞你與地方官員往來過密，吊銷了你的「{sea}許可（{k}）」，罰銀 {fine} 兩，知名度 −3。",
   "appGrant.1":"📜【獲准】{name}：{msg}",
   "appsTick.1":"📬【申請】先前擱置的「{name}」終於送入審理（約 {left} 旬）。",
   "ransom.1":"💍【贖身】{name}為仙坊名伶「{name2}」贖身，納為側室，轟動全城，知名度 +{f}。",
@@ -7412,7 +7378,7 @@ const NEWS_TXT={
   "trait.reg_west":"⛵【地利】西澤千湖相連，船一趟裝得多。",
   'trait.reg_south':'🏝️【地利】南溟散修群島，沒有官府：資格全開、船隻自由進出，但沒有官府可以請託。',
   "escort.skip":"🚶【同行】「{f}」陪你去了坊市司，卻沒見到「{o}」大人，悻悻而回。",
-  "escort.risk":"🚨【牽連】「{f}」走「{o}」大人的門路行賄被查，供出當初是你引見的，風聲上升。",
+  "escort.risk":"🚨【牽連】「{f}」走「{o}」大人的門路行賄被查，供出當初是你引見的。",
   "cult.tide":"🌿【靈氣】這陣子靈氣充沛，各處靈草靈礦採得多，修仙原料便宜了些。",
   "cult.lost":"💠 放著的修仙貨折損：{g}",
   "kj.openN":"👑【仙朝貢奉】鎮域總督「{n}」大人上門：仙京有意廣蒐天下名品，各行的上等貨湊齊一組就能呈上。",
@@ -7498,7 +7464,7 @@ const NEWS_CAT={
   firm:["db.paradeMe","db.title","dad.found","dao.rare","owe.in","owe.self","owe.dad","owe.done","adp.eye","dg.go","dg.got","dg.back","dg.lose","frag.mend","adp.stop","pt2.old","dad.qi","realm.leave","fest.emproot","fest.empjoin","hb.showN","dc.showN","dc.guestN","villa.doneN","villa.reN","villa.guestN","villa.ausN1","villa.ausN2","villa.ausN3","kj.openN","kj.giveN","kj.m5N","kj.m8N","of.forget","mv.agree","mv.cancel","mv.void.dead","mv.void.jail","mv.void.enemy","mv.void.gone","mv.expire","mv.lastTurn","mv.arrive","mv.arriveSys","mv.yearRoad","mv.gmOut","of.meet","relief.soup","sev.quit","sev.poached","st.quitLetter","jl.out","jl.outQuit","newGame.1","chief.uneasy","empTick.1","charity.1","smugTick.5","enemy.introQuit"],
   market:["db.open","db.parade","kinai.prod","sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck"],
   disaster:["wall.breach","tide.home.1","tide.home.2","wsbad.copy","wsbad.copyEnd","wsbad.scaleOk","wsbad.gloom","ward.fire","ward.theft","ward.damp","ward.wsfire","bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","arson.1"],
-  official:["hall.resN","hall.visitN","pt2.q","pt2.qOut","works.roadOk","urge.start","urge.call","urge.take","urge.popUp","heika.call","heika.take","heika.DoneAll","heika.others","urge.kyusaiDoneAll","urge.popOthers","urge.auto","heika.Done","heika.calm","heika.public","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.follow","ronin.followNo","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","officialFall.1","officialFall.2","officialFall.3","officialFall.ask","officialFall.late","officialExtort.expire","peopleMove.official","officialExtort.1","regionTick.1","appGrant.1","tribute.ok","tribute.fail"],
+  official:["hall.resN","hall.visitN","pt2.q","pt2.qOut","works.roadOk","urge.start","urge.call","urge.take","urge.popUp","heika.call","heika.take","heika.DoneAll","heika.others","urge.kyusaiDoneAll","urge.popOthers","urge.auto","heika.Done","heika.calm","heika.public","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.follow","ronin.followNo","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","officialFall.1","officialFall.2","officialFall.3","officialFall.ask","officialFall.late","officialExtort.expire","peopleMove.official","officialExtort.1","appGrant.1","tribute.ok","tribute.fail"],
   trouble:["owe.late","owe.bad","owe.move","owe.flee","owe.fleeOut","rule.over","rule.overFree","pt2.void","pt2.lost","komon.judge1","komon.judge2","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","komon.rumor","komon.rumor.near","cm.fail","so.short","kake.fail","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","smugTick.2","smugTick.3","smugTick.4","jl.start","jl.recheckYes","jl.fireConfess","exileTick.1","exileTick.2","exileTick.3","assassinate.1","scheme.frame","scheme.suppress"],
   family:["wife.left","wife.bullyOut","marry.1","yearTick.2","yearTick.2c","yearTick.3","yearTick.4","yearTick.5","yearTick.6","ransom.1"]
 };
@@ -7798,7 +7764,8 @@ const CHANGELOG=[
     '正魔風向調整：黑貨買賣一旬最多往魔道走 5 點。往正道的路變多了：大比冠名、每季施粥、老爹上城牆都算，密庫裡的違禁品也能繳給正道宗門。',
     '工房的製作與上架分開了：做好的都進儲物陣，擺上架子就會賣，沒人顧產線也照賣。改做別的，舊貨還是賣到完。',
     '名物的修士訂單照存貨也能談，堆得多就能談大單；外地的修士朋友可以寫信訂。修仙雜貨堆太多，倉庫頁能半價清倉。',
-    '欽差不再來突查罰銀。風向偏魔道，只有宗門會管。'
+    '欽差不再來突查罰銀，鎮域總督也不再吊銷許可。風向偏魔道，只有宗門會管。',
+    '「官場風聲」全部改成「正魔風向」。走私頁直接看得到現在的風向；早就沒作用的風聲說明都拿掉了。'
   ]},
   {date:'2026年12月26日',items:[
     '《少爺／小姐別躲了》改由名冊上的年輕店員擔綱，學徒不再是大宗門的兒女。被帶回山門的人會真的成為那個宗門的弟子。',
@@ -9004,13 +8971,12 @@ function upkeep(log){
   if(G.silver<0){interest=Math.round(-G.silver*0.02);G.silver-=interest}
   if(TURNRP)TURNRP.cost={wages,guards:0,wh:G.wh.n*6,fam,interest,hold:G.holdFee||0};
   regionTick(log);appsTick(log);tributeTick(log);oiranTick(log);
-  G.heat=Math.max(0,(G.heat||0)-0.15);
 }
 function cityTick(){
   const city=homeCity();
   const was=G.festival;G.festival=festActive()?city.special_festival.name:null;
   if(G.festival&&G.festival!==was){
-    const t=NEWS('cityTick.1',{name:city.name,festival:G.festival});pushNews(t);G.heat=Math.max(0,G.heat-0.5);
+    const t=NEWS('cityTick.1',{name:city.name,festival:G.festival});pushNews(t);
   }
   G.histDone=G.histDone||{};
   (city.history_100_years||[]).forEach((h,i)=>{
@@ -9198,10 +9164,7 @@ FAVORS.crown.forEach(f=>{f.local=true});
 const favorText=f=>Object.assign(f,{name:UT('fav.'+f.k),desc:UT('fav.'+f.k+'.d')});
 Object.values(FAVORS).forEach(L=>L.forEach(favorText));
 function favorList(cid){const n=npc(cid);return n&&n.pos?(FAVORS[n.pos.court]||[]).filter(f=>(!f.pos||f.pos.includes(n.pos.posId))&&(!f.exactRank||n.pos.rank===f.rank)&&!(f.apply&&(favorDone(f,n)||favorPending(f)))&&!(f.k==='reconcile'&&!enemies().length)&&!(f.relief&&!reliefOpen(f.k))&&!(f.bandit&&!banditFavorOpen(f,n))&&!(f.local&&!localReg(n))&&!(f.avail&&!f.avail(n))).map(f=>resolveFavor(f,n)).filter(f=>!f.off):[]}
-const HUSH_CUT=rank=>Math.max(3,Math.min(5,rank-1));
 const debtKindName=k=>UI_TXT['fav.'+k]!==undefined?UT('fav.'+k):k;
-function favorHeat(key){const H=ODDS.heat;return (H.own.includes(key)||H.none.includes(key))?0:addHeat(H.favor)}
-const heatTail=h=>h>0?MSG('favor.heatTail',{h:fmt1(h)}):'';
 function doFavor(cid,key,arg){
   const n=npc(cid),r=R(cid),f=resolveFavor(FAVORS[n.pos.court].find(x=>x.k===key),n);
   if(!f)return {ok:false,msg:MSG('doFavor.1')};
@@ -9222,10 +9185,8 @@ function doFavor(cid,key,arg){
   else if(key==='blind'){G.flags.blind=12;msg=MSG('favor.blind')}
   else if(key==='lessen'){G.lessen=1;msg=MSG('favor.lessen')}
   else if(key==='reconcile'){const t=arg&&G.rel[arg];if(t){t.peak=t.aff;delete t.enemyT;delete t.enemyAff;logRel(arg,MSG('log.reconcile',{n:nameOf(cid)}))}msg=MSG('favor.reconcile',{n:arg?nameOf(arg):UT('misc.unknown')})}
-  else if(key==='hush'){if(typeof alignPullMid==='function'){alignPullMid(ODDS.align.hush);msg=MSG('al.hush',{v:alignVal(),t:alignLabel()})}else{const cut=HUSH_CUT(n.pos.rank);G.heat=Math.max(0,(G.heat||0)-cut);msg=TX('favor.hush'+Math.min(6,Math.max(4,n.pos.rank)))}}
-  const fh=favorHeat(key);
   logRel(cid,MSG('log.favor',{f:f.name,m:msg,d:drop}));
-  return {ok:true,status:'done',msg:TX('favor.accept')+' '+msg+MSG('favor.affTail',{d:drop})+heatTail(fh)};
+  return {ok:true,status:'done',msg:TX('favor.accept')+' '+msg+MSG('favor.affTail',{d:drop})};
 }
 const TRAIT_G=LINES.rumor.trait,WEAK_G=LINES.rumor.weak,STAT_G=LINES.rumor.stat;
 function rumorsOf(cid){
@@ -9303,7 +9264,6 @@ function reportExtort(cid){
   const r=R(cid),n=npc(cid),i=r.promises.findIndex(p=>!p.done&&p.kind==='tribute'&&p.by==='official');
   if(i<0||!n||!n.pos)return MSG('extort.report.none');
   const O=ODDS.extortReport,p=r.promises[i],nm=nameOf(cid);p.done=true;p.reported=true;
-  const cut=Math.min(O.heat,G.heat||0);G.heat=Math.max(0,(G.heat||0)-O.heat);
   setAff(r,0);r.peak=Math.max(r.peak||0,ENEMY_GAP);logRel(cid,UT('extort.log.report'));
   const fall=chance(n.pos.rank>=5?O.fallHi:O.fall);
   if(fall){
@@ -9312,7 +9272,7 @@ function reportExtort(cid){
   }
   const t=NEWS(fall?'extort.report.fall':'extort.report.stay',{n:nm,f:G.firm});pushNews(t);
   sfx[fall?'fanfare':'bad']();
-  return MSG(fall?'extort.report.fallMsg':'extort.report.stayMsg',{n:nm,h:Math.round(cut*10)/10});
+  return MSG(fall?'extort.report.fallMsg':'extort.report.stayMsg',{n:nm});
 }
 function payPromise(cid,idx){
   const r=R(cid),p=r.promises[idx];if(!p||p.done)return {ok:false,msg:MSG('payPromise.1')};
@@ -14485,9 +14445,8 @@ const smugSel=()=>{
   s.k=s.dest?CITY(s.dest).dark:'wine';s.qty=clamp(Math.floor(s.qty)||1,1,SMUG_CAP);return s};
 SHEETS.smuggle=()=>{
   const S=smugSel(),mode=smugMode(),d=darkWay(S.dest),it=SMUG_BY[S.k];
-  const hv=G.heat||0,lv=hv<=0?UT('smug.lv'):hv<3?UT('smug.lv.2'):hv<6?UT('smug.lv.3'):UT('smug.lv.4');
   const free=idleCaptains(mode).length,cap=smugChosen(),sworn=!!(cap&&empAff(cap)>=100),tal=!!(G.tally&&!G.tally.out);
-  let h=banditNotice(mode)+UT('smug.h',{a:fmtSt(G.stone),k:NM('crew',mode),b:Math.max(0,free),c:hv>=6?'#b3261e':hv>=3?'#c18a00':'#1e7e34'})+'">'+lv+'</b></div></div>';
+  let h=banditNotice(mode)+UT('smug.h',{a:fmtSt(G.stone),k:NM('crew',mode),b:Math.max(0,free),c:'inherit'})+'">'+alignTagHtml()+'</b></div></div>';
   h+=UT('smug.smuggle');if(homeEvil())h+='<div class="notice tiny">'+UT('ev.smug',{s:homeEvil().name})+'</div>';
   if(!cap||!(sworn||tal)){
     h+='<div class="notice tiny">'+UT(UI.s.smugCapt?'smug.capGone':'smug.needCapt')+'</div>';
@@ -15163,21 +15122,10 @@ const REG_FAVOR={
   rtax:()=>{G.flags.taxfree=12;return UT('reg.REG_FAVOR.rtax')},
   rroad:()=>{G.flags.road=true;permitsOf().land.all=true;return UT('reg.REG_FAVOR.rroad')},
   rshuin:()=>{permitsOf().sea.all=true;return UT('reg.REG_FAVOR.rshuin')},
-  rcharter:n=>{const rid=regOfNpc(n);grantSea(rid);grantLand(rid);G.flags.charter=Math.min(3,(G.flags.charter||0)+1);return NEWS('regionHeld.3',{REG_NAME:REG_NAME(rid)})},
-  rvisit:()=>{G.flags.calm=ODDS.calm.turns;return TX('favor.calm')}
+  rcharter:n=>{const rid=regOfNpc(n);grantSea(rid);grantLand(rid);G.flags.charter=Math.min(3,(G.flags.charter||0)+1);return NEWS('regionHeld.3',{REG_NAME:REG_NAME(rid)})}
 };
 function regionTick(log){
-  ['horse','escort','taxfree','cheap','calm'].forEach(k=>{if(G.flags[k]>0)G.flags[k]--});
-  if((G.heat||0)>=ODDS.regionRevoke.heat&&roll('regionRevoke')){
-    const P=permitsOf(),held=[];
-    Object.keys(P.sea).forEach(k=>held.push(['sea',k]));Object.keys(P.land).forEach(k=>held.push(['land',k]));
-    if(held.length){
-      const [m,k]=pick(held);delete P[m][k];
-      const fine=Math.round(Math.max(0,G.silver)*0.05);G.silver-=fine;G.heat=Math.max(0,G.heat-2);loseFame('region');
-      const t=NEWS('regionTick.1',{sea:(m==='sea'?UT('reg.t'):UT('reg.t.2')),k:(k==='all'?UT('reg.s'):REG_NAME(k)),fine:fmt(fine)});
-      pushNews(t);log.push(t);sfx.bad();
-    }
-  }
+  ['horse','escort','taxfree','cheap'].forEach(k=>{if(G.flags[k]>0)G.flags[k]--});
 }
 const REG_ORDER=['reg_central','reg_east','reg_west','reg_north','reg_south'];
 SHEETS.yamen=()=>{
@@ -15215,8 +15163,7 @@ function applyFavor(cid,n,r,f,arg){
   setAff(r,Math.max(0,r.aff-REQ_AFF.apply));
   const k=officialKind(n),msg=TX(k==='greedy'?'apply.greedyEnough':'apply.plain');
   appsList().push(A);logRel(cid,UT('reg.applyFavor',{a:f.name,b:REQ_AFF.apply}));
-  const fh=favorHeat(f.k);
-  return {ok:true,status:'done',msg:UT('reg.applyFavor.2',{a:MSG('applyFavor.3',{msg}),b:REQ_AFF.apply})+heatTail(fh)};
+  return {ok:true,status:'done',msg:UT('reg.applyFavor.2',{a:MSG('applyFavor.3',{msg}),b:REQ_AFF.apply})};
 }
 function appGrant(A,log){
   const n=npc(A.cid)||{cid:A.cid,cityId:A.cityId};
@@ -15627,8 +15574,7 @@ function startTribute(cid){
   const cs=tradeComms();if(!cs.length){toast(MSG('tribute.noGoods'));return}
   const A=ODDS.tribute,c=pick(cs),qty=Math.max(A.min,Math.min(Math.round(quotaOf(c.name)*A.quotaMult),itemCap(c.name)));
   G.tribute={cid,name:c.name,qty,due:G.turn+A.turns};
-  const fh=addHeat(ODDS.heat.favor);
-  toast(MSG('tribute.start',{off:nameOf(cid),turns:A.turns,item:c.short,qty,mul:A.priceMul})+heatTail(fh),5200);
+  toast(MSG('tribute.start',{off:nameOf(cid),turns:A.turns,item:c.short,qty,mul:A.priceMul}),5200);
   UI.render();refreshSheet();
 }
 function tributeTick(log){
@@ -19215,7 +19161,7 @@ function doRelief(cid,n,r,f){
   if(f.k==='reliefSoup'){
     if(!afford('reliefSoup'))return {ok:true,status:'held',msg:shortMsg('reliefSoup')};
     spend('reliefSoup');
-    const fm=addFame(R_.soupFame,'major');G.heat=Math.max(0,(G.heat||0)-R_.soupHeat);
+    const fm=addFame(R_.soupFame,'major');
     Object.keys(G.mk).forEach(k=>{if(COMM_MAP[k].staple)G.mk[k].ev=Math.max(1,G.mk[k].ev*R_.soupStaple)});
     syncPrices();G.staple.streak=0;G.staple.idx=Math.max(...riotKeys().map(riotLevel));
     setAff(r,clamp(r.aff+R_.soupAff,0,100));
@@ -20253,7 +20199,6 @@ function escortTick(log){
     const due=G.escortRisk.filter(x=>x.at<=G.turn);G.escortRisk=G.escortRisk.filter(x=>x.at>G.turn);
     due.forEach(x=>{
       if(!alive(x.f)||!alive(x.o)||!chance(E.riskP))return;
-      addHeat(E.riskHeat);
       const t=NEWS('escort.risk',{f:nameOf(x.f),o:nameOf(x.o)});pushNews(t);log.push(t);
     });
   }
@@ -20314,18 +20259,6 @@ const FAVOR_PICK={};
   return _chk.apply(this,arguments);
 }}
 const pickRow=(cid,k,t,label,note)=>'<div class="irow" style="margin-top:4px"><b class="small">'+label+'</b>'+(note?'<div class="tiny muted">'+note+'</div>':'')+'<button class="pixel-btn btn-sm btn-gold btn-wide" data-act="reqAsk" data-cid="'+cid+'" data-k="'+k+'" data-t="'+t+'">'+UT('f8.pick')+'</button></div>';
-const fraudMode=k=>k==='rwreck'?'sea':'land';
-function fraudOpen(mode){return (G.fraudY||{})[mode]!==G.year&&idleCaptains(mode).length>0}
-function fraudDo(mode){
-  const e=idleCaptains(mode)[0];if(!e)return MSG('f8.noCrew',{m:NM('crew',mode)});
-  (G.fraudY||(G.fraudY={}))[mode]=G.year;
-  const R_=F8().fraud[mode],amt=rint(R_[0],R_[1]);
-  e.hurtUntil=G.turn+F8().fraudRest;G.silver+=amt;addHeat(F8().fraudHeat,true);
-  const t=NEWS('f8.fraud.'+mode,{e:e.name,a:fmt(amt)});pushNews(t);
-  return MSG('f8.fraud.'+mode,{e:e.name,a:fmt(amt),t:F8().fraudRest});
-}
-REG_FAVOR.rwreck=()=>fraudDo('sea');
-REG_FAVOR.rrobbed=()=>fraudDo('land');
 const suspended=n=>!!(n&&(n.suspUntil||-1)>=G.turn);
 const suspTargets=()=>rivalsHere().filter(n=>alive(n.cid)&&!suspended(n)&&!jailed(n));
 function suspBonus(){
@@ -20846,7 +20779,6 @@ function wifeBadPick(sp){
 function wifeGoodPick(){
   const L=['fans'];
   if(G.emps.some(e=>(e.skim||0)>=1))L.push('recover');
-  if((G.heat||0)>=1)L.push('heat');
   return pick(L);
 }
 const wifeCheapest=()=>ownComms().slice().sort((a,b)=>a.base-b.base)[0];
@@ -20860,7 +20792,6 @@ function wifeGoodApply(kind){
     pushNews(NEWS('wife.recover',{a:fmt(amt)}));
     return UT('wife.good.recover.eff',{a:fmt(amt)});
   }
-  if(kind==='heat'){G.heat=Math.max(0,(G.heat||0)-O.heatCut);return UT('wife.good.heat.eff',{a:O.heatCut})}
   return '';
 }
 function wifeCard(e){
@@ -20868,6 +20799,7 @@ function wifeCard(e){
   const head=(line,effect,buttons)=>'<div class="card warn" style="display:flow-root">'+portraitWife(sp,56)+'<div><b style="font-size:17px">'+esc(sp.name)+'</b> <span class="tag gray">'+UT('face.faceEventCard.12',{a:esc(UT('wife.tag')),b:esc(line),c:esc(effect)})+'</div>'+(buttons||UT('face.buttons'))+'</div>';
   if(e.type==='wifeGood'){
     if(!C.good)return null;
+    if(C.kind==='heat'){C.kind='fans';delete C.eff}
     if(C.eff===undefined){C.eff=wifeGoodApply(C.kind);W.goodDone=true}
     return head(UT('wife.good.'+C.kind,{g:G.wifeFans?xName(G.wifeFans.name):''}),C.eff);
   }
@@ -21288,7 +21220,6 @@ const encBtns=(a,b)=>'<div class="grid2" style="margin:6px 0 8px"><button class=
 const encWrap=(inner)=>'<div id="trip-enc">'+inner+'</div>';
 function tripFigCard(fig,worn,E){
   let line=TX('trip.'+fig+'.'+worn),foot='';
-  if(E.kind==='bless'){const d=Math.min(TO().bless.heat,G.heat||0);G.heat=Math.max(0,(G.heat||0)-d);line+=TX('trip.bless.'+fig);foot=UT('trip.bless.eff',{a:TO().bless.heat})}
   if(!line.includes('天尊')&&chance(ODDS.trip.tzP))line+=TX('trip.tz.'+fig);
   return tripCard(portraitFigure(fig,G.cityId,48),UT('trip.fig.'+fig),UT('trip.figTag.'+fig),line,foot);
 }
@@ -21436,8 +21367,8 @@ const rushBribeCost=cid=>{const n=npc(cid);return inspectBribe(n&&n.pos?n.pos.ra
 function rushResolve(bribe,log){
   const B=G.rushBust;if(!B)return '';const c=COMM_MAP[B.name],R_=ODDS.trip.rush;
   if(bribe){const cost=rushBribeCost(B.cid);if(G.silver<cost)return UT('rush.short');
-    G.rushBust=null;payPublic('spend.rushBribe',cost);const h=addHeat(R_.heat);logRel(B.cid,UT('rush.log.bribe',{a:cost}));
-    return UT('rush.bribed',{n:nameOf(B.cid)})+heatTail(h)}
+    G.rushBust=null;payPublic('spend.rushBribe',cost);logRel(B.cid,UT('rush.log.bribe',{a:cost}));
+    return UT('rush.bribed',{n:nameOf(B.cid)})}
   G.rushBust=null;
   const q=stockTake(B.name,Math.min(B.q,G.inv[B.name]||0)),fine=Math.round(B.val*R_.fine);G.silver-=fine;
   const t=NEWS('rush.fineNews',{g:c?c.short:B.name,q:Math.round(q),f:fmt(fine)});pushNews(t);if(log)log.push(t);
@@ -22663,7 +22594,6 @@ ACT.staffOrder=el=>{const e=G.emps.find(x=>x.id===el.dataset.id);if(!e||!scSworn
 {const _f=staffYearTick;staffYearTick=function(){const g0=new Map(G.emps.map(e=>[e,JSON.stringify(e.grow||e.stats||{})]));const r=_f.apply(this,arguments);G.emps.forEach(e=>{if(g0.has(e)&&g0.get(e)!==JSON.stringify(e.grow||e.stats||{}))scMem(e,'grow')});return r}}
 {const _f=wifeResolve;wifeResolve=function(help){const C=G.wifeEv&&G.wifeEv.cur,id=C&&C.empId,kind=C&&C.kind,ok=C&&C.bad&&!C.done;const r=_f.apply(this,arguments);if(ok&&id){const e=G.emps.find(x=>x.id===id);if(e&&kind==='bully'&&!help)scMem(e,'wifeBully.ign');if(e&&kind==='quarrel')scMem(e,'wifeQuarrel.'+(help?'help':'ign'))}return r}}
 {const _f=lendReturnTick;lendReturnTick=function(){const h0=new Map(G.emps.map(e=>[e,e.hurtUntil||0]));const r=_f.apply(this,arguments);G.emps.forEach(e=>{if(h0.has(e)&&(e.hurtUntil||0)>h0.get(e))scMem(e,'hurt')});return r}}
-{const _f=fraudDo;fraudDo=function(){const h0=new Map(G.emps.map(e=>[e,e.hurtUntil||0]));const r=_f.apply(this,arguments);G.emps.forEach(e=>{if(h0.has(e)&&(e.hurtUntil||0)>h0.get(e))scMem(e,'fraud')});return r}}
 {const _f=resolveVoyage;resolveVoyage=function(s){const top=G.voyLog&&G.voyLog[0];const r=_f.apply(this,arguments);const E=G.voyLog&&G.voyLog[0];if(E&&E!==top&&E.wreck){const e=G.emps.find(x=>x.id===s.capt);if(e)scMem(e,'wreck')}return r}}
 {const _f=ACT.allow;ACT.allow=function(el){const e=G.emps.find(x=>x.id===el.dataset.id),b=e&&e.allowT;const r=_f.apply(this,arguments);if(e&&e.allowT===G.turn&&b!==G.turn)setTimeout(()=>voThanks(e),120);return r}}
 {const _f=ACT.staffChat;ACT.staffChat=function(el){const e=G.emps.find(x=>x.id===el.dataset.id),b=e&&e.chatT;const r=_f.apply(this,arguments);if(e&&e.chatT===G.turn&&b!==G.turn)voChat(e);return r}}
@@ -25587,7 +25517,7 @@ function sectDo(cid,k,t){
     secCons().push({cid,sid:f.id,g:t,q,pay:c,next:G.turn,left:O.con.times,miss:0});let m='';secConRun(x=>m=x);
     return {ok:true,msg:MSG('sec.excl',{g:xName(t),q,t:O.con.every,n:O.con.times,a:fmtSt(c)})+(m?' '+m:'')};
   }
-  if(k==='sShelter'){addStone(-c);G.flags.shelter=O.shelterTurns;G.flags.blind=Math.max(G.flags.blind||0,O.shelterTurns);G.flags.calm=Math.max(G.flags.calm||0,O.shelterTurns);pushNews(NEWS('sec.shelterN',{s:f.name}));return {ok:true,msg:MSG('sec.shelter',{t:O.shelterTurns})}}
+  if(k==='sShelter'){addStone(-c);G.flags.shelter=O.shelterTurns;G.flags.blind=Math.max(G.flags.blind||0,O.shelterTurns);pushNews(NEWS('sec.shelterN',{s:f.name}));return {ok:true,msg:MSG('sec.shelter',{t:O.shelterTurns})}}
   return no(MSG('sec.gone'));
 }
 function southApply(cid,F){
@@ -27497,7 +27427,7 @@ FACE_EXT.clanGift=e=>({line:TX('clan.gift',{f:FAC(e.foe).name}),effect:UT('clan.
     UI.s.clanSmugE=e;
     const g=SMUG_BY[e.k].name,D=CLO().dark;
     const line=pick(LINES.clanSmug.ask).replace(/\{g\}/g,g).replace(/\{a\}/g,e.fee);
-    const eff=UT('clan.smug.eff',{f:f.name,g,q:e.q,a:e.fee,aff:D.aff})+UT(e.safe?'clan.smug.safe':'clan.smug.risk');
+    const eff=UT('clan.smug.eff',{f:f.name,g,q:e.q,a:e.fee,aff:D.aff})+UT(e.safe?'clan.smug.safe':'clan.smug.risk',{a:-ALO().smugOk});
     const btns='<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">'
       +'<button class="pixel-btn btn-sm btn-gold" data-act="clanSmugDo" data-k="ok">'+UT('btn.clanSmugOk',{a:e.fee})+'</button>'
       +'<button class="pixel-btn btn-sm" data-act="clanSmugDo" data-k="steal">'+UT('btn.clanSmugSteal')+'</button>'
@@ -27514,8 +27444,7 @@ ACT.clanSmugDo=el=>{
   if(k==='ok'){
     addStone(e.fee);const met=maKnown().length?null:meetSmuggler('clan');
     if(e.cid&&R(e.cid))setAff(R(e.cid),R(e.cid).aff+D.aff);
-    if(!e.safe&&chance(D.heatP)){addHeat(D.heat);toast(MSG('clan.smugHeat',{a:e.fee,h:D.heat}),4400)}
-    else toast(MSG('clan.smugOk',{a:e.fee,aff:D.aff}),4200);
+    toast(MSG('clan.smugOk',{a:e.fee,aff:D.aff}),4200);
     if(met)pushNews(NEWS('clan.smugMeet',{n:nameOf(met)}));
     sfx.coin();
   }else if(k==='steal'){
