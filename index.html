@@ -959,7 +959,9 @@ const COSTS={
   wsBuy:{name:'工房求批進料（向旅商批的原料）',cur:'silver',amt:0},
   recruitIntro:{name:'物色人才禮金',cur:'silver',amt:40},
   enlistTalk:{name:'延攬說合禮金',cur:'silver',amt:20},
-  hireMonths:{name:'聘金（月例的倍數）',cur:'silver',amt:4,per:'月例'},
+  severS:{name:'遣散費（店員）',cur:'silver',amt:0},
+  severT:{name:'遣散費（修士）',cur:'stone',amt:0},
+  hireMonths:{name:'聘金（工錢的倍數）',cur:'silver',amt:4,per:'工錢'},
   allowance:{name:'雇員零用錢',cur:'silver',amt:5},
   reliefSoup:{name:'合辦賑濟',cur:'silver',amt:800},
   banditBribe:{name:'買通賊黨',cur:'stone',amt:1},
@@ -1232,8 +1234,8 @@ const ODDS={
     carry:{beast:{pay:2,mul:0.72,t:3},fly:{pay:5,mul:0.8,t:2}},con:{every:3,times:12,max:5,n:3,mul:{1:0.85,3:0.75},miss:2,aff:10},
     guardTurns:12,shelterTurns:18,aff:[6,12,25],cd:{sBuy:4,sSell:4,sBeast:9,sFly:9,sRecon:6,sGuard:12,sBulk:12,sPress:18,sQuell:6,sCon:3,sExcl:3,sShelter:36,sJailMeal:3,sJailCut:6,sJailFree:6},cost:{sJailMeal:1,sJailCut:2,sJailFree:4,sRecon:2,sGuard:3,sPress:5,sQuell:3,sShelter:10},
     lic:['licWh','licStaff','licShip','licHorse','licGuard']}
-  ,adept:{name:'修士人手（41_adept.js，JINDAN 筆記第 066、150、212 條）：mind 老爹神識管得住幾位、mindMax 用靈石補靈氣最多到幾位（依老爹境界：凡人、練氣、築基、金丹；第 240 條）、over 超過的每位每月多付幾靈石；wage 每月薪俸（靈石，不收聘金）；fireShort 辭退時補不出薪俸，多扣的好感；found 築基修士的薪俸倍數；foundYield 築基的收穫倍率；foundRisk 築基的受傷倍率；tenure 到職滿幾旬才開始在月底領；temp 臨時幫忙每趟酬勞；trip 一趟幾旬、fee 採集費；rest 受傷休養旬數',
-    mind:[0,6,13,18],mindMax:[0,12,24,30],over:1,fireShort:10,found:2,foundYield:1.2,foundRisk:0.5,wage:1,tenure:3,temp:2,trip:3,fee:1,rest:3}
+  ,adept:{name:'修士人手（41_adept.js，JINDAN 筆記第 066、150、212 條）：mind 老爹神識管得住幾位、mindMax 用靈石補靈氣最多到幾位（依老爹境界：凡人、練氣、築基、金丹；第 240 條）、over 超過的每位每月多付幾靈石；wage 每月薪俸（靈石，不收聘金）；found 築基修士的薪俸倍數；foundYield 築基的收穫倍率；foundRisk 築基的受傷倍率；tenure 到職滿幾旬才開始在月底領；temp 臨時幫忙每趟酬勞；trip 一趟幾旬、fee 採集費；rest 受傷休養旬數',
+    mind:[0,6,13,18],mindMax:[0,12,24,30],over:1,found:2,foundYield:1.2,foundRisk:0.5,wage:1,tenure:3,temp:2,trip:3,fee:1,rest:3}
   ,sectCargo:{lock:true,name:'lock 先鎖住不開（第 211 條）；宗門倉位（41_adept.js，JINDAN 筆記第 145 條）：aff 本地宗門中層長老好感門檻；setup 建立／改地方費（靈石）；turns 期效（旬）；price 單價倍率（cultPrice×0.55×產地豐歉）；min／max 每旬預算上下限（靈石）；miss 連幾旬付不出停線',
     aff:60,setup:10,turns:36,price:0.55,min:1,max:10,miss:2}
   ,adeptEye:{name:'修士店員看出稀有物品（41_adept.js）：每位每旬機率、全店上限、看出的人好感、稀有物品估價（靈石）、各行原料對應的稀有物品、more 看出好料時多得幾件（第 242 條）',p:0.004,cap:0.02,aff:5,more:[2,4],v:[24,48],
@@ -1270,6 +1272,7 @@ const WS_GAG={};
  ['xj1','jade',100,10,[['j12',1],['g05',1]]],['xj2','jade',230,8,[['j11',1],['j22',2],['j03',1]]],['xj3','jade',600,3,[['j31',2],['j21',3]]],['xj4','jade',1650,4,[['j32',2],['j31',1]],1],
  ['xi1','iron',130,12,[['i12',1],['i04',1]]],['xi2','iron',250,12,[['i13',1],['i01',1]]],['xi3','iron',580,4,[['i11',1],['i22',1]]],['xi4','iron',1950,3,[['i32',1],['i31',1]],1]
 ].forEach(([id,line,p,y,m,hi])=>{WS_GAG[id]={m,y,line,hi:!!hi};COMM_MAP[id]={id,name:id,short:NAMES.gag[id][0],desc:NAMES.gag[id][1],sys:'gag',line,cls:'修仙雜貨',base:p,tags:[],decay:0,gag:true,hi:!!hi}});
+ODDS.sever={name:'辭退（20_sheets.js〔fire〕，JINDAN 筆記第 255 條）：staff 店員遣散費幾旬工錢；adept 修士遣散費幾個月薪俸；aff 給了遣散費扣的好感（直接趕走扣 FIRE_AFF）',staff:36,adept:3,aff:10};
 ODDS.term={name:'修士聘期與好感（78_term.js，JINDAN 筆記第 211 條）：turns 一聘幾旬；keep 期滿好感多少才續；start 剛聘時的好感；cool 離職或辭退後幾旬不能再聘；per 做滿幾旬事扣一次、work 扣多少；hurt 受傷扣多少；gain 零用錢加多少、cost 一次幾靈石（築基乘 found）、cap 零用錢最多加到多少；chat 好感過了 cap 之後閒聊加多少；warn 期滿前幾旬開始標去留',
   turns:36,keep:60,start:40,cool:36,per:3,work:3,hurt:10,gain:[8,10],cost:1,found:2,cap:80,chat:[3,5],warn:9};
 ODDS.src={name:'四行取得修仙原料（80_source.js，JINDAN 筆記第 212 條）：各貨一律 [最小件, 最大件, 練氣權重, 築基權重]。rice 米行每趟必有的靈米；seas 當季、平時的倍數；site 兩處採集地。hunt 打獸潮：max 一隊幾位，fee 花費、mul 每人份量、risk 受傷（依人數），evilRisk 魔宗的城受傷倍數，far 遠地區多幾旬，aff 宗門根據城的好感，wall 在本城打每人加多少城防，out 三種地方、isle 南溟另有的，dark 魔宗的城每人撿到魔道原料的機率與比重。refine 提純：fail 練氣與築基的失敗率，m 一件要幾份凡材，n 一爐最多幾件，up 築基一爐多煉幾倍（只有築基能煉的不乘），found 只有築基能煉，hard 失敗率再加。buy 玉行採買：price 行情幾成，fee 路費（靈石），cap 每走一旬路多帶幾塊靈石，found 築基倍數',
@@ -1454,7 +1457,7 @@ const LINES={
   chat:{
     emp:['「掌櫃，今天的行情我又盤了一遍。」','「倉裡的貨都點過了，一件不少。」','「這季節，客人進門的腳步都不一樣呢。」','「掌櫃早！店裡一切都好。」'],
     loyal:['「能在這家店做事，是我的福氣。」','「掌櫃放心，店裡的事交給我。」'],
-    greed:['「月例若能再漲一點就好了……」','「聽說別家商號的賞錢可不少呢。」'],
+    greed:['「工錢若能再漲一點就好了……」','「聽說別家商號的賞錢可不少呢。」'],
     brave:['「路上若有不長眼的，我頭一個上。」'],
     guard:['「宅子由我們看著，掌櫃儘管安心。」','「巡了一圈，沒有可疑的人。」'],
     wife:['「夫君辛苦了，記得按時用飯。」','「家裡的事不用操心。」'],
@@ -2507,6 +2510,14 @@ LINES.band={
   got:['你家那位手腳快，大家還在搶便當，他已經撿到一片。','說好一家一片。這片是你們的，別說本座偏心。'],
   none:['抽籤分的，你家那位抽到便當。','殘件沒分到，路倒是認熟了。下回，下回。']
 };
+LINES.fire={
+  ask:['「東家找我？是不是要漲……喔，不是啊。」','「我就說今天右眼皮怎麼一直跳。」','「那我藏在灶房的半包花生，能帶走嗎？」','「行李我早收好了。不是未卜先知，是一直沒打開過。」'],
+  caught:['「帳本是自己長腳的，東家你信嗎？」','「我可以解釋……好吧，我解釋不了。」']
+};
+Object.assign(LINES.letter,{
+  mid:['{n}回信：「禮收到了。你的字，本座看了三遍才認出是字。」','{n}回信：「山上一切如舊。信鴿比去年胖。」','{n}回信只有兩個字：「已閱。」蓋了四個印。'],
+  midHit:['{n}當天就回信：「你怎麼知道本座喜歡這個？莫要聲張。」','{n}回了三張紙，兩張半在講那份小禮。他的軟肋，藏不住了。']
+});
 const UI_TXT={
   'fac.tab':'勢力',
   'fac.all':'各地',
@@ -2572,6 +2583,9 @@ const UI_TXT={
   'rt.capT.sea':'📦 海運一趟運量',
   'rt.capT.land':'📦 陸運一趟運量',
   'rt.capRow':'目前一趟最多 {q} 件（不限貨種）',
+  'fr.t':'👋 辭退「{n}」','fr.payT':'三個月薪俸。好聚好散，好感 -{d}，不會結仇。','fr.payS':'一年工錢。好聚好散，好感 -{d}，不會結仇。','fr.kick':'一文不給，當場請他走。好感 -{d}。','fr.foe':'他會記恨，變成你的仇人。','fr.poor':'手上付不出來。',
+  'fr.jailPay':'人還關著，拿了錢就不會供出你。','fr.jailKick':'人還關著，心一寒，可能把你供出來。','fr.caught':'帳上有鬼，是他理虧。不必給遣散費，他也沒臉記恨。',
+  'btn.frPayT':'給遣散費 {st:a}','btn.frPayS':'給遣散費 {ag:a}','btn.frKick':'直接趕走',
   'btn.fireConfirm':'⚠ 確認辭退',
   'btn.fireDock':'辭退',
   'btn.hire':'聘為{r}',
@@ -2722,7 +2736,7 @@ const UI_TXT={
   'adp.rate':'評價 {b}',
   'adp.brave':'膽識 {b}',
   'adp.sheetT':'🧙 應徵的修士',
-  'adp.sheetD':'都是沒有宗門、沒有家族的散修，不收聘金。練氣的每月 {b} 靈石，閒著也要付{c}。還沒領過薪俸就辭退，要補一個月。膽識高的，出門帶回來的多。一年一聘，辭退的人一年內不肯回來。',
+  'adp.sheetD':'都是沒有宗門、沒有家族的散修，不收聘金。練氣的每月 {b} 靈石，閒著也要付{c}。膽識高的，出門帶回來的多。一年一聘，辭退的人一年內不肯回來。',
   'adp.fullTag':'<span class="text-meta muted">老爹神識已到極限</span>',
   'adp.mind':'神識 {n}／{m}',
   'adp.mindOver':'神識 {n}／{m}，月耗 {a} 靈石',
@@ -2862,7 +2876,7 @@ const UI_TXT={
   'villa.far':'外地',
   'dao.rare':'祥光照進倉庫，「{g}」又長出了 {x} 件。',
   'fd.t':'⛰️ 衝擊築基','fd.lead':'三樣齊了就能閉關，一定衝得過去。','fd.qi':'靈氣養滿（{a}／{b}）','fd.rare':'一件完整的稀有物品，用掉就沒了','fd.rareNo':'手上沒有。老爹帶隊去險境探寶，湊滿三件同類的殘件，請修復長老修成一件；拍賣會的內場偶爾也有。',
-  'fd.elder':'一位金丹修士護法','fd.elderAsk':'還沒請人。','fd.elderIs':'{n}（{s}）答應來護法。','btn.fdAsk':'請金丹護法','fd.pickT':'請誰來護法','fd.pickD':'本地區宗門的傳功長老，或修仙家族的金丹，好感 {a} 以上才肯來。','fd.pickNo':'還沒有人肯來。','fd.pickTop':'眼下最熟的是{s}的「{n}」，好感 {a}，還差 {d}。','fd.pickNone':'這些人你都還不認識。',
+  'fd.elder':'一位金丹修士護法','fd.elderAsk':'還沒請人。','fd.elderIs':'{n}（{s}）答應來護法。','btn.fdAsk':'請金丹護法','fd.pickT':'請誰來護法','fd.pickD':'宗門的傳功長老，或修仙家族的金丹，好感 {a} 以上才肯來。外地宗門的也肯跑一趟。','fd.pickNo':'還沒有人肯來。','fd.pickTop':'眼下最熟的是{s}的「{n}」，好感 {a}，還差 {d}。','fd.pickNone':'這些人你都還不認識。',
   'btn.foundGo':'開始衝關','fd.log.elder':'來店裡替老爹護法','fd.log.cult':'聽說老爹重回築基，好感 +{d}','fd.doneT':'🧓 重回築基','fd.openT':'往後','fd.fxT':'築　基',
   'dao.dad':'老爹',
   'dao.dadTag':'後屋的父親',
@@ -3246,7 +3260,7 @@ const UI_TXT={
   'ppl.h.13':'{a}<div class="row" style="border-bottom:1px solid #a3aac4;padding-bottom:5px"><div><b>📜 商人手帳·千人名冊</b><div class="tiny muted">只有親自拜訪、結識過的人才會記進來（員工除外）。人物的真實數值不會顯示，只能靠往來推敲。</div></div><span class="tag gold">已識 {b}／名冊 {c}',
   'ppl.renderNotes':'<div class="row" style="margin:6px 0;gap:4px"><input id="notes-q" class="note-in" style="margin:0" placeholder="輸入姓名／職務關鍵字……" value="{a}',
   'ppl.renderNotes.2':'<div class="notice" style="background:#fde8e4;border-color:#c0584f;margin-top:4px">⏰ 你有承諾逾期未兌現（紅字標示），交情正在下滑。</div>',
-  'ppl.appH':'{a}</span></div></div><div class="tiny muted" style="margin-top:2px">自幼收養的少年，無名冊記載。月例 {b} 兩／旬·任職 {c} 旬·評價 {d}',
+  'ppl.appH':'{a}</span></div></div><div class="tiny muted" style="margin-top:2px">自幼收養的少年，無名冊記載。工錢 {b} 兩／旬·任職 {c} 旬·評價 {d}',
   'ppl.renderNotes.3':'你還沒有任何員工。到「私宅」請老爹物色人才。',
   'ppl.renderNotes.4':'沒有符合的人物。親自登門拜訪、結識之後，才會記進手帳。',
   'ppl.h.14':'<span class="tag red">已故</span>',
@@ -3259,7 +3273,7 @@ const UI_TXT={
   'rate.why.courage':'評價看他的膽識。',
   'rate.acc.new':'剛來不久，多半是老爹的眼光，未必準確；他在店裡待得越久，你看得越準。',
   'rate.acc.old':'在店裡待了一年多，你已經把他看得很清楚。',
-  'emp.wage':'月例 {b} 兩／旬·{c}',
+  'emp.wage':'工錢 {b} 兩／旬·{c}',
   'emp.affRate':'<span>好感 {a}／100</span><span class="tiny">評價 {s}</span>',
   'emp.infoAge':'{a} 歲',
   'ppl.realmTag':'<span class="tag gold">{a}</span>',
@@ -3301,7 +3315,7 @@ const UI_TXT={
   'el.freed':'被救了出來',
   'el.come':'聽說東家開店，從{c}來投奔',
   'ppl.noteCard.4':'<br><b style="color:#b3261e">疑似私吞 {a} 兩</b>',
-  'ppl.noteCard.5':'<div class="notice" style="margin-top:5px"><b>任職：{a}</b>　月例 {b} 兩／旬·任職 {c} 旬·評價 {d}{e}',
+  'ppl.noteCard.5':'<div class="notice" style="margin-top:5px"><b>任職：{a}</b>　工錢 {b} 兩／旬·任職 {c} 旬·評價 {d}{e}',
   'ppl.noteCard.6':'<details class="fold" open><summary>① 出身</summary><div>{a}',
   'ppl.noteCard.7':'{a} {b}月{c}：{d}',
   'ppl.noteCard.8':'<span class="muted">尚無往來紀錄。</span>',
@@ -3340,7 +3354,7 @@ const UI_TXT={
   'ppl.renderEstate.15':'{a}</b>　{b}',
   'ppl.renderEstate.16':'少年·',
   'ppl.renderEstate.17':'{a}<div class="row"><div><b>【{b}】{c}',
-  'ppl.renderEstate.18':'{a}月例 {b} 兩／旬·{c}</div></div><div style="text-align:right" class="tiny">評價 {d}',
+  'ppl.renderEstate.18':'{a}工錢 {b} 兩／旬·{c}</div></div><div style="text-align:right" class="tiny">評價 {d}',
   'ppl.renderEstate.19':'<div class="card"><b class="small">🔎 請老爹物色人才</b><div class="tiny muted">禮金 {a}，每次找來三位。各種職位都請得到，每旬最多物色三次。老爹修為越高，評價看得越準。</div><div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="pixel-btn btn-sm" data-act="recruit">{b}',
   'ppl.renderEstate.19full':'<div class="card"><b class="small">🔎 請老爹物色人才</b><div class="tiny muted">禮金 {a}，每次找來三位。各種職位都請得到，每旬最多物色三次。老爹修為越高，評價看得越準。</div><div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="pixel-btn btn-sm" disabled>{b}',
   'ppl.renderEstate.20':'<div class="notice tiny">上次物色結果仍有 {a} 位人選。<button class="pixel-btn btn-sm" data-act="recruitView">{b}',
@@ -3420,7 +3434,7 @@ const UI_TXT={
   'rep.goodsRows.2':'{a}',
   'rep.goodsPrice':'牌價 {q} → {c}（{v}）',
   'rep.goodsLine':'<div class="rp-good"><div class="row small" style="gap:6px"><b class="rp-good-name">{n}</b>{bar}<b class="rp-amt {cls}">{net} 兩</b></div><div class="row tiny muted" style="justify-content:flex-end"><span style="text-align:right">{p}</span></div></div>',
-  'rep.costs':'夥計月例',
+  'rep.costs':'夥計工錢',
   'rep.costs.2':'倉庫維護',
   'rep.costs.3':'倉儲保險',
   'rep.costs.4':'家計開銷',
@@ -3669,7 +3683,7 @@ const UI_TXT={
   'loyal.empAffHtml':'<div class="tiny" style="color:#5b4a70;margin-top:2px">🏴‍☠️ 他對你死心塌地，肯替你跑「走私」。</div>',
   'loyal.h.2':'{a} {b}（{c}／{d}）</div>',
   'loyal.block':'{a}<div class="row"><div><b>【{b}】{c}',
-  'loyal.block.2':'{a}<div class="tiny muted">月例 {b} 兩／旬·{c}',
+  'loyal.block.2':'{a}<div class="tiny muted">工錢 {b} 兩／旬·{c}',
   'loyal.block.3':'{a}</div><div class="tiny">評價 {b}',
   'loyal.dockCrewHtml':'出海中',
   'loyal.dockCrewHtml.2':'在港',
@@ -3738,7 +3752,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.11':'🤝 人脈',
   'wiki.WIKI_GUIDE.12':'官員、同業、修士、名伶，都要一次次登門結識。頭一回拿老爹名帖備禮拜見，他修為越高，越少吃閉門羹。每次見面都是一場攻心：挑一份投其所好的禮，再看對方臉色表示心意。商人見過的錢多，錢給錯了檔次就像白送，得聽出他想要多少才打得動；交情深的商人話好說，一開場就鬆了一半。對方嘴上說的不一定是真話，說謊時偶爾會露出破綻，看出來了，只要別照他說的給，就算說中他的心思。交情到了 60 就是自己人，官員才肯聽你開口請託。請託要用掉人情，承諾過的事要兌現。登門時偶爾會巧遇別的客人，交情深的朋友也會託你引見官員。名聲越響，越見得到大人物；名聲響徹全城以後，要靠大事才能更上一層。魔修和落魄客不掛招牌，只能在仙坊或路上碰見。每季最後一旬，坊市快報會印出本城的商號榜：家底榜看資產，名望看名聲，同業與行商一起排，各取前十名；歷期商號榜可在筆記的「紀錄」翻看；先擠進榜內，再往榜首爬。另有一些花邊八卦，真真假假；同業、行商見了你，也會拿來說上幾句。把他行貨賣給行商，他轉手賺的錢也會把他往商號榜上推。船老大、車把式到外地採買，有時會替你牽線認識當地的商人；這些外城友人見不到面，平日靠書信往來（每封用一次行動），交情深了也可以去他那裡作客（寄信、作客都在主畫面的「外城出遊」），他也會來訪，或來信訂貨，請你派人整批送去。魔宗不見外人，得拜訪交情夠深的魔修，請他牽頭；每次引見一家，外地的魔宗也行。',
   'wiki.WIKI_GUIDE.13':'👥 店員',
-  'wiki.WIKI_GUIDE.14':'學徒替你跑腿；夥計顧店頭，出貨價好一些；掌櫃管採購，商約能多撥到貨；大掌櫃總管全店，還會替你問候人脈。船老大、車把式負責商路，運獸、船隊管事替你排定他們的行程，保鏢守倉庫、護你出門。夥計、掌櫃與船老大、車把式可以互相改派，船老大的船跟著人走；膽力與律義夠的店員能改當保鏢，保鏢懂做生意也能回店裡。店員會長進，也會動手腳，偶爾還會惹上麻煩；平常待他們好，比事後查帳有用：交情淺時給點零用錢，交情深了要常找來閒聊，閒聊時也會聊起以前的事；真正的心腹，閒聊時才會說出肯替你做的事。每種人手都只能先雇一名，要多雇，得先向官府申請許可；熟識的人才，也可以拿老爹的名帖作保延攬進店。',
+  'wiki.WIKI_GUIDE.14':'學徒替你跑腿；夥計顧店頭，出貨價好一些；掌櫃管採購，商約能多撥到貨；大掌櫃總管全店，還會替你問候人脈。船老大、車把式負責商路，運獸、船隊管事替你排定他們的行程，保鏢守倉庫、護你出門。夥計、掌櫃與船老大、車把式可以互相改派，船老大的船跟著人走；膽力與律義夠的店員能改當保鏢，保鏢懂做生意也能回店裡。店員會長進，也會動手腳，偶爾還會惹上麻煩；辭退時給遣散費，好聚好散；直接趕走，處得好過的人會記仇。平常待他們好，比事後查帳有用：交情淺時給點零用錢，交情深了要常找來閒聊，閒聊時也會聊起以前的事；真正的心腹，閒聊時才會說出肯替你做的事。每種人手都只能先雇一名，要多雇，得先向官府申請許可；熟識的人才，也可以拿老爹的名帖作保延攬進店。',
   'wiki.WIKI_GUIDE.15':'🏛️ 官府',
   'wiki.WIKI_GUIDE.16':'凡人王朝在每個地區設一套官府，共十三個官職：一、二階管自己城裡的事，三階以上管整個地區；外地的官員只能寫信往來。倉地、人丁冊、船隻與車隊的行帖、商帖、海陸運入許可，都要經他們點頭。倉地、人手、船隻、車隊、護院這幾種資格各有一位低階官員管，一級一級辦；總資產每滿兩萬兩，才能再往上辦一級。南溟諸島沒有王朝，島上的事由宗門說了算。交情夠深，還能請他們幫忙：倉庫失火、遭竊，或貨在路上出事，當旬可以申報；高官更能替你開闢新坊、發專賣帖、暫扣同業的行帖，甚至把同業判抄沒家產。官員各有性格與弱點，有人好打點，也有人會反過來勒索。',
   'wiki.WIKI_GUIDE.17':'🏮 節慶',
@@ -4523,6 +4537,7 @@ const UI_TXT={
   'letter.usedNote':'<div class="tiny muted" style="margin:-2px 0 4px">本旬已寄過信。</div>',
   'letter.meetNote':'<div class="tiny muted">尚未結識。只能寄問候信，可能被原封退回。</div>',
   'letter.row':'<div class="tiny muted" style="margin-top:3px">遠在外地，只能書信往來。</div>',
+  'letter.fullM':'信寫得再勤，交情也就到這裡。再往上，要託人送稀有物品。',
   'letter.noReq':'<div class="tiny muted" style="margin-top:2px">眼下沒有能託他辦的事。</div>',
   'btn.letterMeet':'✉️ 寄問候信 {c}',
   'btn.letter':'✉️ 寄信 {c}',
@@ -5143,7 +5158,7 @@ const UI_TXT={
   're.no.busy':'人在外頭，回來再說',
   're.no.tenure':'掌櫃要任職滿 {n} 旬',
   're.no.silver':'白銀不夠造船',
-  're.wage':'月例 {a} 兩／旬',
+  're.wage':'工錢 {a} 兩／旬',
   're.no.auto':'排在自動排程裡，先取消排程',
   're.no.dline':'佔在直達線上，換人或解約後再說',
   'spend.dline':'直達線打點',
@@ -5475,11 +5490,11 @@ function UT(key,vars){
 }
 Object.assign(UI_TXT,{
   'reg.southRule':'本城由{s}管，城防訂單找{s}的管事。','btn.secSouth':'⛰️ 去找南溟的宗門',
-  'sec.lead':'交易先找下層。送禮、打聽花銀兩，買賣與請宗門出手用靈石。','sec.far':'外地宗門只能寫信，也只有管交易的人會回；老爹築基以後，掌門也肯回信。他們巡行過境那一旬才見得到面。',
+  'sec.lead':'交易先找下層。送禮、打聽花銀兩，買賣與請宗門出手用靈石。','sec.far':'外地宗門只能寫信，管交易的人會回；老爹練氣以後中層長老也肯回信，築基以後輪到掌門。長老隔得遠，只談交情，不辦事。他們巡行過境那一旬才見得到面。',
   'sec.info':'山門設在{c}。賣：{a}。收：{b}。','sec.rule':'本城由這個宗門管，城防訂單找這裡的管事。','btn.secStory':'看來歷','btn.infoBack':'◀ 上一頁',
   'sec.tier.1':'下層·管交易的人','sec.tier.2':'中層','sec.tier.3':'上層','sec.noHead':'真正的閣主沒人見過。','sec.vacant':'目前沒有人在任。',
   'sec.duty.sell':'（管出貨）','sec.duty.buy':'（管收貨）',
-  'sec.lock.far':'外地宗門，只有管交易的人會回信（老爹築基後，掌門也會）','sec.lock.path.right':'老爹走的是正道，跟魔道的人不再往來','sec.lock.path.evil':'老爹走了魔道，正道的人不肯見你','sec.lock.dad1':'老爹恢復練氣才見得到','sec.lock.dad2':'老爹恢復築基才見得到','sec.lock.ma2':'築基魔修，老爹恢復練氣才肯見你','sec.lock.ma3':'金丹魔修，老爹恢復築基才肯見你','sec.lock.ma4':'元嬰魔修，老爹結成金丹才肯見你',
+  'sec.lock.far':'外地掌門，老爹恢復築基才肯回信','sec.lock.far2':'外地長老，老爹恢復練氣才肯回信','sec.lock.path.right':'老爹走的是正道，跟魔道的人不再往來','sec.lock.path.evil':'老爹走了魔道，正道的人不肯見你','sec.lock.dad1':'老爹恢復練氣才見得到','sec.lock.dad2':'老爹恢復築基才見得到','sec.lock.ma2':'築基魔修，老爹恢復練氣才肯見你','sec.lock.ma3':'金丹魔修，老爹恢復築基才肯見你','sec.lock.ma4':'元嬰魔修，老爹結成金丹才肯見你',
   'sec.rport.d':'船隻可進南溟各港。',
   'fav.sBuy':'買宗門的貨','fav.sBuy.d':'挑一樣宗門放出來的貨，付靈石買下。外地的要過三旬才送到。',
   'fav.sSell':'接收購單','fav.sSell.d':'宗門缺什麼就收什麼，價錢比行情好。同一樣貨半年內賣第二次，價錢會往下壓。可以分批交，交齊付靈石；逾期算失約。',
@@ -6368,7 +6383,6 @@ const MSG_TXT={
   'adp.closed':'老爹還沒重回練氣，請不動修士。',
   'adp.full':'老爹神識已到極限，再多就管不住了。',
   'adp.hired':'「{n}」把鋪蓋搬進了後院。薪俸每月 {a} 靈石。',
-  'adp.fire1':'再按一次確認辭退。','adp.fireOwe':'他還沒領過薪俸，辭退要補一個月：{a} 靈石。再按一次確認。','adp.firePaid':'補了一個月薪俸 {a} 靈石。','adp.fireShort':'補不出薪俸，他罵著走的，好感再 -{d}。',
   'adp.tempOut':'臨時幫忙的人還在外頭。',
   'adp.no.stop':'薪俸沒付清，他們不肯動。','adp.no.room':'儲物陣滿了，拿回來也沒地方放。','adp.no.stone':'靈石不夠。','adp.no.raw':'倉庫的凡材不夠煉一件。','adp.no.found':'要築基修士才煉得動。','adp.no.shut':'城被圍住，出不了門採買。','adp.no.dest':'那座城眼下進不去。','adp.no.rest':'他還在養傷。','adp.no.me':'你現在走不開，沒法交代差事。',
   'adp.go':'「{n}」{p}，{t} 旬後交差。','adp.next':'記下了。「{n}」手上的事忙完，就{p}。',
@@ -6385,14 +6399,14 @@ const MSG_TXT={
   'gev.muse.no':'{n}站在門口想了一整天，果然忘了。好感 −{a}。',
   'gev.beast.win':'後院響了一聲，{n}擦著手出來，交給你{g} {q} 件。',
   'gev.beast.no':'小妖獸被趕出了門，走時還回頭看了倉庫一眼，依依不捨。',
-  'hireCandidate.2':'已聘「{cid}」為{rank}，月例 {wage} 兩／旬。',
+  'hireCandidate.2':'已聘「{cid}」為{rank}，工錢 {wage} 兩／旬。',
   'hireCandidate.3':'此人的適任職務不包含「{rank}」。',
   'hireCandidate.4':'此人不在本次物色名冊中。',
   'hireCandidate.ship':'另付造船費 {ship} 兩，新船一艘下水。',
   'hireCandidate.shipShort':'白銀不足：聘金加造船費共需 {c} 兩（造船費 {ship} 兩）。','hireCandidate.shipOnly':'白銀不足：造船要 {ship} 兩。',
   'enlist.notFit':'此人不適任「{rank}」，或店裡已無空缺。',
   'enlist.short':'白銀不足：說合禮金連同其他花費，共需 {c} 兩。',
-  'enlist.ok':'憑老爹的名帖作保，立下請狀：「{n}」入店擔任{r}，月例 {w} 兩／旬。',
+  'enlist.ok':'憑老爹的名帖作保，立下請狀：「{n}」入店擔任{r}，工錢 {w} 兩／旬。',
   'enlist.refuse':'拿老爹的名帖上門說合，「{n}」婉拒了：交情還不到擔任{r}的地步。好感 -{d}',
   'log.enlistRefuse':'婉拒到你店裡任職。好感 -{d}',
   'recruit.used':'本旬已經物色過三次，下旬再說。',
@@ -6424,6 +6438,7 @@ const MSG_TXT={
   'banquet.fxTitle':'宴會',
   'fire.1':'再按一次「辭退」確認。',
   'fire.2':'已辭退。',
+  'fire.busy':'人還在外頭，回來再說。','fire.pay':'「{n}」收下遣散費，好聚好散。好感 -{d}。','log.sever':'領了遣散費離開，好感 -{d}。',
   'injuredBlock.1':'⛓️ 你正在流放荒島服刑，還需 {exile} 旬，無法出門。',
   'injuredBlock.2':'🤕 你身上有傷，還需靜養 {injured} 旬，無法出門。',
   'gm.arb.mediated':'你花了 {c} 兩，替「{a}」與「{b}」擺了和頭酒，兩家都服氣。',
@@ -6718,6 +6733,7 @@ const MSG_TXT={
   'letter.returned':'問候信被原封退回，只花了送信費 {a} 兩。',
   'letter.met':'{n} 回了信，從此書信往來。好感 +{g}。',
   'letter.sent':'信和 {a} 兩禮金送到了 {n} 手上。好感 +{g}。',
+  'letter.midAff':'好感 +{g}。',
   'letter.friend':'交情已深，可以直接寄書狀請託。',
   'letter.notFriend':'交情還不夠，寄書狀請託恐怕石沉大海。',
   'letter.noReq':'眼下沒有能託他辦的事。',
@@ -7759,7 +7775,10 @@ Object.assign(NEWS_TXT,{
 const CHANGELOG=[
   {date:'2026年12月27日',items:[
     '送人稀有物品，好感加得比以前多。送對的加最多，還會看出軟肋；送不對的，對方也會記著這份情。',
-    '稀有物品只送金丹以上的人。築基的人送修仙原料就好，好感可以一路送到開口請託，過了三十以後加得慢一些。'
+    '稀有物品只送金丹以上的人。築基的人送修仙原料就好，好感可以一路送到開口請託，過了三十以後加得慢一些。',
+    '辭退店員、修士改成兩個選擇：給遣散費好聚好散，或直接趕走。會不會結仇，按之前就寫清楚。查到私吞的店員不必給，也不會記仇。',
+    '店員的「月例」改叫「工錢」，本來就是每旬付的，金額不變。',
+    '老爹練氣以後，外地宗門的中層長老也肯回信：寫信附禮養交情，再往上託人送稀有物品。交情夠深的傳功長老，會遠道來替老爹護法。'
   ]},
   {date:'2026年12月26日',items:[
     '《少爺／小姐別躲了》改由名冊上的年輕店員擔綱，學徒不再是大宗門的兒女。被帶回山門的人會真的成為那個宗門的弟子。',
@@ -9372,13 +9391,18 @@ function empTick(log){
   if(rm.some(e=>e.rank==='chief'))G.chiefFled=1;
   if(rm.length){G.emps=G.emps.filter(e=>!rm.includes(e));rm.forEach(e=>{if(e.cid&&npc(e.cid))npc(e.cid).hired=false;if(e.cid)setAff(R(e.cid),0)})}
 }
-function fireEmp(id){
+function fireEmp(id,mode){
   const e=G.emps.find(x=>x.id===id);if(!e)return '';
   G.emps=G.emps.filter(x=>x!==e);if(e.cid&&npc(e.cid))npc(e.cid).hired=false;
-  if(!e.cid)return '';
-  syncPeaks();const r=R(e.cid);setAff(r,Math.max(0,r.aff-FIRE_AFF));logRel(e.cid,MSG('log.fired',{d:FIRE_AFF}));
-  return grudge(e.cid)?MSG('fire.enemy',{n:nameOf(e.cid)}):MSG('fire.aff',{n:nameOf(e.cid),d:FIRE_AFF});
+  return e.cid?firePart(e.cid,mode):'';
 }
+function firePart(cid,mode){
+  syncPeaks();const r=R(cid),was=grudge(cid),d=mode==='pay'?ODDS.sever.aff:FIRE_AFF;
+  setAff(r,Math.max(0,r.aff-d));if(mode&&!was)r.peak=r.aff;
+  logRel(cid,MSG(mode==='pay'?'log.sever':'log.fired',{d}));
+  return MSG(mode==='pay'?'fire.pay':!was&&grudge(cid)?'fire.enemy':'fire.aff',{n:nameOf(cid),d});
+}
+function fireFoe(cid){syncPeaks();const r=R(cid);return !r.lockAff&&!!r.bond&&!grudge(cid)&&r.peak-Math.max(0,r.aff-FIRE_AFF)>=ENEMY_GAP}
 function slotFree(rank){if(LAND_RANKS.includes(rank)&&noCrown())return false;return G.emps.filter(e=>e.rank===rank).length<slotCap(rank)}
 const LAND_RANKS=['courier','landBanto'];
 const EMP_SUITABLE=[
@@ -13886,10 +13910,29 @@ ACT.apprentice=()=>{
   const r=hireApprentice();toast(r.msg);if(r.ok)sfx.coin();UI.render();
 };
 ACT.promote=el=>{const r=promoteEmp(el.dataset.id);toast(r.msg);UI.render()};
+const severOf=(cid,e)=>e&&!e.sw?{k:'severS',n:e.wage*ODDS.sever.staff}:{k:'severT',n:(e?e.sw:adFee(cid,'wage'))*ODDS.sever.adept};
+function fireWho(id){const e=G.emps.find(x=>x.id===id),a=e?null:adepts().find(x=>x.id===id);return e||a?{e,a,cid:(e||a).cid}:null}
+function fireAsk(id){
+  const W=fireWho(id);if(!W||!W.cid)return;
+  const {e,cid}=W,S=severOf(cid,e),st=S.k==='severT',poor=(st?G.stone:G.silver)<S.n,foe=fireFoe(cid),jl=!!(e&&e.jail&&e.jailUntil>G.turn&&!e.jail.conf);
+  const btn=(m,t,cls,off)=>'<button class="pixel-btn btn-sm '+cls+'" style="width:100%;margin-top:4px" data-act="fireDo" data-id="'+id+'" data-m="'+m+'"'+(off?' disabled':'')+'>'+t+'</button>';
+  const head='<div style="display:flow-root">'+portraitHtml(cid,56)+'<div class="small">'+esc(pick(LINES.fire[e&&e.caught?'caught':'ask']))+'</div></div>';
+  if(e&&e.caught)return UI.showInfo(UT('fr.t',{n:nameOf(cid)}),head+'<div class="notice tiny" style="margin-top:5px">'+UT('fr.caught')+'</div><button class="pixel-btn btn-sm btn-red" style="width:100%;margin-top:4px" data-act="auditDo" data-id="'+id+'" data-k="dismiss">'+UT('btn.audit_dismiss')+'</button>');
+  UI.showInfo(UT('fr.t',{n:nameOf(cid)}),head
+    +'<div class="card" style="margin-top:6px"><div class="tiny">'+UT(st?'fr.payT':'fr.payS',{a:fmt(S.n),d:ODDS.sever.aff})+(jl?UT('fr.jailPay'):'')+'</div>'+btn('pay',UT(st?'btn.frPayT':'btn.frPayS',{a:st?S.n:fmt(S.n)}),'btn-gold',poor)+(poor?'<div class="tiny" style="color:#b3392b">'+UT('fr.poor')+'</div>':'')+'</div>'
+    +'<div class="card" style="margin-top:6px"><div class="tiny">'+UT('fr.kick',{d:FIRE_AFF})+(foe?'<b style="color:#b3392b">'+UT('fr.foe')+'</b>':'')+(jl?UT('fr.jailKick'):'')+'</div>'+btn('kick',UT('btn.frKick'),'btn-red')+'</div>');
+}
+ACT.fireDo=el=>{
+  const W=fireWho(el.dataset.id);if(!W||W.a&&(W.a.eta>0||W.a.sie))return UI.hideInfo();
+  const {e,a,cid}=W,mode=el.dataset.m==='pay'?'pay':'',S=severOf(cid,e);
+  if(mode){if((S.k==='severT'?G.stone:G.silver)<S.n)return;spendAmt(S.k,S.n)}
+  let t;if(e)t=fireEmp(e.id,mode);else{adGone(a);R(cid).adCool=G.turn+TMO().cool;t=firePart(cid,mode)}
+  UI.hideInfo();toast(MSG('fire.2')+t,4200);save();UI.render();refreshSheet();
+};
 ACT.fire=el=>{
-  const id=el.dataset.id;
-  if(UI.s.fireArm!==id){UI.s.fireArm=id;toast(fireOwe(id)?MSG('adp.fireOwe',{a:fireOwe(id)}):MSG('fire.1'));el.textContent=UT('btn.fireConfirm');clearTimeout(UI.s.fireT);UI.s.fireT=setTimeout(()=>{UI.s.fireArm=null;if(el.isConnected)el.textContent=UT('btn.fire')},4000);return}
-  UI.s.fireArm=null;const e=G.emps.find(x=>x.id===id),ow=fireOwe(id),fx=fireEmp(id);toast(MSG('fire.2')+(ow?fireSettle(e.cid,ow):'')+fx,4200);UI.render();
+  const id=el.dataset.id,W=fireWho(id);if(!W)return;if(W.cid)return fireAsk(id);
+  if(UI.s.fireArm!==id){UI.s.fireArm=id;toast(MSG('fire.1'));el.textContent=UT('btn.fireConfirm');clearTimeout(UI.s.fireT);UI.s.fireT=setTimeout(()=>{UI.s.fireArm=null;if(el.isConnected)el.textContent=UT('btn.fire')},4000);return}
+  UI.s.fireArm=null;fireEmp(id);toast(MSG('fire.2'),4200);UI.render();
 };
 ACT.recruit=()=>{const r=recruitVia();toast(r.msg);if(r.ok){sfx.coin();UI.openSheet('recruit')}UI.render()};
 ACT.recruitView=()=>UI.openSheet('recruit');
@@ -19058,7 +19101,7 @@ function auditDecide(id,k){
   const s=statsOfEmp(e),back=Math.round((e.skim||0)*0.8),name=e.name,t=G.turn;
   const deter=()=>{G.emps.forEach(x=>{if(x!==e)x.aff=Math.max(0,empAff(x)-STAFF.othersAff)});G.deterUntil=t+STAFF.deterTurns;G.deterBy=e.id};
   e.caught=0;e.flag=0;e.record=true;
-  if(k==='dismiss'){G.silver+=back;e.skim=0;deter();const fx=fireEmp(id);return MSG('audit.dismiss',{name,back:fmt(back)})+(fx?' '+fx:'')}
+  if(k==='dismiss'){G.silver+=back;e.skim=0;deter();const fx=fireEmp(id,'caught');return MSG('audit.dismiss',{name,back:fmt(back)})+(fx?' '+fx:'')}
   if(k==='forgive'){
     e.skim=0;e.aff=Math.min(100,empAff(e)+STAFF.forgiveAff);
     let note='';if(s.betrayal_risk>=STAFF.trait){e.boldUntil=t+STAFF.year;note=MSG('audit.bold',{name})}else if(s.integrity_loyalty>=STAFF.trait){e.calmUntil=t+STAFF.year;note=MSG('audit.grateful',{name})}
@@ -19812,7 +19855,13 @@ function letterMeetHtml(cid){
   const amt=letterCost(cid),used=letterUsed(cid);
   return UT('letter.meetNote')+'<div style="margin-top:4px"><button class="pixel-btn btn-sm btn-gold" data-act="letterMeet" data-cid="'+cid+'" '+(used?'disabled':'')+'>'+UT('btn.letterMeet',{c:coinHtml('silver',amt)})+'</button></div>';
 }
+const letterFull=cid=>midFar(npc(cid))&&R(cid).aff>=prCap(cid);
 function letterRowHtml(cid){
+  if(midFar(npc(cid))){
+    if(letterFull(cid))return UT('letter.row')+'<div class="tiny muted" style="margin-top:2px">'+UT(prNeed(cid)===2?'pr.fullF':'letter.fullM')+'</div>';
+    const u=letterUsed(cid);
+    return UT('letter.row')+'<div class="row" style="gap:4px;margin-top:2px"><span class="tiny">'+UT('pr.mini')+'</span><select class="gift-sel" style="flex:1">'+giftOptions(cid)+'</select></div><div style="margin-top:4px"><button class="pixel-btn btn-sm btn-gold" data-act="letterSend" data-cid="'+cid+'"'+(u?' disabled':'')+'>'+UT('btn.letter',{c:coinHtml('silver',letterCost(cid))})+'</button></div>';
+  }
   const r=R(cid),amt=letterCost(cid),used=letterUsed(cid),friend=r.aff>=FRIEND_AFF;
   let h=UT('letter.row');
   if(!friend)return h+'<div style="margin-top:4px"><button class="pixel-btn btn-sm btn-gold" data-act="letterSend" data-cid="'+cid+'" '+(used?'disabled':'')+'>'+UT('btn.letter',{c:coinHtml('silver',amt)})+'</button></div>';
@@ -19841,15 +19890,21 @@ ACT.letterMeet=el=>{
 ACT.letterSend=el=>{
   const cid=el.dataset.cid,r=R(cid),amt=letterCost(cid),O=ODDS.letter;
   const ho=typeof highOffKind==='function'?highOffKind(npc(cid)):null;
-  const cap=ho==='clean'?Math.min(O.cap,ODDS.highOff.cleanCap):O.cap;
+  const mid=midFar(npc(cid)),cap=mid?prCap(cid):ho==='clean'?Math.min(O.cap,ODDS.highOff.cleanCap):O.cap;
   if(ho==='clean'&&r.aff>=cap){toast(MSG('ho.letterClean',{n:nameOf(cid)}),4200);return}
+  if(mid&&r.aff>=cap){toast(MSG('pr.full'));return}
   if(r.aff>=O.cap){toast(MSG('letter.friend'));return}
   const err=letterCheck(cid,amt);if(err){toast(err);return}
   if(!letterSpend(cid))return;letterPay(cid,amt);
-  const gain=Math.max(0,Math.min(rint(O.gainMin,O.gainMax),cap-r.aff));
+  let up=rint(O.gainMin,O.gainMax),hit=false;
+  if(mid){
+    const box=el.closest&&el.closest('.card'),s=box&&box.querySelector('.gift-sel'),g=GIFT_MAP[s?s.value:GIFTS[0].k];
+    hit=g.weak.includes(CH(cid).weakness);if(hit)r.verified=true;up=prSlow(cid)?Math.min(up,PRO().slow):up+(hit?PRO().hit:0);
+  }
+  const gain=Math.max(0,Math.min(up,cap-r.aff));
   setAff(r,clamp(r.aff+gain,0,100));r.lastOk=true;addFame(0.1);
   logRel(cid,UT('letter.log.sent',{a:fmt(amt),g:gain}));
-  letterDone(MSG('letter.sent',{n:nameOf(cid),a:fmt(amt),g:gain}),true);
+  letterDone(mid?TX(hit?'letter.midHit':'letter.mid',{n:nameOf(cid)})+' '+MSG('letter.midAff',{g:gain}):MSG('letter.sent',{n:nameOf(cid),a:fmt(amt),g:gain}),true);
 };
 ACT.letterReq=el=>{
   const cid=el.dataset.cid,r=R(cid),amt=letterCost(cid);
@@ -24990,10 +25045,10 @@ function jailTick(log){
     }
   });
 }
-{const _f=fireEmp;fireEmp=function(id){
+{const _f=fireEmp;fireEmp=function(id,mode){
   const e=(G.emps||[]).find(x=>x.id===id),jl=!!(e&&e.jail&&e.jailUntil>G.turn&&!e.jail.conf),O=JL();
   const smug=jl&&e.jail.crime==='smug',r=_f.apply(this,arguments);
-  if(jl&&chance(Math.min(O.fireCap,confessP(statsOfEmp(e).integrity_loyalty)*O.fireMul))){pushNews(NEWS('jl.fireConfess',{k:rankName(e.rank),n:e.name}));(smug?sectRaid:doRaid)('testimony',[])}
+  if(jl&&mode!=='pay'&&chance(Math.min(O.fireCap,confessP(statsOfEmp(e).integrity_loyalty)*O.fireMul))){pushNews(NEWS('jl.fireConfess',{k:rankName(e.rank),n:e.name}));(smug?sectRaid:doRaid)('testimony',[])}
   return r;
 }}
 {const _s=skimMul;skimMul=function(e){return _s.apply(this,arguments)*(e&&e.owed?0.5:1)}}
@@ -25365,11 +25420,13 @@ function secHasEvilLow(sid){
   return Object.values(G.world&&G.world.npcs||{}).some(x=>x.sp&&x.sp.sid===sid&&x.sp.t===1&&G.rel[x.cid]&&G.rel[x.cid].bond);
 }
 const coreFar=n=>!!(n&&n.sp&&n.sp.t===3&&dadFound()&&foreignReg(n));
+const midFar=n=>!!(n&&n.sp&&!n.sp.x&&n.sp.t===2&&dadIdx()>=1&&foreignReg(n));
+const mailFar=n=>coreFar(n)||midFar(n);
 const coreBoss=sid=>dadFound()&&!sectsOf(homeRegion()).some(isEvilSect)&&ODDS.domain.bm[homeRegion()]===sid;
 function sectLock(n){
   if(n&&maHigh(n.cid))return 'ma'+realmIdx(CH(n.cid));
   if(!n||!n.sp||n.sp.x)return '';
-  if(foreignReg(n)&&n.sp.t>1&&!coreFar(n))return 'far';
+  if(foreignReg(n)&&n.sp.t>1&&!mailFar(n))return n.sp.t===2?'far2':'far';
   const f=FAC(n.sp.sid);
   if(f&&typeof isEvilSect==='function'&&isEvilSect(f)){
     const r=G.rel[n.cid],met=!!(r&&r.bond),inEvil=typeof homeEvil==='function'&&!!homeEvil();
@@ -25465,7 +25522,7 @@ const SECT_REQ={
 };
 const secDuty=(n,d)=>!d||n.sp.d===d||!Object.values(G.world.npcs).some(x=>x.sp&&x.sp.sid===n.sp.sid&&x.sp.d===d&&alive(x.cid));
 function sectReqs(cid){
-  const n=npc(cid),r=R(cid),out=[];if(!n||!n.sp)return out;
+  const n=npc(cid),r=R(cid),out=[];if(!n||!n.sp||midFar(n))return out;
   Object.entries(SECT_REQ).forEach(([k,S])=>{
     if(S.t!==n.sp.t||!secDuty(n,S.d)||(S.m&&!midCan(n,S.m))||(S.home&&secAway(n))||(r.cd&&r.cd[k]>G.turn)||!S.ok(n))return;
     const c=SEC().cost[k];out.push({k,name:UT('fav.'+k),desc:UT('fav.'+k+'.d',{a:c})});
@@ -25696,7 +25753,7 @@ function rareCard(){
   const L=rares();
   return '<div class="card"><b class="small">'+UT('rare.t')+'</b>'+(L.length?L.map(x=>'<div class="irow" style="margin-top:4px">'+rareHead(x.k)+rareSub(x.k)+'<div class="tiny">'+esc(UT('rare.for',{a:UT('rare.g.'+RARE_MAP[x.k].g)}))+'</div></div>').join(''):'<div class="tiny muted" style="margin-top:3px">'+UT('rare.none')+'</div>')+'</div>';
 }
-function rareOK(cid){const n=npc(cid);return !!n&&['core','nascent'].includes(realmOf(CH(cid)))&&!!R(cid).bond&&!isEnemy(cid)&&!cardLocked(cid)&&!((n.pos||n.sp)&&foreignReg(n)&&!coreFar(n))&&highOffKind(n)!=='clean'}
+function rareOK(cid){const n=npc(cid);return !!n&&['core','nascent'].includes(realmOf(CH(cid)))&&!!R(cid).bond&&!isEnemy(cid)&&!cardLocked(cid)&&!((n.pos||n.sp)&&foreignReg(n)&&!mailFar(n))&&highOffKind(n)!=='clean'}
 {const _v=visitRowHtml;visitRowHtml=function(cid){
   const h=_v.apply(this,arguments);return rares().length&&rareOK(cid)?h+'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="rarePick" data-cid="'+cid+'">'+UT('btn.rarePick')+'</button>':h}}
 ACT.rarePick=el=>{
@@ -25705,7 +25762,7 @@ ACT.rarePick=el=>{
 };
 ACT.rareGive=el=>{
   const cid=el.dataset.cid,x=rares().find(y=>y.id===el.dataset.id);if(!x||!rareOK(cid))return;
-  (coreFar(npc(cid))?(c,f)=>f():outVisit)(cid,()=>{
+  (mailFar(npc(cid))?(c,f)=>f():outVisit)(cid,()=>{
   if(!spendAP())return;
   UI.hideInfo();G.rare=rares().filter(y=>y!==x);
   const gk=GIFT_MAP[RARE_MAP[x.k].g];
@@ -26158,15 +26215,6 @@ function hireNote(cid,ranks){
   const cult=cid&&isCult(CH(cid)),t=(cult?UT('hire.noFee'):'')+(cult&&ranks.some(r=>CREW_RANKS.includes(r))?UT('adp.hireSt',{b:adFee(cid,'wage')}):'')+(ranks.includes('captain')?UT('hire.ship',{a:fmt(shipCost())}):'');
   return t?'<div class="tiny muted" style="clear:both;margin-top:4px">'+t+'</div>':'';
 }
-function fireOwe(id){
-  const a=adepts().find(x=>x.id===id),e=a||G.emps.find(x=>x.id===id);
-  if(!e||e.paid||e.debt||!(a?!a.temp:e.sw)||G.turn-e.since>=6)return 0;
-  return a?adFee(a.cid,'wage'):e.sw;
-}
-function fireSettle(cid,n){
-  if(G.stone>=n){addStone(-n);return MSG('adp.firePaid',{a:n})}
-  const r=R(cid);setAff(r,Math.max(0,r.aff-ADP().fireShort));return MSG('adp.fireShort',{d:ADP().fireShort});
-}
 function anonRow(a){
   const free=slotFree(a.rank);
   return '<div class="card" style="display:flow-root">'+portraitEmp(a,56)+'<div><b>'+esc(a.name)+'</b><div class="text-brief muted">'+UT('adp.anon',{r:rankName(a.rank)})+'</div><div class="text-meta">'+UT('adp.rate',{b:ratingStars(a)})+'</div></div>'+hireNote(null,[a.rank])+'<div class="btn-row">'
@@ -26211,12 +26259,7 @@ function adeptClear(){adepts().slice().forEach(adGone);delete G.adStop;G.adCand=
 ACT.adFind=()=>{const r=adeptFind();toast(r.msg);if(r.ok){sfx.coin();UI.openSheet('adept')}UI.render()};
 ACT.adView=()=>UI.openSheet('adept');
 ACT.adHire=el=>{const r=adeptHire(el.dataset.cid);toast(r.msg,4200);if(r.ok)sfx.coin();UI.render();refreshSheet()};
-ACT.adFire=el=>{
-  const a=adepts().find(x=>x.id===el.dataset.id);if(!a||a.eta>0)return;
-  if(UI.s.fireArm!==a.id){UI.s.fireArm=a.id;toast(fireOwe(a.id)?MSG('adp.fireOwe',{a:fireOwe(a.id)}):MSG('adp.fire1'));el.textContent=UT('btn.fireConfirm');clearTimeout(UI.s.fireT);UI.s.fireT=setTimeout(()=>{UI.s.fireArm=null;if(el.isConnected)el.textContent=UT('btn.fire')},4000);return}
-  UI.s.fireArm=null;const ow=fireOwe(a.id),pay=ow?fireSettle(a.cid,ow):'';adGone(a);const r=R(a.cid);r.adCool=G.turn+TMO().cool;setAff(r,Math.max(0,r.aff-FIRE_AFF));logRel(a.cid,MSG('log.fired',{d:FIRE_AFF}));
-  toast(MSG('fire.2')+pay+MSG('fire.aff',{n:nameOf(a.cid),d:FIRE_AFF}));UI.render();
-};
+ACT.adFire=el=>{const a=adepts().find(x=>x.id===el.dataset.id);if(!a)return;if(a.eta>0||a.sie){toast(MSG('fire.busy'));return}fireAsk(a.id)};
 const adStars=cid=>'<span class="stars">'+(n=>'★'.repeat(n)+'☆'.repeat(5-n))(clamp(Math.round(CH(cid).derived_stats.audacity_courage/20),1,5))+'</span>';
 SHEETS.adept=()=>{
   const L=(G.adCand||[]).filter(c=>npc(c)&&!npc(c).hired&&alive(c)),full=adFixed().length>=adCap();
@@ -27013,7 +27056,7 @@ const FDO=()=>DADO().found;
 const foundAff=n=>(G.rel[n.cid]&&G.rel[n.cid].bond&&G.rel[n.cid].aff)||0;
 const foundGuards=()=>Object.values(G.world.npcs).filter(n=>{
   const c=CH(n.cid);if(!c||!alive(n.cid)||jailed(n)||isEnemy(n.cid)||realmIdx(c)<3)return false;
-  if(n.sp)return n.sp.t===2&&!foreignReg(n)&&!sectLock(n)&&midDuty(n)==='teach';
+  if(n.sp)return n.sp.t===2&&!sectLock(n)&&midDuty(n)==='teach';
   return !!c.fam&&!sectOf(c)&&realmIdx(c)===3&&!clanFoe(n.cid)}).sort((a,b)=>foundAff(b)-foundAff(a));
 const guardFrom=n=>{const f=FAC(n.sp?n.sp.sid:CH(n.cid).fam);return f?f.name:npcRoleLabel(n)};
 const foundRare=()=>rares().find(x=>x.id===UI.s.fdRare)||null;
@@ -28954,7 +28997,7 @@ ACT.prAsk=el=>{
 function prLetterTake(cid){if(!prNeed(cid))return;const c=prGoods(cid)[0];if(c){goodTake(c.name,1);logRel(cid,UT('pr.letter',{g:xName(c.name)}))}}
 {const _l=letterCheck;letterCheck=function(cid){const e=_l.apply(this,arguments);return e||(prNeed(cid)&&!prGoods(cid).length?UT('pr.letterNone',{g:prWant(cid)}):null)}}
 {const _m=letterMeetHtml;letterMeetHtml=function(cid){return _m.apply(this,arguments)+prLetterNote(cid)}}
-{const _m=letterRowHtml;letterRowHtml=function(cid){return _m.apply(this,arguments)+prLetterNote(cid)}}
+{const _m=letterRowHtml;letterRowHtml=function(cid){return _m.apply(this,arguments)+(letterFull(cid)?'':prLetterNote(cid))}}
 {const _m=outRowHtml;outRowHtml=function(cid){return _m.apply(this,arguments)+prLetterNote(cid)}}
 function prLetterNote(cid){if(!prNeed(cid))return '';const c=prGoods(cid)[0];return '<div class="tiny muted" style="margin-top:2px">'+(c?UT('pr.letter',{g:xName(c.name)}):UT('pr.letterNone',{g:prWant(cid)}))+'</div>'}
 'use strict';
@@ -31022,7 +31065,7 @@ function coreGray(){
 {const _b=bmTabHtml;bmTabHtml=function(){return corePath()==='right'?'<div class="notice tiny">'+UT('core.no.right')+'</div>':(bmLevel()>=1?coreSellHtml('evil'):'')+_b.apply(this,arguments)}}
 function coreTick(log){if(corePath()==='right'&&corePurge()){const t=NEWS('core.purge');pushNews(t);if(log)log.push(t)}}
 {const _t=tourTick;tourTick=function(log){const r=_t.apply(this,arguments);coreTick(log);return r}}
-{const _r=letterRowHtml;letterRowHtml=function(cid){const h=_r.apply(this,arguments);return coreFar(npc(cid))&&rares().length&&rareOK(cid)?h+'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="rarePick" data-cid="'+cid+'">'+UT('btn.rarePick')+'</button>':h}}
+{const _r=letterRowHtml;letterRowHtml=function(cid){const h=_r.apply(this,arguments);return mailFar(npc(cid))&&rares().length&&rareOK(cid)?h+'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="rarePick" data-cid="'+cid+'">'+UT('btn.rarePick')+'</button>':h}}
 const coreRow=(y,t,h)=>'<div style="margin-top:6px;border-top:1px dashed #bcc3da;padding-top:5px"><div class="small"><b style="color:'+(y?'#1e7e34':'#8a8f9f')+'">'+(y?'✔':'・')+'</b> '+t+'</div>'+(h||'')+'</div>';
 function coreHeadHtml(k){
   const O=COR(),A=coreHeads(k),ok=coreHeadOK(k),need=coreHeadN(k),nx=A.find(n=>foundAff(n)>0&&foundAff(n)<O.aff[k]);
