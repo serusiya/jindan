@@ -1502,6 +1502,10 @@ const LINES={
     end_dad:['三個月盯下來，你小子對我閨女還算厚道。老夫也該回山裡清靜清靜了。','工期到了。以後若敢欺負她，不用她寫信，老夫自己會飛過來。'],
     end_bro:['半年終於熬完了！姐夫，我保證以後再也不碰牌九……大概吧。','總算刑滿釋放了！不過你店裡伙食比家裡好，要留我領月俸也不是不行。'],
     end_simp:['一年期滿了。看在她過得還不錯的份上，我就不賴著不走了……真不留我嗎？','替你們白幹了一整年，連口喜酒都沒多喝兩杯。罷了，告辭——除非你開靈石留我。']},
+  kakeOwe:{
+    open:['「掌櫃的，稀客稀客！……你看我這個算盤，剛好壞了。」','「尾款？我以為那是頭款。」','「我不在家。」他說完，才發現自己站在門口。','「你那批貨好得很，好到我捨不得賣，所以沒錢。」'],
+    win:['「給給給，你再坐下去，我連茶葉都要沒了。」','他從鞋底、帽子、米缸裡各摸出一包銀子，數目剛剛好。'],
+    lose:['「先拿這些。剩下的，等我把這匹瘸馬賣掉。」','「就這麼多，你不信可以搜。欸，那邊不用搜。」']},
   cardGag:['「我還以為是本人，沒想到是他兒子。」','她看看名帖，又看看你：「……我還特地換了身衣裳。」','「長得倒有幾分像。」她往你身後又望了一眼，「他真的沒來？」','「老{f}的名帖？快請！」門一開，她臉上的笑停了一下，「喔，是兒子啊。」'],
   marryTell:['「咳……有件事一直沒敢說。當年我喝多了，替你訂過親。」他頓了頓，「三門。」'],
   frag:{done:['拼好了。多出來的這一塊，你別問，我也不知道是哪裡的。','修這種東西，三分靠手藝，七分靠膽子大。','有道裂縫我補了金漆，賣的時候就說是原本的花紋。','還差一角，老夫照著自己的想像捏了一個，看不出來的。']},
@@ -3724,7 +3728,7 @@ const UI_TXT={
   'smug.vault.how':'要派人走私，先跟好感滿格的船老大或車把式聊聊。',
   'smug.needCapt':'要派人走私，先跟好感滿格的船老大或車把式閒聊，再請他跑一趟。持有外海舟符時，跟任何空閒的船老大聊過都能派。',
   'smug.capGone':'他現在走不開。',
-  'smug.who.sea':'這趟由{n}出海，去有港口的暗貨城。','smug.who.land':'這趟由{n}押車，去沒有港口的暗貨城。',
+  'smug.who.sea':'這趟由{n}出海，去有港口的暗貨城。','smug.who.land':'這趟由{n}押車，走陸路去同地區的暗貨城。',
   'smug.whoTally':'這趟由{n}持外海舟符出海；他好感還沒滿，不肯走私。',
   'smug.smuggleButton.2':'<div class="card" style="background:#1f1a30;color:#dfe3ef;border-color:#5b4a70"><div class="row"><div><b>🏴‍☠️ 走私</b><div class="tiny" style="color:#b9a8d0">在途 {a} 艘·密庫 {b} 單位{c}',
   'smug.h':'<div class="grid3 small" style="text-align:center;margin-bottom:6px"><div class="card" style="margin:0">靈石<br><b style="color:#1f7a6b">{a}</b></div><div class="card" style="margin:0">空閒{k}<br><b>{b}</b></div><div class="card" style="margin:0">正魔風向<br><b style="color:{c}',
@@ -3947,7 +3951,7 @@ const UI_TXT={
   'wiki.WIKI_GUIDE.3':'📅 時間與行動',
   'wiki.WIKI_GUIDE.4':'一個月分上、中、下三旬。每旬有幾點行動，出門拜訪、請託、辦事都要用掉一點；用完或不想動了，就「推進一旬」。推進時，排好的出貨與商約的收貨會自動辦理，旬報會告訴你這一旬的收支與大事。遊戲每旬自動存在這個瀏覽器，換裝置時可以在設定裡匯出存檔。',
   'wiki.WIKI_GUIDE.5':'📊 行情買賣',
-  'wiki.WIKI_GUIDE.6':'貨的來源有兩條：官府與產地。王朝把民生貨運進城，官員懶得自己賣，就找幾家商人簽「王朝商約」，一種貨一份，貨每旬自動送到、自動收錢。官員只在意收到貨款，所以每份約都有最低量，巴不得你多收，價錢卻一文不讓：市面冷清不降，市面漲了跟著漲。倉庫放不下，貨就丟在碼頭，錢照收；付不出錢，這份約作廢，要過一陣子才肯再簽。要多收隨時可以，要退約得等季末報帳。商約只簽本業的貨。加工品官府只供一點點，全城都不夠用，想多賣就得靠工坊自己做。\n每旬市面掛出固定牌價；出貨要等全城都出完貨、收市價揭曉後才結算，這個收市價就是下一旬的牌價。全城出貨越多，價格越低，壓價的影響還會留上一陣子：必需品退得快，一般貨退得慢。所以分批出貨，比一次倒完划算。官價比產地貴上許多，只夠日常零售，真正的利潤在商路與工房。本業最貴的兩樣貨，要先向官府取得「商帖特許」才能買賣。城裡的貨夠用，人口會慢慢增加；全城長期缺貨，人就會流失——減量供貨時城裡容易吃緊。市佔要靠實際出貨撐著，囤貨不賣，老主顧也會跑掉。城裡的行商會替作坊來談「定約掛賣」：先立約收定金，連著九旬每旬交一批貨，價錢說定就不改，交完才收尾款。這些貨不算本城出貨，不受行規限制，也不壓行情；只是要派掌櫃經手，交不出貨就是失約，尾款也可能收不回來。',
+  'wiki.WIKI_GUIDE.6':'貨的來源有兩條：官府與產地。王朝把民生貨運進城，官員懶得自己賣，就找幾家商人簽「王朝商約」，一種貨一份，貨每旬自動送到、自動收錢。官員只在意收到貨款，所以每份約都有最低量，巴不得你多收，價錢卻一文不讓：市面冷清不降，市面漲了跟著漲。倉庫放不下，貨就丟在碼頭，錢照收；付不出錢，這份約作廢，要過一陣子才肯再簽。要多收隨時可以，要退約得等季末報帳。商約只簽本業的貨。加工品官府只供一點點，全城都不夠用，想多賣就得靠工坊自己做。\n每旬市面掛出固定牌價；出貨要等全城都出完貨、收市價揭曉後才結算，這個收市價就是下一旬的牌價。全城出貨越多，價格越低，壓價的影響還會留上一陣子：必需品退得快，一般貨退得慢。所以分批出貨，比一次倒完划算。官價比產地貴上許多，只夠日常零售，真正的利潤在商路與工房。本業最貴的兩樣貨，要先向官府取得「商帖特許」才能買賣。城裡的貨夠用，人口會慢慢增加；全城長期缺貨，人就會流失——減量供貨時城裡容易吃緊。市佔要靠實際出貨撐著，囤貨不賣，老主顧也會跑掉。城裡的行商會替作坊來談「定約掛賣」：先立約收定金，連著九旬每旬交一批貨，價錢說定就不改，交完才收尾款。這些貨不算本城出貨，不受行規限制，也不壓行情；只是要派掌櫃經手，交不出貨就是失約，尾款也可能被賴掉：在「行情」的合約卡按去催帳，還清以前他不能再來立約。',
   'wiki.WIKI_GUIDE.7':'⚖️ 商會',
   'wiki.WIKI_GUIDE.8':'城裡的商號都是總商會的會員。例會在三、六、九、十二月的上旬召開，要親自出席，先開總會，再散開各行聚會。總會是米、獸、玉、鐵四行的商家一起來，一家一票；會長提兩件事，大家選一件：加強海路、加強陸路、打擊盜匪或防火防盜，全城受惠。接著本行關起門來談出貨：穩定供貨，或減量供貨。各行談各行的，只影響自己的貨；靈米行減量，城裡才容易搶糧，別行減量，工房補料也跟著貴。減量供貨時，各家每旬只賣八成，行情上漲，城裡也容易缺貨；你要多賣也行，但多賺的錢三分之二要交給官吏，同業也會翻臉。\n獸潮來之前，總商會開緊急會議，各家出錢、派保鏢守城；老爹練氣以後也能上城牆，修為越高越頂用，只是圍城那幾旬不在家。\n獸潮會牽動全城買氣：本城預警那個月大家搶糧、打兵器，糧行、鐵行生意大好；封城時布、紙這些日用貨沒人買；獸料滿街那個月，獸行的貨賣不動。\n每年三月先改選會長。名望到三階就能出來跟全城市佔最高的一家競選，不限哪一行。本行要一家一家去拉票，別行只要說動行頭。當上會長，名望至少視同四階，每季由你提案、同票由你裁決，還能結識外地的大人；同業糾紛、朝廷攤派也要你來扛。\n市佔看的是你在全城生意裡占多少，行情、工房店頭、訂單、掛賣、代售都算。市佔越大，店頭客人越多，議價越有底氣。城裡人口連月減少時，鎮域總督會派人到例會督促，可以接下官府的「平糶賑售」照數補貨。',
   'wiki.WIKI_GUIDE.9':'🚢 商路與委託採買',
@@ -5041,7 +5045,8 @@ const UI_TXT={
   'kake.log.sign':'立下掛賣之約：{g} 每旬 {q} 單位，連續 {t} 旬。',
   'kake.log.done':'掛賣之約如期交完。',
   'kake.log.fail':'掛賣交不出貨，失約。好感 -{a}。',
-  'kake.log.bad':'尾款收不回來，呆帳 {a} 兩。',
+  'kake.log.bad':'尾款收不回來，呆帳 {a} 兩。','kake.log.owe':'賴了掛賣的尾款 {a} 兩。',
+  'kake.owe.n':'有 {n} 筆尾款被賴掉','btn.kakeOwe':'去催帳','kake.owe.tag':'掛賣尾款','kake.owe.row0':'欠 {a} 兩，剛賴掉','kake.tag.owe':'欠尾款',
   'kake.ask.t':'📦 行商來訪',
   'kake.ask.eff':'他想跟你定一份掛賣之約。婉拒也不傷交情。',
   'btn.kakeAskYes':'看看條件',
@@ -6424,7 +6429,7 @@ Object.assign(UI_TXT,{
   'big.card':'🏆 十月大比要的貨','big.sub':'{s}·每件 {u}·交齊另賞 {b} 靈石·十月起交','big.full':'交齊了','big.log':'大比要的{g}全數交齊，好感 +{d}。'
 });
 Object.assign(UI_TXT,{
-  'dark.tag':'暗貨：{g}','dark.none.sea':'還不知道哪座港口城有暗貨。向魔修打聽，或讓自家的船多跑幾座城。','dark.none.land':'還不知道哪座內陸城有暗貨。向魔修打聽，或讓自家的車多跑幾座城。',
+  'dark.tag':'暗貨：{g}','dark.none.sea':'還不知道哪座港口城有暗貨。向魔修打聽，或讓自家的船多跑幾座城。','dark.none.land':'還不知道這一帶哪座城有暗貨。向魔修打聽，或讓自家的車多跑幾座城。','dark.none.reg':'這一帶沒有暗貨城，車隊跑不成。外地的得派船。','dark.far':'車隊只跑同地區',
   'dark.row':'{r}·{t} 旬','dark.isle':'隔著海，車隊去不了','dark.siege':'眼下進不去','dark.more':'還有沒打聽到的。',
   'dark.old':'外海','dark.tip':'打聽暗貨','dark.tip.d':'問他哪裡弄得到城裡沒人敢賣的東西。好感 −{a}。','dark.tip.ok':'「{l}。記住，您沒聽我說過。」（好感 −{a}）','dark.tip.row':'{c}有{g}','dark.tip.log':'向他打聽到{l}。'
 });
@@ -6438,7 +6443,7 @@ Object.assign(UI_TXT,{
 });
 Object.assign(UI_TXT,{
   'wiki.g.src':'🧙 修士與原料','wiki.g.src.b':'老爹重回練氣以後，私宅可以請他找修士，每找一次耗一些靈氣；本城交情夠的修士也能直接聘。\n神識：能管幾位看老爹的修為，練氣 6 位、築基 13 位、金丹 18 位。超過的要燒靈石補靈氣，每多一位每月 1 靈石；再多到 12、24、30 位就是極限。債工與來投靠的也算。\n聘期：一年一聘，每月付靈石。期滿時好感 60 以上會自己留下，不到就告辭，一年內請不回來。做事久了會心冷，受傷更是；給零用錢最有用，人在外頭也收得到，交情深了找他閒聊。受了傷，可以請老爹運功療傷，馬上能做事，他也記著這份情。\n找原料：到「工房·原料取得」派。靈米行去靈草谷、果芝林採集，看季節、修為與運氣；神獸行組隊去正被獸潮圍住的城，人越多越安全，宗門與魔宗的城另有好東西；鐵器行把凡材提純，不會受傷，偶爾煉壞；靈玉行去產地採買，路遠的一次多帶些本金。採集、提純、採買會一直做，直到你叫停；打獸潮要一趟一趟派。\n家族修士：散修、家族子弟都聘得到，家主不行。得罪那一家，聘來的族人會一起走，他們家的仙鋪也不做你的生意。聘滿半年、好感到 80，他會帶一位族人來一起做，只領一份薪俸，一人當兩人用：顧工房算兩位，採集、提純帶回兩份，採買能多帶一倍靈石。築基才做得來的事、打獸潮、探寶、攻城照一人算。好感掉到 60 以下，族人就先回家。\n仙鋪：本城有些修士開了鋪子，掛著 🏮，各做一行，賣原料、半成品與成品，築基店主偶爾有精品。家主開的鋪子不必帶禮，進門就算認識，每月都有一件精品。每月換一次貨，數量有限，付靈石；認識了就能買，一旬第一次上門花 1 行動。用不到的別行修仙貨，也能照行情五折賣給做那一行的仙鋪；同行的不收，正在簽供貨約的那樣也不收。\n同行：跟你做同一行的仙鋪會搶生意。有時搶先賣一批給宗門，那家宗門再收你同樣的貨就要壓價；有時把店頭的價錢砍下來，拉走你工房的客人。交情再好也照搶，生意就是這樣。換一樣貨、換一家宗門、價錢調低一檔，或者忍過這一陣。\n供貨約：工房要用的別行料，找做那一行的仙鋪訂，好感 60 以上（家主 30），從店主的請託裡談。約越長越便宜，送到才付靈石；要得多，就多找幾位訂同一樣，最多五張。跟通好的修仙家族族人訂，再便宜兩成。連續三次付不出，約就作廢。\n加工單與大比：只有靈玉行有。宗門送料來請你加工，一季一兩張，排上一條產線就做，做好自動交件；誤期要賠料錢，也傷交情。年初會透露十月宗門大比要什麼，平常慢慢存，十月交，交齊另外有賞。\n魔宗的單：風向沒偏到正道時，魔宗每季也會託人來找靈玉行，不認識也來。工錢多、還塞魔道殘簡，只是做久了，風向會往魔道走。不想接就婉拒，他們不記仇。',
-  'wiki.g.dark':'🌑 走私與魔道','wiki.g.dark.b':'認識魔修：看老爹的修為。老爹還是凡人，只有練氣的魔修肯跟你往來；恢復練氣，築基的才會露面；重回築基，才見得到金丹的。\n暗貨城：有些城檯面下藏著禁品。先得知道是哪幾座：交情還行的魔修打聽得到，好感滿格的船老大、車把式各知道幾座，自家船車跑多了也會撞見。有港口的派船，沒港口的派車隊，回程還會順手帶回魔道原料。\n夾帶：船隊、車隊去過偏魔道家族的城，回來時貨底可能多一包，託你轉交城裡的魔修。\n誰來管：違禁品與魔修歸管這座城的宗門，不歸官府。密庫有貨，執事三不五時就上門。正道城不收賄，查到就沒收、罰錢、扣那個宗門的好感，最重一季不跟你做買賣；貨賣掉了，剛跟魔修做過買賣也可能被警告。有中立宗門的城只罰貨值兩成，貨還是你的。跟執事、長老交情夠，或老爹築基，都會罰得輕；掌門給的庇護期間不上門。\n走私的船老大、車把式在正道城被抓，會關在宗門一年：執事收你送的飯，長老能減刑，掌門能放人。放火、暗殺被抓的，還是關在官府大牢。\n黑市：正道城沒有；有中立宗門的城由中立宗門管，魔宗的城由魔宗管。太久沒買賣會被除名，之後會有人來收封口費，收滿三次兩清。\n風向：75 以上，魔宗不跟你往來；25 以下，正道宗門不跟你往來。中立宗門、魔修、一般修士與黑市不受影響，已經接下的訂單照做。\n做魔道貨：正魔風向偏到魔道，手上又有魔道原料時，認識的魔修會上門教。哪一行都能做，只是要從魔修的請託裡聘一位來顧線，成品還要築基。三旬出一批，不上店頭。純正道的城不能開工；有中立宗門的城常有人來罰錢；魔宗的城沒人管。\n賣給誰：平常風頭緊，要等節慶、災情或獸潮圍城，宗門顧不過來時才有人收。魔修每人每旬只收兩件，黑市也收；會做以後，魔宗會託魔修來下單，誤期的話半年不理你。\n老爹走正道結丹，這些全部作廢。'
+  'wiki.g.dark':'🌑 走私與魔道','wiki.g.dark.b':'認識魔修：看老爹的修為。老爹還是凡人，只有練氣的魔修肯跟你往來；恢復練氣，築基的才會露面；重回築基，才見得到金丹的。\n暗貨城：有些城檯面下藏著禁品。先得知道是哪幾座：交情還行的魔修打聽得到，好感滿格的船老大、車把式各知道幾座，自家船車跑多了也會撞見。船去有港口的，車隊只跑同地區，回程還會順手帶回魔道原料。\n夾帶：船隊、車隊去過偏魔道家族的城，回來時貨底可能多一包，託你轉交城裡的魔修。\n誰來管：違禁品與魔修歸管這座城的宗門，不歸官府。密庫有貨，執事三不五時就上門。正道城不收賄，查到就沒收、罰錢、扣那個宗門的好感，最重一季不跟你做買賣；貨賣掉了，剛跟魔修做過買賣也可能被警告。有中立宗門的城只罰貨值兩成，貨還是你的。跟執事、長老交情夠，或老爹築基，都會罰得輕；掌門給的庇護期間不上門。\n走私的船老大、車把式在正道城被抓，會關在宗門一年：執事收你送的飯，長老能減刑，掌門能放人。放火、暗殺被抓的，還是關在官府大牢。\n黑市：正道城沒有；有中立宗門的城由中立宗門管，魔宗的城由魔宗管。太久沒買賣會被除名，之後會有人來收封口費，收滿三次兩清。\n風向：75 以上，魔宗不跟你往來；25 以下，正道宗門不跟你往來。中立宗門、魔修、一般修士與黑市不受影響，已經接下的訂單照做。\n做魔道貨：正魔風向偏到魔道，手上又有魔道原料時，認識的魔修會上門教。哪一行都能做，只是要從魔修的請託裡聘一位來顧線，成品還要築基。三旬出一批，不上店頭。純正道的城不能開工；有中立宗門的城常有人來罰錢；魔宗的城沒人管。\n賣給誰：平常風頭緊，要等節慶、災情或獸潮圍城，宗門顧不過來時才有人收。魔修每人每旬只收兩件，黑市也收；會做以後，魔宗會託魔修來下單，誤期的話半年不理你。\n老爹走正道結丹，這些全部作廢。'
 });
 Object.assign(UI_TXT,{
   'dw.findD':'每次另付禮金 {c}。',
@@ -6682,6 +6687,7 @@ const MSG_TXT={
   'auditEmp.2':'翻遍帳冊，似乎沒有問題……（但不見得就是真的乾淨）',
   'auditEmp.3':'帳目清清楚楚，並無異狀。',
   'recruitVia.2':'城中一時覓不到合適人才',
+  'kake.owe.noDad':'掛賣的帳，老爹不出面。',
   'owe.gone':'這筆帳已經清了。','owe.no.realm':'他的境界比老爹高，壓不住。','owe.no.qi':'老爹靈氣不夠，先餵靈石。','owe.no.again':'這一旬已經去過了。',
   'owe.dadOk':'老爹往門口一站，「{n}」自己把袖子捲了起來，要做 {m} 個月。','owe.kin':'{f}的人聽說了，好感 -{d}。','owe.got':'（收回 {a} 兩）','owe.half':'（先收回 {a} 兩，還欠 {b} 兩，好感 -{d}）',
   'owe.stay':'「{n}」把鋪蓋又搬了回來。','owe.let':'「{n}」拱手走了。','owe.free1':'剩下的債就不用還了，真的要放他走？',
@@ -7587,7 +7593,8 @@ const NEWS_TXT={
   "kake.paid":"📦【尾款】「{n}」如數付清「{g}」的尾款 {a} 兩。",
   "kake.late":"📦【尾款】「{n}」手頭一時周轉不靈，請求寬限一季；尾款 {a} 兩晚些再收。",
   "kake.bad.half":"📦【呆帳】「{n}」只付得出一半：「{g}」的尾款收回 {a} 兩，{l} 兩成了呆帳。",
-  "kake.bad.all":"📦【呆帳】「{n}」賴了帳：「{g}」的尾款 {l} 兩收不回來。",
+  "kake.owe.half":"📦【賴帳】「{n}」只付一半：「{g}」的尾款收回 {a} 兩，還欠 {l} 兩，可以去催。",
+  "kake.owe.all":"📦【賴帳】「{n}」賴了帳：「{g}」的尾款 {l} 兩沒付，可以去催。",
   "sumo.remind":"🏟️【修士擂台】下旬開場，屆時全城買氣大旺，記得備貨。",
   "sumo.open":"🏟️【修士擂台】本城道觀的修士擂台今日開場，滿城看客，買氣大旺；商號榜上首列贊助者「{firm}」，知名度 +{f}。",
   "sumo.open0":"🏟️【修士擂台】本城道觀的修士擂台今日開場，滿城看客，買氣大旺；商號榜上首列贊助者「{firm}」。",
@@ -7783,7 +7790,7 @@ const NEWS_CAT={
   market:["db.open","db.parade","kinai.prod","sumo.open","sumo.open0","daimyo.pass","rival.heir","rival.heirF","setEv.3","setEv.6","setEv.8","setEv.9","rival.good","rival.bad","rival.bad.fire","rival.bad.theft","rival.bad.wreck"],
   disaster:["wall.breach","tide.home.1","tide.home.2","wsbad.copy","wsbad.copyEnd","wsbad.scaleOk","wsbad.gloom","ward.fire","ward.theft","ward.damp","ward.wsfire","bandit.home.sea","bandit.home.land","bandit.smugRobbed","holdTheft.1","holdTheft.2","setEv.1","setEv.2","setEv.4","setEv.5","thieves.2","invUpkeep.1","riot.1","arson.1"],
   official:["hall.resN","hall.visitN","pt2.q","pt2.qOut","works.roadOk","urge.start","urge.call","urge.take","urge.popUp","heika.call","heika.take","heika.DoneAll","heika.others","urge.kyusaiDoneAll","urge.popOthers","urge.auto","heika.Done","heika.calm","heika.public","urge.end","urge.push","urge.refuse","urge.kyusaiDone","works.portOk","works.kokuOk","extort.report.fall","extort.report.stay","ronin.appoint","ronin.follow","ronin.followNo","ronin.promote","bandit.quelled.sea","bandit.quelled.land","relief.import","relief.build","officialFall.1","officialFall.2","officialFall.3","officialFall.ask","officialFall.late","officialExtort.expire","peopleMove.official","officialExtort.1","appGrant.1","tribute.ok","tribute.fail"],
-  trouble:["owe.late","owe.bad","owe.move","owe.flee","owe.fleeOut","rule.over","rule.overFree","pt2.void","pt2.lost","komon.judge1","komon.judge2","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","komon.rumor","komon.rumor.near","cm.fail","so.short","kake.fail","kake.bad.half","kake.bad.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","smugTick.2","smugTick.3","smugTick.4","jl.start","jl.recheckYes","jl.fireConfess","exileTick.1","exileTick.2","exileTick.3","assassinate.1"],
+  trouble:["owe.late","owe.bad","owe.move","owe.flee","owe.fleeOut","rule.over","rule.overFree","pt2.void","pt2.lost","komon.judge1","komon.judge2","komon.gmOut","urge.kyusaiFail","heika.Fail","urge.fine","komon.rumor","komon.rumor.near","cm.fail","so.short","kake.fail","kake.bad.half","kake.owe.half","kake.owe.all","rush.fineNews","artisan.fail","escort.risk","sev.creditor","officialExtort.2","smugTick.2","smugTick.3","smugTick.4","jl.start","jl.recheckYes","jl.fireConfess","exileTick.1","exileTick.2","exileTick.3","assassinate.1"],
   family:["wife.left","wife.bullyOut","marry.1","yearTick.2","yearTick.2c","yearTick.3","yearTick.4","yearTick.5","yearTick.6","ransom.1"]
 };
 const NEWS_HIDE=["pt2.got","rush.bust","inspectTick.1","inspectResolve.2","xgoodsTick.2","fr.lend.news","fr.swap.news"];
@@ -8115,7 +8122,9 @@ const CHANGELOG=[
     '新增「分號投資」：每年正月一次，投 10、30 或 50 靈石，分 36 旬還白銀。翻修老鋪穩賺，開新鋪看運氣，掌櫃的怪點子請小心。',
     '跟你結仇的人，人物卡會寫出起因；被家族連坐的，會寫你得罪了哪位族人。有些扣好感的事以前沒寫進往來紀錄，也補上了。',
     '家主開的仙鋪改照家族介紹：上官家開獸行，鍾家開米行，雷家開鐵行。本業跟你同行的家主不會來開鋪，族人也盡量開自家本業。家族資料卡多寫一行「本業」。舊存檔的家主，換季時改回本行。',
-    '修正：老爹築基後沒有夫人、產線又都空著時，讀檔會讓工房不見。'
+    '修正：老爹築基後沒有夫人、產線又都空著時，讀檔會讓工房不見。',
+    '陸路走私只能去同地區的暗貨城，有沒有港口都行；外地的要派船。心腹車把式會重新說一次這一帶的門路，已經上路的車隊照常回來。',
+    '定約掛賣被賴掉的尾款可以去催了：行情頁的合約卡按「去催帳」，談成拿回全額，沒談成先還一半。還清以前，那個人不能再來立約。'
   ]},
   {date:'2026年12月27日',items:[
     '送人稀有物品，好感加得比以前多。送對的加最多，還會看出軟肋；送不對的，對方也會記著這份情。',
@@ -14843,7 +14852,7 @@ SHEETS.smuggle=()=>{
   }else{
   h+='<div class="notice tiny">'+UT(sworn?'smug.who.'+mode:'smug.whoTally',{n:esc(cap.name)})+'</div>';
   h+=UT('smug.smuggle.2.'+mode);
-  if(!d)h+='<div class="tiny muted" style="margin-top:3px">'+UT('dark.none.'+mode)+'</div></div>';
+  if(!d)h+='<div class="tiny muted" style="margin-top:3px">'+darkNone(mode)+'</div></div>';
   else{
   h+=darkRows(mode,S.dest)+UT('smug.smuggle.6',{a:SMUG_CAP,q:S.qty})+stepRow('<input id="smug-q" type="range" min="1" max="'+SMUG_CAP+'" value="'+S.qty+'" step="1" data-chg="smugQty" data-lbl="smug-q-v">','smug-q',S.qty<=1,S.qty>=SMUG_CAP);
   const cost=Math.round(it.cost*d.mult*S.qty);
@@ -14869,7 +14878,7 @@ ACT.smugGo=()=>{
   if((G.exile||0)>0){toast(MSG('smugGo.1'));return}
   const S=smugSel(),mode=smugMode(),d=darkWay(S.dest),it=SMUG_BY[S.k];
   if(banditBlocks(mode)){toast(blockMsg(mode),4200);return}
-  if(!d||darkWhy(S.dest,mode)){toast(d?darkWhy(S.dest,mode):UT('dark.none.'+mode),4200);return}
+  if(!d||darkWhy(S.dest,mode)){toast(d?darkWhy(S.dest,mode):darkNone(mode),4200);return}
   const cap=smugChosen();if(!cap||empAff(cap)<100){toast(MSG('smugGo.3'));return}
   if(contraQty()+S.qty>contraCap()){toast(MSG('smugGo.4'));return}
   const cost=stOf(it.cost*d.mult*S.qty);
@@ -21771,6 +21780,7 @@ const kakeWant=c=>{const W=kakeK('want');if(!W)return 1;const l=G.fac&&G.fac.L&&
 const kakeList=()=>G.kake||(G.kake=[]);
 const kakeRecvList=()=>G.kakeRecv||(G.kakeRecv=[]);
 const kakeMarked=cid=>!!(G.kakeMarks&&G.kakeMarks.t===G.turn&&G.kakeMarks.ids.includes(cid));
+const kakeOwes=cid=>oweList().some(o=>o.kk&&o.cid===cid);
 const kakeWith=cid=>!!(G&&G.kake&&G.kake.some(c=>c.cid===cid));
 function pactExtras(){
   const L=[];if(!G)return L;
@@ -21807,7 +21817,7 @@ function kakeOffer(cid){
 }
 const kakeShop=cid=>{const L=Ls('kake.shop.'+G.sysKey);return L[Math.floor(seeded('kakeShop|'+cid)()*L.length)]};
 function kakeReq(cid){
-  if(!kakeMarked(cid)||kakeWith(cid))return null;
+  if(!kakeMarked(cid)||kakeWith(cid)||kakeOwes(cid))return null;
   const O=kakeOffer(cid);if(!O)return null;
   return {k:'kake',name:UT('kake.req'),desc:UT('kake.req.d',{g:COMM_MAP[O.name].short})};
 }
@@ -21851,7 +21861,7 @@ function kakeSign(cid,name,p){
 }
 FACE_TITLE.kakeAsk='kake.ask.t';
 FACE_EXT.kakeAsk=(e,name)=>{
-  if(kakeWith(e.cid)||!kakeOffer(e.cid))return null;
+  if(kakeWith(e.cid)||kakeOwes(e.cid)||!kakeOffer(e.cid))return null;
   return {line:TX(R(e.cid).bond?'kake.ask':'kake.askNew',{shop:kakeShop(e.cid)}),effect:UT('kake.ask.eff'),
     buttons:'<div class="grid2"><button class="pixel-btn btn-sm btn-gold" data-act="kakeAskYes" data-cid="'+e.cid+'">'+UT('btn.kakeAskYes')+'</button><button class="pixel-btn btn-sm" data-act="faceNext">'+UT('btn.kakeAskNo')+'</button></div>'};
 };
@@ -21935,15 +21945,16 @@ function kakeTick(log){
     const pBad=gone?K.goneBad:Math.max(0,K.bad-Math.floor(skill/K.skillPer)*K.skillCut)*(G.kakeDisY===G.year?K.disasterX:1);
     if(chance(pBad)){
       const got=(gone||chance(0.5))?Math.round(r.amt/2):0,loss=r.amt-got;pay(got);
-      setAff(rel,Math.max(0,rel.aff-K.badAff));logRel(r.cid,UT('kake.log.bad',{a:fmt(loss)}));
+      setAff(rel,Math.max(0,rel.aff-K.badAff));logRel(r.cid,UT(gone?'kake.log.bad':'kake.log.owe',{a:fmt(loss)}));
+      if(!gone){const o=oweList().find(x=>x.kk&&x.cid===r.cid&&!x.co);if(o)o.amt+=loss;else oweList().push({id:'kk'+G.turn+'_'+r.cid,cid:r.cid,amt:loss,t:G.turn,kk:1})}
       if(n&&n.role==='guest'){bzInit(n);n.bzPend=(n.bzPend||0)+loss}
-      put(NEWS(got?'kake.bad.half':'kake.bad.all',{n:who,g,a:fmt(got),l:fmt(loss)}));return false;
+      put(NEWS(gone?'kake.bad.half':got?'kake.owe.half':'kake.owe.all',{n:who,g,a:fmt(got),l:fmt(loss)}));return false;
     }
     if(!r.late&&!gone&&chance(K.late*clamp((100-rel.aff)/(100-K.aff),0,1))){r.late=true;r.due=G.turn+K.lateTurns;put(NEWS('kake.late',{n:who,a:fmt(r.amt)}));return true}
     pay(r.amt);put(NEWS('kake.paid',{n:who,g,a:fmt(r.amt)}));return false;
   });
   {
-    const all=cityNpcs(G.cityId,'guest').filter(n=>!n.hired),L=all.filter(n=>!jailed(n)&&!isEnemy(n.cid)&&!kakeWith(n.cid));
+    const all=cityNpcs(G.cityId,'guest').filter(n=>!n.hired),L=all.filter(n=>!jailed(n)&&!isEnemy(n.cid)&&!kakeWith(n.cid)&&!kakeOwes(n.cid));
     G.kakeMarks={t:G.turn,ids:shuffle(L).slice(0,kakeMarkN(all.length)).map(n=>n.cid)};
     {const sa=kakeK('selfAff'),sp=kakeK('selfP'),c=(sa>0?L.filter(n=>G.rel[n.cid]&&G.rel[n.cid].bond&&G.rel[n.cid].aff>=sa):shuffle(L)).find(()=>chance(sp));
       if(c&&kakeOffer(c.cid))queueHomeEvent({type:'kakeAsk',cid:c.cid})}
@@ -22022,6 +22033,7 @@ function kakeCard(){
   const X=pactExtras();
   const L=kakeList();kakeSync();
   let h='<div class="card" id="kake-card" style="background:#fff8eb"><div class="row"><b class="small">'+UT('kake.card.t')+'</b>'+'<span class="tiny muted">'+UT('kake.card.cap',{n:L.length})+'</span>'+'</div>';
+  {const n=oweList().filter(o=>o.kk).length;if(n)h+='<div class="row" style="margin-top:4px"><span class="small" style="color:#b3261e">'+UT('kake.owe.n',{n})+'</span><button class="pixel-btn btn-sm" style="flex:none" data-act="silverChart">'+UT('btn.kakeOwe')+'</button></div>'}
   if(!L.length&&!X.length)return h+'<div class="tiny muted" style="margin-top:4px">'+UT('kake.card.none')+'</div></div>'+batchCard();
   let can=false;
   const stat=p=>{const f=p.ref.filled||0,q=p.qty,lack=p.due?Math.max(0,q-f):0;
@@ -22049,14 +22061,15 @@ function priceChart(name){
 }
 const kakeHeldNote=name=>{const n=kakeHeld(name);return n>0?'<div class="tiny" style="margin:2px 0;color:#27407a">'+UT('kake.held',{n})+'</div>':''};
 function kakeTag(cid){
-  return kakeWith(cid)?'<span class="tag green">'+UT('kake.tag.on')+'</span>':kakeMarked(cid)?'<span class="tag gold">'+UT('kake.tag')+'</span>':'';
+  return kakeOwes(cid)?'<span class="tag red">'+UT('kake.tag.owe')+'</span>':kakeWith(cid)?'<span class="tag green">'+UT('kake.tag.on')+'</span>':kakeMarked(cid)?'<span class="tag gold">'+UT('kake.tag')+'</span>':'';
 }
 function kakeRecvCard(){
   const L=kakeRecvList().filter(r=>!r.sure).slice().sort((a,b)=>a.due-b.due);
   let h='<div class="card" style="margin-top:8px"><b class="small">'+UT('kake.recv.t')+'</b>';
-  if(!L.length)return h+'<div class="tiny muted" style="margin-top:2px">'+UT('kake.recv.none')+'</div></div>';
+  const W=oweList().filter(o=>o.kk).map(oweRow).join('');
+  if(!L.length)return h+(W||'<div class="tiny muted" style="margin-top:2px">'+UT('kake.recv.none')+'</div>')+'</div>';
   L.forEach(r=>{const left=Math.max(0,r.due-G.turn);h+='<div class="row tiny" style="margin-top:2px"><span>'+esc(nameOf(r.cid))+(r.late?UT('kake.recv.late'):'')+'</span><b style="white-space:nowrap;margin-left:6px">'+UT('silver.debtCard.5',{a:fmt(r.amt),b:left?UT('kake.recv.due',{a:left}):UT('kake.recv.now')})+'</b></div>'});
-  return h+'</div>';
+  return h+W+'</div>';
 }
 {const _d=debtCard;debtCard=function(){return _d.apply(this,arguments)+kakeRecvCard()}}
 {const _e=enlistRanks;enlistRanks=function(cid){return kakeWith(cid)?[]:_e.apply(this,arguments)}}
@@ -27256,6 +27269,7 @@ const oweDebt=o=>o.amt+OWO().add;
 const oweMonths=o=>Math.min(OWO().max,Math.ceil(oweDebt(o)/OWO().per));
 const oweQi=o=>{const L=DADO().cost.debt;return L[Math.min(L.length-1,realmIdx(CH(o.cid)))]};
 function oweDadNo(o){
+  if(o.kk)return MSG('kake.owe.noDad');
   if(o.co)return MSG('hm.handed');
   if(!adeptOpen())return MSG('adp.closed');
   if(realmIdx(CH(o.cid))>realmIdx({realm:dadOf().realm}))return MSG('owe.no.realm');
@@ -27287,16 +27301,16 @@ ACT.oweGo=el=>{
   visitFx({cid:o.cid,outcome:'ok',kind:'gift',prop:g?g.prop:'letter',propName:g?g.name:UT('ppl.visit.2'),actor:'player'},()=>{
     battleStart(o.cid,gift);BT.mode='dun';BT.owe=o.id;BT.hp=Math.round(btHp(o.cid)*OWO().hp[R(o.cid).verified?0:1]);
     if(BT.dmg>0)BT.dmg=BT.head=BT.hp*ODDS.btMerchant.friendStart;
-    BT.open=TX('owe.open');battleShow();
+    BT.open=TX(o.kk?'kakeOwe.open':'owe.open');battleShow();
   });
   });
 };
 function dunEnd(){
   const B=BT;B.done=true;musicWant('market');const o=oweList().find(x=>x.id===B.owe),win=B.dmg>=B.hp,r=R(B.cid);let msg='';
   if(o){
-    const a=win?o.amt:Math.round(o.amt*OWO().half/10)*10;G.silver+=a;o.amt-=a;if(o.amt<=0)G.owe=oweList().filter(x=>x!==o);
+    const a=win?o.amt:Math.round(o.amt*OWO().half/10)*10;G.silver+=a;if(o.kk)noteSale(a);o.amt-=a;if(o.amt<=0)G.owe=oweList().filter(x=>x!==o);
     if(!win)setAff(r,Math.max(0,r.aff-OWO().failAff));r.lastOk=win;
-    logRel(B.cid,UT(win?'owe.log.win':'owe.log.lose',{a:fmt(a)}));msg=TX(win?'owe.win':'owe.lose')+MSG(win?'owe.got':'owe.half',{a:fmt(a),b:fmt(o.amt),d:OWO().failAff});
+    logRel(B.cid,UT(win?'owe.log.win':'owe.log.lose',{a:fmt(a)}));msg=TX((o.kk?'kakeOwe.':'owe.')+(win?'win':'lose'))+MSG(win?'owe.got':'owe.half',{a:fmt(a),b:fmt(o.amt),d:OWO().failAff});
   }
   BT=null;UI.hideInfo();toast(msg,5000);if(win)sfx.coin();else sfx.bad();save();UI.render();refreshSheet();
 }
@@ -27318,17 +27332,18 @@ ACT.oweEnd=el=>{
   if(UI.s.fireArm!==a.id){UI.s.fireArm=a.id;toast(MSG('owe.free1'));el.textContent=UT('btn.fireConfirm');return}
   UI.s.fireArm=null;oweFree(a,false);toast(MSG('owe.let',{n:nameOf(a.cid)}));save();UI.render();
 }}
+function oweRow(o){
+  const r=R(o.cid),k=oweKin(o.cid),go=oweGoNo(o),no=oweDadNo(o),arm=UI.s.oweArm===o.id;
+  return '<div class="owe-row" style="border-top:1px dashed #bcc3da;margin-top:6px;padding-top:5px;display:flow-root">'+portraitBtn(o.cid,48)+'<div><b>'+esc(nameOf(o.cid))+'</b>'+realmTag(o.cid)+' <span class="tag gray">'+esc(o.kk?UT('kake.owe.tag'):k?FAC(k).name:UT('owe.rogue'))+'</span></div>'
+      +'<div class="small">'+UT(G.turn>o.t?'owe.row':o.kk?'kake.owe.row0':'owe.row0',{a:fmt(o.amt),n:G.turn-o.t})+'</div><div class="tiny muted">'+(r.verified?UT('owe.weak',{w:esc(weakName(CH(o.cid).weakness))}):UT('owe.weakNo'))+'</div>'
+      +(o.co?'<div class="notice tiny" style="clear:both;margin-top:4px">'+UT('hm.wait',{a:fmt(oweCut(o))})+'</div></div>':(r.aff>=FRIEND_AFF?'':'<div class="row" style="gap:4px;margin-top:3px;clear:both"><span class="tiny" style="flex:none">'+UT('gm.el.gift')+'</span><select class="gift-sel" style="flex:1">'+giftOptions(o.cid)+'</select></div>')
+      +'<div class="'+(o.kk?'':'grid2')+'" style="margin-top:4px;clear:both"><button class="pixel-btn btn-sm btn-gold'+(o.kk?' btn-wide':'')+'" data-act="oweGo" data-id="'+o.id+'"'+(go?' disabled':'')+'>'+UT('btn.oweGo')+'</button>'+(o.kk?'</div>'+(isEnemy(o.cid)?'<div class="tiny muted" style="margin-top:4px">'+go+'</div>':''):'<button class="pixel-btn btn-sm'+(arm?' btn-red':'')+'" data-act="oweDad" data-id="'+o.id+'"'+(no?' disabled':'')+'>'+UT(arm?'btn.oweDad2':'btn.oweDad',{q:oweQi(o)})+'</button></div>'
+      +'<div class="tiny muted" style="margin-top:6px">'+(no||UT('owe.dadEff',{a:fmt(oweDebt(o)),m:oweMonths(o)})+(k?UT('owe.dadKin',{f:FAC(k).name,d:oweKinCut(o.cid)}):'')+(!no&&clanPress(o.cid)?'<b style="color:#b3261e">'+UT('clan.dadWarn',{f:clanOf(o.cid).name})+'</b>':''))+'</div>')+(hallOptOn('debt')?'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="oweHand" data-id="'+o.id+'">'+UT('btn.oweHand',{a:oweCut(o)})+'</button>':'')+'</div>');
+}
 function oweCard(){
   const L=oweList(),tab=G.tab||0;if(!L.length&&!tab&&!(wsOn()&&G.ws.lines.some(l=>wsKind(l.r)!=='plain')))return '';
   let h='<div class="card'+(L.length?' warn':'')+'"><div class="row"><b class="small">'+UT('owe.t')+'</b><span class="small">'+UT('owe.tab',{a:fmt(tab)})+'</span></div><div class="tiny muted">'+UT('owe.note')+'</div>';
-  L.forEach(o=>{
-    const r=R(o.cid),k=oweKin(o.cid),go=oweGoNo(o),no=oweDadNo(o),arm=UI.s.oweArm===o.id;
-    h+='<div class="owe-row" style="border-top:1px dashed #bcc3da;margin-top:6px;padding-top:5px;display:flow-root">'+portraitBtn(o.cid,48)+'<div><b>'+esc(nameOf(o.cid))+'</b>'+realmTag(o.cid)+' <span class="tag gray">'+esc(k?FAC(k).name:UT('owe.rogue'))+'</span></div>'
-      +'<div class="small">'+UT(G.turn>o.t?'owe.row':'owe.row0',{a:fmt(o.amt),n:G.turn-o.t})+'</div><div class="tiny muted">'+(r.verified?UT('owe.weak',{w:esc(weakName(CH(o.cid).weakness))}):UT('owe.weakNo'))+'</div>'
-      +(o.co?'<div class="notice tiny" style="clear:both;margin-top:4px">'+UT('hm.wait',{a:fmt(oweCut(o))})+'</div></div>':(r.aff>=FRIEND_AFF?'':'<div class="row" style="gap:4px;margin-top:3px;clear:both"><span class="tiny" style="flex:none">'+UT('gm.el.gift')+'</span><select class="gift-sel" style="flex:1">'+giftOptions(o.cid)+'</select></div>')
-      +'<div class="grid2" style="margin-top:4px;clear:both"><button class="pixel-btn btn-sm btn-gold" data-act="oweGo" data-id="'+o.id+'"'+(go?' disabled':'')+'>'+UT('btn.oweGo')+'</button><button class="pixel-btn btn-sm'+(arm?' btn-red':'')+'" data-act="oweDad" data-id="'+o.id+'"'+(no?' disabled':'')+'>'+UT(arm?'btn.oweDad2':'btn.oweDad',{q:oweQi(o)})+'</button></div>'
-      +'<div class="tiny muted" style="margin-top:6px">'+(no||UT('owe.dadEff',{a:fmt(oweDebt(o)),m:oweMonths(o)})+(k?UT('owe.dadKin',{f:FAC(k).name,d:oweKinCut(o.cid)}):'')+(!no&&clanPress(o.cid)?'<b style="color:#b3261e">'+UT('clan.dadWarn',{f:clanOf(o.cid).name})+'</b>':''))+'</div>'+(hallOptOn('debt')?'<button class="pixel-btn btn-sm" style="width:100%;margin-top:4px" data-act="oweHand" data-id="'+o.id+'">'+UT('btn.oweHand',{a:oweCut(o)})+'</button>':'')+'</div>');
-  });
+  h+=L.map(oweRow).join('');
   return h+'</div>';
 }
 {const _r=UI.render;UI.render=function(){_r.apply(this,arguments);if(G&&wsOn()&&oweList().length&&$('#ws-line'))$('#ws-line').textContent+=UT('owe.home',{n:oweList().length})}}
@@ -32368,33 +32383,35 @@ ACT.workPick=el=>{
 const DKO=()=>ODDS.dark;
 const darkKnow=()=>G.dark||(G.dark={});
 const darkCities=()=>CITIES.filter(c=>c.dark&&c.id!==G.cityId);
-const darkMode=ct=>canSea(ct)?'sea':'land';
+const darkLand=ct=>ct.region_id===homeRegion()&&ct.region_id!==TIDE_ISLE;
+const darkCan=(ct,mode)=>mode==='land'?darkLand(ct):canSea(ct);
 const darkName=id=>{const c=CITY(id);return c?c.name:UT('dark.old')};
 function darkWay(id){
   const c=id&&CITY(id),O=DKO();if(!c||!c.dark)return null;
   const d=clamp(O.d+Math.round(distKm(homeCity(),c)/O.km),O.d,O.top);return {id,name:c.name,d,mult:O.mult.find(x=>d<=x[0])[1]};
 }
 function darkWhy(id,mode){
-  const c=CITY(id);if(!c)return '';if(mode==='land'&&[c.region_id,homeRegion()].includes(TIDE_ISLE))return UT('dark.isle');return tideDestMsg(id);
+  const c=CITY(id);if(!c)return '';if(mode==='land'&&[c.region_id,homeRegion()].includes(TIDE_ISLE))return UT('dark.isle');if(mode==='land'&&!darkLand(c))return UT('dark.far');return tideDestMsg(id);
 }
-const darkDests=mode=>darkCities().filter(c=>darkKnow()[c.id]&&darkMode(c)===mode).map(c=>({id:c.id,why:darkWhy(c.id,mode),d:darkWay(c.id).d})).sort((a,b)=>(a.why?1:0)-(b.why?1:0)||a.d-b.d);
+const darkNone=mode=>mode!=='land'?UT('dark.none.sea'):homeRegion()===TIDE_ISLE?UT('dark.isle'):darkCities().some(darkLand)?UT('dark.none.land'):UT('dark.none.reg');
+const darkDests=mode=>darkCities().filter(c=>darkKnow()[c.id]&&darkCan(c,mode)).map(c=>({id:c.id,why:darkWhy(c.id,mode),d:darkWay(c.id).d})).sort((a,b)=>(a.why?1:0)-(b.why?1:0)||a.d-b.d);
 const darkTag=id=>{const c=CITY(id);return c&&c.dark&&G&&darkKnow()[id]?' <span class="tag" style="background:#1f1a30;color:#dfe3ef">'+UT('dark.tag',{g:SMUG_BY[c.dark].name})+'</span>':''};
 function darkRows(mode,sel){
   return darkDests(mode).map(x=>{const c=CITY(x.id),i=SMUG_BY[c.dark];
     return '<div class="mkt-row '+(x.id===sel?'on':'')+'" data-act="smugPick" data-id="'+x.id+'"'+(x.why?' style="opacity:.6"':'')+'><div><b class="small">'+esc(c.name)+'</b> <span class="small">'+smugImg(c.dark)+' '+esc(i.name)+'</span>'+evilCityTag(x.id)+'<div class="tiny muted">'+(x.why?esc(x.why):REG_NAME(c.region_id))+'</div></div><span class="small" style="flex:none">'+UT('src.trip',{t:x.d})+'</span></div>'}).join('');
 }
-const darkUnknown=mode=>darkCities().filter(c=>!darkKnow()[c.id]&&(!mode||darkMode(c)===mode));
+const darkUnknown=mode=>darkCities().filter(c=>!darkKnow()[c.id]&&(!mode||darkCan(c,mode)));
 const darkList=L=>L.map(c=>UT('dark.tip.row',{c:c.name,g:SMUG_BY[c.dark].name})).join(NAMES_SEP);
 function darkTell(n,mode){
   const got=[];
   for(;n>0;n--){
     const L=shuffle(darkUnknown(mode));if(!L.length)break;const have=new Set(Object.keys(darkKnow()).map(id=>CITY(id)&&CITY(id).dark));
-    const s=c=>(have.has(c.dark)?2:0)+(mode==='land'||darkMode(c)==='land'?darkWhy(c.id,'land')===UT('dark.isle')?1:0:0),c=L.sort((a,b)=>s(a)-s(b))[0];darkKnow()[c.id]=1;got.push(c);
+    const s=c=>(have.has(c.dark)?2:0)+(canSea(c)||darkLand(c)?0:1),c=L.sort((a,b)=>s(a)-s(b))[0];darkKnow()[c.id]=1;got.push(c);
   }
   return got;
 }
 function darkCrewTip(e){
-  if(!e||e.darkTip||empAff(e)<100)return;e.darkTip=1;const L=darkTell(DKO().crewN,smugMode());
+  const m=smugMode(),v=m==='land'?2:1;if(!e||(e.darkTip||0)>=v||empAff(e)<100)return;const L=darkTell(DKO().crewN,m);if(L.length||m==='sea')e.darkTip=v;
   if(L.length)toast(MSG('dark.crew',{n:e.name,l:darkList(L)}),5200);save();
 }
 {const _d=dealerReqs;dealerReqs=function(cid){
