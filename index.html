@@ -1314,8 +1314,8 @@ const upNow=r=>wholeOn()&&UP_OF[r]&&COMM_MAP[r].line===G.sysKey?UP_OF[r]:r;
 const upHeld=()=>Object.keys(UP_BASE).map(k=>COMM_MAP[k]);
 ODDS.demand={name:'修仙成品與雜貨的漲跌（93_demand.js，JINDAN 筆記第 275 條）：m 各事件的倍數（tide 獸潮 [預警、封城、退潮後]、tideGag 咆哮囊、dabi 大比 [之前、之後]、war 正魔大戰 [風聲、開打、之後]、visit 外宗來訪、root 收徒大典前後、qi 靈氣充沛）；after 大比、大戰過後跌幾旬；lim 相乘後的上下限',
   m:{tide:[1.2,1.4,0.8],tideGag:1.3,dabi:[1.3,0.8],war:[1.2,1.5,0.75],visit:1.25,root:1.2,qi:1.2},after:3,lim:[0.6,1.8]};
-ODDS.whole={name:'切割凡俗與批發工房（98_whole.js，JINDAN 筆記第 272 條）：rec 民生營業額最多記幾旬、min 至少幾旬才切割（沒有紀錄的舊存檔先等）；div 分紅是民生營業額的幾成（第 286 條）、civOld 舊存檔記的毛利乘幾倍當營業額；stone 外地倉庫帶回的靈石；lv 工房至少幾級；good／raw 寄放的成品夠供應幾旬、原料夠一位築基做幾旬；slow 練氣做築基版的速度；v 各種下游一旬拿多少貨（兩）：old 老下游、shop 別行仙鋪、own 同行仙鋪；rate.clan 家主；lv 每級倍數 lvMul；rate 下游付行情幾成；base 三家老下游時，一樣貨每旬大約拿多少（兩；第 277 條）、sizeP 家數與大小的次方、few 只剩一家、兩家時付的再打幾折；low 近幾旬合計給到需求幾成算有供到、ban 走了幾旬內不再簽；fa 店鋪好感（第 293 條）：start 各種來路的起點、main 兩樣主力供到零、一、兩樣各加多少、hi 主力定價超過幾 % 再扣多少、up 升級後回到多少、risk 幾以下會被同行拉、win 看幾旬；aff 家主簽約的好感；press 老爹鎮壓店主（qi 練氣、築基各耗多少靈氣，own 同行再乘幾倍，cd 幾旬一家，aff 扣多少好感；第 273 條）；men 切割後一條線最多幾位修士；open 放練氣修士出去開店（聘滿幾旬、好感、靈石、幾旬一家、最多幾家）；out 外城掛賣（幾旬內交滿、最多幾張、友人要的好感、v 一張約值幾兩 [凡人, 練氣]、rate 行情幾成、dep 訂金、交滿加與沒交滿扣的好感；第 274 條）；adj 自己調價的 [最低、最高、一格]（%）；fame 名氣（無名、口碑、名物）對下游拿貨量的倍數、el 漲價時量跟著變的次方、fameGain 批發的營業額有幾成算進名聲（第 275 條）；fuzz 供貨成數的平滑；gainAff 簽約加的好感；supQ 供貨約一次最多幾件、supMax 最多幾張；raw 凡料一旬最多訂幾件',
-  rec:36,min:9,div:0.4,civOld:2,stone:300,lv:3,stock:9,mat:9,slow:1/3,v:{old:1600,shop:1600,own:3200,far:1600},lvMul:[1,1.3,1.6],rate:{old:0.9,shop:0.8,own:0.85,clan:0.9,far:0.85},aff:{clan:50},press:{qi:[30,50],own:1.5,cd:3,aff:10},men:2,fa:{start:{open:80,old:60,clan:60,shop:60,own:60,far:40,press:30},main:[-3,1,2],hi:[[135,-4],[120,-2]],up:70,risk:30,win:3},open:{turns:36,aff:80,stone:30,cd:9,max:4},out:{turns:9,max:3,aff:60,v:[6000,20000],rate:0.9,dep:0.3,gain:3,fail:10},low:0.65,ban:36,base:{good:10000,semi:3000,gag:2000},sizeP:0.5,few:[0.6,0.8],adj:[50,150,5],fame:{normal:1.1,talk:1.3,famous:1.6},el:{normal:2.5,talk:2,famous:1.5},fameGain:0.2,gainAff:5,supQ:5,supMax:8,rawMax:120};
+ODDS.whole={name:'切割凡俗與批發工房（98_whole.js，JINDAN 筆記第 272 條）：rec 民生營業額最多記幾旬、min 至少幾旬才切割（沒有紀錄的舊存檔先等）；div 分紅是民生營業額的幾成（第 286 條）、civOld 舊存檔記的毛利乘幾倍當營業額；stone 外地倉庫帶回的靈石；lv 工房至少幾級；good／raw 寄放的成品夠供應幾旬、原料夠一位築基做幾旬；slow 練氣做築基版的速度；v 各種下游一旬拿多少貨（兩）：old 老下游、shop 別行仙鋪、own 同行仙鋪；rate.clan 家主；lv 每級倍數 lvMul；rate 下游付行情幾成；base 三家老下游時，一樣貨每旬大約拿多少（兩；第 277 條）、sizeP 家數與大小的次方、few 只剩一家、兩家時付的再打幾折；low 近幾旬合計給到需求幾成算有供到、ban 走了幾旬內不再簽；fa 店鋪好感（第 293 條）：start 各種來路的起點、main 兩樣主力供到零、一、兩樣各加多少、hi 主力定價超過幾 % 再扣多少、up 升級後回到多少、risk 幾以下會被同行拉、win 看幾旬、own 自己人開的店嫌貴扣幾倍；aff 家主簽約的好感；press 老爹鎮壓店主（qi 練氣、築基各耗多少靈氣，own 同行再乘幾倍，cd 幾旬一家，aff 扣多少好感；第 273 條）；men 切割後一條線最多幾位修士；open 放練氣修士出去開店（聘滿幾旬、好感、靈石、幾旬一家、最多幾家）；out 外城掛賣（幾旬內交滿、最多幾張、友人要的好感、v 一張約值幾兩 [凡人, 練氣]、rate 行情幾成、dep 訂金、交滿加與沒交滿扣的好感；第 274 條）；adj 自己調價的 [最低、最高、一格]（%）；fame 名氣（無名、口碑、名物）對下游拿貨量的倍數、el 漲價時量跟著變的次方、fameGain 批發的營業額有幾成算進名聲（第 275 條）；fuzz 供貨成數的平滑；gainAff 簽約加的好感；supQ 供貨約一次最多幾件、supMax 最多幾張；raw 凡料一旬最多訂幾件',
+  rec:36,min:9,div:0.4,civOld:2,stone:300,lv:3,stock:9,mat:9,slow:1/3,v:{old:1600,shop:1600,own:3200,far:1600},lvMul:[1,1.3,1.6],rate:{old:0.9,shop:0.8,own:0.85,clan:0.9,far:0.85},aff:{clan:50},press:{qi:[30,50],own:1.5,cd:3,aff:10},men:2,fa:{start:{open:80,old:60,clan:60,shop:60,own:60,far:40,press:30},main:[-3,1,2],hi:[[135,-4],[120,-2]],up:70,risk:30,win:3,own:2},open:{turns:36,aff:80,stone:30,cd:9,max:4},out:{turns:9,max:3,aff:60,v:[6000,20000],rate:0.9,dep:0.3,gain:3,fail:10},low:0.65,ban:36,base:{good:10000,semi:3000,gag:2000},sizeP:0.5,few:[0.6,0.8],adj:[50,150,5],fame:{normal:1.1,talk:1.3,famous:1.6},el:{normal:2.5,talk:2,famous:1.5},fameGain:0.2,gainAff:5,supQ:5,supMax:8,rawMax:120};
 ODDS.xinv={name:'分號投資（98_xinvest.js，JINDAN 筆記第 286 條）：month 幾月能投；s 可以投幾塊靈石；turns 分幾旬還；r 各項目賺賠的範圍（old 翻修老鋪、new 開新鋪、odd 怪點子）；w 四季離真正結果多近（合計要是 4）',
   month:1,s:[10,30,50],turns:36,r:{old:[0.2,0.2],new:[0.05,0.45],odd:[-0.3,0.9]},w:[0,2/3,4/3,2]};
 ODDS.xh={name:'仙鋪商會（98_xhui.js，JINDAN 筆記第 280、293 條）：gift 送禮留人花幾塊靈石、店鋪好感加多少；seek 一次幾家來找上游；steady 只看穩的那種，要現有下游的平均好感',
@@ -1469,13 +1469,13 @@ ODDS.runaway={name:'大宗門長老／掌門兒女離家出走三幕支線（69_
   stay:{stone:5,parentAff:25,epiSt:3},
   home:{stone:12,parentAff:45,sectAff:15,fame:4,boostTurns:36,epiQty:3},
   extort:{stone:8,silver:5000,sectAff:-15}};
-ODDS.pair={name:'家族修士帶族人（97_pair.js，JINDAN 筆記第 266、267 條）：aff 好感多少開口、turns 聘滿幾旬、home 好感掉到多少以下族人回家；again 沒回答幾旬後再問、no 婉拒後幾旬不問；gain 故事裡好的那個選項加幾點好感；show 來了幾旬露餡（散修：聘滿幾旬開始有趣事）、gap 同一位隔幾旬一件小事、shop 全店隔幾旬一件',
-  aff:80,turns:18,home:60,again:3,no:18,gain:3,show:9,gap:18,shop:9};
+ODDS.pair={name:'家族修士帶族人（97_pair.js，JINDAN 筆記第 266、267 條）：aff 好感多少開口、turns 聘滿幾旬、home 好感低於多少族人回家（先提醒一旬）；again 沒回答幾旬後再問、no 婉拒後幾旬不問；gain 故事裡好的那個選項加幾點好感；show 來了幾旬露餡（散修：聘滿幾旬開始有趣事）、gap 同一位隔幾旬一件小事、shop 全店隔幾旬一件',
+  aff:80,turns:18,home:80,again:3,no:18,gain:3,show:9,gap:18,shop:9};
 ODDS.mint={name:'地下錢莊（92_mint.js，JINDAN 筆記第 269 條）：stone 一次幾塊靈石、sell 換回多少兩、buy 換這些靈石要多少兩；aff 出發扣的好感；p 出事機率、per 膽識加商才每比 100 多一點少多少、min／max 上下限',
   stone:10,sell:12000,buy:8000,aff:20,p:0.15,per:0.001,min:0.08,max:0.2};
-ODDS.wm={name:'夫人代管修士（98_zwife.js，JINDAN 筆記第 294 條）：v 一位每旬採集的貨值（兩，練氣、築基）、cost 路費與料錢（兩）；keep 產線的料備幾旬算夠；rare 築基才帶得回的、isle 店在南溟才有的；per 一份零用錢加幾點好感、step 一位一旬最多補幾點；wife 三種夫人：gift 零用錢省幾成、raw 採集多幾成、make 製作多幾成',
+ODDS.wm={name:'夫人代管修士（98_zwife.js，JINDAN 筆記第 294 條）：v 一位每旬採集的貨值（兩，練氣、築基）、cost 路費與料錢（兩）；cut 平均分配時一條線的人力切成幾小份輪流發；keep 產線的料備幾旬算夠；rare 築基才帶得回的、isle 店在南溟才有的；per 一份零用錢加幾點好感、step 一位一旬最多補幾點；wife 三種夫人：gift 零用錢省幾成、raw 採集多幾成、make 製作多幾成',
   v:{grain:[2700,4700],beast:[2300,4500],iron:[1900,3900],jade:[5000,9000]},cost:{grain:[330,330],beast:[670,670],iron:[320,610],jade:[3200,5200]},
-  keep:9,rare:['b15','i14'],isle:['b14'],per:9,step:9,
+  cut:40,keep:9,rare:['b15','i14'],isle:['b14'],per:9,step:9,
   wife:{commoner:{gift:0.5,raw:0.1,make:0.1},official:{gift:0.1,raw:0.2,make:0.1},rival:{gift:0.1,raw:0.1,make:0.18}}};
 const LINES={
   dad:{
@@ -6302,7 +6302,7 @@ Object.assign(UI_TXT,{
   'pk.ok':'確定','pk.com':'商才 ','crew.affHi':'跑得用心','crew.affLo':'跑得敷衍','pk.no':'取消','pk.swap':'換人','pk.send':'派人顧著','pk.aff':'好感 {a}','pk.rate':'評價 {s}',
   'pk.none':'不派人','pk.none.fac':'讓工人自己做，原本顧著的人回店裡。','pk.none.dao':'誰有空誰來。',
   'pk.t.fac':'派誰去監工','pk.l.fac':'顧著【{g}】的人，這段時間不算店裡人手。','pk.fac':'多做 {a}%，省料 {b}%',
-  'pk.t.cr':'派誰去顧產線','pk.l.cr':'顧著【{g}】，最多兩位，兩位做兩倍。都不選就先空著。原本有別的差事的，會放下過來。',
+  'pk.t.cr':'派誰去顧產線','pk.l.cr':'顧著【{g}】，最多兩位，兩位做兩倍。{k}都不選就先空著。原本有別的差事的，會放下過來。',
   'pk.t.crew':'派哪位{m}','pk.now':'派去的人：','pk.t.gather':'派誰去採集','pk.t.buy':'派誰去採買','pk.t.refine':'派誰去提純','pk.t.hunt':'帶誰去打獸潮',
   'pk.t.wall':'派誰上城牆','pk.multi':'可以選好幾位。','pk.wall':'{n}，城防 +{a}','pk.wallNone':'一個都沒派','btn.wallPick':'挑保鏢',
   'pk.t.dao':'邀請誰來論道','pk.dao':'指名邀請：',
@@ -6445,7 +6445,7 @@ Object.assign(UI_TXT,{
   'core.loss.maL':'學會的魔道配方全部燒掉。','core.loss.ma':'聘來的魔修{n}當場離開。'
 });
 Object.assign(UI_TXT,{
-  'wiki.g.src':'🧙 修士與原料','wiki.g.src.b':'老爹重回練氣以後，私宅可以請他找修士，每找一次耗一些靈氣；本城交情夠的修士也能直接聘。\n神識：能管幾位看老爹的修為，練氣 6 位、築基 13 位、金丹 18 位。超過的要燒靈石補靈氣，每多一位每月 1 靈石；再多到 12、24、30 位就是極限。債工與來投靠的也算。\n聘期：一年一聘，每月付靈石。期滿時好感 60 以上會自己留下，不到就告辭，一年內請不回來。做事久了會心冷，受傷更是；給零用錢最有用，人在外頭也收得到，交情深了找他閒聊。受了傷，可以請老爹運功療傷，馬上能做事，他也記著這份情。\n找原料：到「工房·原料取得」派。靈米行去靈草谷、果芝林採集，看季節、修為與運氣；神獸行組隊去正被獸潮圍住的城，人越多越安全，宗門與魔宗的城另有好東西；鐵器行把凡材提純，不會受傷，偶爾煉壞；靈玉行去產地採買，路遠的一次多帶些本金。採集、提純、採買會一直做，直到你叫停；打獸潮要一趟一趟派。\n家族修士：散修、家族子弟都聘得到，家主不行。得罪那一家，聘來的族人會一起走，他們家的仙鋪也不做你的生意。聘滿半年、好感到 80，他會帶一位族人來一起做，只領一份薪俸，一人當兩人用：顧工房算兩位，採集、提純帶回兩份，採買能多帶一倍靈石。築基才做得來的事、打獸潮、探寶、攻城照一人算。好感掉到 60 以下，族人就先回家。\n仙鋪：本城有些修士開了鋪子，掛著 🏮，各做一行，賣原料、半成品與成品，築基店主偶爾有精品。家主開的鋪子不必帶禮，進門就算認識，每月都有一件精品。每月換一次貨，數量有限，付靈石；認識了就能買，一旬第一次上門花 1 行動。用不到的別行修仙貨，也能照行情五折賣給做那一行的仙鋪；同行的不收，正在簽供貨約的那樣也不收。\n同行：跟你做同一行的仙鋪會搶生意。有時搶先賣一批給宗門，那家宗門再收你同樣的貨就要壓價；有時把店頭的價錢砍下來，拉走你工房的客人。交情再好也照搶，生意就是這樣。換一樣貨、換一家宗門、價錢調低一檔，或者忍過這一陣。\n供貨約：工房要用的別行料，找做那一行的仙鋪訂，好感 60 以上（家主 30），從店主的請託裡談。約越長越便宜，送到才付靈石；要得多，就多找幾位訂同一樣，最多五張。跟通好的修仙家族族人訂，再便宜兩成。連續三次付不出，約就作廢。\n加工單與大比：只有靈玉行有。宗門送料來請你加工，一季一兩張，排上一條產線就做，做好自動交件；誤期要賠料錢，也傷交情。年初會透露十月宗門大比要什麼，平常慢慢存，十月交，交齊另外有賞。\n魔宗的單：風向沒偏到正道時，魔宗每季也會託人來找靈玉行，不認識也來。工錢多、還塞魔道殘簡，只是做久了，風向會往魔道走。不想接就婉拒，他們不記仇。',
+  'wiki.g.src':'🧙 修士與原料','wiki.g.src.b':'老爹重回練氣以後，私宅可以請他找修士，每找一次耗一些靈氣；本城交情夠的修士也能直接聘。\n神識：能管幾位看老爹的修為，練氣 6 位、築基 13 位、金丹 18 位。超過的要燒靈石補靈氣，每多一位每月 1 靈石；再多到 12、24、30 位就是極限。債工與來投靠的也算。\n聘期：一年一聘，每月付靈石。期滿時好感 60 以上會自己留下，不到就告辭，一年內請不回來。做事久了會心冷，受傷更是；給零用錢最有用，人在外頭也收得到，交情深了找他閒聊。受了傷，可以請老爹運功療傷，馬上能做事，他也記著這份情。\n找原料：到「工房·原料取得」派。靈米行去靈草谷、果芝林採集，看季節、修為與運氣；神獸行組隊去正被獸潮圍住的城，人越多越安全，宗門與魔宗的城另有好東西；鐵器行把凡材提純，不會受傷，偶爾煉壞；靈玉行去產地採買，路遠的一次多帶些本金。採集、提純、採買會一直做，直到你叫停；打獸潮要一趟一趟派。\n家族修士：散修、家族子弟都聘得到，家主不行。得罪那一家，聘來的族人會一起走，他們家的仙鋪也不做你的生意。聘滿半年、好感到 80，他會帶一位族人來一起做，只領一份薪俸，一人當兩人用：顧工房算兩位，族人不佔產線的名額，採集、提純帶回兩份，採買能多帶一倍靈石。築基才做得來的事、打獸潮、探寶、攻城照一人算。好感低於 80，族人會先提醒一旬，還沒補回來就回家；養回 80，他自己會再來。\n仙鋪：本城有些修士開了鋪子，掛著 🏮，各做一行，賣原料、半成品與成品，築基店主偶爾有精品。家主開的鋪子不必帶禮，進門就算認識，每月都有一件精品。每月換一次貨，數量有限，付靈石；認識了就能買，一旬第一次上門花 1 行動。用不到的別行修仙貨，也能照行情五折賣給做那一行的仙鋪；同行的不收，正在簽供貨約的那樣也不收。\n同行：跟你做同一行的仙鋪會搶生意。有時搶先賣一批給宗門，那家宗門再收你同樣的貨就要壓價；有時把店頭的價錢砍下來，拉走你工房的客人。交情再好也照搶，生意就是這樣。換一樣貨、換一家宗門、價錢調低一檔，或者忍過這一陣。\n供貨約：工房要用的別行料，找做那一行的仙鋪訂，好感 60 以上（家主 30），從店主的請託裡談。約越長越便宜，送到才付靈石；要得多，就多找幾位訂同一樣，最多五張。跟通好的修仙家族族人訂，再便宜兩成。連續三次付不出，約就作廢。\n加工單與大比：只有靈玉行有。宗門送料來請你加工，一季一兩張，排上一條產線就做，做好自動交件；誤期要賠料錢，也傷交情。年初會透露十月宗門大比要什麼，平常慢慢存，十月交，交齊另外有賞。\n魔宗的單：風向沒偏到正道時，魔宗每季也會託人來找靈玉行，不認識也來。工錢多、還塞魔道殘簡，只是做久了，風向會往魔道走。不想接就婉拒，他們不記仇。',
   'wiki.g.dark':'🌑 走私與魔道','wiki.g.dark.b':'認識魔修：看老爹的修為。老爹還是凡人，只有練氣的魔修肯跟你往來；恢復練氣，築基的才會露面；重回築基，才見得到金丹的。\n暗貨城：有些城檯面下藏著禁品。先得知道是哪幾座：交情還行的魔修打聽得到，好感滿格的船老大、車把式各知道幾座，自家船車跑多了也會撞見。船去有港口的，車隊只跑同地區，回程還會順手帶回魔道原料。\n夾帶：船隊、車隊去過偏魔道家族的城，回來時貨底可能多一包，託你轉交城裡的魔修。\n誰來管：違禁品與魔修歸管這座城的宗門，不歸官府。密庫有貨，執事三不五時就上門。正道城不收賄，查到就沒收、罰錢、扣那個宗門的好感，最重一季不跟你做買賣；貨賣掉了，剛跟魔修做過買賣也可能被警告。有中立宗門的城只罰貨值兩成，貨還是你的。跟執事、長老交情夠，或老爹築基，都會罰得輕；掌門給的庇護期間不上門。\n走私的船老大、車把式在正道城被抓，會關在宗門一年：執事收你送的飯，長老能減刑，掌門能放人。放火、暗殺被抓的，還是關在官府大牢。\n黑市：正道城沒有；有中立宗門的城由中立宗門管，魔宗的城由魔宗管。太久沒買賣會被除名，之後會有人來收封口費，收滿三次兩清。\n風向：75 以上，魔宗不跟你往來；25 以下，正道宗門不跟你往來。中立宗門、魔修、一般修士與黑市不受影響，已經接下的訂單照做。\n做魔道貨：正魔風向偏到魔道，手上又有魔道原料時，認識的魔修會上門教。哪一行都能做，只是要從魔修的請託裡聘一位來顧線，成品還要築基。三旬出一批，不上店頭。純正道的城不能開工；有中立宗門的城常有人來罰錢；魔宗的城沒人管。\n賣給誰：平常風頭緊，要等節慶、災情或獸潮圍城，宗門顧不過來時才有人收。魔修每人每旬只收兩件，黑市也收；會做以後，魔宗會託魔修來下單，誤期的話半年不理你。\n老爹走正道結丹，這些全部作廢。'
 });
 Object.assign(UI_TXT,{
@@ -6504,7 +6504,7 @@ Object.assign(UI_TXT,{
   'shop.clan':'本業：{l}','shop.clanAny':'本業：什麼都做','shop.lb.grain':'米行','shop.lb.beast':'獸行','shop.lb.jade':'玉行','shop.lb.iron':'鐵行','shop.headMeet':'家主開門做生意，不必帶禮。進鋪子就算認識。','shop.headRow':'家主的鋪子，每月有一件精品。一旬第一次上門花 1 行動。','shop.bond':'仙鋪往來','shop.meetLog':'到他的仙鋪買東西，認識了。'
 });
 Object.assign(UI_TXT,{
-  'pair.askT':'👥 帶個人來','pair.evT':'👥 工房那兩位','pair.askEff':'不領薪俸，也不佔老爹的神識。往後他一人當兩人用。','btn.pairYes':'一起來','btn.pairNo':'不必了','pair.tag':'帶著{w}·兩人份','pair.log.come':'帶著{w}一起來做事了。','pair.log.home':'{w}先回家了。',
+  'pair.askT':'👥 帶個人來','pair.evT':'👥 工房那兩位','pair.askEff':'不領薪俸，也不佔老爹的神識。往後他一人當兩人用。好感低於 80，族人就會回家。','btn.pairYes':'一起來','btn.pairNo':'不必了','pair.tag':'帶著{w}·兩人份','pair.tagLow':'{w}想回家了','pair.log.come':'帶著{w}一起來做事了。','pair.log.home':'{w}先回家了。',
   'pair.c.bro.m':'親弟弟','pair.c.bro.f':'親妹妹','pair.r.bro.m':'親弟弟','pair.r.bro.f':'親妹妹','pair.real.bro':'真的是親手足，所以真的會吵。',
   'pair.c.dao.m':'遠房表妹','pair.c.dao.f':'遠房表哥','pair.r.dao.m':'道侶','pair.r.dao.f':'道侶','pair.real.dao':'原來是道侶，不是親戚。',
   'pair.c.debt.m':'堂兄','pair.c.debt.f':'堂兄','pair.r.debt.m':'債主','pair.r.debt.f':'債主','pair.real.debt':'原來是債主，跟來盯他還錢的。',
@@ -6569,7 +6569,7 @@ Object.assign(UI_TXT,{
   'wsl.adjHi':'太貴','wsl.fame.normal':'無名','wsl.fame.talk':'口碑','wsl.fame.famous':'名物',
   'btn.wslQuota':'全部回到 100%','btn.wslStop':'停供','btn.wslGo':'恢復','wsl.stopped':'停供中','wsl.semi':'工房自用的會先留下。','wsl.none':'還不會做，學會了下游才會要。',
   'wsl.down':'下游','wsl.lv.0':'小鋪','wsl.lv.1':'中鋪','wsl.lv.2':'大鋪','wsl.kind.old':'老下游','wsl.kind.shop':'仙鋪','wsl.kind.own':'同行仙鋪','wsl.at':'{c}·自己派人來拿','wsl.here':'本城',
-  'wsl.aff':'好感','wsl.st.none':'兩樣主力都沒拿到。','wsl.st.dear':'嫌主力貨太貴。','wsl.st.risk':'好感太低，快要換東家了。','wsl.main':'主力','wsl.mainNo':'（不會）','wsl.op.main':'他主賣什麼？定了不能改。','wsl.op.g0':'成品','wsl.op.g1':'雜貨','btn.wslFind':'去城裡找仙鋪談','wsl.findD':'一般店主由老爹去鎮壓，花靈氣，一個月一家。家主要好感 {a} 才肯簽。收了同行，就不再搶你的生意。','wsl.kind.clan':'家主','wsl.kind.press':'鎮壓','wsl.mine':'🏮 你的下游','wsl.bond':'供貨往來',
+  'wsl.aff':'好感','wsl.st.none':'兩樣主力都沒拿到。','wsl.st.dear':'嫌主力貨太貴。','wsl.st.bust':'快要倒閉了。','wsl.log.bust':'開的仙鋪倒閉了。','wsl.st.risk':'好感太低，快要換東家了。','wsl.main':'主力','wsl.mainNo':'（不會）','wsl.op.main':'他主賣什麼？定了不能改。','wsl.op.g0':'成品','wsl.op.g1':'雜貨','btn.wslFind':'去城裡找仙鋪談','wsl.findD':'一般店主由老爹去鎮壓，花靈氣，一個月一家。家主要好感 {a} 才肯簽。收了同行，就不再搶你的生意。','wsl.kind.clan':'家主','wsl.kind.press':'鎮壓','wsl.mine':'🏮 你的下游','wsl.bond':'供貨往來',
   'wsl.raw':'凡料','wsl.rawD':'工房產線缺的凡料，跑腿的會自己補。提純要用的在這裡訂，照市價加一成，每旬送到。','wsl.rawRow':'每旬訂 {q} 件',
   'wsl.br':'分號','wsl.brD':'每月初分紅 {a} 兩。',
   'btn.wslTalk':'談供貨契約','btn.wslPress':'老爹去鎮壓 {qi:q}','wsl.talkD':'用 1 行動。家主進貨多，付得也好。','wsl.pressD':'以後他只賣你的貨。','wsl.pressT':'鎮壓「{a}」','wsl.pressPick':'他會照八折進貨，最多做到中鋪。好感 −{d}，不會結仇。','wsl.log.press':'老爹來坐了一會，從此只賣你家的貨。','wsl.pickT':'「{a}」的供貨契約','wsl.pickD':'簽了就一直做，主力貨供得上，好感會漲，鋪子也會長大。家主照九折進貨。','btn.wslSign':'簽約','wsl.signed':'「{a}」成了你的下游。','wsl.rival':'他是同行，收了以後不再搶你的生意。',
@@ -6578,18 +6578,18 @@ Object.assign(UI_TXT,{
   'wsl.p1.t':'敲門聲','wsl.p2.t':'外地的倉庫','wsl.p2.got':'帶回來 {a}，還有：','wsl.p2.raw':'原料','wsl.p2.more':'等 {n} 樣',
   'wsl.p3.t':'滿倉的民生貨','wsl.p3.got':'民生貨照進貨價賣了 {a}。用得到的凡料留著。','wsl.p3.none':'倉裡沒剩什麼民生貨，倒也省事。',
   'why.one':'起因：{x}（{y}{m}月）','why.many':'起因：{x}，加上另外 {n} 件事','why.lost':'起因：陳年舊帳，他自己也說不清','why.clan':'起因：你{x}','why.kin':'起因：你得罪了他的族人{n}',
-  'why.oiran':'你太久沒來捧場','why.work':'替你做事做到心累','why.log.flee':'捲了店裡的錢跑了，沒臉再見你','why.log.flame':'你夫人找上門，鬧得很難看。好感 −{d}','why.log.judge':'商號吃了官司，他也跟著丟臉。好感 −{d}','why.log.wsex':'答應給他的{g}沒交足。好感 −{d}','why.log.ask':'請託「{f}」。好感 −{d}','why.log.patrol':'你碰了魔道的東西，他很不高興。好感 −{d}',
+  'why.oiran':'你太久沒來捧場','why.work':'替你做事做到心累','why.log.free':'想通了，託他辦事不算得罪','why.log.flee':'捲了店裡的錢跑了，沒臉再見你','why.log.flame':'你夫人找上門，鬧得很難看。好感 −{d}','why.log.judge':'商號吃了官司，他也跟著丟臉。好感 −{d}','why.log.wsex':'答應給他的{g}沒交足。好感 −{d}','why.log.ask':'請託「{f}」。好感 −{d}','why.log.patrol':'你碰了魔道的東西，他很不高興。好感 −{d}',
   'rep.civ':'民生營業額（兩）','rep.brDiv':'分號分紅','rep.brInv':'分號投資',
   'xinv.t':'今年要投資嗎？','xinv.k.old':'翻修老鋪','xinv.k.new':'開一家新鋪','xinv.k.odd':'掌櫃的怪點子','xinv.r.old':'穩賺 20%','xinv.r.new':'賺 5%～45%','xinv.r.odd':'賠 30%～賺 90%',
   'xinv.d':'分 36 旬還，平均每旬約 {a} 兩。','btn.xiGo':'投 {a}，不能抽回','btn.xiNo':'靈石不夠 {a}','xinv.wait':'每年正月可以投資。',
   'xinv.left':'還有 {n} 旬','xinv.now':'每旬還 {a} 兩','xinv.got':'已還 {a}／本金 {b} 兩',
   'wsl.p4.t':'回去做本行','wsl.p4.a':'民生生意、店員和工坊交給分號，每月分紅 {a} 兩。','wsl.p4.b':'船、車隊、大掌櫃、保鏢都留下。','wsl.p4.c':'工房升成批發工房，有 {n} 條線。成品與雜貨全換成築基版，練氣修士做，產量只剩三分之一。','wsl.p4.d':'半成品照舊。讓練氣做半成品，築基做成品最划算。','wsl.p4.old':'庫裡的舊貨，老爹順手重煉過了。',
-  'cr.gag.dad':'老爹看了看圖樣，沉默很久：「……這個好賣嗎？」','wiki.g.wsl':'🏮 批發工房','wiki.g.wsl.b':'老爹重回築基，當年的下游就會回來，民生生意也交給分號，每月拿分紅，不能反悔。分紅看切割前一年的民生營業額，抽四成，訂單也算。\n分號投資：每年正月一次，付靈石，分 36 旬還白銀，有穩的也有險的。\n下游：每多一家，每旬的需求就多一些。城裡一般的仙鋪，老爹花靈氣去鎮壓就行，一個月一家；家主開的要交情夠了用簽的，進貨多、付得也好。收了同行就不搶生意。\n主力貨：每家下游主賣一樣成品、一樣雜貨，定了不變，簽約前就看得到。\n店鋪好感：兩樣主力都供到，每旬 +2；一樣 +1；都沒有 −3。主力賣超過 120% 再 −2，超過 135% 再 −4。滿 100 鋪子長一級，30 以下會被同行拉，歸零就走，一年內不再簽，不過總會留一家。供到，是指近三旬大約給到需求的七成。\n供不上：漲價，需求就會少；或加人、少簽幾家。停供也算沒供到。\n開店：練氣修士做滿一年、好感夠了，可以放他出去開店，直接成為下游，也不會關門。\n商會：每季上旬的仙鋪商會能收外城的鋪子、投標案，六月還有鬥貨。\n外城：友人好感 60 就能談掛賣，一次一樣貨，交滿就結束。凡人只賣雜貨。\n做貨：成品與雜貨換成築基版，賣得更貴。練氣做起來慢，適合做半成品。同一樣貨可以開好幾條線，雜貨也不限條數。\n訂單：下游吃成品，標案是大單，貴人只要精品，修士訂單認名物，外城友人掛賣可以清雜貨。宗門私下只剩小單。\n定價：在「批發」頁拉桿。便宜、有名氣的拿得多，越貴拿得越少。\n漲跌：獸潮、大比、正魔大戰前後，丹藥飛劍靈甲會先漲後跌；外宗來訪、收徒大典只漲。看準了可以先停供囤貨。\n原料：供貨約可以一次送好幾件，也能多簽幾張。'
+  'cr.gag.dad':'老爹看了看圖樣，沉默很久：「……這個好賣嗎？」','wiki.g.wsl':'🏮 批發工房','wiki.g.wsl.b':'老爹重回築基，當年的下游就會回來，民生生意也交給分號，每月拿分紅，不能反悔。分紅看切割前一年的民生營業額，抽四成，訂單也算。\n分號投資：每年正月一次，付靈石，分 36 旬還白銀，有穩的也有險的。\n下游：每多一家，每旬的需求就多一些。城裡一般的仙鋪，老爹花靈氣去鎮壓就行，一個月一家；家主開的要交情夠了用簽的，進貨多、付得也好。收了同行就不搶生意。\n主力貨：每家下游主賣一樣成品、一樣雜貨，定了不變，簽約前就看得到。\n店鋪好感：兩樣主力都供到，每旬 +2；一樣 +1；都沒有 −3。主力賣超過 120% 再 −2，超過 135% 再 −4。滿 100 鋪子長一級，30 以下會被同行拉，歸零就走，一年內不再簽，不過總會留一家。你店裡出去開鋪的不會換東家，但主力賣太貴扣兩倍，歸零就倒閉，投的靈石拿不回來。供到，是指近三旬大約給到需求的七成。\n供不上：漲價，需求就會少；或加人、少簽幾家。停供也算沒供到。\n開店：練氣修士做滿一年、好感夠了，可以放他出去開店，直接成為下游。\n商會：每季上旬的仙鋪商會能收外城的鋪子、投標案，六月還有鬥貨。\n外城：友人好感 60 就能談掛賣，一次一樣貨，交滿就結束。凡人只賣雜貨。\n做貨：成品與雜貨換成築基版，賣得更貴。練氣做起來慢，適合做半成品。同一樣貨可以開好幾條線，雜貨也不限條數。\n訂單：下游吃成品，標案是大單，貴人只要精品，修士訂單認名物，外城友人掛賣可以清雜貨。宗門私下只剩小單。\n定價：在「批發」頁拉桿。便宜、有名氣的拿得多，越貴拿得越少。\n漲跌：獸潮、大比、正魔大戰前後，丹藥飛劍靈甲會先漲後跌；外宗來訪、收徒大典只漲。看準了可以先停供囤貨。\n原料：供貨約可以一次送好幾件，也能多簽幾張。'
 });
 Object.assign(UI_TXT,{
-  'wsl.pk':'顧著【{g}】，最多兩位，兩位做兩倍。想做更多，再開一條做同樣的貨。都不選就先空著。原本有別的差事的，會放下過來。','wsl.idle':'沒在做：{l}',
+  'pk.kin.y':'帶來的族人不佔名額。','pk.kin.n':'這樣貨族人幫不上忙。','wsl.pk':'顧著【{g}】，最多兩位，兩位做兩倍。{k}想做更多，再開一條做同樣的貨。都不選就先空著。原本有別的差事的，會放下過來。','wsl.idle':'沒在做：{l}',
   'wsl.kind.open':'自家人','wsl.openD':'店裡的練氣修士做滿一年、好感 {a}，也能從私宅放出去開店（{n}／{m} 家）。',
-  'btn.wslOpen':'出去開店 {b}','wsl.op.d':'用 1 行動。離開工房，去開一間專賣你家貨的仙鋪。','wsl.op.t':'「{n}」要開店了','wsl.op.pick':'他離開工房，直接成為下游，照九折進貨，能一路做到大鋪，也不會關門。名額和月俸空出來，再請新人。','wsl.op.line':'他正顧著【{g}】，走了要記得補人。','wsl.op.pair':'一起做事的{w}也會跟著去，一間鋪子兩個掌櫃。',
+  'btn.wslOpen':'出去開店 {b}','wsl.op.d':'用 1 行動。離開工房，去開一間專賣你家貨的仙鋪。','wsl.op.t':'「{n}」要開店了','wsl.op.pick':'他離開工房，直接成為下游，照九折進貨，能一路做到大鋪。名額和月俸空出來，再請新人。店鋪好感歸零就倒閉，{b} 靈石拿不回來。','wsl.op.line':'他正顧著【{g}】，走了要記得補人。','wsl.op.pair':'一起做事的{w}也會跟著去，一間鋪子兩個掌櫃。',
   'wsl.op.bond':'從你店裡出去的','wsl.op.log':'帶著一塊新招牌，出去開店了。','wsl.op.done':'「{n}」的仙鋪開張了，只賣你家的貨。',
   'wsl.out.card':'外城掛賣','wsl.out.none':'眼下沒有約。','btn.wslOutFind':'去找外城友人','btn.wslOut':'談掛賣','btn.wslOutGo':'立約','btn.wslPri':'先交這張','btn.wslPriOn':'優先中',
   'wsl.out.d':'寄信立約，用 1 行動。','wsl.out.dM':'寄信立約，用 1 行動。凡人只賣雜貨。',
@@ -6606,7 +6606,7 @@ Object.assign(UI_TXT,{
   'wm.t':'🧙 修士管理','wm.count':'代管 {n} 位：築基 {f}、練氣 {q}','wm.nobody':'還沒交給她',
   'wm.wife.commoner':'她懂人心：零用錢省一半，採集多一成，製作多一成。','wm.wife.official':'她當外門弟子時天天被派去採藥：採集多兩成，製作多一成，零用錢省一成。','wm.wife.rival':'她從小看家裡的人煉壞東西：製作多近兩成，採集多一成，零用錢省一成。',
   'wm.raw':'採集 {n} 人','wm.make':'製作 {n} 人','wm.rawT':'本旬帶回','wm.makeT':'本旬做出','wm.full':'儲物陣滿了，先不去。','wm.noLine':'沒有做得了的產線，都去採集了。',
-  'wm.n':'{n} 件','wm.slow':'{t} 旬 1 件','wm.cost':'本旬花費','wm.affT':'好感','btn.wmAff.60':'60 續聘','btn.wmAff.80':'80 可開店','btn.wmAff.0':'不管理','wm.affNo':'好感會一直掉，約滿就走。','wm.line':'夫人管理：每旬 {n}','wm.lineS':'夫人管理：{n}',
+  'wm.n':'{n} 件','wm.cost':'本旬花費','wm.affT':'好感','btn.wmAff.60':'60 續聘','btn.wmAff.80':'80 可開店','btn.wmAff.0':'不管理','wm.affNo':'好感會一直掉，約滿就走。','wm.line':'夫人管理：每旬 {n}','wm.affKin':'帶來的族人會回家。',
   'wiki.g.wm':'👩 夫人代管修士','wiki.g.wm.b':'成親、開了工房以後，修士的卡片上有「夫人管理」。交給她的人會變灰，自己不能再派，要用先取消。\n採集與製作：私宅的夫人資訊有一根拉桿，分配多少人採集、多少人製作。做什麼貨還是由你決定，她只做你開了線的貨，而且不佔產線的位置，你自己還是可以派別人顧線，兩邊加起來。料先給你的人用，不夠的時候她的人就去採集。精品和魔道貨她不碰。\n好感：維持在 60 會續聘，80 可以放出去開仙鋪。選不管理就不花錢，但大家每旬都在做事，好感會一直掉。\n三位夫人各有所長：散修庶女省零用錢，外門女弟子會採集，宗姓女會製作。'
 });
 const MSG_TXT={
@@ -7263,7 +7263,7 @@ Object.assign(MSG_TXT,{
   'bd.gone':'那支隊伍已經不招人了。','bd.noMan':'先挑一位修士。','bd.poor':'靈石不夠付份子錢。'
 });
 Object.assign(MSG_TXT,{
-  'pair.yes':'「{n}」把{w}帶來了。往後一人當兩人用，只領一份薪俸。','pair.no':'「{n}」說沒關係，家裡那位也還沒睡醒。','pair.solo':'「{n}」帶著族人，一人就滿編了。'
+  'pair.yes':'「{n}」把{w}帶來了。往後一人當兩人用，只領一份薪俸。','pair.no':'「{n}」說沒關係，家裡那位也還沒睡醒。'
 });
 Object.assign(MSG_TXT,{
   'mint.go':'「{n}」把錢纏在腰上出門了：「這種事不能常做。小的回來，要緩一緩。」'
@@ -8093,7 +8093,7 @@ Object.assign(NEWS_TXT,{
 });
 NEWS_CAT.trouble.push('kin.quit','kin.quitOut');
 Object.assign(NEWS_TXT,{
-  'pair.home':'👥【族人】「{n}」近來悶悶不樂，{w}先回家了。'
+  'pair.warn':'👥【族人】「{n}」好感不到 {a}，{w}想回家了。這一旬補回來還來得及。','pair.back':'👥【族人】「{n}」心情好了，{w}又來做事了。','pair.home':'👥【族人】「{n}」近來悶悶不樂，{w}先回家了。'
 });
 Object.assign(NEWS_TXT,{
   'mint.ok':'🕳️【大掌櫃】「{n}」從外頭回來，換回 {g}。','mint.bad':'🕳️【大掌櫃】「{n}」換錢出了事，只帶回 {g}。','mint.back':'🕳️【大掌櫃】換錢的人不在店裡了，那筆錢原樣送了回來。'
@@ -8108,13 +8108,21 @@ Object.assign(NEWS_TXT,{
   'wsl.sign':'🏮【下游】「{n}」的仙鋪成了你的下游。','wsl.sweep':'🏦【分號】接走用不到的民生貨，照價付了 {a} 兩。','wsl.noWife':'🏺【工房】夫人不在，老爹親自坐鎮，工房照開。','wsl.low':'🏮【批發】寄放的「{g}」快賣完了，產線得跟上。'
 });
 Object.assign(NEWS_TXT,{
-  'wsl.open':'🏮【開張】「{n}」從你店裡出去，開了自己的仙鋪。',
+  'wsl.bustW':'🏮【下游】「{n}」的仙鋪快撐不下去了，主力貨供足、別賣太貴。','wsl.bust':'🏮【倒閉】「{n}」的仙鋪收了，開店的 {b} 靈石拿不回來。','wsl.open':'🏮【開張】「{n}」從你店裡出去，開了自己的仙鋪。',
   'wsl.outOk':'📦【掛賣】交給「{n}」的{g}全數交清，收尾款 {a}。','wsl.outPart':'📦【掛賣】「{n}」要的{g}只交了 {f}／{q}，補收 {a}，約就此作罷。','wsl.outBack':'📦【掛賣】「{n}」要的{g}只交了 {f}／{q}，退還訂金 {a}。'
 });
 Object.assign(NEWS_TXT,{
   'wm.turn':'👩【夫人代管】帶回{l}，花了 {a}。','wm.poor':'👩【夫人代管】靈石不夠，有些事先停著。','wm.end':'👩【夫人代管】沒人管了，修士都回來聽你的。'
 });
 const CHANGELOG=[
+  {date:'2026年12月30日',items:[
+    '請託、申請、託人買賣扣掉的好感，不再算進結仇。失約、賴帳、告發還是會。',
+    '以前因為請託太多而結仇的人，讀舊存檔時會解仇，被連累的族人也一起沒事。',
+    '顧產線最多兩位修士，帶來的族人不佔名額：族人的一份都算進去，也不會再把另一位擠掉。',
+    '帶來的族人：好感低於 80 會先提醒一旬，還沒補回來就回家；養回 80，同一位自己會再來。',
+    '夫人管理的製作改成平均分到每一條產線：同樣的貨開三條就拿三份，每條線寫各自的件數。缺料或放滿的線，人手分給別條。',
+    '自己人出去開的仙鋪，店鋪好感歸零就倒閉，開店的靈石拿不回來。主力貨賣超過 120%，他們的好感掉兩倍。快撐不下去時會先提醒。'
+  ]},
   {date:'2026年12月29日',items:[
     '夫人可以代管修士：修士卡上按「夫人管理」，那張卡變灰，要用再按「取消管理」。新來的預設由你自己管。',
     '私宅的夫人資訊多了「修士管理」：一根拉桿分配採集與製作的人手，三個按鈕決定好感維持在 60、80，還是不管。做什麼、上架什麼還是你決定。',
@@ -9591,7 +9599,7 @@ function doFavor(cid,key,arg){
   {const ck=regFavorCheck(f,n);if(ck)return {ok:true,status:'held',msg:ck}}
   if(key==='lessen'&&(G.lessen||0)>0)return {ok:true,status:'held',msg:MSG('doFavor.lessenHeld')};
   const drop=f.drop||(key==='lessen'?REQ_AFF.lessen:REQ_AFF.normal);
-  setAff(r,Math.max(0,r.aff-drop));if(f.cd)r.cd[key]=G.turn+f.cd;
+  askDrop(r,drop);if(f.cd)r.cd[key]=G.turn+f.cd;
   let msg='';
   if(REG_FAVOR[key]){msg=REG_FAVOR[key](n,arg)}
   else if(key==='smallLoan'){const amt=750,back=Math.round(amt*1.1);G.silver+=amt;G.debts=G.debts||[];G.debts.push({due:G.turn+6,amt:back,cid:n.cid,kind:'smallLoan'});msg=MSG('favor.smallLoan',{a:fmt(amt),b:fmt(back)})}
@@ -15092,6 +15100,10 @@ function syncPeaks(){
     else if(r.enemyT!==undefined){delete r.enemyT;delete r.enemyAff}
   });
 }
+function askDrop(r,d){
+  const b=r.aff||0;if(r.peak===undefined||b>r.peak)r.peak=b;
+  setAff(r,Math.max(0,b-d));r.peak=Math.max(r.aff,r.peak-(b-r.aff));
+}
 function grudge(cid){
   const r=G.rel[cid];if(!r||r.lockAff||!r.bond||!CH(cid)||!alive(cid))return false;
   return (r.peak!==undefined?r.peak:r.aff)-r.aff>=ENEMY_GAP;
@@ -15966,7 +15978,7 @@ function applyFavor(cid,n,r,f,arg){
   {const s=favorSkip(f,n);if(s)return {ok:true,status:'held',msg:s.trade?MSG('applyFavor.trade',{a:COMM_MAP[s.trade].short}):MSG('applyFavor.skip',{a:s.need})}}
   if(appsList().some(a=>a.key===f.k&&a.cid===cid))return {ok:true,status:'held',msg:MSG('applyFavor.1')};
   const A={id:G.turn+'_'+Math.floor(rnd()*1e5),key:f.k,cid,cityId:n.cityId,name:f.name,start:G.turn,rank:f.lic?licGrantAt(f.lic,n.pos.rank):n.pos.rank,lic:f.lic,trade:f.trade,state:'wait',left:f.lic?ODDS.licWorth.turns:appDuration(n),arg:arg===undefined?null:arg};
-  setAff(r,Math.max(0,r.aff-REQ_AFF.apply));
+  askDrop(r,REQ_AFF.apply);
   const k=officialKind(n),msg=TX(k==='greedy'?'apply.greedyEnough':'apply.plain');
   appsList().push(A);logRel(cid,UT('reg.applyFavor',{a:f.name,b:REQ_AFF.apply}));
   return {ok:true,status:'done',msg:UT('reg.applyFavor.2',{a:MSG('applyFavor.3',{msg}),b:REQ_AFF.apply})};
@@ -17547,7 +17559,7 @@ ACT.reqAsk=el=>{
   const sp=specialList(cid).find(x=>x.k===k);
   if(sp&&sp.special==='kessho'&&!el.dataset.t){if(G.stone<ODDS.f8.kesshoStone){toast(MSG('f8.shortStone',{a:fmt(ODDS.f8.kesshoStone)}));return}UI.showInfo(UT('f8.pickTitle',{a:nameOf(cid)}),kesshoPick(cid));return}
   if(sp){
-    r.specialUsed=true;setAff(r,Math.max(0,r.aff-REQ_AFF.special));logRel(cid,UT('bt.reqAsk',{a:sp.name,b:REQ_AFF.special}));
+    r.specialUsed=true;askDrop(r,REQ_AFF.special);logRel(cid,UT('bt.reqAsk',{a:sp.name,b:REQ_AFF.special}));
     UI.hideInfo();
     if(sp.special==='tribute')startTribute(cid);else if(sp.special==='kessho')kesshoDo(cid,el.dataset.t);
     return;
@@ -18949,14 +18961,14 @@ function dealerDo(cid,k){
   if(k.startsWith('rv_')){
     const L=rivalLot(cid);if(!L||L.n!==k.slice(3))return UT('deal.dealerDo');
     G.silver-=L.cost;addStock(L.n,L.q,L.unit);stockAdd(L.n,L.q);
-    setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;logRel(cid,UT('deal.dealerDo.2',{a:L.c.short,b:L.q,c:REQ_AFF.normal}));
+    askDrop(r,REQ_AFF.normal);r.dealT=G.turn;logRel(cid,UT('deal.dealerDo.2',{a:L.c.short,b:L.q,c:REQ_AFF.normal}));
     coinFx();return UT('deal.dealerDo.3',{a:nm,b:L.c.short,c:L.q,d:fmt(L.cost),e:REQ_AFF.normal});
   }
   if(k.startsWith('xs_')){
     const name=k.slice(3),q=(G.xinv||{})[name]||0;if(q<=0)return UT('deal.dealerDo.9');
     const Q=xsellQuote(cid,name,q,(rnd()-0.5)*0.16);
     G.silver+=Q.rev;noteSale(Q.rev);delete G.xinv[name];addFame(0.1);
-    setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;logRel(cid,UT('deal.dealerDo.10',{a:xName(name),b:q,c:REQ_AFF.normal}));
+    askDrop(r,REQ_AFF.normal);r.dealT=G.turn;logRel(cid,UT('deal.dealerDo.10',{a:xName(name),b:q,c:REQ_AFF.normal}));
     pushNews(NEWS('xsell.1',{introId:nm,short:xName(name),q,rev:fmt(Q.rev),m:Math.round(Q.m*100),d:REQ_AFF.normal}));
     coinFx();return UT('deal.dealerDo.11',{a:nm,b:xName(name),c:q,d:fmt(Q.rev),e:REQ_AFF.normal});
   }
@@ -18965,7 +18977,7 @@ function dealerDo(cid,k){
     const net=Math.round(smugPrice(key,q,F)*q);
     contra()[key]-=q;addStone(stOf(net));G.life.smuggled=(G.life.smuggled||0)+net;
     bmDealt(key,net);
-    setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;r.smugT=G.turn;logRel(cid,UT('deal.dealerDo.13',{a:it.name,b:q,c:REQ_AFF.normal}));
+    askDrop(r,REQ_AFF.normal);r.dealT=G.turn;r.smugT=G.turn;logRel(cid,UT('deal.dealerDo.13',{a:it.name,b:q,c:REQ_AFF.normal}));
     coinFx();return UT('deal.dealerDo.14',{a:nm,b:it.name,c:q,d:stTxt(net),e:REQ_AFF.normal});
   }
   return null;
@@ -19979,7 +19991,7 @@ function banditBribeDo(cid){
   const r=R(cid);if(!banditHome())return UT('bandit.bribe.none');
   if(!afford('banditBribe'))return shortMsg('banditBribe');
   spend('banditBribe');G.banditPass=G.turn;
-  setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;logRel(cid,UT('bandit.bribe.log',{a:REQ_AFF.normal}));
+  askDrop(r,REQ_AFF.normal);r.dealT=G.turn;logRel(cid,UT('bandit.bribe.log',{a:REQ_AFF.normal}));
   return UT('bandit.bribe.ok.'+G.bandit.type,{a:nameOf(cid),b:REQ_AFF.normal});
 }
 const banditFavorOpen=(f,n)=>false;
@@ -24931,7 +24943,7 @@ SHEETS.workshop=()=>{
   W.lines.forEach((l,i)=>{
     const open=W.lines.length===1||UI.s.wsOpen===l.base+'|'+l.r+'|'+i,R=wsRec(l.r);
     h+='<div style="'+rowSep+'"><div data-act="wsFold" data-i="'+i+'" style="cursor:pointer"><div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">'+(W.lines.length>1?'<span class="tiny" style="flex:none">'+(open?'▼':'▶')+'</span>':'')+'<b>'+goodImg(l.r)+' '+esc(wsName(l.r))+crLineNo(l)+'</b>'+(workOf(l)?'<span class="tag gold" style="flex:none">'+UT('work.tag')+'</span>':'')+'<span class="tiny muted" style="margin-left:auto">'+UT('ws.made',{n:l.made||0})+'</span></div>'
-      +'<div class="tiny muted" style="display:flex;justify-content:space-between;gap:6px"><span>'+wsWho(l)+'</span>'+(l.need||l.hold&&!(l.hold==='man'&&wmMake(l.r)>0)?'<span style="color:#b3261e">'+(l.need?UT('ws.lack',{g:xName(l.need)}):UT('cr.hold.'+l.hold))+'</span>':l.bad?'<span style="color:#b3261e">'+UT('cr.badN',{n:l.bad.n})+'</span>':'')+'</div>'+(W.lines.findIndex(x=>x.r===l.r)===i?wmLineTxt(l.r):'')+'</div>';
+      +'<div class="tiny muted" style="display:flex;justify-content:space-between;gap:6px"><span>'+wsWho(l)+'</span>'+(l.need||l.hold&&!(l.hold==='man'&&wmBy(i)>0)?'<span style="color:#b3261e">'+(l.need?UT('ws.lack',{g:xName(l.need)}):UT('cr.hold.'+l.hold))+'</span>':l.bad?'<span style="color:#b3261e">'+UT('cr.badN',{n:l.bad.n})+'</span>':'')+'</div>'+wmLineTxt(i)+'</div>';
     if(open)h+=recHtml(R.m,l.r,R.y)+(l.need&&shopWhere(l.need)?'<div class="row tiny muted"><span>'+shopWhere(l.need)+'</span>'+shopGoBtn(COMM_MAP[l.need].line)+'</div>':'')+(crFailMax(l)?'<div class="tiny muted">'+UT('cr.failD',{p:crFailMax(l)})+(crMen(l).every(crFine)?'':UT('cr.failQi'))+'</div>':'')+crLineHtml(l,i);
     h+='</div>';
   });
@@ -26146,7 +26158,7 @@ function evilLeadDo(cid){
   const A=evilLeads(),r=R(cid),O=ODDS.smugMeet;if(!A.length||r.aff<O.leadAff||!dealReady(cid))return UT('sec.lead.none');
   const H=A.filter(x=>x.f.region_id===homeRegion()),{f,L}=pick(H.length?H:A),n=pick(L),t=R(n.cid);
   addKnown(n.cid);t.met=true;t.seen=true;t.bond={mult:0.6,label:UT('cm.bond',{a:nameOf(cid)})};setAff(t,clamp(Math.max(t.aff||0,O.leadGain),0,100));
-  setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;
+  askDrop(r,REQ_AFF.normal);r.dealT=G.turn;
   logRel(cid,UT('sec.lead.log',{s:f.name,c:REQ_AFF.normal}));logRel(n.cid,UT('sec.lead.log2',{a:nameOf(cid),g:O.leadGain}));
   pushNews(NEWS('sec.lead',{a:nameOf(cid),s:f.name,n:nameOf(n.cid)}));
   return UT(f.region_id===homeRegion()?'sec.lead.okHome':'sec.lead.okFar',{a:nameOf(cid),s:f.name,n:nameOf(n.cid),c:REQ_AFF.normal});
@@ -26301,7 +26313,7 @@ function sectDo(cid,k,t){
 }
 function southApply(cid,F){
   const n=npc(cid),r=R(cid),A={id:G.turn+'_'+Math.floor(rnd()*1e5),key:F.k,cid,cityId:n.cityId,name:F.name,start:G.turn,rank:F.rank||1,lic:F.lic,trade:F.trade,state:'wait',left:F.lic?ODDS.licWorth.turns:appDuration(n),arg:null};
-  appsList().push(A);setAff(r,Math.max(0,r.aff-REQ_AFF.apply));logRel(cid,UT('reg.applyFavor',{a:F.name,b:REQ_AFF.apply}));
+  appsList().push(A);askDrop(r,REQ_AFF.apply);logRel(cid,UT('reg.applyFavor',{a:F.name,b:REQ_AFF.apply}));
   return UT('reg.applyFavor.2',{a:MSG('applyFavor.3',{msg:TX('apply.plain')}),b:REQ_AFF.apply});
 }
 {const _a=ACT.reqAsk;ACT.reqAsk=el=>{
@@ -26312,7 +26324,7 @@ function southApply(cid,F){
   if(!el.dataset.t){const h=sectMenu(cid,k);if(h){UI.showInfo(UT('f8.pickTitle',{a:nameOf(cid)}),h);return}}
   const res=sectDo(cid,k,el.dataset.t);
   if(!res.ok)return show(res.msg,false);
-  const r=R(cid),d=SEC().aff[(SECT_REQ[k].a||SECT_REQ[k].t)-1];setAff(r,Math.max(0,r.aff-d));(r.cd=r.cd||{})[k]=G.turn+SEC().cd[k];
+  const r=R(cid),d=SEC().aff[(SECT_REQ[k].a||SECT_REQ[k].t)-1];askDrop(r,d);(r.cd=r.cd||{})[k]=G.turn+SEC().cd[k];
   logRel(cid,MSG('log.favor',{f:UT('fav.'+k),m:res.msg,d}));show(res.msg+MSG('favor.affTail',{d}),true);
 }}
 const secOrds=()=>G.secOrd||(G.secOrd=[]);
@@ -27477,8 +27489,8 @@ function crSplit(){
 function crOff(l,id){if(!l)return;CR_SLOT.forEach(k=>{if(l[k]===id)delete l[k]});crMen(l)}
 const crRate=l=>{const M=crMen(l),n=crCount(l.r,M);return crBatch(l.r)*(UP_BASE[l.r]?crTeam(l.r,M).reduce((a,w)=>a+(crFine(w)?1:ODDS.whole.slow),0)||1:Math.max(1,n))};
 const crPairOk=r=>crGrade(r)!=='fine'&&wsKind(r)!=='demon';
-const crCount=(r,M)=>Math.min(crMax(),M.length+(crPairOk(r)?M.filter(pairOn).length:0));
-const crTeam=(r,W)=>W.concat(crPairOk(r)?W.filter(pairOn).map(()=>({helper:true})):[]).slice(0,crMax());
+const crCount=(r,M)=>M.length+(crPairOk(r)?M.filter(pairOn).length:0);
+const crTeam=(r,W)=>W.concat(crPairOk(r)?W.filter(pairOn).map(()=>({helper:true})):[]);
 const crFine=a=>!!a&&!a.helper&&realmIdx(CH(a.cid))>=2;
 const crFlow=l=>crDemand(l)*shareStore()*wsFlowMul(l)*WSO().tier[l.tier||'mid'].f/wsPrice(l.r);
 const crSpare=r=>{const s=shOf(r);return s?Math.max(0,Math.ceil(crFlow(s)*CRO().hold)+(s.keep||0)-Math.floor(goodHave(r))):0};
@@ -27573,11 +27585,10 @@ function crSetMan(i,id){
 }
 function crSetMen(i,ids){
   const l=G.ws&&G.ws.lines[i],L=[...new Set(ids)].map(id=>adepts().find(x=>x.id===id&&!x.temp)).filter(Boolean).slice(0,crMax());if(!l||wsKind(l.r)==='plain')return {ok:false,msg:MSG('cr.no')};
-  const solo=L.length>1&&L.find(a=>crCount(l.r,[a])>=crMax());if(solo)L.splice(0,L.length,solo);
   const out=crMen(l).filter(a=>!L.includes(a));CR_SLOT.forEach(k=>delete l[k]);
   L.forEach((a,j)=>{G.ws.lines.forEach(x=>crOff(x,a.id));l[CR_SLOT[j]]=a.id;a.job=null;a.why=''});
   const lack=crMark(l),late=L.filter(a=>a.eta>0||a.rest>0),now=L.filter(a=>!late.includes(a)),nm=X=>X.map(adName).join(NAMES_SEP),p=wsName(l.r);
-  return {ok:true,msg:(now.length?MSG('cr.on',{n:nm(now),p}):'')+(late.length?MSG('cr.onLater',{n:nm(late),p}):'')+(L.length?'':MSG('cr.off'))+(solo?MSG('pair.solo',{n:adName(solo)}):'')+(out.length?MSG('cr.swap',{n:nm(out)}):'')+(lack&&L.length?MSG('cr.lack',{g:xName(lack)}):'')};
+  return {ok:true,msg:(now.length?MSG('cr.on',{n:nm(now),p}):'')+(late.length?MSG('cr.onLater',{n:nm(late),p}):'')+(L.length?'':MSG('cr.off'))+(out.length?MSG('cr.swap',{n:nm(out)}):'')+(lack&&L.length?MSG('cr.lack',{g:xName(lack)}):'')};
 }
 const crCands=l=>adFixed().filter(a=>{const o=adLine(a);return !a.wm&&(!o||o===l)&&(wsKind(l.r)!=='demon'||isMa(a)&&(crGrade(l.r)!=='dgood'||crFine(a)))});
 function crLineHtml(l,i){
@@ -28337,7 +28348,7 @@ function maSell(cid,k){
   if(!blackMarketOpen())return UT('deal.csWait.d');
   const net=Math.round(maRev(c,q)),r=R(cid),af=DMX().sellAff;G.xinv[c.name]-=q;if(G.xinv[c.name]<=0)delete G.xinv[c.name];r.maN=(r.maT===G.turn?r.maN||0:0)+q;r.maT=G.turn;addStone(stOf(net));G.life.smuggled=(G.life.smuggled||0)+net;
   const B=bmS();B.smugVol=(B.smugVol||0)+net;B.hiSold=true;
-  setAff(r,Math.max(0,r.aff-af));r.smugT=G.turn;logRel(cid,UT('deal.dealerDo.13',{a:c.short,b:q,c:af}));
+  askDrop(r,af);r.smugT=G.turn;logRel(cid,UT('deal.dealerDo.13',{a:c.short,b:q,c:af}));
   coinFx();return UT('deal.dealerDo.14',{a:nameOf(cid),b:c.short,c:q,d:stTxt(net),e:af});
 }
 const maKnown=()=>resident().filter(n=>n.role==='smuggler');
@@ -29414,7 +29425,7 @@ REG_FAVOR.stGuard=()=>{G.wall.gw=true;wallRe();return MSG('def.guard',{a:DFO().g
 {const _a=ACT.reqAsk;ACT.reqAsk=el=>{
   const cid=el.dataset.cid,k=el.dataset.k;if(!isSect(cid)||k!=='defOrd'&&k!=='stGuard')return _a(el);
   BT=null;const n=npc(cid),r=R(cid);if(!sectReqs(cid).some(x=>x.k===k)){UI.hideInfo();toast(MSG('sec.gone'));return}
-  const m=REG_FAVOR[k](n);setAff(r,Math.max(0,r.aff-REQ_AFF.normal));logRel(cid,UT('why.log.ask',{f:UT('fav.'+k),d:REQ_AFF.normal}));if(k==='defOrd')(r.cd=r.cd||{}).defOrd=G.turn+12;
+  const m=REG_FAVOR[k](n);askDrop(r,REQ_AFF.normal);logRel(cid,UT('why.log.ask',{f:UT('fav.'+k),d:REQ_AFF.normal}));if(k==='defOrd')(r.cd=r.cd||{}).defOrd=G.turn+12;
   UI.showInfo(UT('bt.reqAsk.2',{a:nameOf(cid)}),portraitHtml(cid,56)+'<div class="notice" style="margin-top:6px">'+UT('bt.reqAsk.3',{a:esc(m+MSG('favor.affTail',{d:REQ_AFF.normal}))}));sfx.coin();save();UI.render();refreshSheet();
 }}
 {const _b=wallBreach;wallBreach=function(log){
@@ -29896,7 +29907,7 @@ const dsHead=m=>{const s=npc(m).sp;return Object.values(G.world.npcs).find(n=>n.
 function dsWordNo(cid){const m=dsMaster(cid);if(!m||R(cid).aff<DSO().word)return 'no';if(R(cid).dsW===dsSeason())return 'used';return dsMet(m)&&R(m).aff>=DSO().cap||isEnemy(m)?'full':''}
 ACT.dsWord=el=>{
   const c=el.dataset.cid,O=DSO(),m=dsMaster(c);if(dsWordNo(c))return;const r=R(c),h=dsHead(m);let t='';
-  r.dsW=dsSeason();setAff(r,r.aff-O.cost);logRel(c,UT('ds.log.word',{a:O.cost}));
+  r.dsW=dsSeason();askDrop(r,O.cost);logRel(c,UT('ds.log.word',{a:O.cost}));
   if(dsMet(m)){const a=Math.round(Math.min(O.up,O.cap-R(m).aff));dsAdd(m,a,'ds.log.wordM');t=MSG('ds.word.m',{m:nameOf(m),a})}else{(G.heard=G.heard||{})[m]=1;t=MSG('ds.word.h',{m:nameOf(m)})}
   if(h&&dsMet(h.cid)&&R(h.cid).aff<O.cap){const a=Math.round(Math.min(O.top,O.cap-R(h.cid).aff));if(a>0){dsAdd(h.cid,a,'ds.log.wordM');t+=MSG('ds.word.t',{a})}}
   toast(MSG('ds.word',{n:nameOf(c),m:t}),4800);sfx.gift();save();UI.render();refreshSheet();
@@ -29945,7 +29956,7 @@ function fnRow(o){
 }
 ACT.fansWord=el=>{
   const o=el.dataset.cid,O=FNO(),m=fnOf(o);if(!m||fnWordNo(o))return;const r=R(o);let t;
-  r.fnW=dsSeason();setAff(r,r.aff-O.cost);logRel(o,UT('fans.log.word',{a:O.cost}));
+  r.fnW=dsSeason();askDrop(r,O.cost);logRel(o,UT('fans.log.word',{a:O.cost}));
   if(dsMet(m)){const a=Math.max(1,Math.round(Math.min(O.up,O.cap-R(m).aff)));setAff(R(m),R(m).aff+a);logRel(m,UT('fans.log.wordM',{o:nameOf(o),a}));t=MSG('fans.word.m',{n:nameOf(m),a})}
   else{(G.heard=G.heard||{})[m]=1;t=MSG('fans.word.h',{n:nameOf(m)})}
   toast(MSG('fans.word',{o:nameOf(o),l:fnTa(m,pick(LINES.fans.word))})+t,4800);sfx.gift();save();UI.render();refreshSheet();
@@ -31102,7 +31113,7 @@ function taintSell(cid,k){
   const box=taintSoldBox();box.m[cid]=(box.m[cid]||0)+q;
   G.silver+=rev;G.tSold=(G.tSold||0)+q;
   if(typeof alignEvilAcc==='function')alignEvilAcc(rev);
-  setAff(r,Math.max(0,r.aff-REQ_AFF.normal));r.dealT=G.turn;
+  askDrop(r,REQ_AFF.normal);r.dealT=G.turn;
   logRel(cid,UT('ta.log',{a:c.short,b:q,c:REQ_AFF.normal}));
   coinFx();
   return UT('ta.sold',{a:nameOf(cid),b:c.short,c:q,d:fmt(rev),e:REQ_AFF.normal});
@@ -31609,7 +31620,8 @@ ACT.facPick=el=>{
 };
 ACT.crWho=el=>{
   const i=+el.dataset.i,l=wsOn()&&G.ws.lines[i];if(!l)return;
-  pkOpen({title:UT('pk.t.cr'),lead:UT(wholeOn()?'wsl.pk':'pk.l.cr',{g:esc(wsName(l.r))}),multi:true,max:crMax(),sel:crMen(l).map(a=>a.id),items:crCands(l).map(pkAdept),ok:ids=>{const r=crSetMen(i,ids);toast(r.msg,4200);if(r.ok){sfx.tap();save()}UI.render();refreshSheet()}});
+  const k=crCands(l).some(pairOn)?UT(crPairOk(l.r)?'pk.kin.y':'pk.kin.n'):'';
+  pkOpen({title:UT('pk.t.cr'),lead:UT(wholeOn()?'wsl.pk':'pk.l.cr',{g:esc(wsName(l.r)),k}),multi:true,max:crMax(),sel:crMen(l).map(a=>a.id),items:crCands(l).map(pkAdept),ok:ids=>{const r=crSetMen(i,ids);toast(r.msg,4200);if(r.ok){sfx.tap();save()}UI.render();refreshSheet()}});
 };
 function pkCaptain(mode,sel,ok){pkOpen({title:UT('pk.t.crew',{m:NM('crew',mode)}),sel,items:idleCaptains(mode).map(pkCrew),ok})}
 ACT.vPick=()=>pkCaptain(UI.s.route.mode,UI.s.route.capt,id=>ACT.vCapt({dataset:{id}}));
@@ -31707,7 +31719,7 @@ const coreHeads=k=>Object.values(G.world.npcs).filter(n=>n.sp&&n.sp.t===3&&alive
 const coreHeadOK=k=>coreHeads(k).filter(n=>foundAff(n)>=COR().aff[k]);
 const coreHeadN=k=>COR().heads[k];
 const coreMaker=k=>coreHeads(k).find(n=>Math.round(foundAff(n))>=COR().make)||null;
-const coreMakeCost=n=>{const r=R(n.cid);setAff(r,Math.max(0,r.aff-COR().cost))};
+const coreMakeCost=n=>{const r=R(n.cid);askDrop(r,COR().cost)};
 const coreGemPick=()=>FRAGS.map(c=>rares().filter(x=>CAT_OF(x.k)===c).sort((a,b)=>a.v-b.v)[0]||null);
 const coreGemReady=()=>!coreS().gem&&coreGemPick().every(Boolean)&&!!coreMaker('right');
 const corePillReady=()=>!coreS().pill&&SMUG_ITEMS.every(i=>(contra()[i.k]||0)>=COR().smug)&&!!coreMaker('evil');
@@ -33783,7 +33795,8 @@ const PAIR_KINDS=['bro','dao','debt','mom','twin','lazy'];
 const pairOn=a=>!!(a&&a.kin);
 const pairSex=a=>CH(a.cid).gender==='f'?'f':'m';
 const pairWho=a=>UT('pair.'+(a.kin.st?'r':'c')+'.'+a.kin.k+'.'+pairSex(a));
-const pairTag=a=>a&&a.kin?' <span class="tag green">'+UT('pair.tag',{w:pairWho(a)})+'</span>':'';
+const pairTag=a=>a&&a.kin?' <span class="tag '+(pairLow(a)?'red':'green')+'">'+UT(pairLow(a)?'pair.tagLow':'pair.tag',{w:pairWho(a)})+'</span>':'';
+const pairLow=a=>termOf(a)&&termAff(a)<PRP().home;
 const pairAt=e=>adepts().find(a=>a.id===e.ad&&a.cid===e.cid);
 const pairTx=(s,a,k)=>s.replace(/\{n\}/g,nameOf(a.cid)).replace(/\{w\}/g,UT('pair.c.'+(k||a.kin.k)+'.'+pairSex(a)));
 function pairCan(a){
@@ -33794,7 +33807,7 @@ function pairCome(a,k){
   const o=a.kinOld;a.kin=o&&o.k===k?Object.assign({},o,{ev:G.turn}):{k,t:G.turn,ev:G.turn};delete a.kinOld;delete a.pairNo;
   logRel(a.cid,UT('pair.log.come',{w:pairWho(a)}));
 }
-function pairHome(a,keep){const w=pairWho(a);if(keep)a.kinOld=a.kin;delete a.kin;logRel(a.cid,UT('pair.log.home',{w}));return w}
+function pairHome(a,keep){const w=pairWho(a);if(keep)a.kinOld=a.kin;delete a.kin;delete a.kinW;logRel(a.cid,UT('pair.log.home',{w}));return w}
 const PAIR_EV={
   'show.bro':{o:['med','no']},'show.dao':{o:['gift','see']},'show.debt':{o:['pay','see']},'show.mom':{o:['eat','stop']},'show.twin':{o:['ask','see']},'show.lazy':{o:['dad','home']},
   fight:{on:p=>p.k==='bro'||p.k==='mom'||['dao','debt'].includes(p.k)&&!p.ok,o:['med','no']},
@@ -33815,7 +33828,12 @@ function pairStory(a){
 }
 function pairTick(log){
   const O=PRP(),put=t=>{pushNews(t);log.push(t)},L=adepts().filter(a=>termOf(a)&&a.cid);
-  L.filter(a=>a.kin&&termAff(a)<O.home).forEach(a=>put(NEWS('pair.home',{n:nameOf(a.cid),w:pairHome(a,true)})));
+  L.filter(a=>a.kin).forEach(a=>{
+    if(!pairLow(a)){delete a.kinW;return}
+    if(a.kinW===undefined){a.kinW=G.turn;put(NEWS('pair.warn',{n:nameOf(a.cid),w:pairWho(a),a:O.home}))}
+    else if(G.turn>a.kinW)put(NEWS('pair.home',{n:nameOf(a.cid),w:pairHome(a,true)}));
+  });
+  L.filter(a=>a.kinOld&&pairCan(a)).forEach(a=>{pairCome(a,a.kinOld.k);put(NEWS('pair.back',{n:nameOf(a.cid),w:pairWho(a)}))});
   if(faceEventQueue().some(e=>['pairAsk','pairEv','looEv'].includes(e.type)))return;
   const b=shuffle(L).find(pairCan);
   if(b){const used=L.filter(a=>a.kin).map(a=>a.kin.k),K=PAIR_KINDS.filter(k=>!used.includes(k));b.pairNo=G.turn+O.again;
@@ -33929,7 +33947,7 @@ function wslShip(){
   if(TURNRP)TURNRP.whole={v:Math.round(v),L:rp};
   W.last=stOf(v);W.sum=(W.sum||0)+v;if(v>0)addStone(W.last);
   const S=W.sv||(W.sv={});wslMains().forEach(r=>{S[r]=(S[r]||[]).concat([[need[r],got[r]||0]]).slice(-O.fa.win)});
-  wslDown().forEach(d=>{d.sv=d.m.map(r=>wslServed(r)?1:0);d.v=O.fa.main[d.sv[0]+d.sv[1]]+d.m.reduce((a,r,i)=>a+(d.sv[i]?wslDear(r):0),0);d.a=clamp(d.a+d.v,0,100)});
+  wslDown().forEach(d=>{d.sv=d.m.map(r=>wslServed(r)?1:0);d.v=O.fa.main[d.sv[0]+d.sv[1]]+d.m.reduce((a,r,i)=>a+(d.sv[i]?wslDear(r):0),0)*(d.s?O.fa.own:1);d.a=clamp(d.a+d.v,0,100)});
 }
 function wslFameAdd(r,v){
   shFameAdd(r,v*WSLO().fameGain);const F=WSO().fameAt.famous,x=(G.ws.fm||{})[r];wsFameClamp();
@@ -33939,11 +33957,18 @@ function wslRep(reps){
   const M={};let v=0;reps.forEach(r=>{if(r&&r.whole){v+=r.whole.v;r.whole.L.forEach(([k,q])=>{M[k]=(M[k]||0)+q})}});const L=Object.entries(M);
   return '<div class="card" style="margin-top:6px"><div class="row"><b class="small">'+UT('wsl.rep')+'</b>'+(v>0?'<b class="small" style="color:#b3261e">'+UT('wsl.repSum',{a:esc(stTxt(v))})+'</b>':'')+'</div>'+(L.map(([k,q])=>'<div class="row small" style="margin-top:3px"><span>'+goodImg(k)+' '+esc(xName(k))+'</span><span>× '+fmt(q)+'</span></div>').join('')||'<div class="tiny muted">'+UT('wsl.repNone')+'</div>')+'</div>';
 }
+function wslBust(d){
+  const n=npc(d.cid);if(n)delete n.shop;if(G.shop&&G.shop.st)delete G.shop.st[d.cid];
+  if(G.rel[d.cid])logRel(d.cid,UT('wsl.log.bust'));
+}
 function wslDownTick(put){
   const O=WSLO();wslMainFix();let left=wslDown().length;
+  if(!G.whole.own1){G.whole.own1=1;wslDown().forEach(d=>{if(d.s)d.a=Math.max(d.a,O.fa.risk)})}
   G.whole.down=wslDown().filter(d=>{
     const v={n:wslName(d)},n=d.cid&&npc(d.cid);
     if(d.cid&&!isShop(n)){put(NEWS('wsl.end',v));if(n&&G.rel[d.cid])logRel(d.cid,UT('wsl.log.end'));left--;return false}
+    if(d.s&&d.a<=0){left--;wslBust(d);put(NEWS('wsl.bust',{n:v.n,b:O.open.stone}));return false}
+    if(d.s&&d.a>O.fa.risk)delete d.lw;else if(d.s&&!d.lw){d.lw=1;put(NEWS('wsl.bustW',v))}
     if(d.a<=0&&!d.s&&left>1){left--;put(NEWS('wsl.leave',v));if(d.cid){(G.whole.no=G.whole.no||{})[d.cid]=G.turn+O.ban;logRel(d.cid,UT('wsl.log.quit'))}return false}
     if(d.a>=100&&d.lv<wslTop(d)){d.lv++;d.a=O.fa.up;put(NEWS('wsl.up',{n:v.n,l:UT('wsl.lv.'+d.lv)}))}
     return true;
@@ -34110,7 +34135,7 @@ ACT.wslOpenAsk=el=>{
   const a=adById(el.dataset.id);if(!a||!wslOpenOk(a))return;const no=wslOpenNo(a);if(no){toast(no);return}
   const l=adLine(a),K=[wslNowMain('good'),wslNowMain('gag')];if(!K[1].length)K[1]=wslMains('gag').slice(0,1);
   if(el.dataset.m)UI.s.wslM[+el.dataset.g]=el.dataset.m;else UI.s.wslM=K.map(L=>l&&L.includes(l.r)?l.r:L[0]);sfx.tap();
-  UI.showInfo(UT('wsl.op.t',{n:adName(a)}),'<div style="display:flow-root">'+portraitHtml(a.cid,56)+wslLine_(LINES.whole.openAsk)+'</div><div class="tiny muted" style="margin:4px 0">'+UT('wsl.op.pick')+'</div>'+(l?'<div class="notice tiny">'+UT('wsl.op.line',{g:esc(wsName(l.r))})+'</div>':'')+(a.kin?'<div class="notice tiny">'+UT('wsl.op.pair',{w:pairWho(a)})+'</div>':'')
+  UI.showInfo(UT('wsl.op.t',{n:adName(a)}),'<div style="display:flow-root">'+portraitHtml(a.cid,56)+wslLine_(LINES.whole.openAsk)+'</div><div class="tiny muted" style="margin:4px 0">'+UT('wsl.op.pick',{b:WSLO().open.stone})+'</div>'+(l?'<div class="notice tiny">'+UT('wsl.op.line',{g:esc(wsName(l.r))})+'</div>':'')+(a.kin?'<div class="notice tiny">'+UT('wsl.op.pair',{w:pairWho(a)})+'</div>':'')
     +'<div class="small bold" style="margin-top:6px">'+UT('wsl.op.main')+'</div>'+K.map((L,g)=>'<div class="tiny muted" style="margin-top:4px">'+UT('wsl.op.g'+g)+'</div>'+L.map(r=>'<div class="mkt-row '+(r===UI.s.wslM[g]?'on':'')+'" data-act="wslOpenAsk" data-id="'+a.id+'" data-g="'+g+'" data-m="'+r+'"><span class="small">'+goodImg(r)+' '+esc(wsName(r))+'</span></div>').join('')).join('')
     +'<div class="grid2" style="margin-top:6px"><button class="pixel-btn btn-gold" data-act="wslOpenGo" data-id="'+a.id+'">'+UT('btn.wslOpen',{b:coinHtml('stone',WSLO().open.stone)})+'</button><button class="pixel-btn" data-act="reqDone">'+UT('sup.no')+'</button></div>');
 };
@@ -34208,8 +34233,8 @@ document.addEventListener('input',e=>{if(e.target&&e.target.dataset&&e.target.da
 ACT.wslStop=el=>{const r=el.dataset.r,S=G.whole.stop;if(S[r])delete S[r];else S[r]=1;sfx.tap();toast(MSG(S[r]?'wsl.stop':'wsl.go',{g:wsName(r)}),2600);save();renderMarket()};
 ACT.wslQuota=()=>{G.whole.adj={};sfx.tap();toast(MSG('wsl.quota'),2400);save();renderMarket()};
 function wslDownHtml(d){
-  const F=WSLO().fa,v=d.v||0,s=d.a<=F.risk&&!d.s?'risk':v<0?(d.sv&&d.sv[0]+d.sv[1]?'dear':'none'):'';
-  return '<div style="'+rowSep+'"><div class="row"><span class="small">🏮 <b>'+esc(wslName(d))+'</b> <span class="tag '+(d.k==='own'?'gold':'gray')+'">'+UT('wsl.kind.'+(d.c?'clan':d.s?'open':d.p?'press':d.k))+'</span></span><span class="small" style="flex:none">'+UT('wsl.lv.'+d.lv)+'·'+UT('wsl.aff')+' <b'+(s==='risk'?' style="color:#b3261e"':'')+'>'+d.a+'</b>'+(v>0?' <span class="wslok">▲</span>':v<0?' <span class="wslno">▼</span>':'')+'</span></div>'
+  const F=WSLO().fa,v=d.v||0,s=d.a<=F.risk?d.s?'bust':'risk':v<0?(d.sv&&d.sv[0]+d.sv[1]?'dear':'none'):'';
+  return '<div style="'+rowSep+'"><div class="row"><span class="small">🏮 <b>'+esc(wslName(d))+'</b> <span class="tag '+(d.k==='own'?'gold':'gray')+'">'+UT('wsl.kind.'+(d.c?'clan':d.s?'open':d.p?'press':d.k))+'</span></span><span class="small" style="flex:none">'+UT('wsl.lv.'+d.lv)+'·'+UT('wsl.aff')+' <b'+(s==='risk'||s==='bust'?' style="color:#b3261e"':'')+'>'+d.a+'</b>'+(v>0?' <span class="wslok">▲</span>':v<0?' <span class="wslno">▼</span>':'')+'</span></div>'
     +'<div class="tiny">'+wslMainHtml(d.m,d.sv)+'</div>'+(s?'<div class="tiny" style="color:#b3261e">'+UT('wsl.st.'+s)+'</div>':'')+'</div>';
 }
 function renderWhole(){
@@ -34569,12 +34594,33 @@ function affNote(r,t){
 function affForce(r){let e=DN_WAIT.get(r);if(!e){e={d:0,x:'',y:G.year,m:G.month};(r.dn=r.dn||[]).push(e);DN_WAIT.set(r,e)}e.d=100}
 {const _l=logRel;logRel=function(cid,text){const z=_l.apply(this,arguments);affNote(R(cid),text);return z}}
 {const _p=syncPeaks;syncPeaks=function(){const z=_p.apply(this,arguments);if(G&&G.rel)Object.values(G.rel).forEach(r=>{if(r.dn&&r.aff>=r.peak)delete r.dn});return z}}
+{const _a=askDrop;askDrop=function(r){const z=_a.apply(this,arguments),e=DN_WAIT.get(r);if(e){DN_WAIT.delete(r);r.dn=r.dn.filter(q=>q!==e);if(!r.dn.length)delete r.dn}return z}}
+const askTxt=t=>/^(請託「|遞出申請「|開口請他「|調給你「|替你代售「|替你在黑市脫手「|替你收走魔蝕原料「|替你打點海賊山賊|替你美言|替你捎話|請他牽頭，|開爐替老爹煉)/.test(String(t||''));
+const logCut=l=>{const m=/(?:好感|交情)\s*[-−－]\s*(\d+)/.exec(l.t);return m?+m[1]:0};
+const logFoe=(r,l)=>{const n=G.year*36+(G.month-1)*3+G.cycle-1-(G.turn-r.enemyT),a=l.y*36+(l.m-1)*3+l.c-1;return a===n||a===n-1};
+function askMend(){
+  if(!G||!G.rel)return;syncPeaks();const free=[];
+  Object.keys(G.rel).forEach(cid=>{
+    const r=G.rel[cid],gap=(r.peak||0)-r.aff;if(!(gap>0)||r.lockAff)return;
+    const was=grudge(cid);let a=0,o=0;
+    if(r.dn)r.dn.forEach(e=>{if(askTxt(e.x))a+=e.d;else o+=e.d});
+    else{const L=r.log||[];if(!was||r.enemyT===undefined||!L.some(l=>logFoe(r,l)&&askTxt(l.t)))return;L.forEach(l=>{if(askTxt(l.t))a+=logCut(l);else o+=logCut(l)})}
+    if(!a)return;
+    r.peak=r.aff+Math.min(gap,Math.max(gap-a,o));r.dn=(r.dn||[]).filter(e=>!askTxt(e.x));
+    if(was&&!grudge(cid)){delete r.enemyT;delete r.enemyAff;delete r.clanT;free.push(cid);logRel(cid,UT('why.log.free'))}
+  });
+  const fam=new Set(free.map(c=>CH(c).fam).filter(Boolean));
+  Object.entries(G.clan||{}).forEach(([fid,x])=>{
+    if(x.why!=='foe'||!fam.has(fid)||Object.keys(G.rel).some(c=>CH(c)&&CH(c).fam===fid&&grudge(c)))return;
+    if(x.held>0)G.silver+=x.held;delete G.clan[fid];
+  });
+}
+{const _m=migrateSave;migrateSave=function(){const z=_m.apply(this,arguments);askMend();return z}}
 function whyOld(r){
-  const L=r.log||[],cut=l=>{const m=/(?:好感|交情)\s*[-−－]\s*(\d+)/.exec(l.t);return m?+m[1]:0};
+  const L=(r.log||[]).filter(l=>!askTxt(l.t)),cut=logCut;
   const best=L.filter(l=>cut(l)>0).sort((a,b)=>cut(b)-cut(a))[0];if(best&&cut(best)>=10)return best;
   if(r.enemyT!==undefined){
-    const n=G.year*36+(G.month-1)*3+G.cycle-1-(G.turn-r.enemyT),at=l=>l.y*36+(l.m-1)*3+l.c-1;
-    const s=L.filter(l=>(at(l)===n||at(l)===n-1)&&!/(好感|交情)\s*\+/.test(l.t)).pop();if(s)return s;
+    const s=L.filter(l=>logFoe(r,l)&&!/(好感|交情)\s*\+/.test(l.t)).pop();if(s)return s;
   }
   return best||null;
 }
@@ -34599,28 +34645,30 @@ const wmBonus=k=>{const w=wmWife(),B=WMO().wife[w];return B?B[k]:0};
 const wmCan=a=>!!a&&!a.temp&&!!a.cid;
 const wmL=()=>wmWife()?adFixed().filter(a=>a.wm):[];
 const wmMen=()=>wmL().filter(a=>!(a.eta>0)&&!(a.rest>0)&&!a.sie&&!a.bye&&!(G.adStop&&!a.debt));
-const wmKinds=()=>[...new Set(G.ws.lines.map(l=>l.r))].filter(r=>r&&!['plain','demon'].includes(wsKind(r))&&crGrade(r)!=='fine'&&(crGrade(r)!=='gag'||crGags().includes(r)));
+const wmLines=()=>G.ws.lines.map((l,i)=>i).filter(i=>{const r=G.ws.lines[i].r;return r&&!['plain','demon'].includes(wsKind(r))&&crGrade(r)!=='fine'&&(crGrade(r)!=='gag'||crGags().includes(r))});
 const wmBat=(r,a)=>crBatch(r)*((UP_BASE[r]&&!crFine(a)?ODDS.whole.slow:1)+(pairOn(a)&&crPairOk(r)?UP_BASE[r]?ODDS.whole.slow:1:0));
 const wmOut=(r,a)=>wmBat(r,a)*(1-crFail(r,a))*(wsRec(r).y*(1+wmBonus('make'))+(crGrade(r)==='gag'?0:CRO().extra[crWife()]||0))*wsGloomMul();
 const wmOwnUse=k=>G.ws.lines.filter(l=>l.r&&wsKind(l.r)!=='plain'&&crMen(l).length).reduce((s,l)=>s+wsRec(l.r).m.reduce((b,[x,q])=>b+(x===k?q:0),0)*crRate(l),0);
 function wmPlan(after){
-  const men=wmMen(),o={jobs:[],raw:men,make:0,out:{},use:{}};if(!men.length||!wsOn())return o;
-  let n=Math.round(men.length*wmS().mk/100);if(n<=0)return o;
-  const K=wmKinds(),left={},room={},own={},need={},sv=1-wsBantoBonus(),used=new Set();
-  K.forEach(r=>{
-    wsRec(r).m.forEach(([k])=>{if(left[k]===undefined)left[k]=wsAvail(k)-(after?0:wmOwnUse(k))});
-    room[r]=crRoom(r);own[r]=G.ws.lines.filter(l=>l.r===r&&crMen(l).length).reduce((s,l)=>s+crRate(l)*wsRec(r).y,0)+Math.max(0,goodHave(r))/WMO().keep;
-    const s=shOf(r);need[r]=Math.max(.3,wholeOn()?wslLine(r):s?crFlow(s):0);
-  });
-  const cov=r=>(own[r]+(o.out[r]||0))/(need[r]+wmOwnUse(r)+(o.use[r]||0));
-  const put=(a,L)=>{
-    const r=L.filter(r=>room[r]-(o.out[r]||0)>=1&&wsRec(r).m.every(([k,q])=>left[k]>=q*wmBat(r,a)*sv-1e-9)).sort((x,y)=>cov(x)-cov(y))[0];if(!r)return false;
-    const b=wmBat(r,a)*wsGloomMul()*sv;wsRec(r).m.forEach(([k,q])=>{left[k]-=q*b;o.use[k]=(o.use[k]||0)+q*b});
-    o.out[r]=(o.out[r]||0)+wmOut(r,a);o.jobs.push({r,a});used.add(a);n--;return true;
+  const men=wmMen(),o={jobs:[],raw:men,w:{},make:0,by:{},out:{},use:{}};if(!men.length||!wsOn())return o;
+  const n=Math.round(men.length*wmS().mk/100),K=wmLines();if(n<=0||!K.length)return o;
+  const left={},room={},sv=(1-wsBantoBonus())*wsGloomMul(),R=i=>G.ws.lines[i].r,J={};
+  const T=men.filter(crFine).concat(men.filter(a=>!crFine(a))).slice(0,n),free=T.map(()=>1),Q=T.map((_,k)=>n-1-k);
+  K.forEach(i=>{const r=R(i);room[r]=crRoom(r);wsRec(r).m.forEach(([k])=>{if(left[k]===undefined)left[k]=wsAvail(k)-(after?0:wmOwnUse(k))})});
+  const E=1e-6,q=n/K.length/WMO().cut;let act=K.filter(i=>room[R(i)]>=1),rem=n;
+  const give=i=>{
+    let y=Math.min(q,rem);const r=R(i),M=wsRec(r).m;
+    for(const t of UP_BASE[r]?T.keys():Q){
+      if(y<E)break;if(free[t]<E)continue;const a=T[t],b=wmBat(r,a)*sv,w=wmOut(r,a);
+      const lim=Math.max(0,Math.min((room[r]-(o.out[r]||0))/Math.max(E,w),...M.map(([k,m])=>left[k]/Math.max(E,m*b)))),x=Math.min(y,free[t],lim);
+      if(x>0){free[t]-=x;y-=x;rem-=x;M.forEach(([k,m])=>{left[k]-=m*b*x;o.use[k]=(o.use[k]||0)+m*b*x});o.out[r]=(o.out[r]||0)+w*x;o.by[i]=(o.by[i]||0)+w*x;
+        const j=J[i+'|'+t]=J[i+'|'+t]||{i,r,a,x:0};j.x+=x}
+      if(lim<=x+E&&y>E)return false;
+    }
+    return true;
   };
-  const good=K.filter(r=>crGrade(r)==='good'),rest=K.filter(r=>crGrade(r)!=='good'),run=(M,X,Y)=>M.forEach(a=>{if(n>0)put(a,X)||put(a,Y)});
-  run(men.filter(crFine),good,rest);run(men.filter(a=>!crFine(a)),rest,good);
-  o.raw=men.filter(a=>!used.has(a));o.make=used.size;return o;
+  for(let g=K.length*(WMO().cut+2);g>0&&rem>E&&act.length;g--)act=act.filter(i=>rem<=E||give(i));
+  o.jobs=Object.values(J);o.make=n-rem;T.forEach((a,t)=>{o.w[a.id]=free[t]<.02?0:free[t]});o.raw=men.filter(a=>o.w[a.id]!==0);return o;
 }
 let WM_C={k:'',p:null};
 function wmNow(){
@@ -34629,11 +34677,12 @@ function wmNow(){
   if(WM_C.k!==k)WM_C={k,p:wmPlan()};return WM_C.p;
 }
 const wmMake=r=>{const p=wmNow();return p&&p.out[r]||0};
+const wmBy=i=>{const p=wmNow();return p&&p.by[i]||0};
 const wmUse=k=>{const p=wmNow();return p&&p.use[k]||0};
 let WM_JOB=null;
 function wmMakeTurn(){
   const out={raw:0,made:0};WM_JOB=null;if(!wmL().length)return out;
-  const P=wmPlan(true),S=wmS(),A=S.am||(S.am={}),U=S.au||(S.au={});WM_JOB={g:G,s:new Set(P.jobs.map(j=>j.a.id))};
+  const P=wmPlan(true),S=wmS(),A=S.am||(S.am={}),U=S.au||(S.au={});WM_JOB={g:G,w:P.w};
   Object.entries(P.use).forEach(([k,q])=>{U[k]=(U[k]||0)+q;const n=Math.floor(U[k]+1e-9);if(n>0){U[k]-=n;wsTake(k,n,G.ws);out.raw+=(COMM_MAP[k].cult?cultPrice(k):COMM_MAP[k].base)*n}});
   Object.entries(P.out).forEach(([r,q])=>{
     A[r]=(A[r]||0)+q;const n=Math.min(Math.floor(A[r]+1e-9),Math.max(0,crRoom(r)));A[r]=Math.min(A[r]-n,q+1);if(n<=0)return;
@@ -34643,13 +34692,13 @@ function wmMakeTurn(){
   return out;
 }
 const wmGoods=()=>COMM.filter(c=>c.cult&&!c.demon&&c.line===G.sysKey&&c.cls==='修仙原料'&&(!WMO().isle.includes(c.id)||homeRegion()===TIDE_ISLE)).map(c=>c.name);
-function wmRaw(men){
-  const O=WMO(),bag={};let cost=0;if(adFree()<=0)return {bag,cost};
+function wmRaw(men,w){
+  const O=WMO(),bag={},wt=a=>w&&w[a.id]!==undefined?w[a.id]:1;let cost=0;if(adFree()<=0)return {bag,cost};
   const GL=wmGoods(),use={},lack={};
   GL.forEach(g=>{const b=COMM_MAP[g].base,u=fetchUse(g);use[g]=u*b;lack[g]=Math.max(0,u*O.keep-((G.xinv||{})[g]||0))*b});
   [0,1].forEach(f=>{
     const P=men.filter(a=>(adIsFound(a)?1:0)===f);if(!P.length)return;
-    const V=P.reduce((s,a)=>s+O.v[G.sysKey][f]+(pairOn(a)?O.v[G.sysKey][0]:0),0)*(1+wmBonus('raw'));cost+=P.length*O.cost[G.sysKey][f];
+    const V=P.reduce((s,a)=>s+wt(a)*(O.v[G.sysKey][f]+(pairOn(a)?O.v[G.sysKey][0]:0)),0)*(1+wmBonus('raw'));cost+=P.reduce((s,a)=>s+wt(a),0)*O.cost[G.sysKey][f];
     const L=GL.filter(g=>f||!O.rare.includes(COMM_MAP[g].id)),sum=X=>L.reduce((s,g)=>s+(X?X[g]:1),0),W=sum(lack)>0?lack:sum(use)>0?use:null,T=sum(W);
     L.forEach(g=>{const v=V*(W?W[g]:1)/T;if(v>0)bag[g]=(bag[g]||0)+v/COMM_MAP[g].base});
   });
@@ -34673,7 +34722,7 @@ function wmSync(){
   wmGift().forEach(x=>{if(!stCan(stOf(x.c))){poor=true;return}addStone(-stOf(x.c));setAff(R(x.a.cid),(R(x.a.cid).aff||0)+x.d);gift+=x.c;n++});
   const r=_t.apply(this,arguments);
   if(wmL().length){
-    const S=wmS(),A=S.acc||(S.acc={}),men=WM_JOB&&WM_JOB.g===G?wmMen().filter(a=>!WM_JOB.s.has(a.id)):wmPlan().raw,X=wmRaw(men),got={};WM_JOB=null;
+    const S=wmS(),A=S.acc||(S.acc={}),w=WM_JOB&&WM_JOB.g===G?WM_JOB.w:wmPlan().w,men=wmMen().filter(a=>w[a.id]!==0),X=wmRaw(men,w),got={};WM_JOB=null;
     if(men.length&&X.cost>0&&!stCan(stOf(X.cost)))poor=true;
     else if(X.cost>0){
       addStone(-stOf(X.cost));cost=X.cost;
@@ -34692,22 +34741,23 @@ function wmSync(){
   if(a.wm)h=h.replace(/<button(?![^>]*\bdisabled\b)/g,'<button disabled').replace('class="irow"','class="irow wm-off"');
   const i=h.lastIndexOf('</div>');return h.slice(0,i)+b+h.slice(i);
 }}
-const wmN=q=>q>=1?UT('wm.n',{n:Math.round(q)}):UT('wm.slow',{t:Math.max(2,Math.round(1/q))});
-function wmLineTxt(r){const q=wmMake(r);return q>0?'<div class="tiny" style="color:#1f6b3a">'+UT(q>=1?'wm.line':'wm.lineS',{n:wmN(q)})+'</div>':''}
+const wm1=q=>q>=9.95?Math.round(q):Math.max(.1,Math.round(q*10)/10);
+const wmN=q=>UT('wm.n',{n:wm1(q)});
+function wmLineTxt(i){const q=wmBy(i);return q>0.02?'<div class="tiny" style="color:#1f6b3a">'+UT('wm.line',{n:wmN(q)})+'</div>':''}
 function wmCard(){
   const w=wmWife();if(!w)return '';
-  const S=wmS(),L=wmL(),all=adFixed().filter(wmCan),P=wmPlan(),X=wmRaw(P.raw),busy=L.filter(a=>termOf(a)),g=wmGift().reduce((s,x)=>s+x.c,0),f=L.filter(crFine).length;
+  const S=wmS(),L=wmL(),all=adFixed().filter(wmCan),P=wmPlan(),X=wmRaw(P.raw,P.w),rawN=wmMen().length-P.make,g=wmGift().reduce((s,x)=>s+x.c,0),f=L.filter(crFine).length;
   let h='<div class="card" id="wm-card"><div class="row"><b class="small">'+UT('wm.t')+'</b><span class="tiny">'+(L.length?UT('wm.count',{n:L.length,f,q:L.length-f}):UT('wm.nobody'))+'</span></div><div class="tiny muted">'+UT('wm.wife.'+w)+'</div>'
     +'<div class="grid2" style="margin-top:4px"><button class="pixel-btn btn-sm" data-act="wmAll" data-k="1"'+(L.length>=all.length?' disabled':'')+'>'+UT('btn.wmAll')+'</button><button class="pixel-btn btn-sm" data-act="wmAll" data-k=""'+(L.length?'':' disabled')+'>'+UT('btn.wmNone')+'</button></div>';
   if(!L.length)return h+'</div>';
   const list=o=>Object.entries(o).filter(([,q])=>q>0.02).sort((a,b)=>b[1]*COMM_MAP[b[0]].base-a[1]*COMM_MAP[a[0]].base).map(([k,q])=>'<div class="row tiny"><span>'+goodImg(k)+' '+esc(xName(k))+'</span><span>'+wmN(q)+'</span></div>').join('');
-  h+='<div class="row small" style="margin-top:6px"><span>'+UT('wm.raw',{n:P.raw.length})+'</span><span>'+UT('wm.make',{n:P.make})+'</span></div>'
+  h+='<div class="row small" style="margin-top:6px"><span>'+UT('wm.raw',{n:rawN>.05?wm1(rawN):0})+'</span><span>'+UT('wm.make',{n:P.make>.05?wm1(P.make):0})+'</span></div>'
     +stepRow('<input id="wm-mk" type="range" min="0" max="100" step="10" value="'+S.mk+'" data-chg="wmMk">','wm-mk',S.mk<=0,S.mk>=100)
     +(P.raw.length?'<div class="tiny bold" style="margin-top:3px">'+UT('wm.rawT')+'</div>'+(list(X.bag)||'<div class="tiny muted">'+UT('wm.full')+'</div>'):'')
-    +(P.make?'<div class="tiny bold" style="margin-top:3px">'+UT('wm.makeT')+'</div>'+list(P.out):S.mk>0?'<div class="tiny muted" style="margin-top:3px">'+UT('wm.noLine')+'</div>':'')
+    +(P.make>0?'<div class="tiny bold" style="margin-top:3px">'+UT('wm.makeT')+'</div>'+list(P.out):S.mk>0?'<div class="tiny muted" style="margin-top:3px">'+UT('wm.noLine')+'</div>':'')
     +'<div class="row tiny" style="margin-top:3px"><span>'+UT('wm.cost')+'</span><b>'+stTxt(Math.round(X.cost/10)*10)+'</b></div>'
     +'<div class="small bold" style="margin-top:8px">'+UT('wm.affT')+'</div><div class="wm-3">'+[60,80,0].map(v=>'<button class="pixel-btn btn-sm'+(S.aff===v?' btn-gold':'')+'" data-act="wmAff" data-v="'+v+'">'+UT('btn.wmAff.'+v)+'</button>').join('')+'</div>'
-    +(S.aff?'<div class="row tiny" style="margin-top:3px"><span>'+UT('wm.cost')+'</span><b>'+stTxt(Math.round(g/10)*10)+'</b></div>':'<div class="tiny" style="margin-top:3px;color:#b3261e">'+UT('wm.affNo')+'</div>');
+    +(S.aff?'<div class="row tiny" style="margin-top:3px"><span>'+UT('wm.cost')+'</span><b>'+stTxt(Math.round(g/10)*10)+'</b></div>'+(S.aff<PRP().home&&L.some(a=>a.kin||a.kinOld)?'<div class="tiny" style="color:#b3261e">'+UT('wm.affKin')+'</div>':''):'<div class="tiny" style="margin-top:3px;color:#b3261e">'+UT('wm.affNo')+'</div>');
   return h+'</div>';
 }
 function wmPut(a,on){if(on){if(a.wm||!wmCan(a))return;crOff(adLine(a),a.id);a.job=null;a.why='';a.wm=1}else delete a.wm}
