@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金丹事情</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="read">
+<header class="bar">
+  <a class="bar-btn" href="index.html">目錄</a>
+  <span class="bar-t" id="bar-t"></span>
+  <button class="bar-btn" id="set-btn" aria-expanded="false" aria-controls="set">設定</button>
+</header>
+<div class="set" id="set" hidden>
+  <div><span>字級</span><button data-size="-1" aria-label="字小一點">小</button><button data-size="1" aria-label="字大一點">大</button></div>
+  <div><span>底色</span><button data-theme="paper">紙色</button><button data-theme="night">夜色</button></div>
+  <div><span>名詞底線</span><button data-terms="on">顯示</button><button data-terms="off">關閉</button></div>
+</div>
+<main class="page">
+  <p class="ch-no" id="ch-no"></p>
+  <h1 id="ch-title"></h1>
+  <article id="text"></article>
+  <nav class="pn" id="pn" aria-label="上一章與下一章"></nav>
+</main>
+<div class="card-bd" id="card-bd" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="card-name">
+    <div id="card-img"></div>
+    <div class="card-tx"><h2 id="card-name"></h2><p id="card-text"></p></div>
+    <button class="card-x" id="card-x" aria-label="關閉">✕</button>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/read.js"></script>
+</body>
+</html>
