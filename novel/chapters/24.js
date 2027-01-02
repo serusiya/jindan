@@ -60,7 +60,11 @@ CHAPTER({
 
 我手上的筷子停住了。
 
-「你那時候急，急得像火燒房子。」他說，「我從來沒有看你那樣過，你連錢都沒有講，把銀票整疊塞給我，說，快去，快回，三天之內就要。我換了六匹馬，到了唐家，他們拿給我，封得好好的。我連夜往回趕，第三天天黑的時候，在[[黑松]]林邊上，馬跛了。」
+「你那時候，帖子都發出去了。」他說，「六月二十八，請全東嶺來吃你的結丹酒。菜訂了，戲班子也訂了，訂完了才想起來，還沒有買丹。」
+
+老爹咳了一聲。
+
+「你叫我快去快回，三天之內就要。還交代我，唐家開多少，都要講到七折。」老許說，「我講下來了。唐家的人說，七折可以，不附驗丹的單子。我想，唐家的東西，還要驗什麼。我換了六匹馬，連夜往回趕，第三天天黑的時候，在[[黑松]]林邊上，馬跛了。」
 
 「有個人從林子裡走出來，說，樹底下有茶，喝一碗再走。」
 
@@ -94,7 +98,7 @@ CHAPTER({
 
 「陳年的事，」老爹拿起酒罈，替他滿上，「我都忘了，你還記得那麼清楚做什麼。」
 
-他又說忘了。我轉過頭看他。燈光底下，他的臉還是三十幾歲人的身架、五十歲人的皺紋，笑得很自然。可是他倒酒的時候，倒得太滿了，酒漫出來，流過桌面，他沒有發覺。
+他又說忘了。我轉過頭看他。燈光底下，他還是三十幾歲人的身架、五十歲人的皺紋，笑得很自然。可是他倒酒的時候，倒得太滿了，酒漫出來，流過桌面，他沒有發覺。
 
 老許一口氣喝乾，把碗重重放在桌上。他醉得厲害了，臉漲得通紅，忽然又激動起來。
 
@@ -102,7 +106,7 @@ CHAPTER({
 
 「什麼？」我說。
 
-「我在山下看著！」老許站起來，搖搖晃晃的，兩隻手比劃著，「丹是假的，裡面全是髒東西，換了別人，早就完了！可是他撐著，硬撐著，光都出來了，金的！我親眼看見的！就差那麼一點點，就要成了！」
+「我坐在第三桌，看著！」老許站起來，搖搖晃晃的，兩隻手比劃著，「丹是假的，裡面全是髒東西，換了別人，早就完了！可是他撐著，硬撐著，光都出來了，金的！我親眼看見的！就差那麼一點點，就要成了！」
 
 他一巴掌拍在桌上。
 
@@ -206,6 +210,7 @@ CHAPTER({
 
 > 五月二十，雨。
 > 收：竹葉青一罈，灑了半罈。老許一位，留在店裡幫忙看貨，供吃住。
+> 支：靈石兩塊，還是桌腳。桌子只有四隻腳，已經墊了五塊。
 > 舊帳：老許，靈石三百塊。爹說不必。我也寫了不必，寫了三次才寫下去。
 > 查出：換丹的人，莫勘行，百蠱寨。
 > 另有一人，隔壁山頭，炸爐。姓名不詳。
@@ -216,7 +221,7 @@ CHAPTER({
   terms: {
     "丘六安": {"text": "陶記山鋪的夥計。接得住人，也接得住酒罈。", "img": "data:image/png;base64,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"},
     "老許": {"text": "從前開丹鋪，是陶家仙鋪最大的一家下游。"},
-    "護法丹": {"text": "衝關的時候吃的丹，用來護住心脈。"},
+    "護法丹": {"text": "衝關的時候吃的丹，用來護住靈根。"},
     "黑松": {"text": "東嶺的城，城外的松林綿延幾十里。百蠱寨藏在裡面。"},
     "莫勘行": {"text": "百蠱寨的寨主，金丹修為。"}
   }

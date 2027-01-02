@@ -1,181 +1,194 @@
 CHAPTER({
   vol: "第三卷　仙鋪",
   no: "第三十二章",
-  title: "藥箱",
+  title: "倒賠",
 
   text: `
-老槐樹底下還是那張桌子，那把茶壺，那支秤。
+正月十八，天氣很好。老爹換了乾淨的袍子，把那包松子夾在胳肢窩底下，正要出門，門被人一腳踢開了。
 
-[[莫勘行]]坐在老地方剝松子。他看見我們從路的那一頭走過來，看見老爹走在前面，手上的那一粒就沒有再剝下去。
+然後鵝叫了。
 
-這一段路老爹走得很慢。他現在一步可以跨出去三丈，可是他一步一步走，像從前扶著牆走路的時候那樣，每一步都先踩穩了。
+那是掃帚訂的新樣子，拾釘剛做好第一個，塞在門口的腳墊底下試聲音。沒有擦腳的人踩上去，就會叫。這一隻她調得特別兇。
 
-走到桌子前面，兩個人隔著一張桌子站著，誰也沒有說話。
+等我們把耳朵放開，門口躺著三個穿黑衣服的年輕人，疊在一起。
 
-十五年前，一個是東嶺最大的仙鋪的老闆，一個是林子裡出來賣藥的。現在一個穿著袍子，袍子是借來的尺寸，一個穿著灰布衣裳，肘上又多了一塊補丁。
+「有人受傷嗎？」老爹問。
 
-「你老了。」莫勘行說。
-
-「我築基了。」老爹說，「去年還要更老。」
-
-他把那包松子放在桌上，打開。莫勘行低頭看了看。
-
-「剝壞了三粒。」他說。
-
-「手勁沒有抓好。」老爹說。
+「沒有！」最底下那一個說。
 
 ***
 
-茶還是那種茶。
+他們花了一點工夫才站好。
 
-莫勘行倒了三杯，我的那一杯，他放得離我遠一點，大概是體諒我。老爹坐下來，看著他面前的那一杯。
+帶頭的十八、九歲，下巴剛長出幾根鬍子，腰上掛著百蠱寨的牌子。他拍掉身上的灰，把腰一挺，手按在刀柄上，從袖子裡拿出一張紙，清了清喉嚨。
 
-去年他跟我說過，不要喝茶。
+「少裝傻！」他看著紙唸，「我們[[莫勘行]]莫寨主聽說，你家老頭子的修為又回來了。特地叫我們來提醒一句，當年那點破事，不要到處亂說。不然，明天全城都會知道，你們鋪子賣假貨！」
 
-他把杯子端起來，喝了一口，又喝了一口，喝完了，把杯底朝下，給莫勘行看。
+唸完了，他把紙翻過來，看看背面還有沒有。
 
-「好茶。」他說，「有一點苦。」
+[[丘六安]]把扁擔放下來了。老許躲到米倉裡去了。老爹本來要說話，我拉了拉他的袖子。
 
-「放久了。」莫勘行說。
+我聽到一句我很想聽的話。
 
-我的手心全是汗。我盯著老爹的臉，在心裡數，一、二、三，數到二十，他還是好好的，還伸手去拿松子吃。丘六安站在馬車旁邊，扁擔握得緊緊的，也在數，他的嘴唇在動，數得比我慢。
+「你等一下。」我說。我把帳本打開，磨了墨，「我記一記。你說的，是哪一件破事？」
 
-「不用數了。」莫勘行說，「只是茶。」
+「你會不曉得？」
 
-「我知道。」老爹說，「你想害我，不會用第二次一樣的東西。你這個人做生意，不重複。」
+「我們家破事很多。」我說，「你不說清楚，我怎麼曉得哪一件不要說？萬一說錯了，你回去也不好交代。」
 
-這句話聽起來像在罵人，又像在誇人。莫勘行沒有接，他替老爹又倒了一杯。
+他想了想，覺得有道理。
 
-我坐不住了。我從正月十八坐車坐到現在，路上想好了，這一次換我安靜，讓他們兩個自己算。可是他們坐在那裡喝茶，說松子，說天氣，說黑松的路比從前難走。我聽得胸口發悶。十五年，一道雷，一條咬爛的手巾，在這張桌子上，好像誰都不打算先拿出來。
+「就是護法丹那一件。」他說。
 
-「爹。」我說。
+「哪一年？」
 
-老爹把杯子放下了。
+「那一年六月。」他說，「在黑松林，把丹換掉的那一件。」
 
-「還清，」他說，「你去後面看看，白蘆那家人過得好不好。你不是帶了糖？」
+「誰換的？」
 
-「我想聽。」
+「我們寨主啊！」
 
-「我知道。」老爹說，「你去年有一句話沒有問我。你今天再讓我一次，等一下我自己說。」
+「換成什麼？」
 
-我看看他，又看看莫勘行。
+「掃爐底的渣子！」他越說越大聲，「搓成一顆！我師叔搓的！」
 
-我站起來，抱著那包糖走了。
+我把最後一個字寫完，吹乾，轉過去給他看。
 
-***
+「你看看，有沒有寫錯？」
 
-樹後面那條小路比我想的長。
+他湊過來，一個字一個字唸了一遍，點點頭。
 
-走到底，是一片開出來的地，二十幾間木屋，菜園子，曬衣服的竿子，一口井。一個老太太在井邊洗菜，旁邊蹲著一隻很大的蜈蚣，替她把爛掉的葉子一片一片挑出來。老太太說，牠挑得比媳婦乾淨。
+「那請在這裡按個手印。」我說。
 
-白蘆那一家住在第三間。小的那個又長高了，已經不躲人，他帶我去看他的蠱，真的胖胖的，養在竹筒裡，名字叫小米。
+他按了。
 
-「牠會捉蚊子，」他說，「可是牠現在吃太飽，都是蚊子自己走掉。」
-
-我把糖分給他們。孩子們圍過來，一人一顆，有一個拿了糖沒有吃，用紙包起來，放進口袋。我問他怎麼不吃，他說他以前住的地方也有糖，吃完了就沒有了。
-
-我在那裡坐了一會兒，把剩下的半包都塞給他。
-
-從木屋那邊看過去，樹的縫隙裡，剛好看得見老槐樹。太遠了，聽不見。我看見老爹坐得很直，在說話。他說得不長，大概只有兩、三句。說完以後，他站起來，往後退了一步，彎下腰。
-
-老爹對著莫勘行，彎下腰去。
-
-我手上的糖紙掉在地上。
-
-我從來沒有看過他對誰這樣。債主上門的時候沒有，柳千桃開會的時候沒有，元嬰的觀主走進棚子，滿棚的人都彎腰，他那天不在，可是我曉得，他在也不會。他躺在床上的那幾年，頭都抬不起來，也沒有低過頭。
-
-莫勘行坐在那裡沒有動。風吹過來，老槐樹還沒有發芽，枝條碰著枝條，響了一陣。
-
-我開始往回跑。
+旁邊那兩個的臉，慢慢地，都變了顏色。
 
 ***
 
-我跑到的時候，老爹已經直起身來了。
+「現在我們來算。」我說。
 
-「藥是真的。」他說。
+我把算盤拿出來。我很久沒有這麼高興過了。
 
-這句話是對我說的。他看著我，臉上沒有笑，也沒有躲。
+「門，韋姑娘，我是說，我太太修的，一腳踢裂兩條縫，一百兩。賣糕的大嬸剛才在買米，嚇得坐在地上，壓扁了四十個糕，糕是銅錢，另外算，四百文。」我撥得很快，「還有你剛才在門口喊，說我們鋪子賣假貨。你喊的時候，街上有二十三個人，我數過了。」
 
-「那一年，他挑了一擔藥，走到我們店門口。」老爹說，「滿街的人都在看。他把藥擺在我的櫃檯上，說，陶掌櫃，你的眼睛東嶺第一，你說一句話，這藥就送得進去。我打開來聞了一聞。」他停了一下，「我一聞就曉得，是真的。用料很重，火候很好，我這一輩子沒有聞過那麼好的藥。」
+「你們本來就是賣假貨的！」他漲紅了臉，「你們賣假的鵝！」
 
-「那你為什麼……」
+「對啊。」拾釘從工房裡探出頭來，「真的鵝不歸我做。」
 
-「我說，這是假的。」老爹說。
+「我們單子上寫得很清楚，」我說，「假鵝一隻。你說我們賣假貨，那是說對了。可是你說得像在罵人，所以還是要賠，名聲二千四百兩。」
 
-我站在那裡，喘得很厲害，也不曉得是不是因為跑太快。
+「哪有這樣算的！」
 
-從去年五月開始，我心裡有一本帳，左邊是莫勘行，右邊是我爹。左邊寫滿了，右邊是空白的，所以我每天晚上都睡得著。現在老爹自己走過來，在右邊寫了一行字。
+「一共二千五百兩。」我把算盤推過去，「不賠也可以。這一張，我貼到門口去。」
 
-「他逼你的？」我說，「還是有人逼你？爹，你那時候一定是……」
+三個人把頭湊在一起，把身上的東西全都掏出來，放在櫃檯上。三十七兩，一把缺口的小刀，半包松子，還有一隻養在竹筒裡的蠱，很小，正在睡覺。
 
-「沒有人拿刀架著我。」老爹說，「我自己說的。」
+「這個是牠自己跟來的。」最小的那一個趕快把竹筒拿回去。
 
-「總有一個理由。」
+「不夠。」我說。
 
-「有。」老爹說，「理由是有的。可是話是我說的，藥是因為我那句話，挑回去的。理由不能拿來抵。」
+這個時候，門口又有人說話了。
 
-這句話很像我會說的話。我忽然想到，大概是我從小聽他說，才學會的。
+「腳印。」那個聲音說，「六個。」
 
-莫勘行一直沒有出聲。他把桌上的松子一粒一粒撥到旁邊，空出一塊地方來。
+[[掃帚]]站在門檻上，後面跟著它的店主，捧著一口箱子，是來送訂金的。它低頭看地板，從左邊看到右邊，看到那三個人的鞋子上，停了很久。
 
-「我知道是真的。」他說，「我熬的，我怎麼會不知道。」他的聲音還是很平，「我挑著那擔藥，在你們那條街上站到天黑。我想，是不是我弄錯了。我回去，把留下來的那一份，自己吃了，又給寨裡兩個發燒的人吃。他們第二天就起來吃飯了。」
+「誰家的？」它問。
 
-「嗯。」老爹說。
+「抵債的。」我說。
 
-「十五年，」莫勘行說，「我等的就是你這一句。」
+掃帚嘆了一口氣。
 
-「我早該來說。」
-
-「你躺在床上。」莫勘行說，「我放的。」
-
-兩個人又不講話了。
-
-我本來以為算帳是一個人贏，一個人輸。可是他們兩個坐在那裡，誰也沒有贏。桌上三只杯子，兩只空的，一只滿的。我看著那杯滿的，拿起來喝了。
-
-是涼的，很苦。真的只是茶。
+「進來，站好。」它說，「先把腳擦乾淨。」
 
 ***
 
-莫勘行站起來，走到老槐樹後面。樹身上那個洞，原來很深。他彎著腰進去，過了一會兒，抱出一口木箱子，放在桌上。
+他們掃了一個下午。
 
-箱子很舊，角上釘著銅片，銅片都綠了。上面一層灰，他用袖子抹掉，抹得很慢，抹到後來，底下露出字來。
+掃帚站在椅子上指揮。掃完前面掃後面，掃完後面掃街，連對門老余家的臺階都掃了。老余端著茶出來看，說魔宗的年輕人，其實滿勤快的。
 
-「我挑回來以後，沒有丟。」他說，「三千二百份。我每年曬一次。」
+帶頭的那個叫蔡小年，是[[蔡大掌櫃]]的姪子。他掃到我旁邊，小聲問我，那張紙可不可以還給他。
 
-「還能吃嗎？」丘六安問。
+「你們寨主叫你來的？」我問。
 
-「第三年就不能了。」莫勘行說。
+他的掃把停了一下。
 
-老爹看見了箱子上的字，臉色忽然就變了。他伸出手，好像要去遮，手伸到一半，又收了回去。我從來沒有見過他那種樣子，像一個人走到自己家門口，卻不敢進去。
+「不是。」他說，「我們自己來的。他不曉得。」
 
-莫勘行也看見了。他看看老爹的手，又看看老爹的臉。他是一個看什麼都很快的人。
+「那你唸的那張？」
 
-「老陶，」他說，這是他第一次這樣叫，「你那時候急著衝關，是為了什麼？」
+「我寫的。」他的耳朵紅了，「寫了三天。」
 
-老爹沒有回答。
+老爹坐在躺椅上，本來閉著眼睛，這時候把眼睛睜開了。
 
-「三天之內就要的護法丹。」莫勘行慢慢地說，「我聽人講，還笑過你。我說陶凌霄這個人，當眾說謊害人，回頭就急著要當[[金丹]]。」他停住了。他那雙像井一樣的眼睛裡，有什麼東西掉下去，這一次我聽見了聲音，「……你是要去開門。」
+「為什麼要來？」他問。
 
-「走了，還清。」老爹說。他的聲音啞掉了，「天要黑了。」
+蔡小年看看他的同伴，又看看地上。
 
-他轉身就走，走得很快，撞到了凳子也沒有停。
+「寨主每年六月二十八，都不吃飯。」他說，「一個人坐在老槐樹底下，坐一整天，誰叫他都不應。那一天寨裡連醬菜都不准上桌。我們從小就問，大人說，是跟泊江陶家有仇。」他握著掃把，很認真，「我們想，他一定是恨你們恨得要命。現在你修為回來了，要是找上門來，他年紀也大了。我們先來把你們嚇住，他就不用煩心了。」
 
-我沒有馬上跟上去。我低頭看那口箱子。灰抹掉以後，那幾個字很清楚，是很秀氣的筆跡，跟欠條背面的一樣，寫了要送去的地方，封箱的日子，還有份數。
+老爹沒有說話。
 
-[[柳渡]]。五月二十八。三千二百份。
+我也沒有說話。我手上那張按了手印的紙，忽然沒有剛才那麼好看了。
 
-> 二月初四，黑松，陰。
-> 支：松子一包，糖一包。
-> 那句話不用問了，他自己說了。藥是真的。
-> 收：無。支：不曉得怎麼寫。
-> 茶我喝了，沒有事。
+「六月二十八，」老爹說，「一整天？」
+
+「嗯。」
+
+「連醬菜都不准吃。」
+
+「我們都是等到二十九才吃。」最小的那一個說。
+
+老爹從躺椅上站起來，走到後面去，搬了一罈醬菜出來，想了想，又搬回去了。
+
+***
+
+他們走的時候，天已經快黑了。
+
+掃帚跟他們說，下次來，腳抬高一點。三個人一起鞠躬，說謝謝指教。
+
+「你們寨主這幾天在不在？」老爹問。
+
+「不在。」蔡小年說，「去北邊收藥了，要二月才回來。」
+
+「那我二月再去。」
+
+三個人的臉又白了。
+
+「我不是去打他。」老爹說。他把那包松子拿出來，給他們看，「你看，我剝了三天。」
+
+蔡小年看看松子，又看看老爹，他想了很久，好像有什麼事情，跟他從小聽到大的不太一樣。
+
+我把欠條寫好，一人一份，欠二千四百六十三兩。那張按了手印的紙，我也拿給他了。
+
+「你不貼了？」他很驚訝。
+
+「我抄過了。」我說，「你這一張寫得很好，有年，有月，有地方。你拿去給你們寨主看，就說，帳對得上。」
+
+丘六安送他們到街口，回來的時候，手上多了一把松子。他說是最小的那一個硬塞給他的，還有，那隻蠱醒了，叫小米二號，會打噴嚏。
+
+晚上我們圍著桌子吃飯，誰也沒有提那件事。吃到一半，老爹看著面前那碟醬菜，挾了一塊，放到嘴裡，慢慢地嚼。
+
+「是很苦。」他說。
+
+「爹，你鹽放太多了。」我說。
+
+「嗯。」他說。
+
+> 正月十八，晴。
+> 收：掃帚訂金，一萬八千兩。百蠱寨三人，三十七兩，掃街一條。
+> 欠條：蔡小年等三人，二千四百六十三兩。每年來掃一次地，算利息。
+> 支：門板兩條縫。賠賣糕的大嬸，銅錢四百文，糕大家吃掉了。
+> 換丹的事，有人證了。本來想貼出去，後來沒有貼。
 > 　
-> 柳渡。五月二十八。我寫在這裡，明天再看。
+> 腳墊底下那一隻，再調小聲一點。韋拾釘。
 `,
 
   terms: {
-    "莫勘行": {"text": "百蠱寨的寨主，金丹。肘上又多了一塊補丁。", "img": "data:image/png;base64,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"},
-    "金丹": {"text": "修仙的第三階，在練氣、築基之上。到了這一階，很多人才肯坐下來聽你說話。"},
-    "柳渡": {"text": "東嶺的渡口。陶還清的娘是那裡人。"}
+    "莫勘行": {"text": "百蠱寨的寨主，金丹。這一天他不在，也不曉得有人替他出頭。", "img": "data:image/png;base64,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"},
+    "丘六安": {"text": "陶記山鋪的夥計。扁擔舉起來，又放下了。", "img": "data:image/png;base64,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"},
+    "掃帚": {"text": "會說話的掃帚。今年連魔宗的人也歸它管。"},
+    "蔡大掌櫃": {"text": "百蠱寨的人。姪子很像他，只是還不太會算。", "img": "data:image/png;base64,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"}
   }
 });

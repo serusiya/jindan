@@ -21,11 +21,11 @@ function chapter(n){
     s.onload=()=>ok(CHS[n]||null);s.onerror=()=>ok(null);document.head.appendChild(s);
   }));
 }
-/** 從第一章往後找，遇到第一個缺號就停；一次同時找 6 章，比較快。 */
+/** 從第一章往後找，一次同時找 6 章；中間缺號就跳過，整批都沒有才停。 */
 async function allChapters(each){
   for(let a=1;;a+=6){
-    const L=await Promise.all([0,1,2,3,4,5].map(i=>chapter(a+i))),gap=L.indexOf(null);
-    each(gap<0?L:L.slice(0,gap));if(gap>=0)return;
+    const L=(await Promise.all([0,1,2,3,4,5].map(i=>chapter(a+i)))).filter(c=>c);
+    if(!L.length)return;each(L);
   }
 }
 const url=c=>'read.html?c='+c.n;

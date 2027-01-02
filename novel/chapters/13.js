@@ -12,47 +12,47 @@ CHAPTER({
 
 我站在米袋中間算。
 
-這個月我照原來的價錢賣，十二文，說過的。可是說過的是往年，往年頂多關十七天。簿子上寫「城門關上以後，米價照舊」，並沒有寫照舊到哪一天。六十文是前街的價錢，是大家都認的價錢，我賣六十文，沒有人能說我一句不是。
+這個月我照原來的價錢賣，十二文，說過的。可是說過的是往年，往年頂多關十七天。簿子上寫「城門關上以後，米價照舊」，並沒有寫照舊到哪一天。零賣六十文，整批三百兩，是前街的價錢，是大家都認的價錢，我賣六十文，沒有人能說我一句不是。
 
-五千斤，六十文。
+五千斤。整批算，一百斤三百兩。
 
-三百兩。
+一萬五千兩。
 
-我又算了一遍。不多不少，三百兩。一顆[[大還續脈丹]]，就堆在這間倉庫裡，一袋一袋的，伸手就摸得到。
+我又算了一遍。不多不少，一萬五千兩。一顆[[大還續脈丹]]，就堆在這間倉庫裡，一袋一袋的，伸手就摸得到。
 
 夜裡下過雨。昨天晚上，我又聽見那個咬手巾的聲音了。
 
-我找了一塊木板，磨了墨，寫了三個字：六十文。
+我找了一張紙，磨了墨，寫了三個字：六十文。漿糊也調好了，木板就靠在門邊，貼上去，掛出去，就行了。
 
 ***
 
-木板寫好了，我拿在手上，走到門口，沒有掛。
+紙寫好了，我拿在手上，走到門口，沒有貼。
 
 我跟自己說，等墨乾。
 
-墨乾了以後，我跟自己說，等這幾個客人走了再掛。
+墨乾了以後，我跟自己說，等這幾個客人走了再貼。
 
 老余第一個進來。他放下拐杖，從懷裡掏出錢，一文一文數，數到十二，放在檯上。
 
 「一斤。」他說。他從前都買兩斤。
 
-我把米秤給他，他沒有馬上走，看著我手上那塊木板。木板是面朝裡的，可是墨透過去了，從背面也看得出來。
+我把米秤給他，他沒有馬上走，看著我手上那張紙。字是朝裡的，可是墨透過去了，從背面也看得出來。
 
 他看了一會兒，把那十二文錢收回去，想了想，又數出六文，放下來。
 
 「半斤好了。」老余說，「半斤也夠。」
 
-「我還沒有掛。」我說。
+「我還沒有貼。」我說。
 
 「沒關係，沒關係。」他說，「我懂的。你爹要吃藥。」
 
 他把袋子打開，讓我倒回去一半。我倒了。他提著那半斤米往外走，走到門口，停下來讓後面的人先進來。他一直笑著。
 
-後面進來的是賣糕的大嬸，抱著小的，牽著大的。她沒有看見木板。她把一個手帕包打開，裡頭是一只銀鐲子，很細，磨得發亮。
+後面進來的是賣糕的大嬸，抱著小的，牽著大的。她沒有看見那張紙。她把一個手帕包打開，裡頭是一只銀鐲子，很細，磨得發亮。
 
 「小陶掌櫃，」她說，「這個，能抵多少？」
 
-我不曉得該看哪裡。我低下頭，看見自己的手還扶在那塊木板上，三個字，寫得端端正正。
+我不曉得該看哪裡。我低下頭，看見自己的手還壓在那張紙上，三個字，寫得端端正正。
 
 跟「秤已修正，斤兩十足」是一樣的字。
 
@@ -120,7 +120,7 @@ CHAPTER({
 
 裡屋傳來一聲咳嗽，像是有人被茶嗆到了。
 
-我拿著那塊木板走到門外，把它翻過來，寫上十二文，掛好。然後我叫丘六安，跑快一點，去追老余。
+我拿起那張紙，翻過來，在背面寫上十二文，刷了漿糊，貼到木板上，掛出去。六十文那一面貼在裡頭，誰也看不見了。然後我叫丘六安，跑快一點，去追老余。
 
 ***
 
@@ -142,7 +142,7 @@ CHAPTER({
 
 「誰跟你要了？」大嬸說。
 
-我站在他們中間，不知道為什麼，忽然想起那張算式。一斤多給半兩，一天兩百斤，一年三百六十天，十三年，三百五十一兩。我從前一直以為，那三百五十一兩流掉了。
+我站在他們中間，不知道為什麼，忽然想起那張算式。一斤多給半兩，一天兩百斤，一年三百六十天，十三年，兩萬九千兩。我從前一直以為，那兩萬九千兩流掉了。
 
 老爹從屋裡走出來，肩上披著老余那件棉襖，手裡端著茶壺，一個一個倒。
 
@@ -184,11 +184,11 @@ CHAPTER({
 
 「難怪。」胡掌櫃說，「我便宜你半文，便宜了十三年，想不通客人為什麼還是去你們家。」
 
-他走了幾步，又走回來，把樑的那五錢銀子退給我，說算錯了。
+他走了幾步，又走回來，把樑的錢退了一半給我，說算錯了。
 
 夜裡關了店，我一個人坐在櫃檯後面。
 
-三百兩沒有了。五千斤米，十二文，扣掉那半兩，賣得五十八兩，還要還給麥坪四十兩。離那顆丹，又遠了。
+一萬五千兩沒有了。五千斤米，一斤十二文，賣了一車銅錢，扛去錢莊換成銀子，扣掉欠麥坪的四千兩，就剩不了多少了。離那顆丹，又遠了。
 
 我把私帳拿出來，翻開，不曉得要寫什麼。裡面每一筆都有數目。飯錢，衣裳，束脩，風箏。我忽然有一點懷疑，我是不是從第一頁開始，就把什麼東西漏掉了。
 
@@ -207,13 +207,13 @@ CHAPTER({
 > 十月初十，雨後陰。封城第三十一天。
 > 米價十二文。有人說我瘋了，是同一個鹽行老闆。他排了一個時辰的隊。
 > 鉛一塊，半兩，放回原處。
-> 少賺二百四十二兩。
+> 少賺一萬兩。
 > 幫忙的人，四十七個。工錢沒有人要。這一項空著。
 > 另記：那個騙子找到了。不打算追究。
 `,
 
   terms: {
-    "大還續脈丹": {"text": "續接斷脈的大丹。去年的價錢，三百兩。", "item": true, "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB40lEQVR4AbSUO0iCYRSGj2IkDUkE0mJjDa0VNDoHDdFYTS0FLY0129gSNNViTRENXWZpKai2li5bLiE0GBJGUvH8ej6On/p7gYTHc75zed/vFzUq//zqyiA1Mvbb7X06NkD89XZBiN2YNBi0Esi/PUdGp0+E2LMB4mG37EQcDXsB9wQ0EJdURoic7SBni+1pTt/fdQbcjo9A8ltC5MwiS/BwkBQLNWAGyBH3L+gMGELUF0f08XxW+pJTjDioA8IUdde/YJ2BDhJZ9IV9E+YyK/3um6UmRHrQYEARcW5HDgOTO4SmzM0kxDexg00N7AD55/0GoSdCDb4Ld21Fz26KoTOhBmxiYqHWDW0NEuldCaOdWagBwsXcurTicHtZljazoR4NBnyDdANhzf2onz0m2rO7WnMGNGFvMC6n82l5uZzQmbqIMNji0HFE2FuMVoLfRMr8rQcGFBiAp3JZri5yAfurBUHMYoXJC9kvYQeGYzHBBNCkHyVBmEMzEAC/Rw38un8OnsAWx+Nxe3Q5YhbXMMl7pWJO1TTK/8baR7l6qr1j4lNruaB9RBXXNEnwBGqC0XWpJIrOcVYRjdRAZzQe/cQE0KQWGJBQAJoKhkC/GTpnIxqg885ACzR9rIDN/TnOqqPxDwAA///32e4dAAAABklEQVQDALY0bVwflz9RAAAAAElFTkSuQmCC"},
+    "大還續脈丹": {"text": "續接靈根的大丹。去年的價錢，一萬五千兩。", "item": true, "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB40lEQVR4AbSUO0iCYRSGj2IkDUkE0mJjDa0VNDoHDdFYTS0FLY0129gSNNViTRENXWZpKai2li5bLiE0GBJGUvH8ej6On/p7gYTHc75zed/vFzUq//zqyiA1Mvbb7X06NkD89XZBiN2YNBi0Esi/PUdGp0+E2LMB4mG37EQcDXsB9wQ0EJdURoic7SBni+1pTt/fdQbcjo9A8ltC5MwiS/BwkBQLNWAGyBH3L+gMGELUF0f08XxW+pJTjDioA8IUdde/YJ2BDhJZ9IV9E+YyK/3um6UmRHrQYEARcW5HDgOTO4SmzM0kxDexg00N7AD55/0GoSdCDb4Ld21Fz26KoTOhBmxiYqHWDW0NEuldCaOdWagBwsXcurTicHtZljazoR4NBnyDdANhzf2onz0m2rO7WnMGNGFvMC6n82l5uZzQmbqIMNji0HFE2FuMVoLfRMr8rQcGFBiAp3JZri5yAfurBUHMYoXJC9kvYQeGYzHBBNCkHyVBmEMzEAC/Rw38un8OnsAWx+Nxe3Q5YhbXMMl7pWJO1TTK/8baR7l6qr1j4lNruaB9RBXXNEnwBGqC0XWpJIrOcVYRjdRAZzQe/cQE0KQWGJBQAJoKhkC/GTpnIxqg885ACzR9rIDN/TnOqqPxDwAA///32e4dAAAABklEQVQDALY0bVwflz9RAAAAAElFTkSuQmCC"},
     "老余": {"text": "刷船的，膝蓋不好。從前欠陶家半升米，還了三次。"},
     "胡掌櫃": {"text": "前街米鋪的老闆。一斤比陶記便宜半文，便宜了十三年。"}
   }

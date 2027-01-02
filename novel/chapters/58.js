@@ -8,217 +8,249 @@ CHAPTER({
 
 雪下了一夜，早上停了。我站在獸城的大門口往外看，十里外的那條線上，白茫茫的一片，站滿了人。東邊是白的，西邊是黑的。這一次不是幾個人，是幾千個人。
 
-他們沒有再往前走。再往前，就要頭暈了。
+「這個地方，」東邊有人用靈氣把聲音送過來，很大，震得樹上的雪都往下掉，「是獸潮的根源，理應由七宗盟封守！」
 
-「這個地方，」傳話的人用靈氣把聲音送過來，很大，震得樹上的雪都往下掉，「是獸潮的根源，理應由七宗盟封守。限三日之內，所有閒雜人等，一律離開。」
+「我們姥姥也說了，」西邊喊，「魔神在這裡睡了幾百年，是我們魔宗的！你們動了祂的石頭，要還！」
 
-「我們姥姥也說了，」另外一邊喊，「魔神在這裡睡了幾百年，是我們魔宗的。你們動了祂的石頭，要還。」
+「他們要做什麼？」拾釘從小門底下爬出來問。
 
-坑裡的妖獸都站起來了，耳朵豎著。地底下的呼吸，亂了一拍。
+「要礦。」我說。
 
-柳渡的老婆婆坐在自己的小凳子上，沒有停。拍兩下，歇一下。
+從前這裡是一個畫了叉的大坑，三百年沒有人要。現在挖得出靈石，門口又有人賣燒餅，大家就都想起來，這裡是自己的了。
 
-「我去跟他們說。」我說。
+東邊的人看見西邊的人往前走了一步，也往前走了一步。西邊的人看見東邊走了兩步，就走了三步。走到後來，兩邊都跑起來了，幾千把劍，幾千道黑風，朝著我們的大門衝過來。
 
-老爹把棉衣穿好。拾釘把帳本放進我的懷裡，三本，店帳，私帳，還有藍布的那一本，都綁好了。我們走出大門。走到一半，我回過頭，後面跟著很多人。周老栓，柳三，阿穗的爹，一千多個人，扛著鋤頭，錘子，鏟子，不遠不近地跟著。
+老爹搬了一張躺椅，坐在門口，剝花生。
 
-「你們回去。」我說。
+「要不要跟他們說？」我問。
 
-「我們也去看看。」周老栓說，「上次他們在說我們的事，我們不在。」
+「不用。」老爹說，「快到了。」
 
-***
+衝在最前面的那一位，忽然停住了，把劍插在地上，扶著，彎下腰去。
 
-我在那條線的前面站住了。
+後面的來不及停，撞在他背上，也彎下腰去。
 
-東邊的最前面，是[[閔不語]]，釋方丈，岳先問，還有好幾位我沒有見過的宗主。司馬治平站在旁邊，道袍外面沒有加衣服，肩膀上落了一層雪。西邊，老婆婆坐在黑轎子裡，轎子旁邊站著厲千杯，他沒有再遮臉。
+然後就是一大片，像風吹過麥田，從東邊到西邊，整整齊齊地，全部倒下來了。那個聲音，我實在不想記在帳上。丘六安早就準備好了，他推著一輛車，車上疊滿了桶子，一個一個地發，正道一個，魔宗一個，很公平。
 
-這麼多修士，隨便哪一個，伸出一根手指頭，就可以把我們一千多個人都埋在雪裡。
+坑底的那個，大概是聽到外面太吵，翻了一個身。
 
-「小掌櫃，」司馬治平說，「把地方讓出來吧。你一番好意，老道明白。可是你這樣，是治標。底下那個要是醒了，誰擋得住？還是要請天尊。」他停了停，「還差六座。老道等得起，再等十年，二十年。」
+地震了一下。幾千個天底下最有本事的人，抱著桶子，在雪地裡一起坐下去了。
 
-我還沒有說話，遠遠的，有別的聲音傳過來了。
-
-是車輪的聲音。
-
-很多，很重，從西南邊的官道上，慢慢地過來。所有的人都轉過頭去看。雪地上出現了一條黑線，越來越長，看不到尾巴。車上蓋著灰布，軸寬四尺八。
-
-走在最前面的那一輛，趕車的人沒有穿法衣，穿著一件種田人的短襖，兩隻手露在外面，凍得通紅。
-
-「方平章！」白的那邊，有人厲聲喊，「糧道是你守的，誰准你把東西運出來？」
-
-[[方平章]]把韁繩拉住，從車上跳下來。他走到車子後面，抓住灰布的一角，用力一掀。
-
-黑米在雪地裡，發出暗暗的光。
-
-「山裡的，我都拉來了。」他說。他的聲音不大，也不太穩，「走了十七天，後面還有。守倉的弟子，有一半跟我來了。」他的後面，那些年輕的道士從一輛一輛的車子上下來，就是那幾個在三岔口，拿符貼車軸的孩子，「我是麥坪人。那天晚上，我在守糧道。我喝了一整夜的茶。」
-
-他沒有再說別的。他走到麥坪那些人的前面，在雪地裡站住，把頭低下去。
-
-周老栓看著他。看了一會兒，老人家走過去，把方平章的手拉起來，翻過來，看他指甲縫裡的那一道土。
-
-「回來幫忙。」周老栓說，「開春要種五百畝。」
+「不要吵。」姑婆坐在自己的小凳子上，拍兩下，歇一下，「才剛睡著。」
 
 ***
 
-我把帳本打開。
+黑轎子裡的老婆婆，臉色發青，還是笑咪咪的。
 
-「我不會打架。」我對著他們說。我沒有用靈氣，我那一點點，要留著撐我的腿，「我只會對帳。這裡是六十二座城的米，我一座一座唸。對的，你們就點頭，不對，你們就說。」
+「厲千杯，」她說，「去，把那個小掌櫃給老身抓過來。」
 
-沒有人出聲。雪又開始下了，細細的。
-
-「荒田，北邊的堡。三十一年前，十一月初九日丟的。求援的信，十月就送到了。」我唸，「壓在哪裡，我不曉得。」
-
-「壓在七宗盟的議事桌上。」有人說。
-
-是萬要據。他從岳先問的後面走出來，山羊鬍上都是雪，手裡抱著一只很大的木箱子。他把箱子放在雪地上，打開，裡面全部都是字據，一疊一疊的。
-
-「信是我收的，我收東西，都要立字據。」他抽出一張，手在發抖，「十月十二收到，十月十三送上去，批了兩個字，再議。這裡有畫押。」
-
-岳先問閉上眼睛，又睜開。他點了點頭。
-
-我唸下一座。
-
-「寒鐵的西寨，二十六年前，六月二十日。」
-
-「那一年，」釋方丈翻開他的小冊子，他的聲音很低，可是每個人都聽得見，「六月十八，盟裡開會。有一位施主說，寨子裡的存糧還不夠多，再等幾天。那一位施主，貧僧記了名字。」他抬起頭，看著旁邊，「不只他一位。貧僧坐在那裡，沒有說話。貧僧的名字，也在上面。」
-
-「渡鴉，三年前，七月初九。哭灘，七月二十七。」
-
-「那兩座，是我答應了，沒有去。」公孫應諾從人群裡走出來，捧著那本密密麻麻的冊子。他的鬍子短了，人也瘦了，「我的冊子在這裡。哪一天，答應了哪裡，去了哪裡，沒有去哪裡。都在這裡。」
-
-一本，又一本。
-
-我從來不曉得，原來有這麼多人在記。嚴縮頸的軍糧帳，柳長順的船期，客棧老闆娘的流水簿。有的人記，是因為規矩，有的人記，是因為晚上睡不著。每個人都只有一頁，每個人都以為，只有自己曉得，所以不敢說。現在他們把自己那一頁拿出來，放在雪地上，一頁挨著一頁。
-
-我唸了兩個時辰。我的嗓子啞了，拾釘接過去唸，她唸不動了，阿穗的爹識字，他接著唸。
-
-六十二座城。每一座，哪一天丟的，丟以前有沒有人求救，信送到了誰的手上，誰說，再等一等。
-
-沒有一個人說不對。
-
-最後一座。
-
-「麥坪。」我說。這一座我自己唸，「三年前，八月十四日，三更。方家守糧道，公孫長老守泊江。四千一百人。載走一千三百二十七人，救出來二百一十六人。」
-
-我把帳本闔起來。
-
-「你們說，魔蝕貨要湊滿，還差六座城。」我看著東邊，又看著西邊，「你們說，生靈一百萬，還差六十三萬。這些我都聽過了。可是這個帳上，沒有六，也沒有六十三萬。」我的聲音已經快要沒有了，「這上面，都是一個一個的。我唸完了。你們哪一位要再往上加，請先到這裡來，把前面的看完。」
-
-***
-
-雪落在那些紙上，落在灰布上。
-
-老婆婆的拐杖在轎子裡敲了一下。「說完了？」她還是笑咪咪的，「故事說得很好。厲千杯，去，把那個小掌櫃給老身抓過來。」
-
-厲千杯沒有動。
+[[厲千杯]]坐在地上，抱著桶子，沒有動。
 
 「你聾了？」
 
-「我不去。」厲千杯說。他說得很大聲，大得把他自己嚇了一跳。他那雙紅色的眼睛眨了眨，往旁邊退了一步，又一步，退到我們這一邊來了，「你們的花生，以後自己去買。」
+「我不去。」厲千杯說，「今年九月，我們鎮魔城沒有獸潮，一個人也沒有受傷。三百年來，頭一次。」他吞了吞口水，「我在城牆上曬花生，曬了一個月。一顆都沒有受潮。」
 
-老婆婆的臉沉下來。她從轎子裡站起來，黑色的風從她的袖子裡往外湧，東邊的人也同時拔劍，劍光把雪地照得發白，幾千道靈氣撞在一起，天都變了顏色。
+他說完，自己站起來，搖搖晃晃地，往旁邊走了三步，站到丘六安的車子後面去了。
 
-然後地震了一下。
+「你們的花生，」他說，「以後自己去買。」
 
-很深，很慢。像有人在被子底下，很不高興地，翻了個身。
+老婆婆的笑沒有了。她四面看了看，抬轎子的那四個，有三個抱著桶子，剩下那一個在跟正道的弟子借手帕。
 
-十里的那條線，往外面挪了。
+後來她是自己走回去的。
 
-我看見東邊的人，一排一排地晃起來，劍掉在地上，西邊的黑風一下子散得乾乾淨淨。老婆婆抓著轎子的柱子，臉色發青。閔不語一隻手按著額頭，雪白的袍子彎了下去。幾千個天底下最有本事的人，在雪地裡東倒西歪，站都站不住。
+東邊那一頭，[[閔不語]]一隻手按著額頭，雪白的袍子上，什麼也沒有沾到，這就是首座跟別人不一樣的地方。他看了看躺了滿地的人，看了看我們家的大門，最後看著老爹。
 
-站著的，只有我們這一千多個種田的，打鐵的，賣豆腐的。
+他從袖子裡拿出一張帖子，交給丘六安，就走了。
 
-「不要吵。」我啞著嗓子說，「牠才剛睡著。」
+是一張請帖。正月十五，雲中，七宗盟議事。凡東嶺金丹，可列席。
 
-岳先問用劍撐著地，走到兩邊的中間。他的臉白得像雪，走一步，停一步，站定了，轉過身來，面對著他自己那一邊的人。
+老爹把帖子翻來翻去地看。
 
-「退。」他說。
-
-釋方丈跟著走過去，站在他旁邊。然後是公孫應諾，走得跌跌撞撞的。方平章。那十幾個年輕的道士，他們的腿都在抖。
-
-閔不語慢慢把腰直起來。
-
-所有的人都在看他。他看著地上那些紙，雪已經快要把它們蓋住了。他看看方平章的手，看看那一千多個人的臉，一張一張，看過去。他這一輩子，說一個可字，就決定了很多事情。
-
-「不可。」閔不語說。
-
-他轉過身，往回走。雪白的袍子，一步一步，踩在雪裡。七宗盟的人愣在那裡，你看我，我看你，過了一會兒，把劍一把一把撿起來，跟著他走了。
-
-黑的那邊也退了。沒有了厲千杯，沒有人願意抬轎子，老婆婆是自己走的。
+「有一張椅子。」他說。
 
 ***
 
-[[司馬治平]]沒有走。
+七宗盟的議事廳，在雲中的山頂上。
 
-他站在麥坪的那一車黑米旁邊，扶著車輪。他的頭一定很暈，可是他站得很穩，六百年，他大概很習慣站著。
+屋子很高，很冷，中間一張長桌子，是整塊的白玉。桌子旁邊坐著二十幾個人，每一個人後面，都有一道很淡的光。最末尾，靠著門的地方，空著一張椅子，很小，是給新來的。
 
-「你不曉得你做了什麼。」他對我說。他沒有生氣，他看起來，像一個走了很遠很遠的路，走到最後，發現門不在那裡的人，「只差六座了。三百年，湊到今天。以後不會再有人湊得起來了。獸潮今年不來，明年呢？一百年以後呢？你能保證嗎？」
+老爹走進去，所有的人都轉過頭來。他穿著那件袖口有醬菜印子的舊袍子，走到椅子前面，用手摸了摸椅背。
 
-「不能。」我說。
+然後他轉過身，對著門外招手。
 
-「那你……」
+「王大爺，」他說，「您來坐。」
 
-「觀主，」我說，「你聽過他們說話嗎？」
+王守田走進來了。他七十七歲，穿著一雙新草鞋，手裡拿著一支秤。他坐下去，扭了兩下，說這張椅子有點矮。
 
-他沒有回答。
+桌子旁邊一點聲音也沒有。
 
-「你是修士，你聽不見，只會頭痛。」我走到他旁邊，把我的手，從袖子裡拿出來，「我的手是凡人的，又不完全是。你要不要試試看？」
+「金丹可以列席。」有人說，「他不是金丹。」
 
-他低下頭，看著我的手。看了一會兒，很慢地，他把自己的手伸過來了。那隻手很老，很瘦，冷得像鐵。我握著它，一起伸進黑米裡面。
+「我是。」老爹說，「我站著就好。」
 
-我把肚子裡那條線，推過去一點點。
+我站在老爹旁邊，拾釘站在我旁邊。桌子中間放著一張紙，寫得很整齊。我離得遠，可是我看帳看慣了，一眼就看出來是什麼。
 
-司馬治平的身體，震了一下。
+明年的表。稻香，三月初八撤。靖嶺東寨，四月二十撤。一共六行。
 
-我不曉得他聽見的是誰。也許是那個找小孩的女人，也許是那個說會把飯吃完的孩子，也許是王大爺。這裡面有四千一百個人。我看著他的臉，那張一直很溫和，很和氣的臉，有什麼東西，慢慢地，從裡面裂開。他想把手抽回去，抽到一半，又停住了。
+剛好六座。
 
-「有幾個人？」他問。他的聲音變得很小。
+***
 
-「你不要加起來。」我說。
+「我不會打架。」我說。我的聲音在那間屋子裡聽起來很小，「我只會對帳。這裡有六十二座城，我一座一座唸。每一座，我只唸兩個日子。一個是城丟掉的日子，一個是觀裡訂車的日子。對的，你們就點頭，不對，你們就說。」
 
-他就站在那裡，一隻手埋在米裡面，閉著眼睛，聽。雪落在他的頭髮上，眉毛上，他沒有去拂。
+我把帳本打開。
 
-我放開他的手，他還是站在那裡。
+「荒田北堡。三十一年前，十一月初九日丟的。大車四十輛，十月初二訂的。」
 
-天黑了，我們點了燈。麥坪的人圍過來，一個一個，走到車子旁邊，把手伸進米裡面。阿穗也來了，他長高了，不用人抱了。
+沒有人出聲。
 
-「爺爺，」他對著米說，「我四十六斤了。麥子種了三百五十畝，樹長得很好。我會寫很多字了。」他想了想，還有什麼忘了說，「妖怪不會來了。牠們在睡覺。你也睡覺吧。」
+「寒鐵西寨。二十六年前，六月二十日丟的。大車七十輛，五月十一訂的。」
 
-我把手放在他的手旁邊。
+「訂車的單子在哪裡？」有人厲聲問。
 
-「王大爺，」我說，「船到了。大家都回家了。」
+「在這裡。」柳長順從門外走進來。他抱著一疊冊子，疊得比他的下巴還高。他大概一輩子沒有走進過沒有約好的地方，額頭上全是汗，「車子走到泊江，要換船。我爹記的，我接著記。三十一年，一輛也沒有漏。」他把冊子放在白玉桌上，對齊了桌邊，「你們每一次，都早到。」
+
+我繼續唸。唸到第十幾座，有人從桌子旁邊站起來，是萬要據。他抱著一只很大的木箱子，裡面全部都是字據。
+
+「求援的信是我收的。」他說，山羊鬍抖得很厲害，「我收東西，都要立字據。十月十二收到，十月十三送上去，批了兩個字，再議。這裡有畫押。」
+
+岳先問閉上眼睛，又睜開，很慢地點了點頭。
+
+釋方丈從袖子裡拿出他的小冊子。「六月十八，盟裡開會。」他唸，「有一位施主說，再等幾天。貧僧坐在那裡，沒有說話。」他停了停，「貧僧也記了自己的名字。」
+
+然後是公孫應諾。他捧著他那一本密密麻麻的，站在我旁邊，聽我唸一座，就翻一頁，越翻越慢。
+
+「渡鴉，七月初九。」我唸，「車，五月二十訂的。」
+
+「七月初九那天，」公孫應諾說，「我本來答應了渡鴉。後來觀裡來信，叫我去靖嶺剪綵。」他又翻了一頁，「哭灘那一天，叫我去評點心。麥坪那一天，叫我守好泊江，不要動。」他抬起頭，那張很威武的臉上，慢慢地，出現一種我從來沒有見過的神情，「我一直以為，是我自己太忙。」
+
+沒有人敢看他。
+
+「所以，」門口忽然有人說話，「白蘆，不是我們打得好？」
+
+大家都轉過頭去。厲千杯蒙著臉，站在門外，旁邊是莫勘行。他們是來送花生的。
+
+「不是。」我說。
+
+「哭灘也不是？」
+
+「車訂好了，在等你們。」
+
+厲千杯把蒙臉的布拿下來，看起來很傷心。
+
+「總壇還發了獎狀。」他說。
+
+***
+
+六十二座，我唸了兩個時辰。嗓子啞了，拾釘接過去唸。最後一座，她把帳本還給我。
+
+「麥坪。」我說，「八月十四日，三更。守軍八月十二撤的，地掃過了。大車二百零三輛，七月初三訂的。四千一百人，少兩個。賣豆腐的老吳，村口第三家的老奶奶。」
+
+我把帳本闔起來，放在那張明年的表旁邊。
+
+「我從前以為，是魔宗把城打下來的。」我說，「後來我以為，是你們守不住。這裡有六十二座城的帳，你們自己看，到底是哪一種生意。」
+
+沒有一個人說不對。
+
+所有的人都在看閔不語。他坐在桌子的最前面，看看萬要據的箱子，看看柳長順的冊子，看看公孫應諾。最後他看著坐在門邊的那個老人家。
+
+王守田已經等得有一點不耐煩了。
+
+「你們講完了沒有？」他說，「講完了，我的米呢？」
+
+「什麼米？」有人問。
+
+「四十萬五千八百斤。」王守田把秤放在白玉桌上，咚的一聲，「還有兩袋破的，也要算。」
+
+閔不語伸出手，把那張明年的表拿起來。他這一輩子，說一個可字，就決定了很多事情。
+
+他把那張紙，從中間撕開。
+
+「不可。」他說。
+
+過了一會兒，他大概覺得不夠，又說了一句。
+
+「還他。」
+
+老許後來很懊惱，說他那天沒有跟去。今年才正月，就用掉兩句了。
+
+***
+
+[[司馬治平]]一直沒有說話。
+
+他坐在桌子的另外一頭，兩隻手攏在袖子裡。等人都站起來了，他還坐在那裡，看著那兩半撕開的紙。
+
+「差六座。」他說，「湊了三百年。以後不會有人再湊得起來了。」他沒有生氣，看起來像一個走了很遠很遠的路，走到最後，發現門不在那裡的人，「小掌櫃，魔宗還在，明天他們再來打呢？」
+
+「你們不讓，他們就打不下來。」我說，「厲宗主說的，他們打得也很心虛。」
+
+門外有人說：「那個不要講！」
+
+廳外面，車子已經到了。
+
+是山肚子裡面那些車，軸寬四尺八，一輛接著一輛，蓋著灰布，排在雪地上。趕第一輛的人沒有穿法衣，穿著一件種田人的短襖，兩隻手露在外面，凍得通紅。
+
+「第三道門的鎖，」[[方平章]]說，「修好了。我自己開的。」
+
+他走到王守田前面，把頭低下去。王守田看了他一會兒，把他的手拉起來，翻過來，看他指甲縫裡的那一道土。
+
+「平章啊，」他說，「你小時候偷過我家的桃子。」
+
+「是。」
+
+「回來幫忙。」王守田說，「開春要種六百畝。」
+
+他掀開灰布，把手伸進那一車黑米裡面，抓了一把，湊到眼睛前面看，又聞了聞。
+
+我站在他旁邊。我沒有碰，可是我聽得見，那些嗡嗡的聲音，都靜下來了，好像認出了誰。
+
+「好了，好了。」王守田對著那把米說，聲音跟他哄阿穗吃飯的時候一樣，「麥子熟了，熟三年了。小掌櫃也來了，火也不燒了。你們不用再講了。」他想了想，「鹽也放了。」
 
 很輕的一聲，像嘆了一口氣。
 
-從阿穗的手底下開始，一粒，兩粒，那種暗暗的紫光，一點一點，淡掉了。黑色像水一樣往下退，退出一小圈，然後是一大片，退過車輪，退過下一輛車，一輛接著一輛。
+從他的手底下開始，一粒，兩粒，那種暗暗的紫光，一點一點，淡掉了。黑色像水一樣往下退，退出一小圈，然後是一大片，退過車輪，退到下一輛車。
 
-雪地裡，燈光底下，一整車的米，都是白的。
+雪地上，一整車的米，都是白的。
 
-沒有人說話。有人跪下去，把臉埋在米裡面哭。別的城的人，也都找到了自己的車，荒田的，寒鐵的，渡鴉的，哭灘的，站在旁邊，小聲地說著話。說家裡的事，說後來的事。那條長長的黑線上，東一點，西一點，慢慢地，都亮了起來，是米原本的顏色。
+別的城也有人來了。是老孫他們十九個，踩著飛劍，一家一家去找來的。荒田的，寒鐵的，哭灘的，白蘆的，每個人都走到自己的那一車旁邊，把手伸進去，小聲地說話。說後來搬到哪裡去了，說小孩長多高了，說那頭牛，後來是自己回家的。那條長長的車隊上，東一輛，西一輛，慢慢地，都亮了起來，是米原本的顏色。
 
-說了一夜。
+說了一個下午。
 
-天快亮的時候，我走回麥坪的車子旁邊。司馬治平還在那裡，坐在雪地上，靠著車輪。他的手裡握著一把白米，握得很緊。他好像一個晚上，老了六百歲。
+司馬治平從廳裡走出來，站在臺階上看。看了很久，他走下來，走到麥坪的車子旁邊，把自己的手，也放進那些白米裡面。
 
-他看見我，嘴唇動了動。
+「我聽不見。」他說，「我從來都聽不見。」
 
-「麥坪，」他說，「四千一百人。」
+「修士都聽不見。」我說，「只會頭痛。」
 
-我等著，可是他沒有再說別的了。他撐著車輪站起來，把那一把米，一粒一粒放回去，沒有掉一粒在外面。然後他把兩隻手攏在袖子裡，往東邊走了。
+「他們都說什麼？」
 
-路上都是雪。他走得很慢，一步一個腳印，沒有飛。
+「你問他啊。」我說，「他就站在你旁邊。」
 
-> 臘月十九，萬獸坑外十里，雪停。
+老道士轉過頭。王守田正在試那支秤，秤桿翹得太高，他瞇著眼睛，把秤錘往外撥了一格。
+
+司馬治平張開嘴，又閉上。六百年，他大概很久沒有這樣開口問過別人了。
+
+「請問，」他說，「你叫什麼名字？」
+
+「王守田。」王守田說，「看守的守，種田的田。」
+
+「王守田。」司馬治平跟著唸了一遍。他把手攏回袖子裡，往山下走，走得很慢，一步一個腳印，沒有飛。走了很遠，我還聽得見他在唸，像小孩子背書，怕一轉身就忘記了。
+
+> 正月十五，雲中，雪停。
 > 對帳，六十二座城。對的。
-> 魔蝕米，八千四百萬斤，還在往外變白。等全部白了，照牌子，送回各城去。沒有人的城，就在路口煮粥，給過路的人喝。
+> 明年的表，撕掉了。
+> 黑米，六十二座城，都白了。照牌子，送回各城去。找不到人的，就在路口煮粥，給過路的人喝。
+> 支：桶子，三千二百個。正道魔宗，一人一個，沒有人還。
+> 　
+> 爹說，那張椅子他看過了，不怎麼樣，沒有家裡的好坐。
 > 　
 > 未結的那一筆，結了。
-> 結不了的，也寫下來了。
 `,
 
   terms: {
     "閔不語": {"text": "紫霄宗宗主，七宗盟的首座。大事都等他說一個字。", "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAPb0lEQVR4AexcaWxc1RU+s3sWZ3HsxIZg4oQUoRYQSyO6sahiDaJUQoKiSESKCipLVVQEbaGLKlqVVhUV0AI/KlEVED+qglCoAqjqQtX+qEpbqgqFtgGy4GA7thMv49l7vjfvxNfX7817970Zj+1MNN/c7dxzzr3n3nPPu2+c6IvPPVrroH1zEKXOv7bOQLS/v5/ahY0Dp9G6wS2U23YWY7uF7m3bae2WIerZPEh9AwOhdesbGKCeMwZpzZlDzP8sRl0OZK4/cwtBh3aNH3LbsgMq0SjNpbpoNpOlciLBKzBCiVKBuvIzlJ2ZovRcnpLlIsVqNW4L9wGPZKlImUKecjPTloxEschMI1SKJywdoAt04sol/0R7enpIxeDgIKlQ28Lm17OsVN8mim/qpzTnu7u7qSebps2pBA3kcrRx3boFuoSV59QfMga6s7S5K8GyMwQdoAt06tq4kaCjU79W1S3ZDqhEojSVTFExHrNWWbxapTW86nPlMi2ZEpbk+le0RpQrl6ibdYhXucDVhVjc0hG6cnFJPksy9lIsRlPJJFUiEYrxYHPsEroZcA/k8997w9NkAp9sKc5urpuNkGO3FOVFAR1PJJJUZDfpl0cYupYbIM+rapp9LdZYslKxVlyCB+pX6SoTznJ/Tow+M7EEoa/fTolaldbyooCOFCGaiScpH6vvVr88gtAtMsD09DSpCMIUfTDh0zyIuXiciAtdvN2zDB4bmhuiGI3RZLKLhrPddJBX/sihCbrwtL8swFWXnU4q9PbRwxNW3+FMjiYTXb5XNHSErlBwjg0/w7sB+VYh2grG7GVoml1OKVZnj0GlefV7ycKKO8STfji3hsa70rwC2XhenTza8zyJ4+k0Hc6tpSOZbsqzcT26EHTNcBQGuiK7ohOJFO8mP0sHPcxQnyGzPp7UmPwyH7pgvgbbulo52efAmvUEnKzgTInPht5tF9IZW86nC/q3046+oZO4+NOXEhDd+gCpGK9sIxVqG/LoA6i8zh/YTmcMnU+9LAsyWbTrJ8VuErpjDJVohFq1E8DfVYkgDTO84hBTR9jt5ApzfOi6e2K0HEul6Uj3uiCiQvXBjoBs6ODGKMZGyBUKOBKoDCPw2Nxog9Y31QDY3kU+uCKsco4ji1gDrUrsCjAJx/mBDJPw7w/20/CBf9DY/95cgP++dBuFgc4PMiCrxrsOsg9n11KJ3cybfaeRClE9xgcYIiSMCWObi4Z3i8IbadMMUOJB4NAC0wy7HYR3yDsB7ukI+/oy90E8vml2mjbxUzAiESf6ZtZBBmRBJmSX+Zw6kl3T0MfHOUKSMyGfSFgGa5ZOTTFAhVfTDEc8vPCpix+skorP1xXdKBP9zmGK7j9E9M4hGuUoxy3Gn+zdQ2HgxhcyIbuuw2HaUJil7RNjdOHoBxZ0vRGepiplrq7RNI8VY+ZC6E9TDACFahEixPdpS0lnvSb5SXgkneVN7dzeztoaCx/lu6lJjng46/jJ8OLCGLHQZpsUnkYdJRlUFtiXV/mAinHsmWXX49YVUcR4V8Z6JljHh7MbXbvqRafxdKZhxIMxRnmsZd71BXahYfUNZwBWQvx+luNm3gSO+hT4YB7pylptPcU56uGbSauwjL6g03q+hYVK0LXACwt5HRhjtlKyqvGMgZ1jFQJ+hTIAop4qa5Tghyy3ex2slKP8ABRhXw9/O/neqHWno+s70L+JGkGn91t246n3x1lx/P0x61yCrkf5CbrissLjHJ7iTKjxAizEwkVFgQ1QZUc4ZwmP8JMjDid9SMSRBdFRnvxmHViLJbSuBpN/NJ1zPa/SvOjInoMqBf8X2AB53PFYq79Ebqt/MpmmIrufOPvM4Cq2p2eMVzlc5wQ/KDppEOXQNMkBR43nIM8Xf040fuoCGQArumj7yIy1EhaLwgo6nkpZDb0cehJZ2RXz1Ts3a+l6nCO3Cl+rWAXtq4sNgKoiL0bMCfKmCGSAuSj7PbZ8qlyhKN+nOwkd59VfYx8Jvz/CN5NONGrd8NEPqRFUWpO8G08vHnhOgO4YwwQ/rTvRY+enrAVYowLmxInIoy6QAcrsVsA3WS0jWYQS746pJsXJi5i3oWKKd0HJ5UCGG4JKJXtOkDeBsQHKvKoR+eAxPu6y+nHJxecT5fgtk5cyH6nup3bCSz+MAaHmuMtZ8FbvAP1nbS/tX9dLf+P7JC9+ensAA9S7xF2uG8rsL2f5voQ91LKM9/UJ8Cr3FPNYS9bDWYXH5kQfsRdizaJ0onCvq8+me/uiliK7F1QmXAwwywcS2usXcuYB2oF/vUuNAN5+0IgH2vzwAE2co6Fsqf7gNWOF3aidB+6Ozjs2TNuPj9HZk6PzDT5zZgZg91Ph20MExwlWzElGni+qUJ/m149IVwPkFWXe5VxLYi5qxO8MopgaoyEbGQBvkYYz3fQhPyXCxeiSarwFZ+0dMH5wnPB0qdPo5Q2DZ5OKj++8hlRsPXeIVOj93cpqH6e8Wz+9HmMYP3jMqs7zC5malZv/2nnDbrqeseuaW2jX1bdYedQJ5imdc0YGgH8HGxzASHXgnS7CtqQVmumtK7ucYJeL4GPOwQ2FGZmRAaBAXZi+Duq1eCBBLmNfViHvhWMH91MjePVfqva0fQ64XdK99MgQqfCrl5EBSH7D5jz/VLbbV+MOkDFVcQb6nV0i8iI1MkCVj5iB2Skamp5w5Fvh9wJoiOJQQsYA6jmAvN4VkYsTgtLp/bzKcR47aGSRId8MGBmgZsfB+MWDk/AyH8KoxyM60tUEuXLBHVczx2VogLroCN8E1nMLv6v243grDOAUyaBuoQa0IGJCu0CnMy1H+RBGnwqH4kh13PjAu6Tiib4NBLy756sE6PRSNjRAxOrn9nOTsr1DYi4Gsjqv0K+TLsjlTijosMwMYB++VfvRe5FQaV/UQHTXHXdb+MRmIkDuf4RUj4SkvtWp6BH/5z4CRE9drgz5ritupJ0c9+956JcE9J/3WQKE/tl9L9ArLz8jRc/UyABCLGeBzj1O9auHqss21elXUtntHkgfg8yRXu9WNqKP2NENHracGM4fVG5OanGvDfaT8OfvfZoaYXHPxjWNeKltjbnMt1Y113PFVVeTCqGUORr6+Y8JkHqcA4CUJTUyAH6mh47V+lGA7ALEKvUdUHZpX0C8wgpyvnmpbTShzMyIXsLPqh1ucv8FH7igey7/HN183a4F9X4KLz56BzWCHx4qTSNeapvap1H+5utuJYxNaH732qukQuojVJWsr9TMAPbDiJcL8iV5lRLF7EDE7/CMDCCXrW4GSNkvqf0KB51EP8g3DS1g9PqT9xCgsz761m8JkPqIhEtS4ZEaGUB8vFw56LwzAQyg81jp5ZgdqPgdh5EB4uyCcA7gQHLaBabWb6SkGqkg70Yr90Nu7VIPHiqkPmgqEZD0f/bVF+h5BuZI6vykRgYAw7j9SF6wbz5R10F9BmIBPICxARK2AaxXk3W5jt/yhOn2ZCmdrvzS4+SE6bkiqRAa6eeVCr2kKi/kpV5SnZ/oLePQ2yUCUuutV5NqhY+8sQEsIXzSl/jlPCc+RJwiJDwZCUP/j5kxNgCeseJ82VbjTFl7OgRDUyCyMIFf/iY8QeuXrxsdDl+ekkXN535/LanQCYwNAAZx29LyExXUnepIGD6AyXwFMkCKz4EIPw3jl8+mu+Cvr+wjQKIXPRXFWp26yX36zusJII9/ex/ZTICQ3cRP/zv5llQg9V5pIAPg0i1pn/j4Iw0vIZ129xkIZACww4+VrGcCfgvWaBfAvwLoA9zxs70EyJsqPQVNI2ywb08lbUTbqE2XC51UQGegEQ+0qb+EQB51KqY3fYtUqG3IBzYAOsrv4/GDJSKw68B0BjCPpn1O0uPux9oF/AKmqEVEEl9LerJTyIzcHeEcAYSdm093a/eiF731VPhJqr4HRl7q/aahDBBhKWn7R1j5eJLMLmK5c+cT/j4hWalQvFojvKSZSaSs96F4J/rTp58gFc2ea92H62Vdnt6ul3V6VXfkL7n+NlJx8bW/IABjdYLOz60cageAKXZBtsQ3QzWicjRCM/EEqjvwOQOhDQA5YJLDX8mzEfBs4PT7SawiFV6+FXxbCV2+qhvyrZSt8sbcqeXAefwWKGv/TcBsorML/E5kaAPgf78CIDDJT8iIjJBvNp595g8UBM3Wo9n8QhtAVyhdLluHsl7fKTvPQNMNYB3KxYKzNINaPU7/5EWDpGLX7suoEYRW+BiIXlLSphsA2nMwhOSUQNhBhjbA1hMTBJgqosfOxdMvIhVyL6PH61L2kid0wkfljbwu34tfq9pDG6BVip0qfNtmgBPJFOHXFV4TrcfrpmUv/qVIlKCLF12r2ttmgApf4E0lkzTFd0iVVo2uAV/InE4kCf/JLHRpQNrSppYbQH5d8J2n/kwq7v3aywTc8+Be2vPt12i3hr4LbiVARo+3VADu6P0AtID01/lD5t3f2GvpAD1U3ZAXvaV/q9KWG6BViq8WvktmgNG/P08mePGxXQT86Y3fEPDRL9xJgNfEpz92LQG5048Q8Nz3LiCgt7eXAL866HK+efsVpEKiKJ3OtLxkBjBV7FShD22AnTfstv5mSvex8KMA/LgJptZeQsD7f3yQVIhBsLoBKUuKOkD6SP3Dv/8MAWNjYwSY6AJajAHQxyfjFjlB09AGCCq4068+A6EN8MqTnyLgmdvfpyCoqzH/vXXrVgJu+GGKAGlZsLK5Eqtdhd7+sL3y3379MQK4i+MniM7ogzEDjkwNKkMbwEBWh9RhBnwbQHye+ML7Hn+TLPz6IrovBBCZOGHHjh0EYBcAorus9C9+dx8BUpZ2WflSPufKLxPgJAN1YXS3+trzIPMi8yTyvVLfBvBi1GkPNgOBDYCIYimA8wDALgBkmA9d/gYBUpaVvxQ6OckQPUzTwAYwFdShd54B3wZATAzobA4cOEAq9PZmlbELAJ2fvvL19maX1bEir/PHHAF6vVvZtwHcGHTqw82AqwHkNJfTPZyY8L1/ctPbBAinpV75ItdvKvMm8+jWz9UAbh069c2dgWVvAKx6QIa93Fe+6Kmns7OzBOj1BgbQu3bKzZiBZWsArHpABvmVX51DgMTgUr/S02VrgJU+sX71X3YGQGwN+B3ASqHLZDIE6PouOwPoCq72cscAbbZwxwDtNsDIyAg5oc16rTrxTnOMus4OaLOpoxJX6+mPfnA/AfffvJka4amvX0oqGtH6aRNeH8SuJBV++i4FjegnqZdMzCGgz6+UOzvAYwe0uvn/AAAA//+tK2OTAAAABklEQVQDAIaHKSYMYZWaAAAAAElFTkSuQmCC"},
-    "方平章": {"text": "方家家主，金丹，麥坪人。這次他沒有喝茶。", "img": "data:image/png;base64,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"},
-    "司馬治平": {"text": "玄真觀觀主，元嬰。", "img": "data:image/png;base64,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"}
+    "方平章": {"text": "方家家主，金丹，麥坪人。小時候偷過桃子。", "img": "data:image/png;base64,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"},
+    "司馬治平": {"text": "玄真觀觀主，元嬰。", "img": "data:image/png;base64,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"},
+    "厲千杯": {"text": "血煞宗宗主，金丹。他的花生一顆也沒有受潮。", "img": "data:image/png;base64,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"}
   }
 });

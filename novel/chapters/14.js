@@ -10,21 +10,21 @@ CHAPTER({
 
 拾釘第一個跑出去。
 
-她在城外找了三天。第三天傍晚，有個趕車的帶來一封信，信封燒焦了一角。信上說他沒事，獸潮來的時候他躲在一個山洞裡，在洞裡試了一個新爐子，把山洞試塌了，妖獸都繞著走。現在在雁關，替人補鍋，等她。
+她在城外找了三天。第三天傍晚，有個趕車的帶來一封信，信封燒焦了一角。信上說他沒事，獸潮來的時候他躲在一個山洞裡，在洞裡試了一個新爐子，把山洞試塌了，妖獸都繞著走。現在人在雁關，替人補鍋，等她。
 
 拾釘坐在石階上把信看完，把它摺好，摺得很小。
 
 「我就說嘛。」她說。然後用袖子狠狠擦了擦鼻子。
 
-[[總商會]]論功行賞。柳千桃請全城吃了一頓，這次的羊是真的，燕窩也是真的。帳還是大家分。輪到我，賞銀三十兩，還有一塊匾，寫著「米價照舊」。匾太大，我們家門口掛不下，老爹拿去當床板，說睡起來很踏實。
+[[總商會]]論功行賞。柳千桃請全城吃了一頓，這次的羊是真的，燕窩也是真的。帳還是大家分。輪到我，賞銀二千兩，還有一塊匾，寫著「米價照舊」。匾太大，我們家門口掛不下，老爹拿去當床板，說睡起來很踏實。
 
-還了麥坪四十兩，我手上有八十兩。
+麥坪那四千兩，我託船家送去，船家又原封不動帶回來，說老人家講的，說好了是明年。我把它收在箱子裡，一兩也不敢動。除了這一筆，我手上還有四千兩。
 
 「去吧。」老爹說。
 
 「去哪裡？」
 
-「你每天晚上說夢話。」老爹說，「三百兩，三百兩。我還以為你娶了個媳婦叫這個名字。」
+「你每天晚上說夢話。」老爹說，「一萬五千兩，一萬五千兩。我還以為你娶了個媳婦叫這個名字。」
 
 ***
 
@@ -58,15 +58,15 @@ CHAPTER({
 
 ***
 
-唐家的大掌櫃很客氣。他聽我說要買[[大還續脈丹]]，請我坐，上了茶，然後告訴我，今年獸潮來得兇，傷的人多，三百兩是去年的價錢。
+唐家的大掌櫃很客氣。他聽我說要買[[大還續脈丹]]，請我坐，上了茶，然後告訴我，今年獸潮來得兇，傷的人多，一萬五千兩是去年的價錢。
 
 「現在多少？」
 
-「五百兩。只剩一顆。」
+「兩萬五千兩。只剩一顆。」
 
-我把八十兩放在桌上。銀子在泊江看起來很多，在這裡，不曉得為什麼變少了。
+我把四千兩銀票放在桌上。四千兩在泊江看起來很多，在這裡，不曉得為什麼變少了。
 
-他看了看銀子，還是很客氣，客氣得像一扇關上的門。他說這樣的事他不能作主，問我願不願意見一見姑奶奶。
+他看了看銀票，還是很客氣，客氣得像一扇關上的門。他說這樣的事他不能作主，問我願不願意見一見姑奶奶。
 
 他帶我穿過三進院子。一路上有好多孩子在玩，看見我往後面走，都停下來看。有個小女孩跑過來，拉了拉我的袖子。
 
@@ -130,7 +130,7 @@ CHAPTER({
 
 我想起那一本沒有寫字的帳。七月的那個晚上，大夫說有一種丹能治他，我站在雨裡，第一個念頭是什麼？
 
-是三百兩，減二百六十三兩。
+是一萬五千兩，減一萬三千兩。
 
 是兩清。
 
@@ -196,9 +196,9 @@ CHAPTER({
 
 丹裝在一個小木盒裡，蠟封得很好，比我的拇指大一點，金黃色的，在暗處也有光。
 
-「三百兩，照去年的價。」唐玉蟬說，「你付八十，剩下的寫張欠條。」
+「一萬五千兩，照去年的價。」唐玉蟬說，「你付四千，剩下的寫張欠條。」
 
-我看著她。這世上沒有這麼好的事。五百兩的東西，賣三百兩，還讓一個賣米的賒二百二十兩。要是老爹，會說姑奶奶人真好。可我是我。
+我看著她。這世上沒有這麼好的事。兩萬五千兩的東西，賣一萬五千兩，還讓一個賣米的賒一萬一千兩。要是老爹，會說姑奶奶人真好。可我是我。
 
 不過我什麼也沒有問。我們兩個都曉得，問題已經問完了。
 
@@ -214,7 +214,7 @@ CHAPTER({
 
 那天晚上我們在驛站過夜。我把木盒放在枕頭邊，睡不著，拿出那張欠條來看。
 
-二百二十兩。三月的時候，八十六兩就讓我一夜沒有睡。
+一萬一千兩。三月的時候，八千六百兩就讓我一夜沒有睡。
 
 油燈快沒油了，火苗跳了一下，我看見紙背面透出一點墨痕。
 
@@ -228,7 +228,7 @@ CHAPTER({
 
 > 十一月十七，晴，驛站。
 > 收：大還續脈丹一顆，蠟封完好，驗過三遍。
-> 支：八十兩。欠唐家，二百二十兩。欠條背面有字。
+> 支：四千兩。欠唐家，一萬一千兩。欠條背面有字。
 > 棗泥糕六塊，不要錢。不要錢的東西，總是比較貴。
 > 有人欠我們家。欠了多少，我還算不出來。
 > 另記：今天替爹瞞了一件事。他也瞞了我。這兩筆，不曉得能不能抵。
@@ -237,7 +237,7 @@ CHAPTER({
   terms: {
     "總商會": {"text": "城裡商人湊起來的會。守完城，要論功行賞。"},
     "雁關": {"text": "東嶺往仙畿的關口。關後住著一位閉關的老修士，沒人敢在這裡吵鬧。"},
-    "大還續脈丹": {"text": "續接斷脈的大丹。今年只剩一顆。", "item": true, "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB40lEQVR4AbSUO0iCYRSGj2IkDUkE0mJjDa0VNDoHDdFYTS0FLY0129gSNNViTRENXWZpKai2li5bLiE0GBJGUvH8ej6On/p7gYTHc75zed/vFzUq//zqyiA1Mvbb7X06NkD89XZBiN2YNBi0Esi/PUdGp0+E2LMB4mG37EQcDXsB9wQ0EJdURoic7SBni+1pTt/fdQbcjo9A8ltC5MwiS/BwkBQLNWAGyBH3L+gMGELUF0f08XxW+pJTjDioA8IUdde/YJ2BDhJZ9IV9E+YyK/3um6UmRHrQYEARcW5HDgOTO4SmzM0kxDexg00N7AD55/0GoSdCDb4Ld21Fz26KoTOhBmxiYqHWDW0NEuldCaOdWagBwsXcurTicHtZljazoR4NBnyDdANhzf2onz0m2rO7WnMGNGFvMC6n82l5uZzQmbqIMNji0HFE2FuMVoLfRMr8rQcGFBiAp3JZri5yAfurBUHMYoXJC9kvYQeGYzHBBNCkHyVBmEMzEAC/Rw38un8OnsAWx+Nxe3Q5YhbXMMl7pWJO1TTK/8baR7l6qr1j4lNruaB9RBXXNEnwBGqC0XWpJIrOcVYRjdRAZzQe/cQE0KQWGJBQAJoKhkC/GTpnIxqg885ACzR9rIDN/TnOqqPxDwAA///32e4dAAAABklEQVQDALY0bVwflz9RAAAAAElFTkSuQmCC"},
+    "大還續脈丹": {"text": "續接靈根的大丹。今年只剩一顆。", "item": true, "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAB40lEQVR4AbSUO0iCYRSGj2IkDUkE0mJjDa0VNDoHDdFYTS0FLY0129gSNNViTRENXWZpKai2li5bLiE0GBJGUvH8ej6On/p7gYTHc75zed/vFzUq//zqyiA1Mvbb7X06NkD89XZBiN2YNBi0Esi/PUdGp0+E2LMB4mG37EQcDXsB9wQ0EJdURoic7SBni+1pTt/fdQbcjo9A8ltC5MwiS/BwkBQLNWAGyBH3L+gMGELUF0f08XxW+pJTjDioA8IUdde/YJ2BDhJZ9IV9E+YyK/3um6UmRHrQYEARcW5HDgOTO4SmzM0kxDexg00N7AD55/0GoSdCDb4Ld21Fz26KoTOhBmxiYqHWDW0NEuldCaOdWagBwsXcurTicHtZljazoR4NBnyDdANhzf2onz0m2rO7WnMGNGFvMC6n82l5uZzQmbqIMNji0HFE2FuMVoLfRMr8rQcGFBiAp3JZri5yAfurBUHMYoXJC9kvYQeGYzHBBNCkHyVBmEMzEAC/Rw38un8OnsAWx+Nxe3Q5YhbXMMl7pWJO1TTK/8baR7l6qr1j4lNruaB9RBXXNEnwBGqC0XWpJIrOcVYRjdRAZzQe/cQE0KQWGJBQAJoKhkC/GTpnIxqg885ACzR9rIDN/TnOqqPxDwAA///32e4dAAAABklEQVQDALY0bVwflz9RAAAAAElFTkSuQmCC"},
     "唐玉蟬": {"text": "唐家輩分最高的人。她請的點心，吃完要回答問題。", "img": "data:image/png;base64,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"}
   }
 });
